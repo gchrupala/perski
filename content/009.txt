@@ -1,0 +1,124 @@
+# Notes 1744532379473 to 1744532379607: wishes and reactions, family, character, everyday verbs.
+a1744532379473 | A1 | leisure | خوش: بد=bad; زود=zud; دیر=dir | fa: خوش بگذره! | tr: Xoš begzare! | em: 🎉
+a1744532379474 | A1 | basics | خودت: بچه=bacce; کیفت=kifet; اون=un
+w1744532379475 | B1 | body | کر: پیر=pir; خسته=xaste; چاق=cāq | fa: پدربزرگم کر شده. | tr: Pedarbozorgam kar šode. | pl: Mój dziadek ogłuchł.
+w1744532379476 | B1 | body | لال: خسته=xaste; سفید=sefid; زرد=zard | fa: از ترس لال شده بود. | tr: Az tars lāl šode bud. | pl: Oniemiał ze strachu.
+a1744532379477 | A2 | basics | 1: می‌خوام=mixām; می‌گم=migam; می‌خورم=mixoram | em: 🤷
+a1744532379478 | A1 | people | سلام: پیام=payām; نامه=nāme; خبر=xabar
+v1744532379479 | A2 | city | منو: اینو=ino; بچه‌رو=baccaro; کیفمو=kifamo | fa: می‌تونی منو برسونی خونه؟ | tr: Mituni mano beresuni xune? | pl: Możesz mnie podwieźć do domu? | em: 🚗
+w1744532379480 | A2 | feelings | موافقم: مخالفم=moxālefam; قهرم=qahram; راحتم=rāhatam | fa: باهات موافقم. | tr: Bāhāt movāfeqam. | pl: Zgadzam się z tobą. | em: 👍
+a1744532379481 | A1 | basics | موفق: مواظب=movāzeb; ساکت=sāket; آروم=ārum | em: 🍀
+w1744532379482 | B1 | feelings | موفقیت: سلامتی=salāmati; خوشبختی=xošbaxti; آرامش=ārāmeš | fa: برات آرزوی موفقیت می‌کنم. | tr: Barāt ārezuye movafaqiyat mikonam. | pl: Życzę ci sukcesu.
+a1744532379483 | A2 | feelings | حوصله‌م: کارم=kāram; دلم=delam; سرم=saram | fa: حوصله‌م سر رفته. | em: 🥱
+a1744532379484 | A2 | basics | تکرار: تموم=tamum; خراب=xarāb; گم=gom
+w1744532379485 | A2 | time | روزو: فیلمو=filmo; خونه‌رو=xunaro; معلمو=mo'allemo | fa: اون روزو یادته؟ | tr: Un ruzo yādete? | pl: Pamiętasz tamten dzień?
+a1744532379486 | A1 | basics | من: اون=un; ما=mā; بابام=bābām
+a1744532379487 | A1 | basics | عجله: صبر=sabr; فکر=fekr; کار=kār
+a1744532379488 | A1 | feelings | بدیه: خوبیه=xubiye; قشنگیه=qašangiye; گرمیه=garmiye
+a1744532379489 | A2 | nature | سنگین: گرم=garm; کم=kam; ریز=riz
+a1744532379490 | A2 | city | دور: زنگ=zang; سر=sar; حرف=harf | pl: Zawróć. | em: ↩️
+w1744532379491 | B1 | basics | کاملاً: اصلاً=aslan; شاید=šāyad; همیشه=hamiše | fa: کاملاً حق با توئه. | tr: Kāmelan haq bā to'e. | pl: Masz całkowitą rację.
+a1744532379492 | A2 | feelings | فراموش: کار=kār; گریه=gerye; صبر=sabr
+a1744532379493 | A2 | basics | همیشه: فردا=fardā; امشب=emšab; اینو=ino
+a1744532379494 | A2 | basics | چیزی: اسمش=esmeš; خونه‌ش=xunaš; روزش=ruzeš
+v1744532379495 | A2 | feelings | باور: گوش=guš; تکرار=tekrār; فراموش=farāmuš | fa: حرفشو باور نکردم. | tr: Harfešo bāvar nakardam. | pl: Nie uwierzyłem mu.
+a1744532379496 | B1 | feelings | باور: تحمل=tahammol; درک=dark; فراموش=farāmuš | em: 😲
+a1744532379498 | A1 | feelings | شوخی: گریه=gerye; کار=kār; فکر=fekr | em: 😜
+w1744532379499 | B1 | feelings | ازت: ازش=azaš; ازشون=azašun; ازمون=azamun | fa: ازت انتظار نداشتم. | tr: Azat entezār nadāštam. | pl: Nie spodziewałem się tego po tobie.
+a1744532379500 | A2 | basics | لطف: کار=kār; گریه=gerye; عجله=ajale
+w1744532379503 | A2 | home | همه‌جارو: خونه‌رو=xunaro; اتاقو=otāqo; کیفمو=kifamo | fa: همه‌جارو گشتم. | tr: Hamejāro gaštam. | pl: Wszędzie szukałem.
+a1744532379504 | A2 | body | خوب: خسته=xaste; چاق=cāq; پولدار=puldār | em: 🤒
+a1744532379505 | A2 | feelings | غصه: غذا=qazā; سرما=sarmā; گول=gul | fa: غصه نخور.
+a1744532379506 | A2 | basics | کمک: کار=kār; صبر=sabr; گریه=gerye
+w1744532379507 | A2 | basics | دقیقاً: اصلاً=aslan; دیروز=diruz; همیشه=hamiše | fa: دقیقاً همینو می‌خواستم. | tr: Daqiqan hamino mixāstam. | pl: Dokładnie tego chciałem.
+a1744532379508 | A2 | basics | حق: کار=kār; وقت=vaqt; پول=pul
+a1744532379509 | B1 | basics | شک: وقت=vaqt; پول=pul; کار=kār
+a1744532379510 | B1 | basics | صد: پنجاه=panjāh; ده=dah; نود=navad | em: 💯
+w1744532379511 | B1 | nature | نوکش: پاش=pāš; بالش=bāleš; چشمش=cešmeš | fa: پرنده با نوکش آب خورد. | tr: Parande bā nokeš āb xord. | pl: Ptak pił wodę dziobem.
+w1744532379512 | A1 | food | بفرمایید: ببخشید=bebaxšid; خداحافظ=xodāhāfez; سلام=salām | fa: بفرمایید، نوش جان! | tr: Befarmāyid, nuše jān! | pl: Proszę, smacznego!
+w1744532379513 | A2 | food | قوطی: لیوان=livān; بطری=botri; جعبه=ja'be | fa: یه قوطی نوشابه بده. | tr: Ye quti nušābe bede. | pl: Daj puszkę napoju.
+w1744532379514 | B1 | work | اطلاعات: وقت=vaqte; پول=pule; غذای=qazāye | fa: اطلاعات بیشتری لازم دارم. | tr: Ettelā'āte bištari lāzem dāram. | pl: Potrzebuję więcej informacji.
+w1744532379515 | B1 | basics | حقیقتو: اسمتو=esmeto; جوابو=javābo; شعرو=še'ro | fa: حقیقتو بگو. | tr: Haqiqato begu. | pl: Powiedz prawdę.
+w1744532379516 | A2 | basics | عدد: کلمه=kalame; اسم=esm; رنگ=rang | fa: یه عدد بین یک و ده بگو. | tr: Ye adad beyne yeko dah begu. | pl: Podaj liczbę od jednego do dziesięciu.
+w1744532379517 | B1 | nature | وحشی: اهلی=ahli; کوچیک=kucik; خوشگل=xošgel | fa: اینجا حیوونای وحشی زیاده. | tr: Injā heyvunāye vahši ziyāde. | pl: Tu jest dużo dzikich zwierząt.
+v1744532379518 | B2 | society | کانادا: آلمان=Ālmān; ترکیه=Torkiye; استرالیا=Ostorāliyā | fa: خانواده‌ش به کانادا کوچ کردن. | tr: Xānevādaš be Kānādā kuc kardan. | pl: Jego rodzina wyemigrowała do Kanady. | em: ✈️
+w1744532379519 | B2 | society | سنت: غذای=qazāye; خونه‌ی=xuneye; شهر=šahre | fa: این یه سنت قدیمی ایرانیه. | tr: In ye sonnate qadimiye Irāniye. | pl: To stara irańska tradycja.
+v1744532379520 | A2 | home | آب: نمک=namak; شکر=šekar; عطر=atr | fa: آب نپاش! | tr: Āb napāš! | pl: Nie pryskaj wodą!
+v1744532379522 | B1 | work | فردا: دیروز=diruz; امروز=emruz; پارسال=pārsāl | fa: فردا مرخصی گرفتم. | tr: Fardā moraxasi gereftam. | pl: Wziąłem jutro wolne.
+w1744532379523 | A2 | work | جلسه: کلاس=kelās; امتحان=emtehān; مهمون=mehmun | fa: ساعت ده جلسه داریم. | tr: Sā'ate dah jalase dārim. | pl: O dziesiątej mamy zebranie.
+w1744532379524 | B1 | basics | نکته‌ی: شماره‌ی=šomāreye; اسم=esme; روز=ruze | fa: یه نکته‌ی مهم یادت باشه. | tr: Ye nokteye mohem yādet bāše. | pl: Pamiętaj o jednej ważnej rzeczy.
+a1744532379526 | B2 | society | اروپا: آسیا=Āsiyā; آفریقا=Āfriqā; آمریکا=Āmrikā
+a1744532379527 | B2 | nature | بادی: آبی=ābi; برقی=barqi; دستی=dasti
+v1744532379528 | A2 | people | عروسیش: خونه‌ش=xunaš; تولدش=tavallodeš; مهمونیش=mehmuniš | fa: منو به عروسیش دعوت کرد. | tr: Mano be arusiš da'vat kard. | pl: Zaprosiła mnie na swoje wesele. | em: 💌
+w1744532379529 | A2 | basics | پیشنهاد: سؤال=so'āl; مشکل=moškel; بچه=bacce | fa: یه پیشنهاد دارم. | tr: Ye pišnehād dāram. | pl: Mam propozycję. | em: 💡
+w1744532379530 | B2 | society | راهب‌ها: سربازا=sarbāzā; دانشجوها=dānešjuhā; بچه‌ها=baccehā | fa: راهب‌ها توی خانقاه زندگی می‌کنن. | tr: Rāhebhā tuye xāneqāh zendegi mikonan. | pl: Mnisi mieszkają w klasztorze. | w: 1744532379531
+w1744532379725 | A2 | home | بسته: نامه=nāme; مهمون=mehmun; ایمیل=imeyl | fa: یه بسته برات اومده. | tr: Ye baste barāt umade. | pl: Przyszła do ciebie paczka.
+v1744532379533 | A1 | home | دست: لگد=lagad; زنگ=zang; سر=sar | fa: به این دست نزن! | tr: Be in dast nazan! | pl: Nie dotykaj tego! | em: ✋
+a1744532379534 | A1 | feelings | داد: حرف=harf; زنگ=zang; دست=dast
+a1744532379535 | A2 | leisure | پیانو: گیتار=gitār; تار=tār; ویولن=viyolon
+a1744532379537 | A2 | home | در: حرف=harf; دست=dast; داد=dād | w: 1744532379536
+a1744532379538 | B1 | shopping | تخفیف: وقت=vaqt; بلیت=belit; ویزا=vizā
+v1744532379539 | B1 | home | خونه: ماشین=māšin; اتاق=otāq; تاکسی=tāksi | fa: یه خونه نزدیک دانشگاه گرفتیم. | tr: Ye xune nazdike dānešgāh gereftim. | pl: Wynajęliśmy mieszkanie blisko uniwersytetu.
+a1744532379540 | A2 | body | وقت: تخفیف=taxfif; پول=pul; بلیت=belit | pl: Muszę się umówić na wizytę.
+a1744532379541 | A2 | basics | تصمیم: دوش=duš; عکس=aks; جواب=javāb
+a1744532379542 | B1 | basics | اجازه: بلیت=belit; دوش=duš; تخفیف=taxfif
+a1744532379543 | A2 | basics | من: اون=un; ما=mā; بابام=bābām
+w1744532379544 | A1 | basics | نشنیدم: نخوردم=naxordam; نخوابیدم=naxābidam; نرفتم=naraftam | fa: ببخشید، نشنیدم. دوباره بگین؟ | tr: Bebaxšid, našenidam. Dobāre begin? | pl: Przepraszam, nie usłyszałem. Może pan powtórzyć?
+a1744532379545 | A2 | home | بشوریش: بخوریش=boxoriš; بخریش=bexariš; بپوشیش=bepušiš
+v1744532379546 | A2 | feelings | خجالت: دست=dast; سیگار=sigār; درد=dard | fa: از خودم خجالت کشیدم. | tr: Az xodam xejālat kešidam. | pl: Wstydziłem się za siebie.
+v1744532379547 | A2 | home | دراز: سیگار=sigār; نفس=nafas; خجالت=xejālat | fa: یه کم دراز بکش. | tr: Ye kam derāz bekeš. | pl: Połóż się trochę. | em: 🛋️
+a1744532379548 | B1 | feelings | ناراحت: خوشحال=xošhāl; گرسنه=gorosne; چاق=cāq
+a1744532379549 | A2 | people | ایرانی: لهستانی=Lahestāni; آلمانی=Ālmāni; ترک=Tork | tr: Be ye marde Irāni āšnā šodam.
+v1744532379550 | B1 | people | جدا: خسته=xaste; ناراحت=nārāhat; خوشحال=xošhāl | fa: از هم جدا شدن. | tr: Az ham jodā šodan. | pl: Rozstali się. | em: 💔
+v1744532379551 | B1 | people | طلاق: جشن=jašn; عکس=aks; خونه=xune | fa: پدر و مادرش طلاق گرفتن. | tr: Pedaro mādareš talāq gereftan. | pl: Jego rodzice się rozwiedli.
+v1744532379552 | A2 | food | بو: پوست=pust; قایم=qāyem; تمیز=tamiz | fa: این میوه‌رو بو کن. | tr: In mivaro bu kon. | pl: Powąchaj ten owoc.
+a1744532379553 | A2 | nature | گل: نون=nun; قهوه=qahve; سیگار=sigār
+w1744532379554 | A2 | body | تشنگی: گرسنگی=gorosnegi; خستگی=xastegi; سرما=sarmā | fa: دارم از تشنگی می‌میرم. | tr: Dāram az tešnegi mimiram. | pl: Umieram z pragnienia.
+a1744532379555 | A1 | food | تشنه: گرسنه=gorosne; خسته=xaste; مریض=mariz
+v1744532379556 | A1 | home | زود: دیر=dir; ده=dah; یواش=yavāš | fa: صبح زود پا شدم. | tr: Sobh zud pā šodam. | pl: Wstałem wcześnie rano. | em: ⏰
+a1744532379557 | B2 | basics | رغم: خاطر=xātere; جای=jāye; اندازه‌ی=andāzeye | tr: be raqme hame ciz
+w1744532379558 | A2 | basics | ادامه: جواب=javāb; گوش=guš; نشون=nešun | fa: ادامه بده! | tr: Edāme bede! | pl: Kontynuuj! | em: ▶️
+a1744532379559 | A2 | nature | دسته: شاخه=šāxeye; برگ=barge; بوی=buye
+a1744532379561 | A2 | body | منو: اونو=uno; بچه‌رو=baccaro; سگو=sago | w: 1744532379560 | em: 🦷
+v1744532379562 | B1 | nature | زنبور: سگ=sag; مار=mār; گربه=gorbe | fa: زنبور نیشم زد. | tr: Zambur nišam zad. | pl: Użądliła mnie pszczoła. | em: 🐝
+a1744532379564 | A2 | leisure | شمع‌هارو: چراغارو=cerāqāro; بادکنکارو=bādkonakāro; چایی‌رو=cāyiro | fa: شمع‌هارو فوت کن. | w: 1744532379563
+w1744532379565 | B1 | people | مادرزنم: خواهرم=xāharam; همسایه‌م=hamsāyam; دخترم=doxtaram | fa: مادرزنم آشپز خوبیه. | tr: Mādarzanam āšpaze xubiye. | pl: Moja teściowa dobrze gotuje.
+w1744532379566 | B1 | people | مادرشوهرش: همسایه‌ش=hamsāyaš; خواهرش=xāhareš; معلمش=mo'allemeš | fa: با مادرشوهرش دعوا کرد. | tr: Bā mādaršowhareš da'vā kard. | pl: Pokłóciła się z teściową.
+w1744532379567 | B1 | people | خواهرزنم: دخترم=doxtaram; مادرم=mādaram; همسرم=hamsaram | fa: خواهرزنم دانشجوئه. | tr: Xāharzanam dānešju'e. | pl: Moja szwagierka (siostra żony) jest studentką.
+w1744532379568 | A2 | people | نوه: گربه=gorbe; بچه=bacce; مرغ=morq | fa: مادربزرگم ده تا نوه داره. | tr: Mādarbozorgam dah tā nave dāre. | pl: Moja babcia ma dziesięcioro wnucząt. | w: 1744532379574 | em: 👵
+w1744532379569 | A2 | people | دوست‌دخترت: مادرت=mādaret; معلمت=mo'allemet; همسایه‌ت=hamsāyat | fa: دوست‌دخترت ایرانیه؟ | tr: Dustdoxtaret Irāniye? | pl: Twoja dziewczyna jest Iranką?
+w1744532379570 | A2 | people | دوست‌پسرش: باباش=bābāš; داداشش=dādāšeš; معلمش=mo'allemeš | fa: دوست‌پسرش خیلی خوش‌تیپه. | tr: Dustpesareš xeyli xoštipe. | pl: Jej chłopak jest bardzo przystojny. | w: 1744532379594
+w1744532379571 | A2 | people | شیراز: تبریز=Tabriz; مشهد=Mašhad; اصفهان=Esfahān | fa: دخترخاله‌م توی شیراز زندگی می‌کنه. | tr: Doxtarxālam tuye Širāz zendegi mikone. | pl: Moja kuzynka (córka siostry mamy) mieszka w Szirazie.
+w1744532379572 | B1 | people | عروسیشه: تولدشه=tavallodeše; امتحانشه=emtehāneše; کلاسشه=kelāseše | fa: دخترعموم امروز عروسیشه. | tr: Doxtar'amum emruz arusiše. | pl: Moja kuzynka (córka brata taty) ma dziś wesele.
+a1744532379573 | A1 | people | پیششون: خونه=xune; بیرون=birun; سینما=sinamā
+w1744532379575 | A2 | people | هشتاد: پنجاه=panjāh; نود=navad; شصت=šast | fa: بابابزرگم هشتاد سالشه. | tr: Bābābozorgam haštād sāleše. | pl: Mój dziadek ma osiemdziesiąt lat. | em: 👴🏼
+a1744532379576 | A2 | basics | اومدم: خوردم=xordam; خوابیدم=xābidam; رفتم=raftam | fa: همین الان اومدم.
+w1744532379577 | B2 | nature | کندو: خونه=xune; جنگل=jangal; باغ=bāq | fa: زنبورا توی کندو عسل درست می‌کنن. | tr: Zamburā tuye kandu asal dorost mikonan. | pl: Pszczoły robią miód w ulu. | em: 🐝
+w1744532379578 | B1 | nature | صحرا: جنگل=jangal; دریا=daryā; شهر=šahr | fa: شترا توی صحرا زندگی می‌کنن. | tr: Šotorā tuye sahrā zendegi mikonan. | pl: Wielbłądy żyją na pustyni. | em: 🐪
+w1744532379580 | B1 | feelings | مجبور: خسته=xaste; ناراحت=nārāhat; آماده=āmāde | fa: مجبور شدم برم. | tr: Majbur šodam beram. | pl: Musiałem iść.
+w1744532379581 | B1 | feelings | اشک: خواب=xāb; خاک=xāk; ترس=tars | fa: اشک توی چشماش بود. | tr: Ašk tuye cešmāš bud. | pl: Miała łzy w oczach. | em: 😢
+w1744532379582 | B1 | body | پنجه‌ی: زانوی=zānuye; مچ=moce; پشت=pošte | fa: پنجه‌ی پام درد می‌کنه. | tr: Panjeye pām dard mikone. | pl: Bolą mnie palce u stopy. | em: 🦶
+w1744532379583 | A2 | home | حوله‌تو: کلیدتو=kelideto; کیفتو=kifeto; گوشیتو=gušito | fa: حوله‌تو یادت نره! | tr: Howlato yādet nare! | pl: Nie zapomnij ręcznika! | em: 🏖️
+w1744532379584 | B2 | society | باکره: مقدس=moqaddas; مهربون=mehrabun; کوچیک=kucik | fa: مریم باکره | tr: Maryame bākere | pl: Dziewica Maryja | em: -
+w1744532379585 | B2 | nature | خشکسالی: سیل=seyl; زلزله=zelzele; جنگ=jang | fa: امسال خشکسالی بود. | tr: Emsāl xošksāli bud. | pl: W tym roku była susza.
+a1744532379586 | A2 | nature | سیاه: سرخ=sorx; سفید=sefid; شمال=šomāl
+a1744532379587 | A1 | basics | فکر: روز=ruze; آدم=ādame; کتاب=ketābe | em: 💡
+a1744532379588 | B1 | people | من: تو=to; بابام=bābām; ما=mā | fa: اون با من هم‌سنه. | tr: Un bā man hamsenne.
+a1744532379589 | A2 | nature | سیب: گل=gol; گیلاس=gilās; انگور=angur
+w1744532379590 | B2 | people | جسوری: تنبلی=tanbali; خسته‌ای=xasteyi; مهربونی=mehrabuni | fa: خیلی جسوری! | tr: Xeyli jasuri! | pl: Jesteś bardzo odważny! | em: 💪
+w1744532379591 | A2 | people | باباش: مامانش=māmāneš; معلمش=mo'allemeš; داداشش=dādāšeš | fa: باباش خیلی شوخه. | tr: Bābāš xeyli šuxe. | pl: Jego tata ma duże poczucie humoru. | em: 😄
+w1744532379592 | A2 | people | باهوشه: تنبله=tanbale; شیطونه=šeytune; ساکته=sākete | fa: دخترش خیلی باهوشه. | tr: Doxtareš xeyli bāhuše. | pl: Jego córka jest bardzo inteligentna.
+w1744532379593 | B1 | people | خودخواهه: مهربونه=mehrabune; خجالتیه=xejālatiye; ساکته=sākete | fa: اون خیلی خودخواهه. | tr: Un xeyli xodxāhe. | pl: On jest bardzo samolubny.
+w1744532379595 | A2 | people | باحالن: تنبلن=tanbalan; جدی‌ان=jeddiyan; ساکتن=sāketan | fa: دوستات خیلی باحالن. | tr: Dustāt xeyli bāhālan. | pl: Twoi znajomi są super. | em: 👍
+w1744532379596 | A2 | people | خجالتیه: مریضه=marize; خسته‌ست=xastas; گرسنه‌ست=gorosnas | fa: بچه‌م یه کم خجالتیه. | tr: Baccam ye kam xejālatiye. | pl: Moje dziecko jest trochę nieśmiałe. | em: 😌
+a1744532379597 | B1 | people | جدیه: خوبیه=xubiye; بدیه=badiye; شوخیه=šuxiye
+w1744532379598 | B1 | people | مادربزرگم: همسایه‌م=hamsāyam; معلمم=mo'allemam; رئیسم=ra'isam | fa: مادربزرگم خیلی دست و دل بازه. | tr: Mādarbozorgam xeyli dasto del bāze. | pl: Moja babcia jest bardzo hojna.
+v1744532379599 | A2 | home | اسباب‌بازیاتو: لباساتو=lebāsāto; کتاباتو=ketābāto; ظرفارو=zarfāro | fa: اسباب‌بازیاتو جمع کن. | tr: Asbābbāziyāto jam' kon. | pl: Pozbieraj swoje zabawki. | em: 🧸
+a1744532379600 | B1 | feelings | تو: من=man; اون=un; پول=pul
+a1744532379601 | A2 | basics | گفتی: خواستی=xāsti; نوشتی=nevešti; دیدی=didi
+a1744532379602 | A2 | basics | خواستم: خوردم=xordam; دیدم=didam; خریدم=xaridam
+a1744532379603 | B1 | basics | صحبت: کار=kār; دعوا=da'vā; بازی=bāzi
+w1744532379604 | B1 | city | زنجیر: طناب=tanāb; چسب=casb; دست=dast | fa: دوچرخه‌مو با زنجیر بستم. | tr: Docarxamo bā zanjir bastam. | pl: Przypiąłem rower łańcuchem. | em: ⛓️
+a1744532379605 | A2 | food | بستنی: پیتزا=pitzā; قهوه=qahve; کباب=kabāb
+a1744532379606 | A2 | basics | کجا: اینجا=injā; چرا=cerā; کی=key
+a1744532379607 | B1 | people | لوسه: باهوشه=bāhuše; خجالتیه=xejālatiye; ساکته=sākete | tr: In bacce xeyli luse.

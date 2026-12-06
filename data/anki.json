@@ -10013,7 +10013,7 @@
  {
   "id": 1744532379512,
   "fa": "نوش جان",
-  "tr": "nušejān",
+  "tr": "nuše jān",
   "pl": "smacznego",
   "img": "🍱",
   "kind": "word",
@@ -10519,7 +10519,7 @@
  },
  {
   "id": 1744532379569,
-  "fa": "دوست دختر",
+  "fa": "دوست‌دختر",
   "tr": "dustdoxtar",
   "pl": "dziewczyna (sympatia)",
   "img": "",
@@ -10528,7 +10528,7 @@
  },
  {
   "id": 1744532379570,
-  "fa": "دوست پسر",
+  "fa": "دوست‌پسر",
   "tr": "dustpesar",
   "pl": "chłopak (sympatia)",
   "img": "",
@@ -10537,7 +10537,7 @@
  },
  {
   "id": 1744532379571,
-  "fa": "دختر خاله",
+  "fa": "دخترخاله",
   "tr": "doxtarxāle",
   "pl": "kuzynka (córka siostry matki)",
   "img": "",
@@ -10546,8 +10546,8 @@
  },
  {
   "id": 1744532379572,
-  "fa": "دختر عمو",
-  "tr": "doxtaramu",
+  "fa": "دخترعمو",
+  "tr": "doxtar'amu",
   "pl": "kuzynka (córka brata ojca)",
   "img": "",
   "kind": "word",
@@ -10744,7 +10744,7 @@
  },
  {
   "id": 1744532379594,
-  "fa": "خوش تیپ",
+  "fa": "خوش‌تیپ",
   "tr": "xoštip",
   "pl": "przystojny",
   "img": "🤩",
@@ -10789,8 +10789,8 @@
  },
  {
   "id": 1744532379599,
-  "fa": "جم کردن / جم می‌کنم",
-  "tr": "jam kardan / jam mikonam",
+  "fa": "جمع کردن / جمع می‌کنم",
+  "tr": "jam' kardan / jam' mikonam",
   "pl": "zebrać, pozbierać",
   "img": "",
   "kind": "verb",
