@@ -61,7 +61,7 @@ Each phrase gives cards of up to six kinds:
 | Pisanie (writing) | the Polish | type the transcription | up to 4 words |
 
 - **Reading.** The wrong answers are misreadings of the same script, not other phrases, so the card tests reading and not recognising a phrase by its shape (`PERSIAN.misreadings`). Each one misreads one word, a different word in each, by a mistake the script invites: a short vowel, which the script does not write (*dast* → *dost*); a letter that differs only in its dots, when the word has that letter (ب پ ت ن, ج چ خ ح, د ذ, ر ز ژ, س ش, ف ق, ک گ); or و and ی read otherwise (*u* → *o*, *ow*; *i* → *e*, *ey*). The first letter of a word is left alone.
-- **Meaning and translation.** The wrong answers are other phrases, of the same theme and level where possible and of a similar length.
+- **Meaning and translation.** The wrong answers are other phrases that share words with the right one (Persian words and deck words, rare ones counting more), so that knowing one word is not enough. They have the same form where possible (a question among questions, a phrase without a capital among others like it), and are of the same theme and level and of a similar length. A phrase whose Polish is the same apart from case and punctuation is never one of them.
 - **Building.** The tiles are the words of the sentence and two that do not belong (wrong options of its gap, or a word of a similar phrase), without punctuation or capital letters, which would give away the first and last word. Tapping a placed tile takes it back. The sentence is checked once all its words are placed; only the order of the phrase counts.
 - **Writing.** See [Typed answers](#typed-answers).
 

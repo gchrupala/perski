@@ -196,17 +196,73 @@
     return -Math.abs(Math.log(r));
   }
 
-  // Other phrases as wrong answers: the same theme and level where possible,
-  // of a similar length, never with the same text as the right answer.
+  // What a phrase is made of, for comparing phrases: its Persian words
+  // (without punctuation and half-spaces) and the deck words it uses, each
+  // weighted by how rare it is among the phrases (rarer words say more). The
+  // weights are computed once per list of phrases.
+  const featureCache = new WeakMap();
+  function features(phrases) {
+    let f = featureCache.get(phrases);
+    if (f) return f;
+    const keys = new Map();
+    const df = new Map();
+    for (const x of phrases) {
+      const k = new Set(P.tokens(x.fa).map((t) => 'f' + P.bareToken(t).replace(/\u200c/g, '').replace(/ و$/, '')));
+      for (const w of x.words || []) k.add('w' + w);
+      keys.set(x, k);
+      for (const key of k) df.set(key, (df.get(key) || 0) + 1);
+    }
+    const idf = new Map([...df].map(([key, n]) => [key, Math.log(phrases.length / n)]));
+    f = { keys, idf };
+    featureCache.set(phrases, f);
+    return f;
+  }
+
+  // How much of what phrase is made of x shares: 0 to 1, by weight.
+  function overlap(x, phrase, f) {
+    const mine = f.keys.get(phrase);
+    const theirs = f.keys.get(x);
+    if (!mine || !theirs) return 0;
+    let all = 0;
+    let shared = 0;
+    for (const key of mine) {
+      const w = f.idf.get(key) || 0;
+      all += w;
+      if (theirs.has(key)) shared += w;
+    }
+    return all ? shared / all : 0;
+  }
+
+  // The form of a text that could give the right answer away: how it ends
+  // (question, exclamation, sentence or none) and whether it starts with a
+  // capital letter.
+  function form(text) {
+    const t = String(text).trim();
+    const end = /[?؟]$/.test(t) ? '?' : /!$/.test(t) ? '!' : /[.…]$/.test(t) ? '.' : '';
+    return end + (/^[«"(]?\p{Lu}/u.test(t) ? 'A' : 'a');
+  }
+
+  const plainPl = (s) => String(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
+  // Other phrases as wrong answers. Preferred: phrases that share words with
+  // the right one (so that knowing one word is not enough), of the same form
+  // (a question among questions), the same theme and level and a similar
+  // length. Never one that means the same: the same Persian, transcription,
+  // or Polish apart from case and punctuation.
   function similarPhrases(phrase, phrases, field, n, rng) {
-    const same = (x) => x[field] === phrase[field] || P.fold(x.tr) === P.fold(phrase.tr) || x.pl === phrase.pl;
+    const f = features(phrases);
+    const pl = plainPl(phrase.pl);
+    const same = (x) => x[field] === phrase[field] || P.fold(x.tr) === P.fold(phrase.tr) || plainPl(x.pl) === pl;
     const levelGap = (x) => Math.abs(LEVELS.indexOf(x.level) - LEVELS.indexOf(phrase.level));
+    const shape = form(field === 'fa' ? phrase.tr : phrase[field]);
     const scored = phrases
       .filter((x) => x.id !== phrase.id && !same(x))
       .map((x) => ({
         x,
         score:
-          (x.theme === phrase.theme ? 1.5 : 0) -
+          4 * overlap(x, phrase, f) +
+          (form(field === 'fa' ? x.tr : x[field]) === shape ? 1.5 : 0) +
+          (x.theme === phrase.theme ? 1 : 0) -
           levelGap(x) * 0.5 +
           2 * lengthScore(x[field], phrase[field]) +
           rng() * 0.8,
@@ -214,7 +270,7 @@
       .sort((a, b) => b.score - a.score);
     const out = [];
     for (const { x } of scored) {
-      if (out.some((o) => o[field] === x[field])) continue;
+      if (out.some((o) => o[field] === x[field] || plainPl(o.pl) === plainPl(x.pl))) continue;
       out.push(x);
       if (out.length === n) break;
     }
