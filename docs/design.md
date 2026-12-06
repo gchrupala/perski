@@ -1,6 +1,6 @@
 # Perski: a design
 
-A browser app for learning Persian from Polish. It works like [JęzykiMax](https://github.com/gchrupala/maxapki#językimax): the app shows a card, checks the answer by itself (four answers to pick from, or an answer typed), rates it and schedules the card with FSRS. Unlike JęzykiMax it has no coins, shop or rewards, and for now nothing is read aloud. Besides the kinds of card JęzykiMax has, it has the two the Anki deck practises: **reading Persian script** and **translation** between Persian and Polish.
+A browser app for an adult learning Persian from Polish. It works like [JęzykiMax](https://github.com/gchrupala/maxapki#językimax): the app shows a card, checks the answer by itself (four answers to pick from, or an answer typed), rates it and schedules the card with FSRS. Unlike JęzykiMax it has no coins, shop or rewards, and for now nothing is read aloud. Besides the kinds of card JęzykiMax has, it has the two the Anki deck practises: **reading Persian script** and **translation** between Persian and Polish.
 
 The words and sentences come from the Anki deck "Perski" (2109 notes), and the progress made in Anki moves over with them.
 
@@ -243,8 +243,7 @@ Card ids are `<note id>.<kind>` (`1743928677056.r`). The review log needs a numb
 
 ## Open questions
 
-1. **Who learns?** This plan assumes an adult (the content of the deck is adult: *strajk głodowy*, *ostateczna decyzja*). If children will use it too, the letters (`l`), clear pictures and shorter time limits matter more, and the content needs sorting.
-2. **Where do new notes come from?** Anki, exported and imported again (as planned here), or a form in the app, or a file in the repository edited by hand.
-3. **Colloquial or formal?** The deck mixes them. Should a note hold both (*dandun* / *dandān*, میکنن / میکنند), so that both count and reading cards stay right?
-4. **Interface languages.** Polish only, or also English (the content stays Polish)?
-5. **Name.** "Perski" for now.
+1. **Where do new notes come from?** Anki, exported and imported again (as planned here), or a form in the app, or a file in the repository edited by hand.
+2. **Colloquial or formal?** The deck mixes them. Should a note hold both (*dandun* / *dandān*, میکنن / میکنند), so that both count and reading cards stay right?
+3. **Interface languages.** Polish only, or also English (the content stays Polish)?
+4. **Name.** "Perski" for now.
