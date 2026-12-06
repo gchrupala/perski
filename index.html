@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1ea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Perski">
+<title>Perski</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --card: #fffdf8;
+    --ink: #1d2a33;
+    --muted: #6b7680;
+    --line: #e2dccd;
+    --accent: #0f6e7a;
+    --accent-soft: #e2f0f1;
+    --gold: #b8860b;
+    --good: #2e7d4f;
+    --good-soft: #e3f3e8;
+    --bad: #b8392b;
+    --bad-soft: #f8e4e1;
+    --radius: 14px;
+    --fa: "Vazirmatn", "Tahoma", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body {
+    font-family: "Lexend", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.45;
+    min-height: 100vh;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  [hidden] { display: none !important; }
+  .fa { font-family: var(--fa); direction: rtl; unicode-bidi: isolate; }
+  .tr { color: var(--muted); }
+
+  header {
+    max-width: 760px; margin: 0 auto; padding: 14px 16px 6px;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  header h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: 0.2px; display: flex; align-items: baseline; gap: 8px; }
+  header h1 .fa { color: var(--accent); font-size: 26px; }
+  .counts { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; justify-content: center; font-size: 14px; }
+  .chip { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+  .chip b { font-weight: 600; }
+  @media (max-width: 600px) {
+    header { padding-top: 10px; }
+    header h1 { flex: 1; }
+    .counts { order: 3; flex-basis: 100%; justify-content: flex-start; }
+  }
+  .icon-btn { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px; font-size: 15px; }
+  .icon-btn:hover { border-color: var(--accent); }
+
+  main { max-width: 760px; margin: 0 auto; padding: 8px 16px 40px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: 0 2px 10px rgba(40, 30, 10, 0.06); padding: 16px 18px 18px;
+  }
+  .card-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+  .card-head .kind { font-weight: 600; color: var(--ink); font-size: 15px; }
+  .badge { border-radius: 6px; padding: 1px 7px; font-size: 12.5px; border: 1px solid var(--line); }
+  .badge.level { background: var(--accent-soft); color: var(--accent); border-color: transparent; font-weight: 600; }
+  .badge.new { background: #fff4d6; color: #8a6200; border-color: transparent; }
+  .spacer { flex: 1; }
+  .link-btn { background: none; border: none; color: var(--accent); padding: 4px 6px; font-size: 14px; border-radius: 8px; }
+  .link-btn:hover { background: var(--accent-soft); }
+
+  .prompt { text-align: center; padding: 22px 6px 18px; }
+  .prompt .fa.big { font-size: 34px; line-height: 1.7; }
+  .prompt .pl.big { font-size: 25px; font-weight: 500; }
+  .prompt .emoji { font-size: 34px; display: block; margin-top: 6px; }
+  .prompt .tr { font-size: 18px; margin-top: 2px; }
+  .prompt .small-pl { font-size: 17px; color: var(--muted); margin-bottom: 10px; }
+  .gap-slot { display: inline-block; min-width: 3.2em; border-bottom: 2.5px solid var(--accent); margin: 0 0.15em; color: var(--accent); }
+  .gap-slot.filled { border-bottom-color: var(--good); color: var(--good); }
+
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 560px) { .options { grid-template-columns: 1fr; } }
+  .opt {
+    background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px;
+    text-align: center; min-height: 58px; display: flex; flex-direction: column; justify-content: center; gap: 2px;
+    position: relative; transition: border-color 0.12s, background 0.12s;
+  }
+  .opt:hover { border-color: var(--accent); }
+  .opt .fa { font-size: 23px; line-height: 1.6; }
+  .opt .tr { font-size: 14.5px; }
+  .opt.trline { font-size: 18px; letter-spacing: 0.2px; }
+  .opt .key { position: absolute; top: 5px; left: 8px; font-size: 11px; color: #b3ab99; }
+  .opt.right { border-color: var(--good); background: var(--good-soft); }
+  .opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+  .opt.dim { opacity: 0.55; }
+
+  .built {
+    min-height: 66px; border: 1.5px dashed var(--line); border-radius: 12px; padding: 8px;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-start; direction: rtl; margin-bottom: 12px;
+  }
+  .built.right { border-color: var(--good); background: var(--good-soft); border-style: solid; }
+  .built.wrong { border-color: var(--bad); background: var(--bad-soft); border-style: solid; }
+  .pool { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; direction: rtl; }
+  .tile {
+    background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 4px 12px 5px;
+    display: flex; flex-direction: column; align-items: center; min-width: 52px;
+  }
+  .tile:hover { border-color: var(--accent); }
+  .tile .fa { font-size: 22px; line-height: 1.6; }
+  .tile .tr { font-size: 12.5px; direction: ltr; }
+  .tile.used { visibility: hidden; }
+  .solution { text-align: center; margin: 4px 0 10px; }
+  .solution .fa { font-size: 22px; color: var(--good); }
+
+  .write { display: flex; gap: 8px; }
+  .write input {
+    flex: 1; min-width: 0; padding: 11px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; font-size: 19px;
+  }
+  .write input:focus { outline: none; border-color: var(--accent); }
+  .write input.right { border-color: var(--good); background: var(--good-soft); }
+  .write input.wrong { border-color: var(--bad); background: var(--bad-soft); }
+  .letters { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .letters button { background: #fff; border: 1px solid var(--line); border-radius: 8px; min-width: 40px; padding: 4px 8px; font-size: 18px; }
+  .btn {
+    background: var(--accent); color: #fff; border: none; border-radius: 10px; padding: 10px 16px; font-weight: 600;
+  }
+  .btn.secondary { background: #fff; color: var(--ink); border: 1.5px solid var(--line); font-weight: 500; }
+  .btn:disabled { opacity: 0.5; cursor: default; }
+  .hint { color: var(--muted); font-size: 14px; margin-top: 8px; text-align: center; }
+  .verdict { text-align: center; font-weight: 600; margin: 10px 0 0; }
+  .verdict.good { color: var(--good); }
+  .verdict.bad { color: var(--bad); }
+  .verdict.near { color: var(--gold); }
+
+  .after { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 14px; text-align: center; }
+  .after .fa { font-size: 26px; line-height: 1.7; }
+  .after .tr { font-size: 16.5px; }
+  .after .pl { font-size: 17px; margin-top: 2px; }
+  .words { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; margin-top: 10px; font-size: 14.5px; color: var(--muted); }
+  .words .fa { font-size: 18px; color: var(--ink); }
+  .next-info { font-size: 13.5px; color: var(--muted); margin-top: 10px; }
+
+  .foot { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
+  .foot .btn { min-width: 140px; position: relative; overflow: hidden; }
+  .foot .bar { position: absolute; left: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, 0.75); width: 100%; transform-origin: left; }
+  @keyframes shrink { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+  .timer { height: 3px; background: var(--line); border-radius: 2px; margin-top: 12px; overflow: hidden; }
+  .timer div { height: 100%; background: var(--gold); transform-origin: left; }
+
+  .done { text-align: center; padding: 30px 10px; }
+  .done h2 { margin: 0 0 6px; font-size: 22px; }
+  .done p { color: var(--muted); margin: 6px 0; }
+  .done .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+
+  dialog {
+    border: none; border-radius: var(--radius); padding: 0; max-width: 680px; width: calc(100% - 24px);
+    max-height: calc(100vh - 40px); background: var(--card); color: var(--ink); box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+  }
+  dialog::backdrop { background: rgba(20, 25, 30, 0.35); }
+  .dlg-head { display: flex; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--card); z-index: 1; }
+  .dlg-head h2 { margin: 0; font-size: 19px; flex: 1; }
+  .dlg-body { padding: 8px 18px 20px; }
+  .dlg-body h3 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin: 18px 0 8px; }
+  .setting { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid #efe9dc; flex-wrap: wrap; }
+  .setting label { flex: 1; min-width: 180px; }
+  .setting select, .setting input[type=number] { padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  .setting input[type=number] { width: 80px; }
+  .checks { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .checks label { min-width: 0; flex: none; display: flex; align-items: center; gap: 5px; }
+  .explain { font-size: 14px; color: var(--muted); margin: 4px 0 0; flex-basis: 100%; }
+  .buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+  .msg { font-size: 14px; color: var(--accent); margin-top: 6px; min-height: 1em; }
+
+  table.stats { border-collapse: collapse; width: 100%; font-size: 14.5px; margin-top: 6px; }
+  table.stats th, table.stats td { padding: 5px 6px; border-bottom: 1px solid #efe9dc; text-align: right; }
+  table.stats th:first-child, table.stats td:first-child { text-align: left; }
+  table.stats th { color: var(--muted); font-weight: 500; }
+  .grid { display: flex; flex-wrap: wrap; gap: 3px; margin: 6px 0 4px; }
+  .sq { width: 13px; height: 13px; border-radius: 3px; background: #e7e2d6; border: none; padding: 0; }
+  .sq.s1 { background: #b9dde0; }
+  .sq.s2 { background: #5fa9b1; }
+  .sq.s3 { background: var(--accent); }
+  .sq.s4 { background: var(--gold); }
+  .legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .legend span { display: flex; align-items: center; gap: 4px; }
+  .detail { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 8px; font-size: 14.5px; }
+  .detail .fa { font-size: 21px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Perski <span class="fa" lang="fa">پارسی</span></h1>
+  <div class="counts" id="counts"></div>
+  <button class="icon-btn" id="progressBtn" title="Postępy">Postępy</button>
+  <button class="icon-btn" id="settingsBtn" title="Ustawienia" aria-label="Ustawienia">⚙</button>
+</header>
+<main>
+  <section class="card" id="card"></section>
+</main>
+
+<dialog id="progress">
+  <div class="dlg-head"><h2>Postępy</h2><button class="link-btn" data-close>Zamknij</button></div>
+  <div class="dlg-body" id="progressBody"></div>
+</dialog>
+
+<dialog id="settings">
+  <div class="dlg-head"><h2>Ustawienia</h2><button class="link-btn" data-close>Zamknij</button></div>
+  <div class="dlg-body" id="settingsBody"></div>
+</dialog>
+
+<script src="srs.js"></script>
+<script src="persian.js"></script>
+<script src="answer.js"></script>
+<script src="data/phrases.js"></script>
+<script src="data/words.js"></script>
+<script src="cards.js"></script>
+<script>
+'use strict';
+
+// ---------- data ----------
+
+const PHRASES = PERSKI_PHRASES.PHRASES;
+const BY_ID = new Map(PHRASES.map((p) => [p.id, p]));
+const WORDS = new Map(PERSKI_WORDS.WORDS.map(([id, fa, tr, pl]) => [Number(id), { fa, tr, pl }]));
+
+const KIND_NAMES = {
+  m: 'Znaczenie', t: 'Tłumaczenie', r: 'Czytanie', g: 'Luka', b: 'Układanie zdań', k: 'Pisanie',
+};
+const KIND_ASK = {
+  m: 'Co to znaczy?',
+  t: 'Jak to powiedzieć po persku?',
+  r: 'Jak to przeczytać?',
+  g: 'Jakiego słowa brakuje?',
+  b: 'Ułóż to zdanie po persku',
+  k: 'Napisz to po persku (transkrypcją)',
+};
+const KIND_EXPLAIN = {
+  m: 'Perski tekst, wybierasz polskie znaczenie z czterech.',
+  t: 'Polski tekst, wybierasz perski z czterech.',
+  r: 'Samo pismo perskie, wybierasz transkrypcję; złe odpowiedzi to błędne odczytania tego samego zapisu (kropki, krótkie samogłoski, و i ی).',
+  g: 'Znaczenie i perskie zdanie z luką, wybierasz brakujące słowo z czterech.',
+  b: 'Polskie zdanie, układasz perskie słowa we właściwej kolejności (wyrażenia od 3 słów).',
+  k: 'Polskie wyrażenie, wpisujesz perskie transkrypcją (wyrażenia do 4 słów).',
+};
+const THEMES = {
+  basics: 'podstawy', people: 'ludzie', body: 'ciało i zdrowie', food: 'jedzenie', home: 'dom',
+  clothes: 'ubrania', city: 'miasto i podróże', time: 'czas i liczby', nature: 'przyroda',
+  work: 'praca i nauka', shopping: 'zakupy', feelings: 'uczucia i opinie', leisure: 'czas wolny',
+  society: 'społeczeństwo', proverbs: 'przysłowia',
+};
+const STATE_NUM = { new: 0, learning: 1, review: 2, relearning: 3 };
+
+// ---------- saved state ----------
+
+const KEY = 'perski';
+const DEFAULT_SETTINGS = {
+  newPhrases: 10,
+  newExercises: 20,
+  levels: ['A1', 'A2', 'B1', 'B2'],
+  kinds: ['m', 't', 'r', 'g', 'b', 'k'],
+  transcription: 'always', // always | after | never
+  retention: 0.9,
+  timeLimit: 0, // seconds, 0 = none
+  nextAfter: 4, // seconds, 0 = at once, -1 = wait for "Dalej"
+};
+
+function fresh() {
+  return {
+    v: 1,
+    cards: {},
+    log: [],
+    settings: { ...DEFAULT_SETTINGS, seed: Math.floor(Math.random() * 2 ** 31) },
+    day: { index: -1, items: 0, exercises: 0, extraPhrases: 0, extraExercises: 0 },
+    variants: {},
+    offset: 0,
+  };
+}
+
+function load() {
+  let s = null;
+  try {
+    s = JSON.parse(localStorage.getItem(KEY));
+  } catch (e) {
+    s = null;
+  }
+  return withDefaults(s);
+}
+
+function withDefaults(s) {
+  const base = fresh();
+  if (!s || typeof s !== 'object') return base;
+  return {
+    ...base,
+    ...s,
+    settings: { ...base.settings, ...(s.settings || {}) },
+    day: { ...base.day, ...(s.day || {}) },
+  };
+}
+
+let S = load();
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(S));
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+const now = () => Date.now() + (S.offset || 0);
+const cfg = () => ({ ...SRS.DEFAULTS, desiredRetention: S.settings.retention });
+const today = () => SRS.dayIndex(now(), SRS.DEFAULTS.rolloverHour);
+
+function day() {
+  if (S.day.index !== today()) {
+    S.day = { index: today(), items: 0, exercises: 0, extraPhrases: 0, extraExercises: 0 };
+    undoStack.length = 0;
+  }
+  return S.day;
+}
+
+// ---------- helpers ----------
+
+const $ = (sel, el = document) => el.querySelector(sel);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const fa = (s, cls = '') => `<span class="fa ${cls}" lang="fa" dir="rtl">${esc(s)}</span>`;
+const showTr = (kind) => S.settings.transcription === 'always' && !['r'].includes(kind);
+const rel = new Intl.RelativeTimeFormat('pl', { numeric: 'auto' });
+
+function whenText(card) {
+  if (!card) return '';
+  if (card.type === 'review') {
+    const days = SRS.dayIndex(card.due, 4) - today();
+    return rel.format(days, 'day');
+  }
+  const mins = Math.max(1, Math.round((card.due - now()) / 60000));
+  return mins < 60 ? rel.format(mins, 'minute') : rel.format(Math.round(mins / 60), 'hour');
+}
+
+// ---------- the card ----------
+
+const cardEl = $('#card');
+let cur = null; // the card on the screen
+let lastPhrase = null;
+const undoStack = [];
+let nextTimer = null;
+let limitTimer = null;
+let pausedAt = null;
+
+function settingsForQueues() {
+  const d = day();
+  return {
+    ...S.settings,
+    newPhrases: S.settings.newPhrases + d.extraPhrases,
+    newExercises: S.settings.newExercises + d.extraExercises,
+  };
+}
+
+function getQueues() {
+  return CARDS.queues(PHRASES, S.cards, settingsForQueues(), day(), now(), cfg());
+}
+
+function showCounts(q) {
+  const d = day();
+  const st = settingsForQueues();
+  const due = q.review.length + q.learningNow.length + q.learningAhead.length;
+  $('#counts').innerHTML =
+    `<span class="chip" title="Karty do powtórki teraz">Powtórki <b>${due}</b></span>` +
+    `<span class="chip" title="Nowe wyrażenia dziś">Nowe <b>${d.items}/${st.newPhrases}</b></span>` +
+    `<span class="chip" title="Nowe ćwiczenia (kolejne rodzaje kart) dziś">Ćwiczenia <b>${d.exercises}/${st.newExercises}</b></span>`;
+}
+
+function nextCard() {
+  clearTimers();
+  const q = getQueues();
+  showCounts(q);
+  const c = CARDS.pickNext(q, lastPhrase);
+  if (!c) return showDone(q);
+  const { phrase, kind } = CARDS.splitId(c.id);
+  startCard({ id: c.id, kind, phrase: BY_ID.get(phrase), start: !!c.start });
+}
+
+function startCard(base, keep) {
+  const p = base.phrase;
+  cur = {
+    ...base,
+    state: 'ask', // ask | wrong | retype | done
+    shownAt: performance.now(),
+    paused: 0,
+    firstKey: null,
+    committed: false,
+    picked: [],
+    typed: '',
+    isNew: !S.cards[base.id] || S.cards[base.id].type === 'new',
+  };
+  if (['m', 't', 'r', 'g'].includes(cur.kind)) cur.choice = keep?.choice || CARDS.choices(cur.kind, p, PHRASES);
+  if (cur.kind === 'b') cur.tiles = keep?.tiles || CARDS.tiles(p, PHRASES);
+  render();
+  startLimit();
+}
+
+function elapsed() {
+  return (performance.now() - cur.shownAt - cur.paused) / 1000;
+}
+
+function clearTimers() {
+  clearTimeout(nextTimer);
+  clearTimeout(limitTimer);
+  nextTimer = limitTimer = null;
+}
+
+function startLimit() {
+  clearTimeout(limitTimer);
+  const lim = S.settings.timeLimit;
+  if (!lim || !cur || cur.state !== 'ask') return;
+  const left = lim - elapsed();
+  limitTimer = setTimeout(() => dontKnow(), Math.max(0, left) * 1000);
+  const bar = $('.timer div', cardEl);
+  if (bar) {
+    bar.style.animation = 'none';
+    void bar.offsetWidth;
+    bar.style.transform = `scaleX(${Math.max(0, left / lim)})`;
+    bar.style.animation = `shrink ${Math.max(0, left)}s linear forwards`;
+  }
+}
+
+// Pause the clock of the card while a dialog is open or the app is hidden.
+function pause() {
+  if (pausedAt != null || !cur) return;
+  pausedAt = performance.now();
+  clearTimeout(limitTimer);
+  const bar = $('.timer div', cardEl);
+  if (bar) bar.style.animationPlayState = 'paused';
+}
+function resume() {
+  if (pausedAt == null || !cur) return;
+  cur.paused += performance.now() - pausedAt;
+  pausedAt = null;
+  if (cur.state === 'ask') startLimit();
+}
+
+function tokenCount(p) {
+  return p.fa.split(' ').length;
+}
+
+// Records the answer: the card's new schedule, the review log and today's
+// counts. Once per card shown.
+function commit(outcome, seconds, answerText) {
+  if (cur.committed) return;
+  const before = S.cards[cur.id] || SRS.newCard(cur.id);
+  const grade = CARDS.grade(cur.kind, outcome, seconds, before, tokenCount(cur.phrase));
+  const t = now();
+  const after = SRS.answer(before, grade, t, cfg());
+  const d = day();
+  undoStack.push({
+    id: cur.id,
+    had: cur.id in S.cards,
+    before: S.cards[cur.id],
+    logLen: S.log.length,
+    day: { ...d },
+    variants: JSON.stringify(S.variants[cur.id] || null),
+    card: { id: cur.id, kind: cur.kind, phrase: cur.phrase, start: cur.start },
+    keep: { choice: cur.choice, tiles: cur.tiles },
+    lastPhrase,
+  });
+  S.cards[cur.id] = after;
+  if (before.type === 'new') {
+    if (cur.start) d.items += 1;
+    else d.exercises += 1;
+  }
+  S.log.push([CARDS.cardNumber(cur.id), t, grade, STATE_NUM[before.type], Math.round(seconds * 1000), cur.id, answerText || '']);
+  cur.committed = true;
+  cur.grade = grade;
+  cur.outcome = outcome;
+  cur.after = after;
+  lastPhrase = cur.phrase.id;
+  clearTimeout(limitTimer);
+  save();
+  showCounts(getQueues());
+}
+
+function undo() {
+  const u = undoStack.pop();
+  if (!u) return;
+  clearTimers();
+  if (u.had) S.cards[u.id] = u.before;
+  else delete S.cards[u.id];
+  S.log.length = u.logLen;
+  S.day = u.day;
+  const v = JSON.parse(u.variants);
+  if (v) S.variants[u.id] = v;
+  else delete S.variants[u.id];
+  lastPhrase = u.lastPhrase;
+  save();
+  showCounts(getQueues());
+  startCard(u.card, u.keep);
+}
+
+function finish() {
+  cur.state = 'done';
+  render();
+  const wait = S.settings.nextAfter;
+  if (wait < 0) return;
+  const extra = cur.outcome === 'wrong' ? 2 : 0;
+  const ms = Math.max(0.6, wait + extra) * 1000;
+  nextTimer = setTimeout(nextCard, ms);
+  const bar = $('.foot .bar', cardEl);
+  if (bar) bar.style.animation = `shrink ${ms / 1000}s linear forwards`;
+}
+
+function hold() {
+  if (!nextTimer) return nextCard();
+  clearTimeout(nextTimer);
+  nextTimer = null;
+  const btn = $('#nextBtn');
+  if (btn) btn.innerHTML = 'Dalej';
+}
+
+// ---------- answering ----------
+
+function optionText(o) {
+  return o.pl || o.fa || o.tr;
+}
+
+function pick(i) {
+  if (!cur || !cur.choice) return;
+  const right = cur.choice.right;
+  if (cur.state === 'ask') {
+    const secs = elapsed();
+    cur.pickedOption = i;
+    commit(i === right ? 'right' : 'wrong', secs, optionText(cur.choice.options[i]));
+    if (i === right) finish();
+    else {
+      cur.state = 'wrong';
+      render();
+    }
+  } else if (cur.state === 'wrong' && i === right) {
+    finish();
+  }
+}
+
+function dontKnow() {
+  if (!cur || cur.state !== 'ask') return;
+  const secs = elapsed();
+  commit('wrong', secs, '');
+  if (cur.choice) {
+    cur.pickedOption = null;
+    cur.state = 'wrong';
+    render();
+  } else if (cur.kind === 'k') {
+    cur.state = 'retype';
+    render();
+    focusInput();
+  } else {
+    cur.wrongPicked = [];
+    finish();
+  }
+}
+
+function tapTile(k) {
+  if (cur.state !== 'ask') return;
+  if (cur.picked.includes(k)) return;
+  if (cur.firstKey == null) cur.firstKey = elapsed();
+  cur.picked.push(k);
+  if (cur.picked.length === tokenCount(cur.phrase)) {
+    const ok = CARDS.tilesRight(cur.tiles, cur.picked, cur.phrase);
+    const answer = cur.picked.map((j) => cur.tiles.tiles[j].fa).join(' ');
+    commit(ok ? 'right' : 'wrong', elapsed(), answer);
+    if (!ok) cur.wrongPicked = cur.picked.slice();
+    finish();
+  } else render();
+}
+
+function untapTile(pos) {
+  if (cur.state !== 'ask') return;
+  cur.picked.splice(pos, 1);
+  render();
+}
+
+function accepted() {
+  return [cur.phrase.tr].concat(S.variants[cur.id] || []);
+}
+
+function submitTyped() {
+  const input = $('#typed');
+  if (!input) return;
+  const value = input.value.trim();
+  if (cur.state === 'ask') {
+    if (!value) return;
+    cur.typed = value;
+    const result = ANSWER.check(value, accepted());
+    if (result === 'wrong') {
+      cur.state = 'wrong';
+      render();
+      focusInput();
+      return;
+    }
+    commit(result, cur.firstKey ?? elapsed(), value);
+    finish();
+  } else if (cur.state === 'wrong' || cur.state === 'retype') {
+    if (ANSWER.check(value, [cur.phrase.tr]) === 'wrong') {
+      input.classList.add('wrong');
+      return;
+    }
+    if (cur.state === 'wrong') commit('wrong', cur.firstKey ?? elapsed(), cur.typed);
+    finish();
+  }
+}
+
+function override() {
+  if (cur.state !== 'wrong') return;
+  const list = S.variants[cur.id] || (S.variants[cur.id] = []);
+  if (!list.includes(cur.typed)) list.push(cur.typed);
+  commit('override', cur.firstKey ?? elapsed(), cur.typed + ' (uznana)');
+  finish();
+}
+
+function focusInput() {
+  const input = $('#typed');
+  if (input) setTimeout(() => input.focus(), 0);
+}
+
+// ---------- drawing ----------
+
+function head() {
+  const p = cur.phrase;
+  const isNew = cur.isNew;
+  return `<div class="card-head">
+    <span class="kind">${KIND_ASK[cur.kind]}</span>
+    <span class="badge level">${p.level}</span>
+    <span class="badge">${esc(THEMES[p.theme] || p.theme)}</span>
+    ${isNew ? '<span class="badge new">nowa</span>' : ''}
+    <span class="spacer"></span>
+    ${undoStack.length ? '<button class="link-btn" id="undoBtn" title="Cofnij (Ctrl+Z)">↶ Cofnij</button>' : ''}
+  </div>`;
+}
+
+function emoji(p) {
+  return p.emoji ? `<span class="emoji">${esc(p.emoji)}</span>` : '';
+}
+
+function gapLine(p, filled) {
+  const toks = p.fa.split(' ');
+  const trs = p.tr.split(' ');
+  const i = p.gap.i;
+  const word = PERSIAN.bareToken(toks[i]);
+  const punct = toks[i].slice(word.length);
+  const trWord = PERSIAN.bareToken(trs[i]);
+  const trPunct = trs[i].slice(trWord.length);
+  const faParts = toks.map((t, k) =>
+    k === i ? `<span class="gap-slot${filled ? ' filled' : ''}">${filled ? esc(word) : '&nbsp;'}</span>${esc(punct)}` : esc(t)
+  );
+  const trParts = trs.map((t, k) =>
+    k === i ? `<span class="gap-slot${filled ? ' filled' : ''}">${filled ? esc(trWord) : '&nbsp;'}</span>${esc(trPunct)}` : esc(t)
+  );
+  return { fa: faParts.join(' '), tr: trParts.join(' ') };
+}
+
+function prompt() {
+  const p = cur.phrase;
+  const k = cur.kind;
+  const done = cur.state !== 'ask';
+  if (k === 'm') {
+    return `<div class="prompt">${fa(p.fa, 'big')}${showTr(k) ? `<div class="tr">${esc(p.tr)}</div>` : ''}</div>`;
+  }
+  if (k === 'r') {
+    return `<div class="prompt">${fa(p.fa, 'big')}</div>`;
+  }
+  if (k === 'g') {
+    const g = gapLine(p, done);
+    return `<div class="prompt"><div class="small-pl">${esc(p.pl)}</div>
+      <div class="fa big" lang="fa" dir="rtl">${g.fa}</div>
+      ${showTr(k) ? `<div class="tr">${g.tr}</div>` : ''}</div>`;
+  }
+  return `<div class="prompt"><div class="pl big">${esc(p.pl)}</div>${emoji(p)}</div>`;
+}
+
+function optionHtml(o, i) {
+  let cls = 'opt';
+  const right = cur.choice.right;
+  if (cur.state !== 'ask') {
+    if (i === right) cls += ' right';
+    else if (i === cur.pickedOption) cls += ' wrong';
+    else cls += ' dim';
+  }
+  let body;
+  if (o.pl != null) body = `<span>${esc(o.pl)}</span>`;
+  else if (o.fa != null) {
+    body = fa(o.fa) + (showTr(cur.kind) || cur.state !== 'ask' ? `<span class="tr">${esc(o.tr)}</span>` : '');
+  } else {
+    cls += ' trline';
+    body = `<span>${esc(o.tr)}</span>`;
+  }
+  return `<button class="${cls}" data-opt="${i}"><span class="key">${i + 1}</span>${body}</button>`;
+}
+
+function answers() {
+  const k = cur.kind;
+  if (cur.choice) {
+    let html = `<div class="options">${cur.choice.options.map(optionHtml).join('')}</div>`;
+    if (cur.state === 'wrong') html += '<div class="hint">Stuknij poprawną odpowiedź, żeby przejść dalej.</div>';
+    return html;
+  }
+  if (k === 'b') {
+    const t = cur.tiles;
+    const showT = showTr(k);
+    const tile = (j, extra = '') =>
+      `<span class="fa">${esc(t.tiles[j].fa)}</span>${showT ? `<span class="tr">${esc(t.tiles[j].tr)}</span>` : ''}${extra}`;
+    let builtCls = 'built';
+    if (cur.state === 'done') builtCls += cur.outcome === 'wrong' ? ' wrong' : ' right';
+    const picked = cur.wrongPicked || cur.picked;
+    let html = `<div class="${builtCls}">${picked
+      .map((j, pos) => `<button class="tile" data-built="${pos}">${tile(j)}</button>`)
+      .join('')}</div>`;
+    if (cur.state === 'done' && cur.outcome === 'wrong') {
+      html += `<div class="solution">${fa(cur.phrase.fa)}</div>`;
+    }
+    if (cur.state === 'ask') {
+      html += `<div class="pool">${t.tiles
+        .map((_, j) => `<button class="tile${cur.picked.includes(j) ? ' used' : ''}" data-tile="${j}">${tile(j)}</button>`)
+        .join('')}</div>`;
+    }
+    return html;
+  }
+  if (k === 'k') {
+    const st = cur.state;
+    let html = '';
+    if (st === 'ask') {
+      html += `<div class="write"><input id="typed" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="np. salām" value="${esc(cur.typed)}"><button class="btn" id="checkBtn">Sprawdź</button></div>`;
+    } else if (st === 'wrong' || st === 'retype') {
+      html += `<div class="verdict bad">${st === 'wrong' ? `Twoja odpowiedź: ${esc(cur.typed)}` : 'Poprawna odpowiedź:'}</div>`;
+      html += `<div class="solution"><div>${fa(cur.phrase.fa)}</div><div class="tr" style="font-size:18px">${esc(cur.phrase.tr)}</div></div>`;
+      html += `<div class="write"><input id="typed" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Przepisz poprawną odpowiedź"><button class="btn" id="checkBtn">OK</button></div>`;
+      if (st === 'wrong') html += `<div class="buttons" style="justify-content:center;margin-top:10px"><button class="btn secondary" id="overrideBtn">Moja odpowiedź była dobra</button></div>`;
+    } else {
+      const v = { right: ['good', 'Dobrze!'], nearly: ['near', 'Prawie dobrze'], override: ['good', 'Uznana'], wrong: ['bad', 'Źle'] }[cur.outcome];
+      html += `<div class="write"><input id="typed" class="${cur.outcome === 'wrong' ? 'wrong' : 'right'}" value="${esc(cur.typed)}" disabled></div>`;
+      html += `<div class="verdict ${v[0]}">${v[1]}</div>`;
+    }
+    if (st !== 'done') {
+      html += `<div class="letters">${['ā', 'š', 'č', 'ž', 'x', 'q', 'ʼ'].map((l) => `<button data-letter="${l}">${l}</button>`).join('')}</div>`;
+    }
+    return html;
+  }
+  return '';
+}
+
+function afterPanel() {
+  if (cur.state !== 'done') return '';
+  const p = cur.phrase;
+  const words = (p.words || [])
+    .map((id) => WORDS.get(id))
+    .filter(Boolean)
+    .map((w) => `<span>${fa(w.fa)} ${esc(w.tr)} – ${esc(w.pl)}</span>`)
+    .join('');
+  const grades = { 1: 'Źle', 2: 'Trudne', 3: 'Dobrze', 4: 'Łatwe' };
+  // What the card itself shows already is not repeated.
+  return `<div class="after">
+    ${cur.kind === 'm' || cur.kind === 'r' ? '' : fa(p.fa)}
+    ${cur.kind === 'm' ? '' : `<div class="tr">${esc(p.tr)}</div>`}
+    <div class="pl">${esc(p.pl)} ${p.emoji ? esc(p.emoji) : ''}</div>
+    ${words ? `<div class="words">${words}</div>` : ''}
+    <div class="next-info">${grades[cur.grade] || ''} · następna powtórka ${whenText(cur.after)}</div>
+  </div>`;
+}
+
+function foot() {
+  if (cur.state === 'ask') {
+    return `<div class="foot"><button class="btn secondary" id="dontKnowBtn">Nie wiem</button></div>` +
+      (S.settings.timeLimit ? '<div class="timer"><div></div></div>' : '');
+  }
+  if (cur.state === 'done') {
+    const auto = S.settings.nextAfter >= 0;
+    return `<div class="foot"><button class="btn" id="nextBtn">${auto ? 'Zatrzymaj<span class="bar"></span>' : 'Dalej'}</button></div>`;
+  }
+  return '';
+}
+
+function render() {
+  cardEl.innerHTML = head() + prompt() + answers() + afterPanel() + foot();
+}
+
+function showDone(q) {
+  cur = null;
+  const tomorrow = Object.values(S.cards).filter((c) => c.type === 'review' && SRS.dayIndex(c.due, 4) === today() + 1).length;
+  let soon = '';
+  if (q.learningLater.length) {
+    const at = new Date(q.learningLater[0].due - S.offset);
+    soon = `<p>Następna karta w nauce o ${at.toLocaleTimeString('pl', { hour: '2-digit', minute: '2-digit' })}.</p>`;
+    nextTimer = setTimeout(nextCard, Math.max(1000, q.learningLater[0].due - now() - cfg().learnAheadMinutes * 60000 + 500));
+  }
+  cardEl.innerHTML = `<div class="done">
+    <h2>Na dziś wszystko</h2>
+    ${soon}
+    <p>Jutro do powtórki: ${tomorrow}.</p>
+    <div class="row">
+      ${q.waiting.phrases ? '<button class="btn secondary" id="morePhrases">+5 nowych wyrażeń</button>' : ''}
+      ${q.waiting.exercises ? '<button class="btn secondary" id="moreExercises">+10 nowych ćwiczeń</button>' : ''}
+    </div>
+    ${undoStack.length ? '<div class="row"><button class="link-btn" id="undoBtn">↶ Cofnij ostatnią odpowiedź</button></div>' : ''}
+  </div>`;
+}
+
+// ---------- events ----------
+
+cardEl.addEventListener('click', (e) => {
+  const t = e.target.closest('button');
+  if (!t) return;
+  if (t.id === 'undoBtn') return undo();
+  if (t.id === 'morePhrases') { day().extraPhrases += 5; save(); return nextCard(); }
+  if (t.id === 'moreExercises') { day().extraExercises += 10; save(); return nextCard(); }
+  if (!cur) return;
+  if (t.dataset.opt != null) return pick(Number(t.dataset.opt));
+  if (t.dataset.tile != null) return tapTile(Number(t.dataset.tile));
+  if (t.dataset.built != null) return untapTile(Number(t.dataset.built));
+  if (t.dataset.letter) {
+    const input = $('#typed');
+    if (!input) return;
+    const s = input.selectionStart ?? input.value.length;
+    input.value = input.value.slice(0, s) + t.dataset.letter + input.value.slice(input.selectionEnd ?? s);
+    input.focus();
+    input.setSelectionRange(s + t.dataset.letter.length, s + t.dataset.letter.length);
+    if (cur.firstKey == null) cur.firstKey = elapsed();
+    return;
+  }
+  if (t.id === 'dontKnowBtn') return dontKnow();
+  if (t.id === 'checkBtn') return submitTyped();
+  if (t.id === 'overrideBtn') return override();
+  if (t.id === 'nextBtn') return hold();
+});
+
+cardEl.addEventListener('input', (e) => {
+  if (e.target.id === 'typed' && cur && cur.firstKey == null && cur.state === 'ask') cur.firstKey = elapsed();
+  if (e.target.id === 'typed') e.target.classList.remove('wrong');
+});
+
+document.addEventListener('keydown', (e) => {
+  if (document.querySelector('dialog[open]')) return;
+  const inInput = e.target.tagName === 'INPUT';
+  if ((e.ctrlKey || e.metaKey) && e.key === 'z' && (!inInput || !e.target.value)) {
+    e.preventDefault();
+    return undo();
+  }
+  if (!cur) return;
+  if (inInput) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      submitTyped();
+    }
+    return;
+  }
+  if (cur.choice && /^[1-4]$/.test(e.key)) return pick(Number(e.key) - 1);
+  if ((e.key === 'Enter' || e.key === ' ') && cur.state === 'done') {
+    e.preventDefault();
+    return nextTimer ? nextCard() : hold();
+  }
+});
+
+document.addEventListener('visibilitychange', () => (document.hidden ? pause() : resume()));
+
+// After a render the input of a writing card gets the focus.
+new MutationObserver(() => {
+  const input = $('#typed', cardEl);
+  if (input && !input.disabled && document.activeElement !== input && !document.querySelector('dialog[open]')) input.focus();
+}).observe(cardEl, { childList: true });
+
+// ---------- dialogs ----------
+
+for (const d of document.querySelectorAll('dialog')) {
+  d.addEventListener('click', (e) => {
+    if (e.target === d || e.target.closest('[data-close]')) d.close();
+  });
+  d.addEventListener('close', () => {
+    resume();
+    if (d.id === 'settings' && settingsChanged) {
+      settingsChanged = false;
+      if (!cur || cur.state === 'ask' || cur.state === 'done') nextCard();
+    }
+  });
+}
+
+$('#progressBtn').addEventListener('click', () => {
+  pause();
+  drawProgress();
+  $('#progress').showModal();
+});
+$('#settingsBtn').addEventListener('click', () => {
+  pause();
+  drawSettings();
+  $('#settings').showModal();
+});
+
+// ---------- progress ----------
+
+function phraseStage(p) {
+  const cards = CARDS.kindsOf(p).filter((k) => S.settings.kinds.includes(k)).map((k) => S.cards[CARDS.cardId(p.id, k)]);
+  const started = cards.filter((c) => c && c.type !== 'new');
+  if (!started.length) return 0;
+  if (cards.every((c) => CARDS.mastered(c))) return 4;
+  if (cards.every((c) => CARDS.learned(c))) return 3;
+  if (started.some((c) => CARDS.learned(c))) return 2;
+  return 1;
+}
+
+function drawProgress(selected) {
+  const levels = CARDS.LEVELS;
+  const rows = levels.map((l) => {
+    const ps = PHRASES.filter((p) => p.level === l);
+    const st = ps.map(phraseStage);
+    return `<tr><td>${l}${S.settings.levels.includes(l) ? '' : ' (wył.)'}</td><td>${ps.length}</td>
+      <td>${st.filter((s) => s > 0).length}</td><td>${st.filter((s) => s >= 3).length}</td><td>${st.filter((s) => s === 4).length}</td></tr>`;
+  });
+  const kindRows = CARDS.KINDS.map((k) => {
+    const ids = PHRASES.filter((p) => S.settings.levels.includes(p.level) && CARDS.kindsOf(p).includes(k)).map((p) => CARDS.cardId(p.id, k));
+    const cs = ids.map((id) => S.cards[id]);
+    const n = (f) => cs.filter(f).length;
+    return `<tr><td>${KIND_NAMES[k]}${S.settings.kinds.includes(k) ? '' : ' (wył.)'}</td><td>${ids.length}</td>
+      <td>${n((c) => c && SRS.isLearning(c))}</td><td>${n((c) => CARDS.learned(c))}</td><td>${n((c) => CARDS.mastered(c))}</td></tr>`;
+  });
+  const reviewsToday = S.log.filter((r) => SRS.dayIndex(r[1], 4) === today()).length;
+  const grids = levels
+    .map((l) => {
+      const ps = PHRASES.filter((p) => p.level === l);
+      return `<div><b>${l}</b><div class="grid">${ps
+        .map((p) => `<button class="sq s${phraseStage(p)}" data-phrase="${esc(p.id)}" title="${esc(p.pl)}"></button>`)
+        .join('')}</div></div>`;
+    })
+    .join('');
+  let detail = '';
+  if (selected) {
+    const p = BY_ID.get(selected);
+    const ks = CARDS.kindsOf(p)
+      .map((k) => {
+        const c = S.cards[CARDS.cardId(p.id, k)];
+        const st = !c || c.type === 'new' ? 'nowa' : SRS.isLearning(c) ? 'w nauce' : `powtórka ${whenText(c)}`;
+        return `${KIND_NAMES[k]}: ${st}`;
+      })
+      .join(' · ');
+    detail = `<div class="detail">${fa(p.fa)}<div class="tr">${esc(p.tr)}</div><div>${esc(p.pl)}</div>
+      <div class="tr" style="margin-top:6px">${p.level} · ${esc(THEMES[p.theme] || p.theme)} · ${ks}</div></div>`;
+  }
+  $('#progressBody').innerHTML = `
+    <p>Dziś odpowiedzi: ${reviewsToday}. Wszystkich odpowiedzi: ${S.log.length}.</p>
+    <h3>Wyrażenia według poziomów</h3>
+    <table class="stats"><tr><th>Poziom</th><th>Wszystkie</th><th>Zaczęte</th><th>Nauczone</th><th>Opanowane</th></tr>${rows.join('')}</table>
+    <h3>Karty według rodzaju</h3>
+    <table class="stats"><tr><th>Rodzaj</th><th>Wszystkie</th><th>W nauce</th><th>Nauczone</th><th>Opanowane</th></tr>${kindRows.join('')}</table>
+    <p class="explain">Nauczona karta jest już poza krokami pierwszego dnia; opanowana wraca co 21 dni lub rzadziej. Wyrażenie jest nauczone, gdy wszystkie jego karty są nauczone.</p>
+    <h3>Każde wyrażenie</h3>
+    ${detail}
+    ${grids}
+    <div class="legend"><span><i class="sq"></i> niezaczęte</span><span><i class="sq s1"></i> w nauce</span><span><i class="sq s2"></i> część kart nauczona</span><span><i class="sq s3"></i> nauczone</span><span><i class="sq s4"></i> opanowane</span></div>`;
+}
+
+$('#progressBody').addEventListener('click', (e) => {
+  const sq = e.target.closest('[data-phrase]');
+  if (sq) drawProgress(sq.dataset.phrase);
+});
+
+// ---------- settings ----------
+
+let settingsChanged = false;
+let eraseArmed = false;
+let loadedFile = null;
+
+function select(name, value, options) {
+  return `<select data-set="${name}">${options
+    .map(([v, label]) => `<option value="${v}"${String(v) === String(value) ? ' selected' : ''}>${label}</option>`)
+    .join('')}</select>`;
+}
+
+function drawSettings(msg = '') {
+  const st = S.settings;
+  const counts = Object.fromEntries(CARDS.LEVELS.map((l) => [l, PHRASES.filter((p) => p.level === l).length]));
+  $('#settingsBody').innerHTML = `
+    <h3>Nauka</h3>
+    <div class="setting"><label for="np">Nowe wyrażenia dziennie</label><input id="np" type="number" min="0" max="100" data-set="newPhrases" value="${st.newPhrases}">
+      <p class="explain">Wyrażenie zaczyna się od karty „Znaczenie”.</p></div>
+    <div class="setting"><label for="ne">Nowe ćwiczenia dziennie</label><input id="ne" type="number" min="0" max="200" data-set="newExercises" value="${st.newExercises}">
+      <p class="explain">Kolejne rodzaje kart wyrażeń już zaczętych: tłumaczenie, czytanie i luka, gdy znaczenie jest nauczone; układanie i pisanie, gdy tłumaczenie jest nauczone. Nowa karta wyrażenia nie przychodzi w dniu, w którym była już inna jego karta.</p></div>
+    <div class="setting"><label>Poziomy</label><div class="checks">${CARDS.LEVELS.map(
+      (l) => `<label><input type="checkbox" data-level="${l}"${st.levels.includes(l) ? ' checked' : ''}> ${l} (${counts[l]})</label>`
+    ).join('')}</div>
+      <p class="explain">Nowe wyrażenia przychodzą poziomami. Następny poziom zaczyna się, gdy połowa poprzedniego jest zaczęta; potem oba się mieszają.</p></div>
+    <div class="setting"><label>Rodzaje kart</label><div class="checks">${CARDS.KINDS.map(
+      (k) => `<label title="${esc(KIND_EXPLAIN[k])}"><input type="checkbox" data-kind="${k}"${st.kinds.includes(k) ? ' checked' : ''}> ${KIND_NAMES[k]}</label>`
+    ).join('')}</div>
+      <p class="explain">${CARDS.KINDS.map((k) => `<b>${KIND_NAMES[k]}</b>: ${esc(KIND_EXPLAIN[k])}`).join('<br>')}</p></div>
+    <h3>Wyświetlanie</h3>
+    <div class="setting"><label>Transkrypcja</label>${select('transcription', st.transcription, [
+      ['always', 'zawsze'], ['after', 'po odpowiedzi'],
+    ])}<p class="explain">Na kartach czytania transkrypcja jest zawsze odpowiedzią, więc pokazuje się dopiero po niej.</p></div>
+    <div class="setting"><label>Następna karta po</label>${select('nextAfter', st.nextAfter, [
+      [0, 'natychmiast'], [2, '2 s'], [4, '4 s'], [8, '8 s'], [-1, 'stuknięciu „Dalej”'],
+    ])}</div>
+    <div class="setting"><label>Limit czasu na odpowiedź</label>${select('timeLimit', st.timeLimit, [
+      [0, 'bez limitu'], [30, '30 s'], [60, '60 s'], [90, '90 s'],
+    ])}</div>
+    <h3>Powtórki</h3>
+    <div class="setting"><label>Docelowe zapamiętanie</label>${select('retention', st.retention, [
+      [0.8, '80%'], [0.85, '85%'], [0.9, '90%'], [0.95, '95%'],
+    ])}<p class="explain">Karta wraca, gdy szansa, że ją pamiętasz, spada do tej wartości (FSRS). Wyżej: częstsze powtórki.</p></div>
+    <h3>Postępy</h3>
+    <div class="buttons">
+      <button class="btn secondary" id="saveFile">Zapisz postępy do pliku</button>
+      <label class="btn secondary" style="display:inline-block">Wczytaj z pliku<input type="file" id="loadFile" accept=".json,application/json" hidden></label>
+      <button class="btn secondary" id="copyLog">Kopiuj dziennik (CSV)</button>
+    </div>
+    <p class="explain">Plik z postępami z Anki (tools/anki_import.py progress) wczytuje się tak samo: dodaje karty znaczenia, tłumaczenia i czytania wyrażeń wziętych z Anki, z ich historią.</p>
+    ${loadedFile ? `<div class="detail">${loadedFile.text} <div class="buttons"><button class="btn" id="applyFile">${loadedFile.anki ? 'Dodaj' : 'Zastąp postępy'}</button><button class="btn secondary" id="cancelFile">Anuluj</button></div></div>` : ''}
+    <div class="buttons" style="margin-top:12px">
+      <button class="btn secondary" id="clockBtn">Przesuń zegar o dzień${S.offset ? ` (teraz +${Math.round(S.offset / 86400000)})` : ''}</button>
+      <button class="btn secondary" id="eraseBtn" style="color:var(--bad)">${eraseArmed ? 'Na pewno? Stuknij jeszcze raz' : 'Usuń postępy'}</button>
+    </div>
+    <div class="msg">${esc(msg)}</div>
+    <p class="explain">Wyrażenia: ${PHRASES.length}. Treść napisana dla tej aplikacji na podstawie talii Anki; nie sprawdził jej nauczyciel.</p>`;
+}
+
+$('#settingsBody').addEventListener('change', (e) => {
+  const t = e.target;
+  const st = S.settings;
+  if (t.dataset.set) {
+    const v = t.tagName === 'SELECT' && t.dataset.set === 'transcription' ? t.value : Number(t.value);
+    if (typeof v === 'number' && Number.isNaN(v)) return;
+    st[t.dataset.set] = v;
+  } else if (t.dataset.level) {
+    st.levels = CARDS.LEVELS.filter((l) => (l === t.dataset.level ? t.checked : st.levels.includes(l)));
+  } else if (t.dataset.kind) {
+    st.kinds = CARDS.KINDS.filter((k) => (k === t.dataset.kind ? t.checked : st.kinds.includes(k)));
+  } else if (t.id === 'loadFile') {
+    return readFile(t.files[0]);
+  } else return;
+  settingsChanged = true;
+  save();
+});
+
+$('#settingsBody').addEventListener('click', (e) => {
+  const t = e.target.closest('button');
+  if (!t) return;
+  if (t.id !== 'eraseBtn') eraseArmed = false;
+  if (t.id === 'saveFile') return saveFile();
+  if (t.id === 'copyLog') return copyLog();
+  if (t.id === 'applyFile') return applyFile();
+  if (t.id === 'cancelFile') { loadedFile = null; return drawSettings(); }
+  if (t.id === 'clockBtn') {
+    S.offset = (S.offset || 0) + 86400000;
+    save();
+    settingsChanged = true;
+    return drawSettings('Zegar przesunięty o dzień.');
+  }
+  if (t.id === 'eraseBtn') {
+    if (!eraseArmed) { eraseArmed = true; return drawSettings(); }
+    eraseArmed = false;
+    const keep = S.settings;
+    S = fresh();
+    S.settings = keep;
+    undoStack.length = 0;
+    lastPhrase = null;
+    save();
+    settingsChanged = true;
+    return drawSettings('Postępy usunięte.');
+  }
+});
+
+function saveFile() {
+  const blob = new Blob([JSON.stringify({ perski: 1, saved: Date.now(), data: S })], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Perski-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+
+function copyLog() {
+  const rows = [['card_id', 'review_time', 'review_rating', 'review_state', 'review_duration', 'card', 'answer']]
+    .concat(S.log)
+    .map((r) => r.map((x) => (/[",\n]/.test(String(x)) ? `"${String(x).replace(/"/g, '""')}"` : x)).join(','));
+  navigator.clipboard.writeText(rows.join('\n')).then(
+    () => drawSettings(`Skopiowano ${S.log.length} wierszy.`),
+    () => drawSettings('Nie udało się skopiować.')
+  );
+}
+
+function readFile(file) {
+  if (!file) return;
+  file.text().then((text) => {
+    let obj;
+    try {
+      obj = JSON.parse(text);
+    } catch (e) {
+      return drawSettings('To nie jest plik z postępami.');
+    }
+    if (!obj || obj.perski !== 1 || !obj.data) return drawSettings('To nie jest plik z postępami.');
+    const data = obj.data;
+    const n = Object.keys(data.cards || {}).filter((id) => BY_ID.has(CARDS.splitId(id).phrase)).length;
+    const when = new Date(obj.saved).toLocaleString('pl');
+    if (data.source === 'anki') {
+      loadedFile = { anki: true, data, text: `Postępy z Anki z ${when}: ${n} kart, ${(data.log || []).length} odpowiedzi. Karty, których tu jeszcze nie ma, zostaną dodane.` };
+    } else {
+      const newer = S.log.length && (!data.log?.length || S.log[S.log.length - 1][1] > data.log[data.log.length - 1][1]);
+      loadedFile = { anki: false, data, text: `Postępy zapisane ${when}: ${n} kart, ${(data.log || []).length} odpowiedzi.${newer ? ' Uwaga: na tym urządzeniu są nowsze odpowiedzi, zostaną zastąpione.' : ''}` };
+    }
+    drawSettings();
+  });
+}
+
+function applyFile() {
+  const { anki, data } = loadedFile;
+  loadedFile = null;
+  if (anki) {
+    let added = 0;
+    for (const [id, c] of Object.entries(data.cards || {})) {
+      if (!BY_ID.has(CARDS.splitId(id).phrase)) continue;
+      if (S.cards[id] && S.cards[id].type !== 'new') continue;
+      S.cards[id] = c;
+      added += 1;
+    }
+    const known = new Set(S.log.map((r) => r[5] + '@' + r[1]));
+    S.log = (data.log || []).filter((r) => !known.has(r[5] + '@' + r[1])).concat(S.log).sort((a, b) => a[1] - b[1]);
+    save();
+    settingsChanged = true;
+    return drawSettings(`Dodano ${added} kart z Anki.`);
+  }
+  S = withDefaults(data);
+  undoStack.length = 0;
+  lastPhrase = null;
+  save();
+  settingsChanged = true;
+  drawSettings('Postępy wczytane.');
+}
+
+// ---------- start ----------
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+nextCard();
+</script>
+</body>
+</html>

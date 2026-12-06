@@ -1,0 +1,108 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { PHRASES } = require('../data/phrases.js');
+const { WORDS } = require('../data/words.js');
+const C = require('../cards.js');
+const P = require('../persian.js');
+
+const THEMES = 'basics people body food home clothes city time nature work shopping feelings leisure society proverbs'.split(' ');
+const TR_TOKEN = /^[«"(]?[a-zA-ZāĀšŠžŽčČʼ-]+[.,?!…»")]*$/;
+const PERSIAN = /[؀-ۿ]/;
+const words = new Map(WORDS.map((w) => [Number(w[0]), w]));
+
+test('every phrase has an id, a level, a theme and its texts', () => {
+  const ids = new Set();
+  for (const p of PHRASES) {
+    assert.match(p.id, /^[awv]\d+$/, p.id);
+    assert.ok(!ids.has(p.id), 'twice: ' + p.id);
+    ids.add(p.id);
+    assert.ok(C.LEVELS.includes(p.level), p.id);
+    assert.ok(THEMES.includes(p.theme), p.id + ' ' + p.theme);
+    assert.ok(p.fa && p.tr && p.pl, p.id);
+    if (p.id.startsWith('a')) assert.equal(String(p.anki), p.id.slice(1));
+    else assert.equal(p.anki, undefined, p.id);
+  }
+});
+
+test('Persian, transcription and Polish are in their scripts', () => {
+  for (const p of PHRASES) {
+    assert.ok(PERSIAN.test(p.fa), p.id);
+    assert.ok(!/[a-zA-Z]/.test(p.fa), p.id + ': Latin letters in ' + p.fa);
+    assert.ok(!/[يك]/.test(p.fa), p.id + ': Arabic letters in ' + p.fa);
+    assert.ok(!PERSIAN.test(p.tr) && !PERSIAN.test(p.pl), p.id);
+    assert.ok(!/ch|sh|kh|gh|zh|c(?!h)|['’]/i.test(p.tr), p.id + ': ' + p.tr);
+  }
+});
+
+test('Persian and transcription have the same tokens, one to one', () => {
+  for (const p of PHRASES) {
+    const fa = p.fa.split(' ');
+    const tr = p.tr.split(' ');
+    assert.equal(fa.length, tr.length, `${p.id}: ${p.fa} / ${p.tr}`);
+    assert.ok(fa.every((t) => t.length > 0), p.id + ': double space');
+    for (const t of tr) assert.match(t, TR_TOKEN, `${p.id}: ${t}`);
+  }
+});
+
+test('gaps: a token of the phrase and three different wrong options', () => {
+  for (const p of PHRASES) {
+    if (p.fa.split(' ').length < 2) continue;
+    assert.ok(p.gap, p.id + ' has no gap');
+    const fa = p.fa.split(' ');
+    const tr = p.tr.split(' ');
+    assert.ok(Number.isInteger(p.gap.i) && p.gap.i >= 0 && p.gap.i < fa.length, p.id);
+    assert.equal(p.gap.wrong.length, 3, p.id);
+    const opts = [[fa[p.gap.i], tr[p.gap.i]]].concat(p.gap.wrong);
+    assert.equal(new Set(opts.map((o) => o[0])).size, 4, p.id + ': ' + opts.map((o) => o[0]));
+    assert.equal(new Set(opts.map((o) => P.fold(o[1]))).size, 4, p.id + ': ' + opts.map((o) => o[1]));
+    for (const [f, t] of p.gap.wrong) {
+      assert.ok(PERSIAN.test(f) && !PERSIAN.test(t), p.id);
+      assert.equal(f.split(' ').length, t.split(' ').length, `${p.id}: ${f} / ${t}`);
+    }
+  }
+});
+
+test('the words of a phrase are words of the deck', () => {
+  for (const p of PHRASES) for (const w of p.words) assert.ok(words.has(w), `${p.id}: word ${w}`);
+});
+
+test('every word and verb of the Anki deck is in a phrase', () => {
+  const anki = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/anki.json'), 'utf8'));
+  const used = new Set(PHRASES.flatMap((p) => p.words));
+  const kept = new Set(PHRASES.filter((p) => p.anki).map((p) => p.anki));
+  const missing = anki.filter((n) => (n.kind === 'word' || n.kind === 'verb') && !used.has(n.id));
+  assert.deepEqual(missing.map((n) => `${n.id} ${n.tr}`), []);
+  const lost = anki.filter((n) => n.kind === 'phrase' && !kept.has(n.id) && !used.has(n.id));
+  assert.deepEqual(lost.map((n) => `${n.id} ${n.tr}`), []);
+});
+
+test('every level has phrases of many themes', () => {
+  for (const l of C.LEVELS) {
+    const ps = PHRASES.filter((p) => p.level === l);
+    assert.ok(ps.length >= 50, l + ': ' + ps.length);
+    assert.ok(new Set(ps.map((p) => p.theme)).size >= 8, l);
+  }
+});
+
+test('every card with answers to pick from has four different answers', () => {
+  for (const p of PHRASES) {
+    for (const kind of C.kindsOf(p).filter((k) => 'mtrg'.includes(k))) {
+      const { options, right } = C.choices(kind, p, PHRASES);
+      const text = options.map((o) => (o.pl || o.fa || o.tr));
+      assert.equal(new Set(text).size, 4, `${p.id}.${kind}: ${text}`);
+      assert.ok(right >= 0);
+    }
+  }
+});
+
+test('reading cards: the wrong answers are misreadings of the same script', () => {
+  let short = 0;
+  for (const p of PHRASES) {
+    const m = P.misreadings(p.tr, 3, Math.random, p.fa);
+    if (m.length < 3) short += 1;
+  }
+  // only very short phrases may need other phrases to fill up
+  assert.ok(short < PHRASES.length * 0.02, String(short));
+});

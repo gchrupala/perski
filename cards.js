@@ -1,0 +1,347 @@
+/*
+ * The cards made from the phrases, what each waits for, the answers to pick
+ * from, today's queues and the ratings.
+ *
+ * Each phrase (data/phrases.js) gives cards of up to six kinds:
+ *   m  meaning: the Persian; pick the Polish of 4          (every phrase)
+ *   t  translation: the Polish; pick the Persian of 4      (every phrase)
+ *   r  reading: the script alone; pick the transcription of 4, the wrong
+ *      ones misreadings of the same script                 (every phrase)
+ *   g  gap: the Polish and the Persian with a gap; pick the missing word
+ *      of 4                                                 (phrases with a gap)
+ *   b  building: the Polish; put the Persian words in order (3+ words)
+ *   k  writing: the Polish; type the transcription          (up to 4 words)
+ * A phrase starts with m. t, r and g wait until m is learned (past its
+ * first-day steps), b and k until t is. No new card of a phrase comes on a
+ * day when another card of it was answered.
+ *
+ * New phrases come level by level (A1, A2, B1, B2), in a random order within
+ * a level. A level starts once NEXT_LEVEL_AT of the one before has started;
+ * then the two mix in proportion to their sizes, as in JęzykiMax.
+ *
+ * Works in the browser (window.CARDS) and in Node (require('./cards.js')).
+ */
+(function (root) {
+  'use strict';
+
+  const isNode = typeof module === 'object' && module.exports;
+  const SRS = isNode ? require('./srs.js') : root.SRS;
+  const P = isNode ? require('./persian.js') : root.PERSIAN;
+
+  const KINDS = ['m', 't', 'r', 'g', 'b', 'k'];
+  const BASE = { m: null, t: 'm', r: 'm', g: 'm', b: 't', k: 't' };
+  const LEVELS = ['A1', 'A2', 'B1', 'B2'];
+  const NEXT_LEVEL_AT = 0.5;
+  const MAX_WRITE_TOKENS = 4;
+  const MASTERED_DAYS = 21;
+
+  function tokenCount(phrase) {
+    return phrase.fa.split(' ').length;
+  }
+
+  function kindsOf(phrase) {
+    const n = tokenCount(phrase);
+    return KINDS.filter((k) => {
+      if (k === 'g') return !!phrase.gap;
+      if (k === 'b') return n >= 3;
+      if (k === 'k') return n <= MAX_WRITE_TOKENS;
+      return true;
+    });
+  }
+
+  function cardId(phraseId, kind) {
+    return phraseId + '.' + kind;
+  }
+
+  function splitId(id) {
+    const dot = id.lastIndexOf('.');
+    return { phrase: id.slice(0, dot), kind: id.slice(dot + 1) };
+  }
+
+  // The number of a card in the review log (the FSRS optimizer wants
+  // numbers): the note id in the phrase id, times 10, plus the kind.
+  function cardNumber(id) {
+    const { phrase, kind } = splitId(id);
+    return Number(phrase.replace(/\D/g, '')) * 10 + KINDS.indexOf(kind);
+  }
+
+  // A random number generator from a seed (mulberry32), so the order of new
+  // phrases stays the same from day to day.
+  function seeded(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function shuffle(list, rng) {
+    const a = list.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  // The place of each phrase in the order new phrases come: a number, lower
+  // first. Levels switched off are left out.
+  function newOrder(phrases, levelsOn, seed) {
+    const rng = seeded(seed);
+    const order = new Map();
+    let i = 0;
+    for (const level of LEVELS) {
+      if (!levelsOn.includes(level)) continue;
+      const list = shuffle(phrases.filter((p) => p.level === level), rng);
+      list.forEach((p, j) => order.set(p.id, i * NEXT_LEVEL_AT + j / list.length));
+      i += 1;
+    }
+    return order;
+  }
+
+  function learned(card) {
+    return !!card && (card.type === 'review' || card.type === 'relearning');
+  }
+
+  function mastered(card) {
+    return !!card && card.type === 'review' && card.interval >= MASTERED_DAYS;
+  }
+
+  // ---------- today's queues ----------
+
+  /*
+   * cards: the saved cards by id; settings: { levels, kinds, newPhrases,
+   * newExercises, seed }; day: { items, exercises } answered today (new
+   * phrases and new exercises). Returns the queues of srs.js (learningNow,
+   * learningAhead, learningLater, review, fresh) with cards of srs.js, and
+   * the counts of what is left.
+   */
+  function queues(phrases, cards, settings, day, now, cfg = SRS.DEFAULTS) {
+    const today = SRS.dayIndex(now, cfg.rolloverHour);
+    const order = newOrder(phrases, settings.levels, settings.seed);
+    const kindsOn = settings.kinds;
+    const learning = [];
+    const review = [];
+    const newPhrases = [];
+    const newExercises = [];
+    for (const p of phrases) {
+      const kinds = kindsOf(p);
+      const own = kinds.map((k) => cards[cardId(p.id, k)]);
+      const answeredToday = own.some((c) => c && c.last != null && SRS.dayIndex(c.last, cfg.rolloverHour) === today);
+      let started = false;
+      kinds.forEach((k, i) => {
+        const c = own[i];
+        // A level or kind switched off hides its cards, started or not.
+        if (!kindsOn.includes(k) || !order.has(p.id)) return;
+        if (c && c.type !== 'new') {
+          if (SRS.isLearning(c)) learning.push(c);
+          else if (SRS.dayIndex(c.due, cfg.rolloverHour) <= today) review.push(c);
+          return;
+        }
+        if (answeredToday) return;
+        // The card waits for its base kind; if that is switched off, for the
+        // base of the base. A kind with no base switched on starts a phrase
+        // (m, or t when m is off), one per phrase.
+        let base = BASE[k];
+        while (base && !kindsOn.includes(base)) base = BASE[base];
+        if (base && !learned(cards[cardId(p.id, base)])) return;
+        if (!base) {
+          if (started) return;
+          started = true;
+        }
+        const fresh = SRS.newCard(cardId(p.id, k));
+        fresh.order = order.get(p.id) + KINDS.indexOf(k) / 1000;
+        fresh.start = !base;
+        (base ? newExercises : newPhrases).push(fresh);
+      });
+    }
+    const byOrder = (a, b) => a.order - b.order;
+    newPhrases.sort(byOrder);
+    newExercises.sort(byOrder);
+    const phrasesLeft = Math.max(0, settings.newPhrases - day.items);
+    const exercisesLeft = Math.max(0, settings.newExercises - day.exercises);
+    const aheadLimit = now + cfg.learnAheadMinutes * SRS.MINUTE;
+    const byDue = (a, b) => a.due - b.due;
+    learning.sort(byDue);
+    review.sort(byDue);
+    return {
+      learningNow: learning.filter((c) => c.due <= now),
+      learningAhead: learning.filter((c) => c.due > now && c.due <= aheadLimit),
+      learningLater: learning.filter((c) => c.due > aheadLimit),
+      review,
+      fresh: newPhrases.slice(0, phrasesLeft).concat(newExercises.slice(0, exercisesLeft)),
+      waiting: { phrases: newPhrases.length, exercises: newExercises.length },
+    };
+  }
+
+  // The next card, never one of the phrase answered last unless nothing else
+  // is left.
+  function pickNext(q, lastPhrase, rng = Math.random) {
+    const avoid = [];
+    if (lastPhrase) {
+      for (const list of [q.learningNow, q.learningAhead, q.review, q.fresh]) {
+        for (const c of list) if (splitId(c.id).phrase === lastPhrase) avoid.push(c.id);
+      }
+    }
+    return SRS.pickNext(q, avoid, rng);
+  }
+
+  // ---------- answers to pick from ----------
+
+  function lengthScore(a, b) {
+    const r = (a.length + 1) / (b.length + 1);
+    return -Math.abs(Math.log(r));
+  }
+
+  // Other phrases as wrong answers: the same theme and level where possible,
+  // of a similar length, never with the same text as the right answer.
+  function similarPhrases(phrase, phrases, field, n, rng) {
+    const same = (x) => x[field] === phrase[field] || P.fold(x.tr) === P.fold(phrase.tr) || x.pl === phrase.pl;
+    const levelGap = (x) => Math.abs(LEVELS.indexOf(x.level) - LEVELS.indexOf(phrase.level));
+    const scored = phrases
+      .filter((x) => x.id !== phrase.id && !same(x))
+      .map((x) => ({
+        x,
+        score:
+          (x.theme === phrase.theme ? 1.5 : 0) -
+          levelGap(x) * 0.5 +
+          2 * lengthScore(x[field], phrase[field]) +
+          rng() * 0.8,
+      }))
+      .sort((a, b) => b.score - a.score);
+    const out = [];
+    for (const { x } of scored) {
+      if (out.some((o) => o[field] === x[field])) continue;
+      out.push(x);
+      if (out.length === n) break;
+    }
+    return out;
+  }
+
+  /*
+   * The answers of a card with answers to pick from: { options, right }.
+   * An option is { pl } for m, { fa, tr } for t and g, { tr } for r.
+   */
+  function choices(kind, phrase, phrases, rng = Math.random) {
+    let right;
+    let wrong;
+    if (kind === 'm') {
+      right = { pl: phrase.pl };
+      wrong = similarPhrases(phrase, phrases, 'pl', 3, rng).map((x) => ({ pl: x.pl }));
+    } else if (kind === 't') {
+      right = { fa: phrase.fa, tr: phrase.tr };
+      wrong = similarPhrases(phrase, phrases, 'fa', 3, rng).map((x) => ({ fa: x.fa, tr: x.tr }));
+    } else if (kind === 'r') {
+      right = { tr: phrase.tr };
+      wrong = P.misreadings(phrase.tr, 3, rng, phrase.fa).map((tr) => ({ tr }));
+      if (wrong.length < 3) {
+        const more = similarPhrases(phrase, phrases, 'tr', 3 - wrong.length, rng);
+        wrong = wrong.concat(more.map((x) => ({ tr: x.tr })));
+      }
+    } else if (kind === 'g') {
+      const toks = phrase.fa.split(' ');
+      const trs = phrase.tr.split(' ');
+      right = { fa: toks[phrase.gap.i], tr: trs[phrase.gap.i] };
+      wrong = phrase.gap.wrong.map(([fa, tr]) => ({ fa, tr }));
+    } else {
+      throw new Error('no choices for ' + kind);
+    }
+    const options = shuffle([right].concat(wrong), rng);
+    return { options, right: options.indexOf(right) };
+  }
+
+  // The tiles of a sentence to build: its words and two that do not belong,
+  // in a random order, without punctuation or a capital letter that would
+  // give away the first and last word. { tiles: [{ fa, tr }], answer: [index
+  // of tile, ...] }
+  function tiles(phrase, phrases, rng = Math.random) {
+    const tile = (f, t) => ({ fa: P.bareToken(f), tr: P.bareToken(t).replace(/^./, (c) => c.toLowerCase()) });
+    const fa = phrase.fa.split(' ');
+    const tr = phrase.tr.split(' ');
+    const words = fa.map((f, i) => tile(f, tr[i]));
+    const extra = [];
+    const has = (f) => words.concat(extra).some((w) => w.fa === P.bareToken(f));
+    if (phrase.gap) {
+      for (const [f, t] of phrase.gap.wrong) if (extra.length < 2 && !has(f)) extra.push(tile(f, t));
+    }
+    for (const x of similarPhrases(phrase, phrases, 'fa', 6, rng)) {
+      if (extra.length >= 2) break;
+      const xf = x.fa.split(' ');
+      const xt = x.tr.split(' ');
+      const k = Math.floor(rng() * xf.length);
+      if (!has(xf[k])) extra.push(tile(xf[k], xt[k]));
+    }
+    const all = words.map((w, i) => ({ ...w, pos: i })).concat(extra.map((w) => ({ ...w, pos: -1 })));
+    const mixed = shuffle(all, rng);
+    const answer = words.map((_, i) => mixed.findIndex((t) => t.pos === i));
+    return { tiles: mixed.map(({ fa: f, tr: t }) => ({ fa: f, tr: t })), answer };
+  }
+
+  // Whether tiles put in this order give the sentence: the same words in the
+  // same order (two tiles with the same word are interchangeable).
+  function tilesRight(t, picked, phrase) {
+    const want = phrase.fa.split(' ').map(P.bareToken);
+    return picked.length === want.length && picked.every((k, i) => t.tiles[k].fa === want[i]);
+  }
+
+  // ---------- ratings ----------
+
+  // Seconds within which a right answer is Easy, by kind and length.
+  function easySeconds(kind, nTokens) {
+    const extra = Math.max(0, nTokens - 2);
+    if (kind === 'r') return 7 + extra;
+    if (kind === 'b') return 4 + 1.5 * nTokens;
+    if (kind === 'k') return 6; // to the first letter typed
+    return 5 + 0.7 * extra;
+  }
+
+  /*
+   * outcome: 'right', 'nearly', 'wrong', or 'override' (a typed answer the
+ * learner counted as right: Good); seconds: the time to answer (for
+   * k, to the first letter typed). A right answer picked among four the first
+   * time a card is seen is never Easy: it may be a guess. Easy is also not
+   * given during the learning steps (srs.autoGrade).
+   */
+  function grade(kind, outcome, seconds, card, nTokens) {
+    if (outcome === 'wrong') return SRS.AGAIN;
+    if (outcome === 'override') return SRS.GOOD;
+    if (outcome === 'nearly') return SRS.HARD;
+    const easy = easySeconds(kind, nTokens);
+    const slow = kind === 'k' ? Infinity : easy * 3;
+    if (seconds > slow) return SRS.HARD;
+    const picked = kind === 'm' || kind === 't' || kind === 'r' || kind === 'g';
+    const easyOk = card.type === 'review' || (card.type === 'new' && !picked);
+    return seconds <= easy && easyOk ? SRS.EASY : SRS.GOOD;
+  }
+
+  const api = {
+    KINDS,
+    BASE,
+    LEVELS,
+    NEXT_LEVEL_AT,
+    MAX_WRITE_TOKENS,
+    MASTERED_DAYS,
+    tokenCount,
+    kindsOf,
+    cardId,
+    splitId,
+    cardNumber,
+    seeded,
+    shuffle,
+    newOrder,
+    learned,
+    mastered,
+    queues,
+    pickNext,
+    choices,
+    tiles,
+    tilesRight,
+    easySeconds,
+    grade,
+  };
+  if (isNode) module.exports = api;
+  else root.CARDS = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);

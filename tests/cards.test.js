@@ -1,0 +1,116 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const SRS = require('../srs.js');
+const C = require('../cards.js');
+
+const P = [
+  { id: 'a1', level: 'A1', theme: 'body', fa: 'دستامو شستم.', tr: 'Dastāmo šostam.', pl: 'Umyłem ręce.', words: [],
+    gap: { i: 1, wrong: [['می‌شورم.', 'mišuram.'], ['شستی.', 'šosti.'], ['بشورم.', 'bešuram.']] } },
+  { id: 'w2', level: 'A1', theme: 'body', fa: 'سرم درد می‌کنه.', tr: 'Saram dard mikone.', pl: 'Boli mnie głowa.', words: [],
+    gap: { i: 2, wrong: [['می‌کنم.', 'mikonam.'], ['کرد.', 'kard.'], ['بکنه.', 'bokone.']] } },
+  { id: 'w3', level: 'A2', theme: 'food', fa: 'یه لیوان آب لطفاً', tr: 'ye livān āb lotfan', pl: 'szklankę wody, proszę', words: [],
+    gap: { i: 1, wrong: [['بشقاب', 'bošqāb'], ['کاسه', 'kāse'], ['قاشق', 'qāšoq']] } },
+  { id: 'w4', level: 'A1', theme: 'food', fa: 'نون و پنیر', tr: 'nun o panir', pl: 'chleb z serem', words: [],
+    gap: { i: 2, wrong: [['شیر', 'šir'], ['کره', 'kare'], ['تخم‌مرغ', 'toxmemorq']] } },
+  { id: 'w5', level: 'B1', theme: 'feelings', fa: 'باید بهش بگم.', tr: 'Bāyad beheš begam.', pl: 'Muszę mu powiedzieć.', words: [],
+    gap: { i: 2, wrong: [['گفتم.', 'goftam.'], ['میگم.', 'migam.'], ['بگی.', 'begi.']] } },
+];
+const SETTINGS = { levels: C.LEVELS, kinds: C.KINDS, newPhrases: 10, newExercises: 20, seed: 7 };
+const DAY0 = { items: 0, exercises: 0 };
+const NOW = new Date(2026, 11, 6, 10, 0).getTime();
+const DAY = 86400000;
+
+test('kinds of card of a phrase', () => {
+  assert.deepEqual(C.kindsOf(P[0]), ['m', 't', 'r', 'g', 'k']);
+  assert.deepEqual(C.kindsOf(P[2]), ['m', 't', 'r', 'g', 'b', 'k']);
+  const long = { ...P[2], fa: 'a b c d e', tr: 'a b c d e', gap: null };
+  assert.deepEqual(C.kindsOf(long), ['m', 't', 'r', 'b']);
+});
+
+test('card numbers for the review log', () => {
+  assert.equal(C.cardNumber('a1744532337110.m'), 17445323371100);
+  assert.equal(C.cardNumber('w1744532337110.k'), 17445323371105);
+});
+
+test('new phrases come level by level, a level starting half way through the one before', () => {
+  const many = [];
+  for (let i = 0; i < 100; i++) many.push({ id: 'x' + i, level: 'A1' });
+  for (let i = 0; i < 100; i++) many.push({ id: 'y' + i, level: 'A2' });
+  const order = C.newOrder(many, C.LEVELS, 1);
+  const sorted = many.slice().sort((a, b) => order.get(a.id) - order.get(b.id));
+  const firstA2 = sorted.findIndex((p) => p.level === 'A2');
+  assert.ok(firstA2 === 50 || firstA2 === 51, String(firstA2));
+  // then about one in two, as the levels are the same size
+  assert.equal(sorted.slice(50, 150).filter((p) => p.level === 'A2').length, 50);
+  assert.ok(sorted.slice(0, 50).every((p) => p.level === 'A1'));
+  const without = C.newOrder(many, ['A2'], 1);
+  assert.equal(without.size, 100);
+});
+
+test('a phrase starts with m; t, r and g wait for m, b and k for t', () => {
+  let q = C.queues(P, {}, SETTINGS, DAY0, NOW);
+  assert.deepEqual(q.fresh.map((c) => c.id.split('.')[1]), ['m', 'm', 'm', 'm', 'm']);
+  assert.ok(q.fresh.every((c) => c.start));
+  // m of a1 learned yesterday
+  const cards = {};
+  let m = SRS.newCard('a1.m');
+  m = SRS.answer(m, SRS.EASY, NOW - DAY, SRS.DEFAULTS);
+  cards['a1.m'] = m;
+  q = C.queues(P, cards, SETTINGS, DAY0, NOW);
+  const a1 = q.fresh.filter((c) => c.id.startsWith('a1.')).map((c) => c.id);
+  assert.deepEqual(a1, ['a1.t', 'a1.r', 'a1.g']);
+  assert.ok(q.fresh.filter((c) => c.id.startsWith('a1.')).every((c) => !c.start));
+  // but not on a day when a card of the phrase was answered
+  const tAnswered = SRS.answer(SRS.newCard('a1.t'), SRS.GOOD, NOW, SRS.DEFAULTS);
+  q = C.queues(P, { ...cards, 'a1.t': tAnswered }, SETTINGS, DAY0, NOW + 1000);
+  assert.deepEqual(q.fresh.filter((c) => c.id.startsWith('a1.')).map((c) => c.id), []);
+});
+
+test('two daily limits: new phrases and new exercises', () => {
+  const cards = {};
+  for (const p of P) cards[p.id + '.m'] = SRS.answer(SRS.newCard(p.id + '.m'), SRS.EASY, NOW - DAY, SRS.DEFAULTS);
+  const q = C.queues(P, cards, { ...SETTINGS, newExercises: 4 }, { items: 0, exercises: 1 }, NOW);
+  assert.equal(q.fresh.length, 3);
+  assert.equal(q.waiting.exercises, 15);
+});
+
+test('a kind switched off: its cards do not come, and the next one waits for the base of its base', () => {
+  const q = C.queues(P, {}, { ...SETTINGS, kinds: ['t', 'r'] }, DAY0, NOW);
+  // m off: each phrase starts with t, r waits for it
+  assert.deepEqual(q.fresh.map((c) => c.id.split('.')[1]), ['t', 't', 't', 't', 't']);
+});
+
+test('answers to pick from: four different, one right', () => {
+  for (const kind of ['m', 't', 'r', 'g']) {
+    for (const p of P) {
+      const { options, right } = C.choices(kind, p, P);
+      assert.equal(options.length, 4, kind + ' ' + p.id);
+      const text = options.map((o) => o.pl || o.fa || o.tr);
+      assert.equal(new Set(text).size, 4, kind + ' ' + text);
+      if (kind === 'm') assert.equal(options[right].pl, p.pl);
+      if (kind === 't') assert.equal(options[right].fa, p.fa);
+      if (kind === 'r') assert.equal(options[right].tr, p.tr);
+    }
+  }
+});
+
+test('tiles: the words of the sentence and two more, no punctuation or capital', () => {
+  const t = C.tiles(P[1], P);
+  assert.equal(t.tiles.length, 5);
+  assert.ok(t.tiles.every((x) => !/[.؟?!]$/.test(x.fa) && x.tr === x.tr.toLowerCase()));
+  assert.ok(C.tilesRight(t, t.answer, P[1]));
+  assert.ok(!C.tilesRight(t, t.answer.slice().reverse(), P[1]));
+});
+
+test('ratings', () => {
+  const fresh = SRS.newCard('x');
+  const review = { ...fresh, type: 'review' };
+  assert.equal(C.grade('m', 'wrong', 2, review, 3), SRS.AGAIN);
+  assert.equal(C.grade('k', 'nearly', 2, review, 3), SRS.HARD);
+  assert.equal(C.grade('m', 'right', 2, review, 3), SRS.EASY);
+  // picked right the first time: may be a guess, never Easy
+  assert.equal(C.grade('m', 'right', 2, fresh, 3), SRS.GOOD);
+  assert.equal(C.grade('k', 'right', 2, fresh, 3), SRS.EASY);
+  assert.equal(C.grade('m', 'right', 40, review, 3), SRS.HARD);
+  assert.equal(C.grade('k', 'override', 2, review, 3), SRS.GOOD);
+});
