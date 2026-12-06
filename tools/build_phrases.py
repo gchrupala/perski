@@ -47,7 +47,8 @@ TRAIL = '.،,؟?!؛;:»")…'
 NO_AUTO = {'سر', 'تیر', 'شیر', 'سیر', 'شور', 'کت', 'شال', 'مو', 'پا', 'به', 'گل', 'دارم', 'درست', 'رشته',
            'حرف', 'بسته', 'دور', 'گوش', 'هم', 'درو', 'هل', 'در', 'پر', 'خاله', 'لب',
            'کره', 'راهنما', 'دسته', 'کنه', 'برق', 'گاز',
-           'خوابم', 'چرت', 'جو', 'ماده', 'پیش', 'روشن'}
+           'خوابم', 'چرت', 'جو', 'ماده', 'پیش', 'روشن',
+           'مرد', 'شش', 'شرکت', 'برگ'}
 # Words that start with می but are not verbs with the prefix می.
 NOT_PREFIX = ('میگرن',)
 END = {'.': '.', '?': '؟', '!': '!'}
@@ -102,7 +103,7 @@ def load_notes():
     return notes, by_id, by_fa
 
 
-def fix_zwnj(fa, tr, by_fa):
+def fix_zwnj(fa, tr, by_fa, by_id):
     """Puts the half-space the deck often leaves out after the verb prefix
     می or نمی (میکنم → می‌کنم), where the transcription has mi or nemi and
     the word is not a word of the deck (میز, میوه) or in NOT_PREFIX."""
@@ -113,7 +114,8 @@ def fix_zwnj(fa, tr, by_fa):
         t = bare(t).lower()
         for pre, lat in (('نمی', 'nemi'), ('می', 'mi')):
             if f.startswith(pre) and len(f) > len(pre) + 1 and f[len(pre)] not in '\u200cا' and t.startswith(lat):
-                if pre == 'می' and (norm_fa(f) in by_fa or f.startswith(NOT_PREFIX)):
+                if pre == 'می' and (any(by_id[n]['kind'] == 'word' for n in by_fa.get(norm_fa(f), []))
+                                    or f.startswith(NOT_PREFIX)):
                     break
                 fat[i] = pre + '\u200c' + f[len(pre):]
                 break
@@ -153,7 +155,7 @@ def build_phrase(pid, level, theme, gap, extra, by_id, by_fa, where):
         fa, tr, pl = extra['fa'], extra['tr'], extra['pl']
     if not pl:
         raise Error(f'{where}: no Polish')
-    fa = fix_zwnj(fa, tr, by_fa)
+    fa = fix_zwnj(fa, tr, by_fa, by_id)
     if tr[-1:] in END and fa[-1:] not in TRAIL:
         fa += END[tr[-1]]
     em = extra.get('em', note.get('img', ''))

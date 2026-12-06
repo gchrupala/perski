@@ -100,7 +100,7 @@ v1744532379854 | A2 | home | لباسارو: موهاتو=muhāto; ظرفارو=
 a1744532379855 | B1 | nature | حشره: ماه=māh; ساعت=sā'at; دریا=daryā | w: 1744532379797 | em: 👉
 w1744532379856 | B1 | nature | بلوط: سنگ=sang; برگ=barg; پول=pul | fa: سنجابا بلوط جمع می‌کنن. | tr: Sanjābā balut jam' mikonan. | pl: Wiewiórki zbierają żołędzie. | em: 🐿️
 w1744532379857 | A2 | nature | کاجه: بیده=bide; نخله=naxle; چناره=cenāre | fa: درخت کریسمس معمولاً کاجه. | tr: Deraxte kerismas ma'mulan kāje. | pl: Choinka to zwykle sosna. | em: 🌲
-w1744532379858 | B2 | nature | افرا: بلوط=balut; چنار=cenār; انجیر=anjir | fa: پرچم کانادا برگ افرا داره. | tr: Parcame Kānādā barge afrā dāre. | pl: Na fladze Kanady jest liść klonu. | em: 🍁
+w1744532379858 | B2 | nature | افرا: بلوط=balut; چنار=cenār; انجیر=anjir | fa: پرچم کانادا برگ افرا داره. | tr: Parcame Kānādā barge afrā dāre. | pl: Na fladze Kanady jest liść klonu. | w: 1744532379209 | em: 🍁
 w1744532379859 | B2 | nature | سپیدار: گندم=gandom; گوجه=goje; گل=gol | fa: کنار رودخونه سپیدار کاشتن. | tr: Kenāre rudxune sepidār kāštan. | pl: Nad rzeką posadzili topole.
 w1744532379860 | B2 | nature | سرو: شتر=šotor; فرش=farš; اسب=asb | fa: سرو توی هنر ایرانی خیلی مهمه. | tr: Sarv tuye honare Irāni xeyli mohemme. | pl: Cyprys jest bardzo ważny w sztuce irańskiej. | em: 🌲
 w1744532379861 | B2 | city | چناره: ماشینه=māšine; آدمه=ādame; مغازه‌ست=maqāzas | fa: خیابون ولیعصر پر از چناره. | tr: Xiyābune Vali'asr por az cenāre. | pl: Ulica Waliasr jest pełna platanów. | em: 🌳

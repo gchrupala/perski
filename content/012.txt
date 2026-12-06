@@ -1,0 +1,132 @@
+# Notes 1744532379879 to 1744532380016: society and politics, time of day, health, shopping.
+a1744532379879 | A2 | city | رایگانه: گرونه=gerune; پره=pore; بسته‌ست=bastas | fa: پارکینگ اینجا رایگانه. | tr: Pārking injā rāyegāne. | em: 🅿️
+a1744532379881 | B1 | feelings | تنهایی: خستگی=xastegi; گرسنگی=gorosnegi; سرما=sarmā
+a1744532379882 | A1 | basics | ساکت: مواظب=movāzeb; زرنگ=zerang; خوشحال=xošhāl
+a1744532379884 | A1 | basics | ساده‌ست: سخته=saxte; گرونه=gerune; قشنگه=qašange | fa: این خیلی ساده‌ست.
+a1744532379885 | A2 | home | کم: بلند=boland; قطع=qat'; ضبط=zabt | em: 🔉
+a1744532379886 | A2 | home | بلند: کم=kam; قطع=qat'; ضبط=zabt | em: 🔊
+a1744532379887 | B1 | feelings | مغرور: خسته=xaste; گرسنه=gorosne; ناراحت=nārāhat | fa: مغرور هستم.
+a1744532379888 | B1 | work | برگ: عکس=aks; بلیت=belit; نقشه=naqše
+a1744532379889 | A2 | people | مؤدبه: تنبله=tanbale; عصبانیه=asabāniye; خسته‌ست=xastas
+a1744532379890 | A2 | food | میوه: نون=nun; گل=gol; اسباب‌بازی=asbābbāzi | em: 🧺
+a1744532379891 | B1 | city | قدیمی: جدید=jadid; شلوغ=šuluq; گرون=gerun
+a1744532379892 | A2 | time | تابستون: زمستون=zemestun; هفته=hafte; سفر=safar | em: ☀️
+v1744532379893 | B1 | body | گرما: خنده=xande; ترس=tars; گرسنگی=gorosnegi | fa: از گرما غش کرد. | tr: Az garmā qaš kard. | pl: Zemdlała z gorąca.
+a1744532379894 | A1 | people | کجا: اینجا=injā; تهران=Tehrān; شیراز=Širāz
+w1744532379895 | B1 | city | مجسمه‌ی: درخت=deraxte; حوض=howze; ساختمون=sāxtemune | fa: یه مجسمه‌ی بزرگ وسط میدونه. | tr: Ye mojassameye bozorg vasate meydune. | pl: Na środku placu stoi duży posąg. | em: 🗽
+a1744532379896 | B1 | leisure | امانت: هدیه=hediye; تخفیف=taxfif; عکس=aks | em: 📚
+a1744532379897 | B1 | work | کنفرانس: مسابقه=mosābeqe; امتحان=emtehān; جشن=jašn
+a1744532379898 | B2 | society | حزبه: تیمه=time; خانواده‌ست=xānevādas; کلاسه=kelāse
+w1744532379899 | B2 | society | عضویت: بانکی=bānki; پستال=postāl; تلفن=telefon | fa: کارت عضویت داری؟ | tr: Kārte ozviyat dāri? | pl: Masz kartę członkowską? | em: 🪪
+w1744532379900 | B2 | nature | منظر: غذا=qazā; اتاق=otāq; لباس=lebās | fa: این منظر خیلی زیباست. | tr: In manzar xeyli zibās. | pl: Ten krajobraz jest bardzo piękny. | em: 🏞️
+w1744532379901 | A2 | work | دفترم: خونه‌م=xunam; کلاسم=kelāsam; آپارتمانم=āpārtemānam | fa: دفترم طبقه‌ی سومه. | tr: Daftaram tabaqeye sevvome. | pl: Moje biuro jest na trzecim piętrze. | em: 🏢
+w1744532379902 | B1 | city | عمومی: خصوصی=xosusi; شبانه=šabāne; هوایی=havāyi | fa: با حمل و نقل عمومی می‌رم. | tr: Bā hamlo naqle omumi miram. | pl: Jeżdżę komunikacją miejską. | em: 🚇
+w1744532379903 | B1 | city | شهرداری: بانک=bānk; نونوایی=nunvāyi; استخر=estaxr | fa: باید برم شهرداری. | tr: Bāyad beram šahrdāri. | pl: Muszę iść do urzędu miasta. | em: 🏛️
+a1744532379904 | B2 | work | شرکتش: دخترش=doxtareš; تیمش=timeš; دوستش=dusteš
+a1744532379905 | A2 | time | هفته: ساعت=sā'at; روز=ruz; سال=sāl | em: ⏳
+a1744532379906 | B2 | nature | نور: صوت=sowt; ماشین=māšin; باد=bād
+a1744532379907 | B2 | city | سرعت: سنی=senni; وقت=vaqt; وزن=vazn | em: 🚸
+a1744532379908 | B1 | city | ایمنی: چرمی=carmi; مشکی=meški; شلوار=šalvār | em: 🚗
+a1744532379909 | A2 | basics | رسیدن: روز=ruz; شب=šab; صبح=sobh | tr: Residan bexeyr. | em: 👋
+a1744532379910 | B1 | society | خالی: پر=por; تمیز=tamiz; گرم=garm
+a1744532379911 | B1 | basics | بیخبر: خسته=xaste; مریض=mariz; بیدار=bidār
+a1744532379912 | A2 | leisure | سفر: کار=kāre; امتحان=emtehāne; جلسه‌ی=jalaseye | fa: سفر شما چقدر طول کشید؟ | em: ✈️
+a1744532379913 | B2 | society | فارسیش: انگلیسیش=engelisiš; عربیش=arabiš; ترکیش=torkiš | fa: معادل فارسیش می‌شه «پلو». | tr: Mo'ādele fārsiš miše «polow». | em: 🍚
+a1744532379914 | A2 | time | هشت: ده=dah; دو=do; پنج=panj | em: 🚗
+w1744532379915 | A2 | city | چمدونارو: بچه‌هارو=baccehāro; سگو=sago; غذارو=qazāro | fa: چمدونارو بذار توی صندوق عقب. | tr: Camedunāro bezār tuye sanduqe aqab. | pl: Włóż walizki do bagażnika. | em: 🚗
+w1744532379916 | B2 | society | کاغذبازی: ترافیک=terāfik; سروصدا=sarosedā; گرما=garmā | fa: توی اداره‌ها کاغذبازی زیاده. | tr: Tuye edārehā kāqazbāzi ziyāde. | pl: W urzędach jest dużo biurokracji. | em: 📋
+w1744532379917 | B1 | leisure | زیرنویس: دوستام=dustām; پاپ‌کورن=pāpkorn; بچه‌ها=baccehā | fa: فیلمو با زیرنویس دیدم. | tr: Filmo bā zirnevis didam. | pl: Obejrzałem film z napisami. | em: 🎬
+a1744532379918 | B1 | nature | پرنده‌ها: هواپیماها=havāpeymāhā; ابرها=abrhā; پشه‌ها=pašehā | em: 🐦
+a1744532379919 | A2 | leisure | بیرون: بازار=bāzār; پارک=pārk; شهر=šahr
+a1744532379920 | A2 | nature | فارس: مکزیک=mekzik; عمان=omān; بنگال=bangāl | em: 🌊
+a1744532379921 | B2 | society | محلیه: قدیمیه=qadimiye; سخته=saxte; قشنگه=qašange
+a1744532379922 | B1 | people | ترکی: عربی=arabi; فرانسوی=farānsavi; شیرازی=širāzi
+a1744532379923 | B1 | basics | قبلا: فردا=fardā; هیچ‌وقت=hicvaqt; دوباره=dobāre
+a1744532379925 | B2 | body | سینه: خون=xun; ریه=riye; پوست=pust | em: 🎗️
+v1744532379926 | B1 | people | صد: پنجاه=panjāh; ده=dah; نود=navad | fa: پدربزرگم صد سال عمر کرد. | tr: Pedarbozorgam sad sāl omr kard. | pl: Mój dziadek przeżył sto lat.
+a1744532379927 | B1 | people | طولانی: کوتاه=kutāh; سخت=saxt; خوب=xub
+w1744532379928 | B1 | basics | رازه: شوخیه=šuxiye; هدیه‌ست=hediyas; درسه=darse | fa: این یه رازه، به کسی نگو. | tr: In ye rāze, be kasi nagu. | pl: To tajemnica, nikomu nie mów. | em: 🤫
+w1744532379929 | A2 | feelings | راضی‌ام: خسته‌م=xastam; عصبانی‌ام=asabāniyam; ناراحتم=nārāhatam | fa: از کارت راضی‌ام. | tr: Az kāret rāziyam. | pl: Jestem zadowolony z twojej pracy. | em: 😊
+w1744532379930 | B1 | work | موضوع: اسم=esme; زبان=zabāne; جلد=jelde | fa: موضوع پایان‌نامه‌ت چیه؟ | tr: Mowzu'e pāyānnāmat ciye? | pl: Jaki jest temat twojej pracy dyplomowej?
+w1744532379931 | B2 | society | تورم: دما=damā; کوه=kuh; دیوار=divār | fa: تورم خیلی بالاست. | tr: Tavarrom xeyli bālās. | pl: Inflacja jest bardzo wysoka. | em: 📈
+w1744532379932 | B1 | food | لبوی: چای=cāye; سوپ=supe; آش=āše | fa: لبوی داغ زمستون می‌چسبه. | tr: Labuye dāq zemestun micasbe. | pl: Gorące buraki smakują zimą.
+a1744532379933 | B2 | work | نظریه‌رو: غذارو=qazāro; ماشینو=māšino; داروهارو=dāruhāro | fa: باید این نظریه‌رو آزمایش کنیم.
+w1744532379934 | B1 | society | سیاست: ورزش=varzeš; فوتبال=futbāl; ریاضی=riyāzi | fa: از سیاست خوشم نمیاد. | tr: Az siyāsat xošam nemiyād. | pl: Nie lubię polityki.
+a1744532379935 | A2 | feelings | مخالف: موافق=movāfeq; خسته=xaste; آماده=āmāde
+w1744532379936 | B2 | society | انتخابات: عروسی=arusi; کنسرت=konsert; جلسه=jalase | fa: انتخابات کی برگزار می‌شه؟ | tr: Entexābāt key bargozār miše? | pl: Kiedy odbędą się wybory? | em: 🗳️
+w1744532379937 | B2 | society | تنش: تجارت=tejārat; دوستی=dusti; فاصله=fāsele | fa: تنش بین دو کشور زیاد شده. | tr: Taneš beyne do kešvar ziyād šode. | pl: Napięcie między dwoma krajami wzrosło.
+w1744532379938 | B1 | feelings | استرس: وقت=vaqt; پول=pul; کار=kār | fa: این روزا خیلی استرس دارم. | tr: In ruzā xeyli esteres dāram. | pl: Ostatnio mam dużo stresu. | em: 😫
+w1744532379939 | B2 | society | سیاسی: مالی=māli; خانوادگی=xānevādegi; کاری=kāri | fa: درباره‌ی مسائل سیاسی حرف نزنیم. | tr: Darbāreye masā'ele siyāsi harf nazanim. | pl: Nie rozmawiajmy o sprawach politycznych.
+a1744532379940 | B1 | people | پدربزرگم: مادرم=mādaram; عموم=amum; داییم=dāyim
+w1744532379941 | A2 | basics | مشکلات: دوستای=dustāye; مهمونای=mehmunāye; بچه‌های=baccehāye | fa: مشکلات زیادی داریم. | tr: Moškelāte ziyādi dārim. | pl: Mamy dużo problemów.
+a1744532379942 | B1 | basics | تأثیر: پول=pul; غذا=qazā; وقت=vaqt
+w1744532379943 | B1 | basics | راه: غذا=qazā; رنگ=rang; ماشین=māšin | fa: این راه منطقی‌تره. | tr: In rāh manteqitare. | pl: Ten sposób ma więcej sensu.
+v1744532379944 | B1 | body | دکتر: معلم=mo'allem; راننده=rānande; آشپز=āšpaz | fa: دکتر این بیماری‌رو درمان کرد. | tr: Doktor in bimāriro darmān kard. | pl: Lekarz wyleczył tę chorobę. | em: 🩺
+a1744532379945 | B2 | body | سرطان: بچه=bacce; پول=pul; ماشین=māšin
+a1744532379946 | A2 | leisure | تلویزیونو: فیلمو=filmo; اخبارو=axbāro; اونو=uno | em: 📺
+w1744532379947 | B2 | nature | علفزار: آشپزخونه=āšpazxune; خیابون=xiyābun; مدرسه=madrese | fa: گوسفندا توی علفزار می‌چرن. | tr: Gusfandā tuye alafzār micaran. | pl: Owce pasą się na łące. | em: 🐑
+a1744532379948 | A2 | body | خیس: خسته=xaste; گرسنه=gorosne; چاق=cāq | em: 🌧️
+w1744532379949 | B2 | body | تعادلشو: کیفشو=kifešo; پولشو=pulešo; کارشو=kārešo | fa: تعادلشو از دست داد. | tr: Ta'ādolešo az dast dād. | pl: Stracił równowagę.
+a1744532379950 | B1 | nature | یخه: گرمه=garme; آفتابیه=āftābiye; تابستونه=tābestune | em: 🧊
+a1744532379951 | B2 | nature | معتدل: گرم=garm; خشک=xošk; سرد=sard
+w1744532379952 | B2 | society | آمریکا: آلمان=Ālmān; لهستان=Lahestān; ایران=Irān | fa: کنگره‌ی آمریکا | tr: Kongereye Āmrikā | pl: Kongres USA
+w1744532379953 | B2 | work | همایش: عروسی=arusiye; مهمونی=mehmuniye; کلاس=kelāse | fa: توی یه همایش علمی سخنرانی کردم. | tr: Tuye ye hamāyeše elmi soxanrāni kardam. | pl: Wygłosiłem referat na konferencji naukowej.
+w1744532379954 | B2 | society | تظاهرات: ترافیک=terāfik; جشن=jašn; تصادف=tasādof | fa: دیروز توی خیابون تظاهرات بود. | tr: Diruz tuye xiyābun tazāhorāt bud. | pl: Wczoraj na ulicy była demonstracja. | em: 🪧
+w1744532379955 | B2 | society | لاهه: تهران=Tehrān; لندن=Landan; پاریس=Pāris | fa: دادگاه لاهه | tr: Dādgāhe Lāhe | pl: Trybunał w Hadze | em: ⚖️
+a1744532379956 | B1 | society | دستگیر: آزاد=āzād; مریض=mariz; خسته=xaste | em: 🚔
+a1744532379957 | B2 | society | پلیس: معلم=mo'allem; دکتر=doktor; ارتش=arteš
+v1744532379958 | B1 | nature | پرنده‌رو: سگو=sago; اسبو=asbo; ماهی‌رو=māhiro | fa: پرنده‌رو آزاد کرد. | tr: Parandaro āzād kard. | pl: Uwolnił ptaka. | em: 🕊️
+a1744532379960 | B2 | society | ارشاد: پلیس=polis; شب=šab; هوایی=havāyi
+v1744532379961 | B1 | society | پلیس: معلم=mo'allem; همسایه=hamsāye; دکتر=doktor | fa: پلیس بهم تذکر داد. | tr: Polis behem tazakkor dād. | pl: Policjant mnie upomniał. | em: 👮
+a1744532379962 | A2 | city | کنار: زنگ=zang; حرف=harf; سر=sar | em: 🚓
+w1744532379963 | B1 | home | کابوس: فیلم=film; برف=barf; ستاره=setāre | fa: دیشب کابوس دیدم. | tr: Dišab kābus didam. | pl: Wczoraj w nocy miałem koszmar. | em: 😱
+a1744532379964 | B1 | home | کارای: غذاهای=qazāhāye; گلای=golāye; رنگای=rangāye | em: 🧹
+a1744532379965 | B1 | food | می‌خورمش: می‌خرمش=mixarameš; می‌پوشمش=mipušameš; می‌بینمش=mibinameš
+w1744532379966 | B1 | work | آموزش: گواهینامه‌ی=govāhināmeye; امتحان=emtehāne; جریمه‌ی=jarimeye | fa: آموزش رانندگی گرونه. | tr: Āmuzeše rānandegi gerune. | pl: Kurs jazdy jest drogi. | em: 🚗
+a1744532379967 | B1 | basics | زیاد: کم=kam; ضعیف=za'if; کمتر=kamtar
+w1744532379968 | B2 | basics | احتمالیه: بزرگیه=bozorgiye; جدیه=jeddiye; قدیمیه=qadimiye | fa: این یه مشکل احتمالیه. | tr: In ye moškele ehtemāliye. | pl: To prawdopodobny problem.
+v1744532379969 | A2 | leisure | رستورانو: کتابو=ketābo; فیلمو=filmo; هتلو=hotelo | fa: این رستورانو بهت توصیه می‌کنم. | tr: In resturāno behet towsiye mikonam. | pl: Polecam ci tę restaurację. | em: 👍
+a1744532379970 | A2 | leisure | خسته: سرگرم=sargarm; ناراحت=nārāhat; گیج=gij
+a1744532379971 | A2 | time | پنج: ده=dah; بیست=bist; یک=yek | em: 🕙
+a1744532379972 | A2 | time | ربع: نیم=nim; ده=dah; پنج=panj | em: 🕖
+a1744532379973 | A2 | time | نیم: ربع=rob'; ده=dah; بیست=bist | em: 🕡
+a1744532379974 | A2 | time | پنج: ده=dah; بیست=bist; یک=yek | em: 🕖
+a1744532379975 | A2 | time | دوازده: یازده=yāzdah; ده=dah; دو=do | em: 🕚
+a1744532379976 | A2 | time | ده: بیست=bist; پنج=panj; سه=se | em: 🕓
+a1744532379977 | A2 | time | شب: صبح=sobh; ظهر=zohr; عصر=asr | em: 🕙
+w1744532379978 | B1 | basics | دقیق: کوتاه=kutāh; سریع=sari'; ساده=sāde | fa: یه جواب دقیق می‌خوام. | tr: Ye javābe daqiq mixām. | pl: Chcę dokładnej odpowiedzi.
+w1744532379979 | B2 | work | تنفس: کلاس=kelās; امتحان=emtehān; تمرین=tamrin | fa: ده دقیقه تنفس داریم. | tr: Dah daqiqe tanaffos dārim. | pl: Mamy dziesięć minut przerwy. | em: ☕
+a1744532379980 | A2 | basics | پنج: شش=šiš; هفت=haft; دو=do
+w1744532379981 | B1 | work | حضوری: تلفنی=telefoni; فردا=fardā; آروم=ārum | fa: بیاین حضوری صحبت کنیم. | tr: Biyāyn hozuri sohbat konim. | pl: Porozmawiajmy osobiście. | em: 🤝
+a1744532379982 | B1 | work | دور: نزدیک=nazdik; اصلی=asli; خونه=xune | em: 💻
+v1744532379983 | A1 | home | کلیدامو: گوشیمو=gušimo; کیفمو=kifamo; عینکمو=eynakamo | fa: کلیدامو گم کردم. | tr: Kelidāmo gom kardam. | pl: Zgubiłem klucze. | em: 🔑
+a1744532379985 | A2 | basics | تلفظ: ترجمه=tarjome; درست=dorost; پیدا=peydā | em: 🗣️
+a1744532379986 | B2 | society | بالدار: سفید=sefid; پیر=pir; بزرگ=bozorg
+w1744532379987 | B1 | nature | بالشو: پاشو=pāšo; نوکشو=nokešo; تخمشو=toxmešo | fa: پرنده بالشو شکسته. | tr: Parande bālešo šekaste. | pl: Ptak złamał skrzydło. | em: 🪽
+a1744532379988 | B2 | proverbs | خر: گاو=gāv; اسب=asb; سگ=sag | em: -
+w1744532379989 | B1 | nature | گرگا: سگا=sagā; گربه‌ها=gorbehā; جغدا=joqdā | fa: گرگا شبا زوزه می‌کشن. | tr: Gorgā šabā zuze mikešan. | pl: Wilki wyją nocą. | em: 🐺
+w1744532379990 | B2 | leisure | گرگینه‌ها: اژدهاها=eždahāhā; دایناسورا=dāyināsorā; جادوگرا=jādugarā | fa: گرگینه‌ها فقط توی فیلمان. | tr: Gorginehā faqat tuye filmān. | pl: Wilkołaki są tylko w filmach.
+a1744532379992 | B1 | city | قطارو: ماشینو=māšino; اتوبوسو=otobuso; دزدو=dozdo | w: 1744532379991
+w1744532379993 | B1 | nature | موج‌ها: درختا=deraxtā; ساختمونا=sāxtemunā; کوه‌ها=kuhhā | fa: امروز موج‌ها خیلی بلندن. | tr: Emruz mowjhā xeyli bolandan. | pl: Dziś fale są bardzo wysokie. | em: 🌊
+w1744532379994 | B1 | leisure | پارو: زنگ=zang; حرف=harf; سر=sar | fa: پارو بزن! | tr: Pāru bezan! | pl: Wiosłuj! | em: 🛶
+v1744532379995 | A2 | nature | گربه‌رو: سگو=sago; بچه‌رو=baccaro; اسبو=asbo | fa: گربه‌رو ناز کرد. | tr: Gorbaro nāz kard. | pl: Pogłaskał kota. | em: 🐈
+w1744532379996 | B1 | basics | بلافاصله: دیر=dir; دیروز=diruz; بعداً=ba'dan | fa: بلافاصله جواب داد. | tr: Belāfāsele javāb dād. | pl: Odpowiedział natychmiast.
+a1744532379997 | A2 | home | کبریت: کفش=kafš; ابزار=abzār; شیرینی=širini | em: 🔥
+a1744532379998 | B1 | shopping | دستی: دوچرخه=docarxe; ماشین=māšin; خیاطی=xayyāti
+a1744532379999 | A2 | shopping | خرید: میوه=mive; نون=nun; رخت=raxt
+a1744532380000 | A2 | basics | چی: کی=ki; کجا=kojā; اون=un | em: 🔍
+w1744532380001 | B1 | leisure | قسمت: آهنگ=āhange; بازیگر=bāzigare; اسم=esme | fa: این قسمت فیلم خیلی قشنگ بود. | tr: In qesmate film xeyli qašang bud. | pl: Ta część filmu była bardzo ładna.
+w1744532380002 | A1 | food | ماکارونی: کباب=kabāb; ماهی=māhi; سوپ=sup | fa: شام ماکارونی داریم. | tr: Šām mākāroni dārim. | pl: Na kolację mamy makaron.
+w1744532380003 | B1 | nature | احتمالاً: دیروز=diruz; همیشه=hamiše; اصلاً=aslan | fa: احتمالاً فردا بارون میاد. | tr: Ehtemālan fardā bārun miyād. | pl: Jutro prawdopodobnie będzie padać. | em: 🌧️
+a1744532380004 | A2 | basics | کمکت: پیدات=peydāt; بیدارت=bidāret; خوشحالت=xošhālet
+a1744532380005 | A2 | food | زمینی: هندی=hendi; شیرین=širin; تلخ=talx | fa: بادوم زمینی
+a1744532380006 | B1 | basics | بخوره: بشنوه=bešnave; ببینه=bebine; بدونه=bedune | em: ☠️
+a1744532380007 | A2 | feelings | غر: زنگ=zang; حرف=harf; داد=dād | fa: غر نزن.
+v1744532380008 | B1 | body | اوق: زنگ=zang; داد=dād; حرف=harf | fa: داشت اوق می‌زد. | tr: Dāšt oq mizad. | pl: Zbierało mu się na wymioty. | em: 🤢
+v1744532380009 | B1 | nature | اسب: گاو=gāv; بچه=bacce; خر=xar | fa: اسب بهش لگد زد. | tr: Asb beheš lagad zad. | pl: Koń go kopnął. | em: 🐎
+w1744532380010 | A2 | clothes | چکمه: صندل=sandal; دمپایی=dampāyi; کلاه=kolāh | fa: زمستون چکمه می‌پوشم. | tr: Zemestun cakme mipušam. | pl: Zimą noszę kozaki. | em: 👢
+w1744532380012 | B1 | society | پناهگاه: مغازه‌ی=maqāzeye; باغ=bāqe; کوچه‌ی=kuceye | fa: این سگو از پناهگاه حیوانات آوردیم. | tr: In sago az panāhgāhe heyvānāt āvordim. | pl: Tego psa wzięliśmy ze schroniska dla zwierząt. | em: 🐕
+w1744532380013 | B1 | leisure | جادوگر: معلم=mo'allem; پلیس=polis; آشپز=āšpaz | fa: جادوگر یه کلاه سیاه داشت. | tr: Jādugar ye kolāhe siyāh dāšt. | pl: Czarownica miała czarny kapelusz. | em: 🧙
+a1744532380014 | B1 | feelings | دو: یه=ye; سه=se; چهار=cār | em: 🤔
+a1744532380015 | B1 | basics | دستش: سرش=sareš; پاش=pāš; دلش=deleš
+a1744532380016 | A2 | basics | ادامه: جواب=javāb; گوش=guš; نشون=nešun

@@ -15,7 +15,7 @@ w1744532379041 | B2 | society | تاریخ‌دان: آشپز=āšpaz; خلبا�
 w1744532379042 | A2 | work | کارمند: رئیس=ra'ise; نگهبان=negahbāne; مشتری=moštariye | fa: بابام کارمند بانکه. | tr: Bābām kārmande bānke. | pl: Mój tata jest pracownikiem banku.
 w1744532379043 | B1 | work | حقوقم: خونه‌م=xunam; وقتم=vaqtam; سنم=sennam | fa: حقوقم کمه. | tr: Hoquqam kame. | pl: Mam niską pensję. | em: 💸
 w1744532379044 | B1 | work | درآمدش: قدش=qaddeš; سنش=senneš; دانشش=dānešeš | fa: درآمدش از من بیشتره. | tr: Darāmadeš az man bištare. | pl: Zarabia więcej niż ja.
-v1744532379045 | B1 | work | استخدام: اخراج=exrāj; خسته=xaste; مریض=mariz | fa: توی یه شرکت استخدام شدم. | tr: Tuye ye šerkat estexdām šodam. | pl: Zatrudniono mnie w pewnej firmie.
+v1744532379045 | B1 | work | استخدام: اخراج=exrāj; خسته=xaste; مریض=mariz | fa: توی یه شرکت استخدام شدم. | tr: Tuye ye šerkat estexdām šodam. | pl: Zatrudniono mnie w pewnej firmie. | w: 1744532379028
 v1744532379046 | B1 | work | اخراج: استخدام=estexdām; خسته=xaste; راضی=rāzi | fa: از کارش اخراج شد. | tr: Az kāreš exrāj šod. | pl: Został zwolniony z pracy.
 w1744532379047 | A2 | work | خانه‌داره: پرستاره=parastāre; معلمه=mo'alleme; بازنشسته‌ست=bāznešastas | fa: مامانم خانه‌داره. | tr: Māmānam xānedāre. | pl: Moja mama zajmuje się domem.
 w1744532379049 | A2 | people | پولدارن: فقیرن=faqiran; جوونن=javunan; خوشحالن=xošhālan | fa: اونا خیلی پولدارن. | tr: Unā xeyli puldāran. | pl: Oni są bardzo bogaci. | em: 💰

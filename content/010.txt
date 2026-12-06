@@ -19,7 +19,7 @@ a1744532379624 | B2 | society | ازدواج: مسکن=maskan; دانشجویی=
 a1744532379625 | B1 | shopping | اعتباری: بانکی=bānki; شناسایی=šenāsāyi; پستال=postāl | em: 💳
 w1744532379626 | B1 | shopping | کارتخوان: آسانسور=āsānsor; یخچال=yaxcāl; تلفن=telefon | fa: کارتخوان خرابه، نقد بدین. | tr: Kārtxān xarābe, naqd bedin. | pl: Czytnik kart nie działa, proszę zapłacić gotówką.
 a1744532379627 | B1 | nature | اطلس: آرام=ārām; هند=hend; شمالی=šomāli | em: 🌊
-w1744532379628 | B1 | work | بین‌المللی: کوچیک=kucik; خانوادگی=xānevādegi; دولتی=dowlati | fa: توی یه شرکت بین‌المللی کار می‌کنم. | tr: Tuye ye šerkate beynalmelali kār mikonam. | pl: Pracuję w międzynarodowej firmie.
+w1744532379628 | B1 | work | بین‌المللی: کوچیک=kucik; خانوادگی=xānevādegi; دولتی=dowlati | fa: توی یه شرکت بین‌المللی کار می‌کنم. | tr: Tuye ye šerkate beynalmelali kār mikonam. | pl: Pracuję w międzynarodowej firmie. | w: 1744532379028
 w1744532379630 | B1 | society | لتونی: آلمان=Ālmān; ایران=Irān; ژاپن=Žāpon | fa: لیتوانی و لتونی همسایه‌ان. | tr: Litvānio Letoni hamsāyean. | pl: Litwa i Łotwa są sąsiadami.
 w1744532379631 | B1 | nature | مرطوبه: خشکه=xoške; سرده=sarde; گرمه=garme | fa: هوای شمال مرطوبه. | tr: Havāye šomāl martube. | pl: Na północy jest wilgotno.
 w1744532379632 | A2 | society | لهستان: آلمان=Ālmān; ایران=Irān; فرانسه=Farānse | fa: پایتخت لهستان ورشوئه. | tr: Pāytaxte Lahestān Varšo'e. | pl: Stolicą Polski jest Warszawa.

@@ -68,7 +68,7 @@ a1744532379545 | A2 | home | بشوریش: بخوریش=boxoriš; بخریش=bex
 v1744532379546 | A2 | feelings | خجالت: دست=dast; سیگار=sigār; درد=dard | fa: از خودم خجالت کشیدم. | tr: Az xodam xejālat kešidam. | pl: Wstydziłem się za siebie.
 v1744532379547 | A2 | home | دراز: سیگار=sigār; نفس=nafas; خجالت=xejālat | fa: یه کم دراز بکش. | tr: Ye kam derāz bekeš. | pl: Połóż się trochę. | em: 🛋️
 a1744532379548 | B1 | feelings | ناراحت: خوشحال=xošhāl; گرسنه=gorosne; چاق=cāq
-a1744532379549 | A2 | people | ایرانی: لهستانی=Lahestāni; آلمانی=Ālmāni; ترک=Tork | tr: Be ye marde Irāni āšnā šodam.
+a1744532379549 | A2 | people | ایرانی: لهستانی=Lahestāni; آلمانی=Ālmāni; ترک=Tork | tr: Be ye marde Irāni āšnā šodam. | w: 1744532378629
 v1744532379550 | B1 | people | جدا: خسته=xaste; ناراحت=nārāhat; خوشحال=xošhāl | fa: از هم جدا شدن. | tr: Az ham jodā šodan. | pl: Rozstali się. | em: 💔
 v1744532379551 | B1 | people | طلاق: جشن=jašn; عکس=aks; خونه=xune | fa: پدر و مادرش طلاق گرفتن. | tr: Pedaro mādareš talāq gereftan. | pl: Jego rodzice się rozwiedli.
 v1744532379552 | A2 | food | بو: پوست=pust; قایم=qāyem; تمیز=tamiz | fa: این میوه‌رو بو کن. | tr: In mivaro bu kon. | pl: Powąchaj ten owoc.

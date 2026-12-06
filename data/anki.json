@@ -13426,7 +13426,7 @@
  },
  {
   "id": 1744532379893,
-  "fa": "قش کردن / قش میکنم",
+  "fa": "غش کردن / غش میکنم",
   "tr": "qaš kardan / qaš mikonam",
   "pl": "stracić przytomność, zemdleć",
   "img": "",
@@ -13624,8 +13624,8 @@
  },
  {
   "id": 1744532379915,
-  "fa": "صندوققب",
-  "tr": "sandoqaqab",
+  "fa": "صندوق عقب",
+  "tr": "sanduqe aqab",
   "pl": "bagażnik",
   "img": "",
   "kind": "word",
@@ -13634,7 +13634,7 @@
  {
   "id": 1744532379916,
   "fa": "کاغذبازی",
-  "tr": "kāqaz-bāzi",
+  "tr": "kāqazbāzi",
   "pl": "biurokracja, papierkowa robota",
   "img": "📝📜📋📃",
   "kind": "word",
@@ -13903,8 +13903,8 @@
  },
  {
   "id": 1744532379947,
-  "fa": "الفزار",
-  "tr": "alfazār",
+  "fa": "علفزار",
+  "tr": "alafzār",
   "pl": "łąka",
   "img": "🌱",
   "kind": "word",
@@ -14354,7 +14354,7 @@
  {
   "id": 1744532379997,
   "fa": "جعبه کبریت",
-  "tr": "ja'abeye kebrit",
+  "tr": "ja'beye kebrit",
   "pl": "pudełko zapałek",
   "img": "",
   "kind": "phrase",
