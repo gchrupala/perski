@@ -17224,7 +17224,7 @@
  },
  {
   "id": 1744532380317,
-  "fa": "چشم پزشک",
+  "fa": "چشم‌پزشک",
   "tr": "cešmpezešk",
   "pl": "okulista",
   "img": "",
@@ -17242,8 +17242,8 @@
  },
  {
   "id": 1744532380319,
-  "fa": "عینک فروش",
-  "tr": "einakforuš",
+  "fa": "عینک‌فروش",
+  "tr": "eynakforuš",
   "pl": "optyk, sprzedawca okularów",
   "img": "",
   "kind": "word",
@@ -17512,8 +17512,8 @@
  },
  {
   "id": 1745743252006,
-  "fa": "قلم مو",
-  "tr": "qalamu",
+  "fa": "قلم‌مو",
+  "tr": "qalammu",
   "pl": "pędzel",
   "img": "🖌️🎨",
   "kind": "word",

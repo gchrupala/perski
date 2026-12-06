@@ -1,0 +1,114 @@
+# Notes 1744532380275 onward: clothes, health, professions, the 2025 notes.
+a1744532380275 | A2 | clothes | شلوار: دامن=dāman; کراوات=kerāvāt; کفش=kafš | fa: کت و شلوار
+a1744532380276 | A2 | clothes | عینک: عطر=atr; ماسک=māsk; رژ=rož | tr: Un eynak mizane. | em: 👓
+a1744532380277 | A2 | home | بخوابه: بخوره=boxore; بره=bere; بخونه=bexune | fa: دلش می‌خواست بخوابه. | em: 😴
+a1744532380278 | B1 | clothes | مشکیه: سفیده=sefide; آبیه=ābiye; قرمزه=qermeze
+a1744532380279 | B1 | feelings | بخشیدم: دیدم=didam; شناختم=šenāxtam; بوسیدم=busidam
+w1744532380280 | B2 | society | داوران: دانشجویان=dānešjuyān; بازیگران=bāzigarān; کارگران=kārgarān | fa: هیئت داوران تصمیم گرفت. | tr: Hey'ate dāvarān tasmim gereft. | pl: Komisja sędziowska podjęła decyzję.
+a1744532380281 | B2 | society | عراق: ترکیه=Torkiye; لهستان=Lahestān; ژاپن=Žāpon
+w1744532380283 | B1 | food | کرفس: بادمجون=bādemjun; سبزی=sabzi; آلو=ālu | fa: خورش کرفس درست کردم. | tr: Xoreše karafs dorost kardam. | pl: Ugotowałem gulasz z selerem.
+a1744532380284 | B1 | society | ساکته: شلوغه=šuluqe; روشنه=rowšane; تمیزه=tamize | fa: قبرستان ساکته. | tr: Qabrestān sākete.
+a1744532380285 | B2 | leisure | جنها: بچه‌ها=baccehā; سگا=sagā; سربازا=sarbāzā | em: 👻
+a1744532380286 | B2 | home | تمیز: خشک=xošk; گرم=garm; بسته=baste | em: 🪥
+a1744532380287 | B2 | food | مجلسی: خونگی=xungi; سرد=sard; ساده=sāde
+a1744532380288 | B2 | food | ساعتها: دقیقه‌ها=daqiqehā; ثانیه‌ها=sāniyehā; لحظه‌ها=lahzehā | tr: Āmāde kardane qazāye majlesi barāye jašne Nowruz sā'athā zamān bord.
+a1744532380289 | B2 | people | - | fa: لاله‌رخ | tr: lālerox | pl: o twarzy jak tulipan | em: 🌷
+a1744532380290 | B1 | time | زمستون: تابستون=tābestun; کلاس=kelās; فیلم=film | em: 🌱
+a1744532380291 | B1 | people | دبستانی: دانشگاهی=dānešgāhi; قدیمی=qadimi; همیشگی=hamišegi | tr: yāre dabestāniye man
+a1744532380292 | B2 | food | شراب: نون=nun; ماست=māst; آبجو=ābjow | em: 🍷
+a1744532380293 | A2 | basics | همه‌شو: نصفشو=nesfešo; بیشترشو=bištarešo; اینو=ino | fa: همه‌شو کردم.
+w1744532380295 | B1 | food | هل: نمک=namak; فلفل=felfel; سیر=sir | fa: یه کم هل بریز توی چای. | tr: Ye kam hel beriz tuye cāy. | pl: Wsyp trochę kardamonu do herbaty.
+w1744532380296 | A2 | nature | پر: سنگ=sange; کاغذ=kāqaze; برگ=barge | fa: یه پر سفید روی زمین افتاده بود. | tr: Ye pare sefid ruye zamin oftāde bud. | pl: Na ziemi leżało białe pióro. | em: 🪶
+a1744532380297 | B2 | body | قند: فشار=fešāre; چربی=carbiye; گروه=goruhe | tr: Un bāyad qande xunešo kāheš bede. | em: 🩸
+a1744532380298 | B1 | body | حافظه‌م: ساعتم=sā'atam; گوشیم=gušim; ماشینم=māšinam | fa: حافظه‌م خرابه. | em: 🧠
+a1744532380300 | B2 | basics | خواندن: رانندگی=rānandegi; شنا=šenā; پرواز=parvāz | fa: او توانایی خواندن دارد. | tr: U tavānāyiye xāndan dārad. | em: 📖
+a1744532380301 | B1 | body | افزایش: کاهش=kāheš; نشون=nešun; تغییر=taqyir | em: ⚖️
+a1744532380302 | B2 | feelings | محبت: پول=pul; غذا=qazā; خواب=xāb | em: ❤️
+a1744532380303 | B2 | work | مسئله: جدول=jadval; معما=mo'ammā; دعوا=da'vā | tr: Un tavānāyiye halle mas'ale dāre.
+a1744532380304 | B2 | work | ارائه: جمع‌آوری=jam'āvariye; حذف=hazfe; فروش=foruše | tr: erā'eye ettelā'āt
+a1744532380305 | A2 | basics | اومدی: رفتی=rafti; خوابیدی=xābidi; خندیدی=xandidi
+a1744532380306 | B1 | basics | اشتباهی: عمداً=amdan; زود=zud; دیروز=diruz | fa: اشتباهی قطع کردم. | tr: Eštebāhi qat' kardam. | em: 📞
+a1744532380307 | B1 | feelings | اخلاق: پول=pul; وقت=vaqt; ماشین=māšin | em: 😠
+w1744532380308 | B1 | leisure | یکشاخن: اژدهان=eždahān; دایناسورن=dāyināsoran; گربه‌ان=gorbean | fa: بچه‌ها عاشق یکشاخن. | tr: Baccehā āšeqe yakšāxan. | pl: Dzieci uwielbiają jednorożce. | em: 🦄
+a1744532380309 | B1 | body | مسموم: مریض=mariz; خسته=xaste; زخمی=zaxmi | em: 🤢
+w1744532380310 | B1 | nature | سم: آب=āb; ویتامین=vitāmin; بو=bu | fa: این قارچ سم داره. | tr: In qārc sam dāre. | pl: Ten grzyb jest trujący. | em: ☠️
+a1744532380313 | B2 | nature | شیری: آبی=ābi; ابریشم=abrišam; آهن=āhan | em: 🌌
+a1744532380314 | B2 | nature | بزرگترین: کوچیکترین=kucektarin; قدیمی‌ترین=qadimitarin; دورترین=durtarin | em: 🌌
+a1744532380315 | A1 | feelings | خدارو: تورو=toro; اونو=uno; بچه‌رو=baccaro | em: 🙏
+a1744532380316 | A2 | time | پنج: ده=dah; شش=šiš; هفت=haft | fa: می‌شه ساعتو رو بیست و پنج دقیقه بذاری؟ | tr: Miše sā'ato ru bisto panj daqiqe bezāri? | em: ⏲️
+w1744532380317 | B1 | body | چشم‌پزشک: دندون‌پزشک=dandunpezešk; آرایشگر=ārāyešgar; وکیل=vakil | fa: باید برم پیش چشم‌پزشک. | tr: Bāyad beram piše cešmpezešk. | pl: Muszę iść do okulisty. | em: 👁️
+a1744532380318 | A2 | work | ریاضی: فیزیک=fizik; تاریخ=tārix; زبان=zabān | em: 🧮
+w1744532380319 | B1 | shopping | عینک‌فروش: نونوا=nunvā; قصاب=qassāb; خیاط=xayyāt | fa: عینک‌فروش گفت عینکم آماده‌ست. | tr: Eynakforuš goft eynakam āmādas. | pl: Optyk powiedział, że moje okulary są gotowe. | em: 👓
+a1744532380320 | B1 | work | نفت: هواپیمایی=havāpeymāyi; بیمه=bime; برق=barq | w: 1744532379028 | em: 🛢️
+a1744532380321 | B1 | work | ادبیات: پزشکی=pezeški; حقوق=hoquq; فنی=fanni | em: 🏛️
+w1744532380322 | A2 | work | حسابداره: معلمه=mo'alleme; پرستاره=parastāre; آشپزه=āšpaze | fa: خواهرم حسابداره. | tr: Xāharam hesābdāre. | pl: Moja siostra jest księgową. | em: 🧾
+a1744532380323 | B1 | work | برق: کامپیوتر=kāmpiyuter; ساختمون=sāxtemun; شیمی=šimi | em: ⚡
+a1744532380324 | A2 | people | مارو: خودشو=xodešo; کتابو=ketābo; اونو=uno | em: 🤝
+a1744532380325 | B2 | basics | 0: خستگی=xastegi; شادی=šādi; تنبلی=tanbali
+w1744532380326 | A2 | work | شاگرد: معلم=mo'alleme; میز=mize; در=dare | fa: شاگرد اول کلاس بود. | tr: Šāgerde avvale kelās bud. | pl: Był najlepszym uczniem w klasie. | em: 🥇
+w1744532380327 | B1 | society | قاهره: تهران=Tehrān; ورشو=Varšo; بغداد=Baqdād | fa: قاهره پایتخت مصره. | tr: Qāhere pāytaxte Mesre. | pl: Kair jest stolicą Egiptu. | em: 🇪🇬
+a1744532380328 | A2 | time | تابستون: زمستون=zemestun; شب=šab; پاییز=pāyiz | em: ☀️
+a1744532380329 | B1 | city | شهر: کوه=kuhe; دانشگاه=dānešgāhe; رودخونه‌ی=rudxuneye | tr: porjam'iyyattarin šahre Irān | em: 🏙️
+a1744532380330 | A2 | leisure | معروف: جوون=javun; پیر=pir; خارجی=xāreji | em: 🌟
+a1744532380331 | B1 | basics | هدیه: نامه=nāme; جایزه=jāyeze; پیام=payām
+w1744532380332 | B1 | work | کارگاه: مغازه‌ی=maqāzeye; کلاس=kelāse; کتاب=ketābe | fa: پدرم یه کارگاه نجاری داره. | tr: Pedaram ye kārgāhe najjāri dāre. | pl: Mój tata ma warsztat stolarski. | em: 🪚
+w1744532380333 | B2 | home | ساکنان: نگهبان=negahbāne; صاحب=sāhebe; مدیر=modire | fa: ساکنان این ساختمون خیلی مهربونن. | tr: Sākenāne in sāxtemun xeyli mehrabunan. | pl: Mieszkańcy tego budynku są bardzo mili. | em: 🏢
+w1744532380334 | A1 | nature | خاکستری: سفید=sefid; سیاه=siyāh; نارنجی=nārenji | fa: یه گربه‌ی خاکستری داریم. | tr: Ye gorbeye xākestari dārim. | pl: Mamy szarego kota. | em: 🐈
+a1744532380335 | B1 | society | قابل: عیب=eyb; اشکال=eškāl; ربط=rabt | em: 🙏
+a1744532380336 | B2 | society | ثروت: دوست=duste; کتاب=ketābe; تجربه‌ی=tajrobeye | w: 1744532380299 | em: 💰
+w1744610278917 | A1 | nature | بارونیه: آفتابیه=āftābiye; ابریه=abriye; برفیه=barfiye | fa: فردا هوا بارونیه. | tr: Fardā havā bāruniye. | pl: Jutro będzie deszczowo. | em: 🌧️
+a1744803754011 | B1 | nature | مینا: عشق=ešq; دریایی=daryāyi; خونگی=xungi
+a1744804012823 | B2 | nature | عشق: صلح=solh; جنگ=jang; مرگ=marg | em: 🐦‍⬛
+a1744805869888 | B2 | nature | پرطرفدار: گرون=gerun; کمیاب=kamyāb; خطرناک=xatarnāk | em: 🐦‍⬛
+a1744806323169 | B1 | home | منزل: ایمیل=imeyl; دفتر=daftar; مدرسه=madrese
+a1744809005499 | B2 | nature | وحشی: اهلی=ahli; کوچیک=kucik; خطرناک=xatarnāk | em: 🐺
+a1745156015678 | A2 | leisure | باحاله: تنبله=tanbale; ترسناکه=tarsnāke; خجالتیه=xejālatiye | fa: نیکو دی آنجلو خیلی باحاله. | pl: Nico di Angelo jest super fajny. | em: 💀
+w1745262062546 | A2 | time | اردیبهشته: خرداده=xordāde; بهمنه=bahmane; آذره=āzare | fa: تولدم اردیبهشته. | tr: Tavallodam ordibehešte. | pl: Moje urodziny są w ordibeheszt. | em: 🌸
+w1745262274663 | A2 | time | خرداد: دی=dey; بهمن=bahman; آذر=āzar | fa: خرداد هوا گرم می‌شه. | tr: Xordād havā garm miše. | pl: W chordad robi się ciepło. | em: ☀️
+a1745393813272 | B1 | nature | بز: گربه=gorbe; میمون=meymun; مار=mār
+a1745394023957 | B1 | basics | زوج: کم=kam; زیاد=ziyād; درست=dorost
+a1745394217019 | B1 | work | ثبت: تغییر=taqyire; فراموش=farāmuše; اعلام=e'lāme
+w1745743252006 | B1 | leisure | قلم‌مو: مداد=medād; انگشت=angošt; دست=dast | fa: با قلم‌مو نقاشی می‌کنه. | tr: Bā qalammu naqqāši mikone. | pl: Maluje pędzlem. | em: 🖌️
+w1745955435227 | A2 | food | کلم: مرغ=morq; گوجه=goje; قارچ=qārc | fa: سوپ کلم درست کردم. | tr: Supe kalam dorost kardam. | pl: Zrobiłem zupę z kapusty. | em: 🥬
+w1746189061628 | B1 | work | معمار: صاحب=sāhebe; نگهبان=negahbāne; ساکنان=sākenāne | fa: معمار این ساختمون ایرانیه. | tr: Me'māre in sāxtemun Irāniye. | pl: Architekt tego budynku jest Irańczykiem. | em: 🏗️
+a1746688215946 | B1 | food | ترش: شیرین=širin; شور=šur; تند=tond | em: 🍋
+a1746688803422 | A1 | food | چنگال: قاشق=qāšoq; بشقاب=bošqāb; لیوان=livān
+a1746871691190 | A2 | feelings | حوصله: وقت=vaqt; پول=pul; کار=kār
+a1746872265859 | B1 | basics | توافق: دعوا=da'vā; بازی=bāzi; صحبت=sohbat | fa: اونها توافق کردن.
+a1746946863094 | A2 | people | باتربیت: بی‌تربیت=bitarbiyat; شیطون=šeytun; خسته=xaste | tr: bacceye bātarbiyat | em: 👦
+a1746949234411 | B2 | society | - | fa: جنگ‌افروزان | tr: jangafruzān | em: -
+a1746951311881 | A2 | leisure | ایران: لهستان=Lahestān; ترکیه=Torkiye; شمال=šomāl
+a1747029865710 | B2 | feelings | تلخ: خوش=xoš; شیرین=širin; کوتاه=kutāh
+w1747032889166 | B1 | body | کبود: قرمز=qermez; خیس=xis; سرد=sard | fa: دستم کبود شده. | tr: Dastam kabud šode. | pl: Mam siniaka na ręce. | em: 🟣
+a1747120263817 | B2 | society | غذا: کارگران=kārgarān; معلم‌ها=mo'allemhā; رانندگان=rānandegān | em: -
+a1747122632193 | B2 | society | سربازان: دزدها=dozdhā; غریبه‌ها=qaribehā; پلیس‌ها=polishā | em: -
+a1747122938854 | B2 | body | جنسی: اجتماعی=ejtemā'i; فرهنگی=farhangi; نژادی=nežādi | em: -
+a1747480195374 | B2 | work | تحقیقاتی: آموزشی=āmuzeši; خیریه=xeyriye; مالی=māli | em: 🔬
+a1747633076320 | B1 | leisure | متنوعی: قدیمی=qadimi; ارزونی=arzuni; فارسی=fārsi | em: 📚
+a1747633403148 | B2 | people | تنوع‌طلبه: تنبله=tanbale; محتاطه=mohtāte; خجالتیه=xejālatiye | fa: اون خیلی تنوع‌طلبه. | tr: Un xeyli tanavvo'talabe.
+a1747633607447 | B1 | leisure | فیلمو: کتابو=ketābo; سریالو=seriyālo; عکسو=akso | em: 🎬
+w1747633745019 | A2 | basics | ده: دو=do; پنج=panj; هشت=hašt | fa: فردا ساعت ده، حله؟ | tr: Fardā sā'ate dah, halle? | pl: Jutro o dziesiątej, dobra? | em: 👌
+a1747633957679 | B1 | people | عاقل: پولدار=puldār; قدبلند=qadboland; چاق=cāq
+a1748580354290 | B1 | basics | من: اون=un; تو=to; ما=mā
+a1748589474677 | B2 | leisure | مرده‌ها: گنج=ganj; پرنده‌ها=parandehā; زنده‌ها=zendehā
+w1748780294765 | A2 | food | قوری: لیوان=livān; یخچال=yaxcāl; ماهیتابه=māhitābe | fa: چایی‌رو توی قوری دم کن. | tr: Cāyiro tuye quri dam kon. | pl: Zaparz herbatę w czajniczku. | em: 🫖
+a1748790023078 | B1 | time | میلادی: شمسی=šamsi; قمری=qamari; چینی=cini
+w1749280950593 | B2 | body | مردمک: پلک=pelke; ابروی=abruye; مژه‌ی=možeye | fa: مردمک چشمش گشاد شد. | tr: Mardomake cešmeš gošād šod. | pl: Rozszerzyła mu się źrenica. | em: 👁️
+a1749364721685 | B2 | food | هسته: آب=āb; شکر=šekar; کرم=kerm | em: 🍑
+a1749364774328 | B2 | society | هسته‌ای: خورشیدی=xoršidi; بادی=bādi; آبی=ābi | em: ☢️
+a1749542422689 | B2 | society | سفارت: دولت=dowlate; پرچم=parcame; ارتش=arteše
+a1749545645885 | B2 | leisure | غولی: بچه‌ای=bacceyi; مردی=mardi; پادشاهی=pādešāhi | em: 👹
+a1749545899772 | A2 | feelings | هرگز: امروز=emruz; زود=zud; گاهی=gāhi
+a1749800533782 | B1 | basics | ارزشش: قیمتش=qeymateš; اسمش=esmeš; رنگش=rangeš | em: 👍
+w1749800921955 | B2 | society | مرتاضای: بچه‌های=baccehāye; گربه‌های=gorbehāye; سربازای=sarbāzāye | fa: مرتاضای هندی روی میخ می‌خوابن. | tr: Mortāzāye hendi ruye mix mixāban. | pl: Indyjscy fakirzy śpią na gwoździach.
+a1750144938190 | B1 | basics | معلوم: مهم=mohem; درست=dorost; خوب=xub | em: 🤷
+a1750228553515 | B1 | time | صبح: شب=šab; فردا=fardā; اینجا=injā | w: ترجیحاً
+a1750228644873 | A2 | shopping | چقدر: کجا=kojā; کی=key; چرا=cerā | em: 🧾
+a1750228768896 | B2 | work | آویزان: گم=gom; خراب=xarāb; آماده=āmāde
+a1750228853765 | A2 | basics | ما: اونا=unā; تو=to; من=man | tr: Mā bāyad cikār konim?
+a1750229198601 | B1 | work | آژانس: بانک=bānk; پلیس=polis; هتل=hotel
+a1750229313687 | B1 | city | جایگزین: مستقیم=mostaqim; شبانه=šabāne; داخلی=dāxeli | em: ✈️
+a1750229419428 | A2 | basics | بیام: بخورم=boxoram; بخوابم=bexābam; بمونم=bemunam
+a1750229546002 | B2 | nature | جوی: مالی=māli; سخت=saxt; کاری=kāri
+a1750438059804 | B1 | society | انفجار: خنده=xande; گریه=gerye; بارون=bārun
+a1750438182105 | A1 | basics | منه: اونه=une; توئه=to'e; مامانه=māmāne

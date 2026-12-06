@@ -71,7 +71,7 @@ w1744532378464 | A2 | food | فلفل: نمک=namak; شکر=šekar; سرکه=ser
 w1744532378465 | A1 | food | سیب: موز=mowz; پرتقال=porteqāl; گیلاس=gilās | fa: یه سیب بخور. | tr: Ye sib boxor. | pl: Zjedz jabłko.
 w1744532378466 | A1 | food | قهوه: شیر=šir; آب=āb; شراب=šarāb | fa: قهوه می‌خوری یا چای؟ | tr: Qahve mixori yā cāy? | pl: Napijesz się kawy czy herbaty?
 w1744532378467 | A2 | food | پیازو: سیرو=siro; هویجو=havijo; خیارو=xiyāro | fa: پیازو خرد کن. | tr: Piyāzo xord kon. | pl: Pokrój cebulę.
-w1744532378468 | B1 | food | آرد و: شیر و=širo; برنج و=berenjo; نمک و=namako | fa: برای کیک آرد و شکر لازم داریم. | tr: Barāye keyk ārdo šekar lāzem dārim. | pl: Do ciasta potrzebujemy mąki i cukru. | em: 🎂
+w1744532378468 | B1 | food | آرد و: شیر و=širo; برنج و=berenjo; نمک و=namako | fa: برای کیک آرد و شکر لازم داریم. | tr: Barāye keyk ārdo šekar lāzem dārim. | pl: Do ciasta potrzebujemy mąki i cukru. | w: 1744532378673 | em: 🎂
 w1744532378469 | B1 | food | انگور: سیب=sib; گیلاس=gilās; گندم=gandom | fa: از انگور شراب درست می‌کنن. | tr: Az angur šarāb dorost mikonan. | pl: Z winogron robi się wino.
 w1744532378470 | A1 | food | پرتقال: سیب=sib; انگور=angur; آلبالو=ālbālu | fa: آب پرتقال می‌خوام. | tr: Āb porteqāl mixām. | pl: Poproszę sok pomarańczowy.
 w1744532378471 | B1 | food | بره: گاو=gāv; مرغ=morq; گوسفند=gusfand | fa: گوشت بره خیلی نرمه. | tr: Gušte barre xeyli narme. | pl: Jagnięcina jest bardzo miękka.
