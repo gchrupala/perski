@@ -8471,7 +8471,7 @@
  {
   "id": 1744532379337,
   "fa": "میدان",
-  "tr": "meydun",
+  "tr": "meydān",
   "pl": "plac",
   "img": "",
   "kind": "word",
@@ -8786,7 +8786,7 @@
  {
   "id": 1744532379373,
   "fa": "متأسفم",
-  "tr": "Mot'assefam.",
+  "tr": "Mote'assefam.",
   "pl": "Przykro mi.",
   "img": "😔",
   "kind": "word",
@@ -9128,7 +9128,7 @@
  {
   "id": 1744532379412,
   "fa": "هم‌معنی",
-  "tr": "ham ma'ni",
+  "tr": "hamma'ni",
   "pl": "synonim",
   "img": "",
   "kind": "phrase",
@@ -9298,7 +9298,7 @@
  },
  {
   "id": 1744532379432,
-  "fa": "ازیت کردن / ازیت میکنم",
+  "fa": "اذیت کردن / اذیت میکنم",
   "tr": "aziyat kardan / aziyat mikonam",
   "pl": "denerwować, przeszkadzać",
   "img": "",
@@ -9470,7 +9470,7 @@
  {
   "id": 1744532379451,
   "fa": "خوراکی",
-  "tr": "xoraki",
+  "tr": "xorāki",
   "pl": "jadalny",
   "img": "🍽️",
   "kind": "word",
@@ -9523,8 +9523,8 @@
  },
  {
   "id": 1744532379457,
-  "fa": "سخت گیر",
-  "tr": "saxt-gir",
+  "fa": "سخت‌گیر",
+  "tr": "saxtgir",
   "pl": "surowy, rygorystyczny",
   "img": "",
   "kind": "word",

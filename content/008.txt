@@ -1,0 +1,129 @@
+# Notes 1744532379334 to 1744532379472: town, food, health, character, everyday requests.
+a1744532379334 | A2 | city | بنزین: آب=āb; دوچرخه=docarxe; باد=bād | em: ⛽
+a1744532379336 | B1 | city | پست: مالیات=māliyāt; گذرنامه=gozarnāme; برق=barq | em: 🏤
+w1744532379337 | A2 | city | تجریش: ونک=Vanak; آزادی=Āzādi; انقلاب=Enqelāb | fa: میدان تجریش | tr: Meydāne Tajriš | pl: Plac Tadżrisz (napis na tabliczce) | em: 🪧
+a1744532379339 | A2 | leisure | ورزش: غذا=qazā; انتظار=entezār; آرایش=ārāyeš
+a1744532379340 | A2 | city | ده: بیست=bist; صد=sad; پنج=panj | fa: این ده متر جلوتر بود. | tr: In dah metr jelotar bud. | pl: To było dziesięć metrów dalej.
+a1744532379341 | A2 | city | پانزده: ده=dah; بیست=bist; پنج=panj | em: 🚶
+a1744532379342 | A1 | city | راست: چپ=cap; خالی=xāli; بزرگ=bozorg | fa: دست راست | tr: daste rāst | pl: po prawej stronie | em: 👉
+a1744532379343 | A2 | city | قرمز: سبز=sabz; زرد=zard; خاموش=xāmuš
+w1744532379344 | B1 | leisure | راهنمای: راننده‌ی=rānandeye; صاحب=sāhebe; مدیر=modire | fa: راهنمای تور خیلی خوب انگلیسی حرف می‌زد. | tr: Rāhnamāye tur xeyli xub engelisi harf mizad. | pl: Przewodnik wycieczki bardzo dobrze mówił po angielsku.
+w1744532379345 | A2 | home | دروازه: مغازه=maqāze; پنجره=panjere; کتابخونه=ketābxune | fa: دروازه بسته بود. | tr: Darvāze baste bud. | pl: Brama była zamknięta.
+a1744532379347 | A2 | city | کوچه: میز=miz; کار=kār; وقت=vaqt
+w1744532379348 | B1 | food | نخودو: برنجو=berenjo; لوبیارو=lubiyāro; عدسو=adaso | fa: نخودو از شب قبل خیس کن. | tr: Noxodo az šabe qabl xis kon. | pl: Namocz ciecierzycę od poprzedniego wieczoru.
+w1744532379350 | A2 | home | کنده: تیزه=tize; کثیفه=kasife; گرونه=gerune | fa: این چاقو کنده. | tr: In cāqu konde. | pl: Ten nóż jest tępy.
+w1744532379351 | B1 | society | انقلاب: جنگ=jang; عروسی=arusi; تابستون=tābestun | fa: بعد از انقلاب خیلی چیزا عوض شد. | tr: Ba'd az enqelāb xeyli cizā avaz šod. | pl: Po rewolucji wiele się zmieniło. | em: -
+w1744532379353 | B1 | basics | دسته‌ان: خونه‌ان=xunean; کلاس‌ان=kelāsan; اتاقن=otāqan | fa: این دو تا توی یه دسته‌ان. | tr: In do tā tuye ye dastean. | pl: Te dwie rzeczy są w jednej kategorii.
+w1744532379354 | A2 | food | کاهورو: ظرفارو=zarfāro; دستاتو=dastāto; لباسارو=lebāsāro | fa: کاهورو بشور. | tr: Kāhuro bešur. | pl: Umyj sałatę.
+w1744532379355 | B1 | food | لبنیات: گوشت=gušt; شیرینی=širini; نون=nun | fa: من لبنیات نمی‌خورم. | tr: Man labaniyāt nemixoram. | pl: Nie jem nabiału.
+w1744532379356 | B1 | body | حساسیت: علاقه=alāqe; احتیاج=ehtiyāj; عادت=ādat | fa: به بادوم زمینی حساسیت دارم. | tr: Be bādum zamini hasāsiyat dāram. | pl: Mam alergię na orzeszki ziemne. | em: 🥜
+w1744532379357 | B2 | food | حبوبات: سبزیا=sabziyā; میوه‌ها=mivehā; نوشابه‌ها=nušābehā | fa: حبوبات پروتئین زیادی دارن. | tr: Hobubāt prote'in ziyādi dāran. | pl: Rośliny strączkowe mają dużo białka.
+a1744532379358 | A2 | food | کنسروی: خانگی=xānegi; سرد=sard; تند=tond
+a1744532379359 | A2 | food | سرخ: آب=āb; تموم=tamum; خراب=xarāb
+w1744532379360 | A2 | food | نوشابه‌ی: قهوه‌ی=qahveye; سوپ=supe; هندونه‌ی=hendunaye | fa: یه نوشابه‌ی خنک می‌خوام. | tr: Ye nušābeye xonak mixām. | pl: Poproszę zimny napój.
+w1744532379361 | B1 | society | مشروب: سیگار=sigār; قهوه=qahve; گوشت=gušt | fa: توی ایران مشروب ممنوعه. | tr: Tuye Irān mašrub mamnu'e. | pl: W Iranie alkohol jest zakazany.
+w1744532379362 | B1 | body | مضره: مفیده=mofide; گرونه=gerune; خوشمزه‌ست=xošmazas | fa: قند زیاد برای بدن مضره. | tr: Qande ziyād barāye badan mozerre. | pl: Dużo cukru szkodzi ciału.
+a1744532379363 | A2 | time | هفته: ماه=māh; سال=sāl; روز=ruz
+w1744532379364 | B2 | society | حامی: دشمن=došmane; مخالف=moxālefe; استاد=ostāde | fa: اون حامی حقوق حیواناته. | tr: Un hāmiye hoquqe heyvānāte. | pl: Ona broni praw zwierząt.
+a1744532379365 | B2 | society | حیوانات: بشر=bašar; زنان=zanān; کودکان=kudakān
+w1744532379366 | A2 | food | گیاهخوارم: خسته‌م=xastam; گرسنه‌م=gorosnam; سیرم=siram | fa: من گیاهخوارم، گوشت نمی‌خورم. | tr: Man giyāhxāram, gušt nemixoram. | pl: Jestem wegetarianką, nie jem mięsa. | em: 🥗
+a1744532379367 | A2 | food | تلخ: شیری=širi; سفید=sefid; داغ=dāq
+w1744532379368 | A2 | body | سرفه: گریه=gerye; کار=kār; صبر=sabr | fa: از دیروز سرفه می‌کنم. | tr: Az diruz sorfe mikonam. | pl: Kaszlę od wczoraj.
+w1744532379369 | B1 | society | کلیسای: بازار=bāzāre; محله‌ی=mahalleye; مدرسه‌ی=madreseye | fa: توی اصفهان یه کلیسای ارمنی هست. | tr: Tuye Esfahān ye kelisāye armani hast. | pl: W Isfahanie jest ormiański kościół.
+w1744532379370 | A2 | nature | جزیره‌ی: شهر=šahre; روستای=rustāye; پارک=pārke | fa: کیش یه جزیره‌ی قشنگه. | tr: Kiš ye jazireye qašange. | pl: Kisz to piękna wyspa.
+w1744532379371 | A1 | leisure | ساحل: پارک=pārk; بازار=bāzār; سینما=sinamā | fa: بریم ساحل؟ | tr: Berim sāhel? | pl: Pójdziemy na plażę?
+w1744532379372 | B1 | society | وضعیت: هوا=havā; غذا=qazā; حالم=hālam | fa: وضعیت خیلی بده. | tr: Vaz'iyat xeyli bade. | pl: Sytuacja jest bardzo zła.
+w1744532379373 | A1 | feelings | متأسفم: خوشحالم=xošhālam; خسته‌م=xastam; مریضم=marizam | fa: متأسفم، نمی‌تونم بیام. | tr: Mote'assefam, nemitunam biyām. | pl: Przykro mi, nie mogę przyjść.
+a1744532379374 | A2 | people | ایرانی: لهستانی=Lahestāni; آلمانی=Ālmāni; ترک=Tork | fa: چند تا ایرانی می‌شناسی؟ | tr: Cand tā Irāni mišnāsi?
+a1744532379375 | A2 | leisure | ببینی: بخری=bexari; بخوری=boxori; بشنوی=bešnavi | fa: کجاهارو می‌خوای ببینی؟
+a1744532379376 | A1 | basics | زنگ: سر=sar; ایمیل=imeyl; پیام=payām | fa: بهم زنگ بزن. | tr: Behem zang bezan.
+v1744532379377 | A2 | food | امتحان: درست=dorost; تموم=tamum; گرم=garm | fa: این غذارو امتحان کن! | tr: In qazāro emtehān kon! | pl: Spróbuj tego jedzenia!
+a1744532379378 | A1 | basics | بپرس: بگیر=begir; بخر=bexar; بدزد=bedozd | fa: ازش بپرس.
+a1744532379379 | A2 | shopping | جدیدشو: بزرگشو=bozorgešo; ارزونشو=arzunešo; قرمزشو=qermezešo
+a1744532379380 | A1 | home | پنجره‌رو: درو=daro; کیفو=kifo; چشماتو=cešmāto | fa: پنجره‌رو ببند.
+a1744532379381 | A1 | basics | عجله: صبر=sabr; گریه=gerye; کار=kār
+v1744532379382 | A2 | feelings | من: بچه=bacce; اون=un; ما=mā | fa: سر من داد نزن! | tr: Sare man dād nazan! | pl: Nie krzycz na mnie!
+a1744532379384 | B1 | work | دقت: عجله=ajale; صدا=sedā; لذت=lezzat
+a1744532379385 | A1 | feelings | آروم: زرنگ=zerang; مواظب=movāzeb; خوشحال=xošhāl
+a1744532379386 | A1 | basics | پیشم: خونه=xune; بیرون=birun; پایین=pāyin
+a1744532379387 | A2 | home | دیر: زیاد=ziyād; اینجا=injā; کم=kam | fa: دیر نخواب. | pl: Nie kładź się późno spać.
+a1744532379388 | A1 | basics | تلفنو: سؤالو=so'ālo; نامه‌رو=nāmaro; ایمیلو=imeylo
+a1744532379389 | A1 | leisure | کنیم: بخوریم=boxorim; بخریم=bexarim; بپزیم=bepazim
+a1744532379390 | A2 | leisure | بگردم: بخوابم=bexābam; بخونم=bexunam; بپزم=bepazam
+a1744532379391 | A1 | basics | ما: اون=un; اونا=unā; بچه‌ها=baccehā
+a1744532379392 | A1 | basics | زنگ: سر=sar; پیام=payām; ایمیل=imeyl
+a1744532379393 | A1 | feelings | خوشت: خوابت=xābet; سردت=sardet; گرمت=garmet
+a1744532379394 | A2 | shopping | نقد: زیاد=ziyād; کم=kam; ایرانی=irāni
+a1744532379395 | A1 | city | دوره: گرونه=gerune; بزرگه=bozorge; شلوغه=šuluqe
+a1744532379396 | A2 | basics | ولش: درستش=dorosteš; تمومش=tamumeš; روشنش=rowšaneš | fa: بی‌خیال. ولش کن.
+w1744532379397 | B1 | city | مجاز: سخت=saxt; راحت=rāhat; گرون=gerun | fa: اینجا پارک کردن مجاز نیست. | tr: Injā pārk kardan majāz nist. | pl: Tu nie wolno parkować. | em: 🅿️
+w1744532379398 | B1 | people | کله‌پوکه: معلمه=mo'alleme; دکتره=doktore; ایرانیه=Irāniye | fa: اون یه کله‌پوکه. | tr: Un ye kalepuke. | pl: To pusta głowa.
+w1744532379399 | A2 | food | روغن: آب=āb; نمک=namak; شکر=šekar | fa: یه کم روغن بریز توی ماهیتابه. | tr: Ye kam rowqan beriz tuye māhitābe. | pl: Wlej trochę oleju na patelnię.
+w1744532379400 | A1 | food | کره: پنیر=panir; عسل=asal; مربا=morabbā | fa: نون و کره دوست دارم. | tr: Nuno kare dust dāram. | pl: Lubię chleb z masłem.
+a1744532379401 | B1 | nature | دریایی: کاغذی=kāqazi; قدیمی=qadimi; کوچیک=kucik | em: 🗼
+a1744532379402 | A2 | feelings | ناله: شوخی=šuxi; عجله=ajale; کار=kār
+w1744532379403 | A2 | body | بدنم: سرم=saram; پام=pām; دستم=dastam | fa: بدنم درد می‌کنه. | tr: Badanam dard mikone. | pl: Boli mnie całe ciało.
+w1744532379404 | B1 | society | دین: زبان=zabāne; غذای=qazāye; شغل=šoqle | fa: دین اکثر ایرانیا اسلامه. | tr: Dine aksare Irāniyā eslāme. | pl: Religią większości Irańczyków jest islam.
+w1744532379405 | A1 | home | راحته: گرونه=gerune; سنگینه=sangine; قدیمیه=qadimiye | fa: این صندلی خیلی راحته. | tr: In sandali xeyli rāhate. | pl: To krzesło jest bardzo wygodne. | em: 🪑
+w1744532379406 | B1 | nature | زلزله: مهمون=mehmun; بارون=bārun; طوفان=tufān | fa: دیشب یه زلزله اومد. | tr: Dišab ye zelzele umad. | pl: Wczoraj w nocy było trzęsienie ziemi.
+v1744532379407 | B1 | body | ریه‌ها: پوست=pust; قلب=qalb; دندونا=dandunā | fa: سیگار به ریه‌ها آسیب می‌زنه. | tr: Sigār be riyehā āsib mizane. | pl: Papierosy szkodzą płucom. | em: 🚭
+w1744532379408 | B1 | city | تصادف: جنگ=jang; زلزله=zelzele; دعوا=da'vā | fa: توی تصادف کسی آسیب ندید. | tr: Tuye tasādof kasi āsib nadid. | pl: W wypadku nikt nie ucierpiał.
+a1744532379409 | B2 | body | جسمی: مالی=māli; ذهنی=zehni; اجتماعی=ejtemā'i
+w1744532379411 | B1 | body | هیکلش: صداش=sedāš; اخلاقش=axlāqeš; قدش=qadeš | fa: هیکلش مثه باباشه. | tr: Heykaleš mese bābāše. | pl: Ma figurę jak jego tata.
+w1744532379412 | B2 | basics | هم‌معنی‌ان: فارسی‌ان=fārsiyan; قدیمی‌ان=qadimiyan; سخت‌ان=saxtan | fa: این دو تا کلمه هم‌معنی‌ان. | tr: In do tā kalame hamma'nian. | pl: Te dwa słowa są synonimami.
+w1744532379413 | A1 | people | همسایه‌مون: معلممون=mo'allememun; دکترمون=doktoremun; رئیسمون=ra'isemun | fa: همسایه‌مون خیلی مهربونه. | tr: Hamsāyamun xeyli mehrabune. | pl: Nasz sąsiad jest bardzo miły.
+a1744532379414 | B2 | food | اولیه: غذایی=qazāyi; مخدر=moxadder; شیمیایی=šimiyāyi | tr: mavāde avvaliye
+w1744532379415 | B2 | shopping | مرغوبه: گرونه=gerune; ایرانیه=Irāniye; خامه=xāme | fa: این برنج مرغوبه. | tr: In berenj marqube. | pl: Ten ryż jest wysokiej jakości.
+w1744532379416 | B2 | city | اسکله‌ان: ساحلن=sāhelan; رودخونه‌ان=rudxunean; پل‌ان=polan | fa: قایقا کنار اسکله‌ان. | tr: Qāyeqā kenāre eskelean. | pl: Łodzie są przy przystani.
+w1744532379417 | A2 | society | ایران: لهستان=Lahestān; آلمان=Ālmān; ترکیه=Torkiye | fa: پرچم ایران سبز و سفید و قرمزه. | tr: Parcame Irān sabzo sefido qermeze. | pl: Flaga Iranu jest zielono-biało-czerwona. | em: 🇮🇷
+w1744532379418 | A2 | home | پتوی: بالش=bāleše; چای=cāye; لیوان=livāne | fa: یه پتوی دیگه می‌خوام، سردمه. | tr: Ye patuye dige mixām, sardame. | pl: Potrzebuję jeszcze jednego koca, zimno mi.
+w1744532379420 | B1 | time | اخیراً: فردا=fardā; همیشه=hamiše; پارسال=pārsāl | fa: اخیراً خیلی سرم شلوغه. | tr: Axiran xeyli saram šuluqe. | pl: Ostatnio jestem bardzo zajęty.
+w1744532379421 | A2 | city | مرکز: بازار=bāzāre; خیابونای=xiyābunāye; اطراف=atrāfe | fa: مرکز شهر خیلی شلوغه. | tr: Markaze šahr xeyli šuluqe. | pl: Centrum miasta jest bardzo zatłoczone.
+w1744532379422 | A2 | time | خاصه: معمولیه=ma'muliye; سرده=sarde; بلنده=bolande | fa: امروز یه روز خاصه. | tr: Emruz ye ruze xāse. | pl: Dziś jest wyjątkowy dzień.
+w1744532379423 | A2 | time | بازهم: امروز=emruz; دیروز=diruz; دیشب=dišab | fa: بازهم دیر کردی! | tr: Bāzham dir kardi! | pl: Znowu się spóźniłeś!
+w1744532379424 | B1 | city | بازرسی: پرواز=parvāz; صف=saf; ترافیک=terāfik | fa: توی فرودگاه بازرسی طول کشید. | tr: Tuye forudgāh bāzrasi tul kešid. | pl: Kontrola na lotnisku trwała długo. | em: 🛂
+w1744532379425 | A2 | home | چپ: راست=rāst; من=man; پنجره=panjere | fa: سمت چپ بشین. | tr: Samte cap bešin. | pl: Usiądź po lewej stronie.
+w1744532379426 | A2 | time | تعطیل: بارونی=bāruni; سرد=sard; شلوغ=šuluq | fa: مغازه‌ها روزای تعطیل بسته‌ان. | tr: Maqāzehā ruzāye ta'til bastean. | pl: Sklepy są zamknięte w dni wolne.
+v1744532379427 | B1 | society | روزه: عکس=aks; دوش=duš; جشن=jašn | fa: ماه رمضون روزه می‌گیرن. | tr: Māhe Ramazun ruze migiran. | pl: W ramadanie poszczą. | em: 🌙
+w1744532379429 | A2 | clothes | کوله‌مو: کلیدمو=kelidamo; گوشیمو=gušimo; چترمو=catramo | fa: کوله‌مو گم کردم. | tr: Kulamo gom kardam. | pl: Zgubiłem plecak.
+w1744532379431 | B1 | basics | قلبه: ستاره‌ست=setāras; ماهه=māhe; گله=gole | fa: این شکل قلبه. | tr: In šekle qalbe. | pl: To ma kształt serca. | em: ❤️
+v1744532379432 | A2 | people | گربه‌رو: سگو=sago; همدیگه‌رو=hamdigaro; خواهرتونو=xāharetuno | fa: بچه‌ها، گربه‌رو اذیت نکنین! | tr: Baccehā, gorbaro aziyat nakonin! | pl: Dzieci, nie dokuczajcie kotu!
+w1744532379433 | B2 | feelings | ذهنم: خونه‌م=xunam; اتاقم=otāqam; جیبم=jibam | fa: این فکر از ذهنم بیرون نمی‌ره. | tr: In fekr az zehnam birun nemire. | pl: Ta myśl nie wychodzi mi z głowy.
+w1744532379434 | B1 | nature | دیشب: امروز=emruz; دیروز=diruz; پریشب=parišab | fa: دیشب رعد و برق بود. | tr: Dišab ra'do barq bud. | pl: Wczoraj w nocy grzmiało i błyskało.
+w1744532379435 | B1 | work | نتیجه‌ی: برگه‌ی=bargeye; کتاب=ketābe; سؤالای=so'ālāye | fa: نتیجه‌ی امتحانو گرفتی؟ | tr: Natijeye emtehāno gerefti? | pl: Dostałeś wynik egzaminu?
+w1744532379436 | B1 | nature | بی‌رنگه: سرده=sarde; گرمه=garme; تمیزه=tamize | fa: آب بی‌رنگه. | tr: Āb birange. | pl: Woda jest bezbarwna. | em: 💧
+w1744532379437 | B1 | feelings | خوش‌بینم: خسته‌م=xastam; ایرانیم=Irāniyam; گرسنه‌م=gorosnam | fa: من خوش‌بینم، ولی اون بدبینه. | tr: Man xošbinam, vali un badbine. | pl: Ja jestem optymistką, ale on jest pesymistą. | w: 1744532379438
+w1744532379439 | B1 | feelings | مثبت: منفی=manfi; زیاد=ziyād; کم=kam | fa: همیشه مثبت فکر کن. | tr: Hamiše mosbat fekr kon. | pl: Zawsze myśl pozytywnie.
+w1744532379440 | B1 | body | منفی: مثبت=mosbat; خوب=xub; عجیب=ajib | fa: جواب آزمایش منفی بود. | tr: Javābe āzmāyeš manfi bud. | pl: Wynik badania był negatywny. | em: 🧪
+w1744532379441 | B1 | people | شخصیتش: خونه‌ش=xunaš; کارش=kāreš; ماشینش=māšineš | fa: شخصیتش خیلی جالبه. | tr: Šaxsiyateš xeyli jālebe. | pl: Ma bardzo ciekawą osobowość.
+w1744532379442 | A2 | feelings | عصبیه: خوشحاله=xošhāle; خسته‌ست=xastas; آرومه=ārume | fa: امروز خیلی عصبیه. | tr: Emruz xeyli asabiye. | pl: Jest dziś bardzo nerwowy.
+v1744532379443 | B1 | city | خیابون: پل=pol; رودخونه=rudxune; جنگل=jangal | fa: از خیابون با دقت عبور کن. | tr: Az xiyābun bā deqqat obur kon. | pl: Przechodź ostrożnie przez ulicę.
+w1744532379444 | A2 | city | راننده‌ی: مسافر=mosāfere; صاحب=sāhebe; دوست=duste | fa: راننده‌ی تاکسی راهو گم کرد. | tr: Rānandeye tāksi rāho gom kard. | pl: Taksówkarz zgubił drogę. | em: 🚕
+w1744532379445 | B1 | society | فرهنگ: زبان=zabāne; غذای=qazāye; هوای=havāye | fa: فرهنگ ایران خیلی قدیمیه. | tr: Farhange Irān xeyli qadimiye. | pl: Kultura Iranu jest bardzo stara.
+v1744532379446 | B2 | proverbs | پیشگیری: صبر=sabr; خواب=xāb; ورزش=varzeš | fa: پیشگیری بهتر از درمانه. | tr: Pišgiri behtar az darmāne. | pl: Lepiej zapobiegać niż leczyć. | em: 💊
+w1744532379447 | B1 | body | مسموم: خوشمزه=xošmaze; سرد=sard; تند=tond | fa: غذا مسموم بود. | tr: Qazā masmum bud. | pl: Jedzenie było zatrute. | em: 🤢
+w1744532379448 | B2 | society | اقتصاد: هوای=havāye; فوتبال=futbāle; غذای=qazāye | fa: اقتصاد ایران وضعش خوب نیست. | tr: Eqtesāde Irān vaz'eš xub nist. | pl: Gospodarka Iranu jest w złym stanie. | em: 📉
+w1744532379449 | B1 | work | کارشناس: بچه=bacce; همسایه=hamsāye; راننده=rānande | fa: باید از یه کارشناس بپرسیم. | tr: Bāyad az ye kāršenās beporsim. | pl: Musimy zapytać eksperta.
+w1744532379450 | B1 | basics | عمدی: سخت=saxt; خوب=xub; زیاد=ziyād | fa: عمدی نبود، ببخشید. | tr: Amdi nabud, bebaxšid. | pl: To nie było celowo, przepraszam.
+w1744532379451 | B1 | nature | خوراکی: ایرانی=Irāni; بزرگ=bozorg; تازه=tāze | fa: این قارچ خوراکی نیست. | tr: In qārc xorāki nist. | pl: Ten grzyb nie jest jadalny. | em: 🍄
+w1744532379452 | B2 | people | پرخاشگره: کوچیکه=kucike; سفیده=sefide; پیره=pire | fa: سگشون پرخاشگره. | tr: Sagešun parxāšgare. | pl: Ich pies jest agresywny. | em: 🐕
+w1744532379453 | A2 | basics | عجیب: خوب=xub; بد=bad; قشنگ=qašang | fa: چه عجیب! | tr: Ce ajib! | pl: Jak dziwnie!
+w1744532379454 | A2 | city | اینجا: اونجا=unjā; جلوتر=jelotar; بعداً=ba'dan | fa: اینجا نگه دار، لطفاً. | tr: Injā negah dār, lotfan. | pl: Proszę się tu zatrzymać.
+a1744532379455 | A2 | basics | نیست: بود=bud; هست=hast; بهتره=behtare | fa: این‌طور نیست.
+a1744532379456 | B1 | society | پلیس: سگ=sag; تاریکی=tāriki; دولت=dowlat
+w1744532379457 | B1 | people | سخت‌گیره: مهربونه=mehrabune; پولداره=puldāre; پیره=pire | fa: پدرش خیلی سخت‌گیره. | tr: Pedareš xeyli saxtgire. | pl: Jej ojciec jest bardzo surowy.
+a1744532379458 | A2 | basics | ممنوعه: گرونه=gerune; مجانیه=majāniye; خرابه=xarābe | em: 🚫
+a1744532379459 | B1 | basics | اجازه: عیب=eyb; اشکال=eškāl; ربط=rabt
+w1744532379460 | A2 | basics | عادیه: خرابه=xarābe; گرونه=gerune; تمومه=tamume | fa: همه چی عادیه. | tr: Hame ci ādiye. | pl: Wszystko jest normalnie.
+v1744532379461 | B1 | feelings | تعجب: گریه=gerye; ناراحت=nārāhat; کیف=keyf | fa: از حرفش تعجب کردم. | tr: Az harfeš ta'ajjob kardam. | pl: Zdziwiły mnie jego słowa. | em: 😮
+w1744532379462 | A2 | food | بیشترشو: همه‌شو=hamašo; نصفشو=nesfešo; اینو=ino | fa: بیشترشو خوردم. | tr: Bištarešo xordam. | pl: Zjadłem większość.
+a1744532379463 | A2 | basics | درست: ارزون=arzun; سخت=saxt; مهم=mohem
+a1744532379464 | A2 | basics | مزاحم: دیر=dir; خسته=xaste; عصبانی=asabāni
+v1744532379465 | B1 | work | تماس: عکس=aks; جشن=jašn; روزه=ruze | fa: لطفاً با ما تماس بگیرین. | tr: Lotfan bā mā tamās begirin. | pl: Prosimy o kontakt. | em: ☎️
+a1744532379466 | B1 | feelings | شوکه: خوشحال=xošhāl; خسته=xaste; ناراحت=nārāhat | em: 😱
+a1744532379467 | A1 | feelings | خدای: مادر=mādare; بابای=bābāye; دوست=duste | em: 😲
+a1744532379468 | A2 | nature | خوب: بد=bad; سرد=sard; بارونی=bāruni | em: 🤞
+a1744532379469 | A2 | feelings | تورو: منو=mano; اونو=uno; مارو=māro | em: 🙏
+a1744532379470 | A2 | leisure | مهمون: دوست=duste; همسایه‌ی=hamsāyeye; بچه‌ی=bacceye | fa: مهمون من باش.
+a1744532379471 | A1 | time | امروز: فردا=fardā; همیشه=hamiše; دیروز=diruz
+a1744532379472 | A2 | leisure | فردا: امروز=emruz; امشب=emšab; دیروز=diruz | fa: فردا چی کاره‌ای؟
