@@ -1,24 +1,14 @@
 <!DOCTYPE html>
 <!-- The source of the app icons: open in a browser, or run
-     node tools/make_icons.js, which renders it to the PNG files. -->
+     node tools/make_icons.js, which renders it to the PNG files.
+     A pomegranate, drawn flat; its outline follows the proportions of
+     "Pomegranate icon black 01" by Mushki Brichta (Wikimedia Commons). -->
 <html><head><meta charset="utf-8">
 <style>
-  @font-face { font-family: "Vazirmatn"; font-weight: 400 800; src: url("../fonts/vazirmatn-arabic.woff2") format("woff2"); }
   html, body { margin: 0; background: transparent; }
-  .icon {
-    width: 512px; height: 512px; position: relative; overflow: hidden;
-    background: radial-gradient(circle at 30% 25%, #1b8a96 0%, #0f6e7a 55%, #0a5560 100%);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .tile {
-    position: absolute; inset: 46px; border-radius: 64px; border: 10px solid rgba(232, 196, 104, 0.85);
-  }
-  .tile::before {
-    content: ""; position: absolute; inset: 18px; border-radius: 46px; border: 3px solid rgba(232, 196, 104, 0.45);
-  }
-  .letter {
-    font-family: "Vazirmatn"; font-weight: 700; font-size: 300px; color: #fffdf8; line-height: 1;
-    transform: translateY(-18px); text-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-  }
+  .icon { display: block; width: 512px; height: 512px; }
 </style></head>
-<body><div class="icon"><div class="tile"></div><div class="letter">پ</div></div></body></html>
+<body><svg class="icon" width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+<defs><radialGradient id="teal" cx="30%" cy="25%" r="90%"><stop offset="0" stop-color="#1b8a96"/><stop offset=".55" stop-color="#0f6e7a"/><stop offset="1" stop-color="#0a5560"/></radialGradient><clipPath id="body"><path d="M228,170 C166,162 112,196 106,276 C100,356 146,424 232,432 L244,432 L256,446 L268,432 L280,432 C366,424 412,356 406,276 C400,196 346,162 284,170 Z"/></clipPath></defs>
+<rect width="512" height="512" fill="url(#teal)"/><path d="M224,174 L224,154 Q206,144 186,138 Q210,134 232,142 Q226,120 220,100 Q238,116 246,134 Q250,104 256,74 Q262,104 266,134 Q274,116 292,100 Q286,120 280,142 Q302,134 326,138 Q306,144 288,154 L288,174 Z" fill="#a3241f"/><path d="M228,170 C166,162 112,196 106,276 C100,356 146,424 232,432 L244,432 L256,446 L268,432 L280,432 C366,424 412,356 406,276 C400,196 346,162 284,170 Z" fill="#c8322b"/>
+<g clip-path="url(#body)"><path d="M330,180 C392,214 414,300 392,362 C370,420 318,440 262,438 C346,410 384,330 360,250 C352,222 342,198 330,180 Z" fill="#a3241f"/></g><path d="M150,240 C160,206 188,186 222,182 C196,198 176,220 166,250 C162,262 146,256 150,240 Z" fill="#fff" opacity=".28"/><path d="M232,170 Q256,178 280,170" stroke="#7e1915" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/></svg></body></html>

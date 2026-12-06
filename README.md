@@ -149,7 +149,7 @@ Loading `anki-progress.json` in the settings adds the Anki cards fa-pl, pl-fa an
 - `content/*.txt`: the phrases, as written; see [Content](#content).
 - `tools/build_phrases.py`: makes `data/phrases.js` from `content/` and lists the notes left.
 - `tools/anki_import.py`: reads the Anki deck (notes, words, progress).
-- `tools/make_icons.js`, `icons/icon.html`: the app icon and how the PNG files are made.
+- `tools/make_icons.js`, `icons/icon.html`: the app icon, a pomegranate, and how the PNG files are made. Its outline follows the proportions of ["Pomegranate icon black 01"](https://commons.wikimedia.org/wiki/File:Pomegranate_icon_black_01.svg) by Mushki Brichta (CC BY-SA 4.0).
 - `manifest.webmanifest`, `sw.js`, `icons/`, `fonts/`: the installable, offline app. Lexend and Vazirmatn are under the SIL Open Font License.
 - `docs/design.md`: the plan.
 - `tests/`: FSRS against py-fsrs (from MaxApki), the script and transcription, typed answers, the cards and queues, and the content (ids, levels, themes, matching tokens, gaps, every Anki word in a phrase, four different answers on every card), and the sync (merging, the file, the calls to GitHub).
