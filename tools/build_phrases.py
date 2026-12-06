@@ -48,6 +48,8 @@ NO_AUTO = {'سر', 'تیر', 'شیر', 'سیر', 'شور', 'کت', 'شال', 'م
            'حرف', 'بسته', 'دور', 'گوش', 'هم', 'درو', 'هل', 'در', 'پر', 'خاله', 'لب',
            'کره', 'راهنما', 'دسته', 'کنه', 'برق', 'گاز',
            'خوابم', 'چرت', 'جو', 'ماده', 'پیش', 'روشن'}
+# Words that start with می but are not verbs with the prefix می.
+NOT_PREFIX = ('میگرن',)
 END = {'.': '.', '?': '؟', '!': '!'}
 
 
@@ -103,7 +105,7 @@ def load_notes():
 def fix_zwnj(fa, tr, by_fa):
     """Puts the half-space the deck often leaves out after the verb prefix
     می or نمی (میکنم → می‌کنم), where the transcription has mi or nemi and
-    the word is not a word of the deck (میز, میوه)."""
+    the word is not a word of the deck (میز, میوه) or in NOT_PREFIX."""
     fat, trt = fa.split(' '), tr.split(' ')
     if len(fat) != len(trt):
         return fa
@@ -111,7 +113,7 @@ def fix_zwnj(fa, tr, by_fa):
         t = bare(t).lower()
         for pre, lat in (('نمی', 'nemi'), ('می', 'mi')):
             if f.startswith(pre) and len(f) > len(pre) + 1 and f[len(pre)] not in '\u200cا' and t.startswith(lat):
-                if pre == 'می' and norm_fa(f) in by_fa:
+                if pre == 'می' and (norm_fa(f) in by_fa or f.startswith(NOT_PREFIX)):
                     break
                 fat[i] = pre + '\u200c' + f[len(pre):]
                 break

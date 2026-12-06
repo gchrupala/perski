@@ -12112,7 +12112,7 @@
  },
  {
   "id": 1744532379747,
-  "fa": "نخاران!",
+  "fa": "نخارون!",
   "tr": "Naxārun!",
   "pl": "Nie drap!",
   "img": "",
@@ -12130,8 +12130,8 @@
  },
  {
   "id": 1744532379749,
-  "fa": "پشه بند",
-  "tr": "paše band",
+  "fa": "پشه‌بند",
+  "tr": "pašeband",
   "pl": "siatka od komarów",
   "img": "",
   "kind": "phrase",
@@ -12275,7 +12275,7 @@
  {
   "id": 1744532379765,
   "fa": "موسیقی‌دان",
-  "tr": "musiqi-dān",
+  "tr": "musiqidān",
   "pl": "muzyk",
   "img": "",
   "kind": "word",
@@ -12366,7 +12366,7 @@
   "id": 1744532379775,
   "fa": "به",
   "tr": "beh",
-  "pl": "kwas",
+  "pl": "pigwa",
   "img": "",
   "kind": "word",
   "leech": false
@@ -12391,7 +12391,7 @@
  },
  {
   "id": 1744532379778,
-  "fa": "تالبی",
+  "fa": "طالبی",
   "tr": "tālebi",
   "pl": "kantelupa",
   "img": "🍈",
@@ -12490,7 +12490,7 @@
  },
  {
   "id": 1744532379789,
-  "fa": "حل دادن / حل میدم",
+  "fa": "هل دادن / هل میدم",
   "tr": "hol dādan / hol midam",
   "pl": "naciskać, pchać",
   "img": "",
@@ -12544,7 +12544,7 @@
  },
  {
   "id": 1744532379795,
-  "fa": "چسب زدن / می‌چسبانم",
+  "fa": "چسبوندن / می‌چسبونم",
   "tr": "casbundan / micasbunam",
   "pl": "nakleić, przylepić",
   "img": "",
@@ -12643,8 +12643,8 @@
  },
  {
   "id": 1744532379806,
-  "fa": "لقزیدن / می‌لقزم؛ / لیز خوردن / لیز می‌خورم",
-  "tr": "laqzidan / milaqzam; / liz xordan / liz mixoram",
+  "fa": "لیز خوردن / لیز می‌خورم",
+  "tr": "liz xordan / liz mixoram",
   "pl": "poślizgnąć się",
   "img": "",
   "kind": "verb",
@@ -12670,7 +12670,7 @@
  },
  {
   "id": 1744532379809,
-  "fa": "طا کردن / طا می‌کنم",
+  "fa": "تا کردن / تا می‌کنم",
   "tr": "tā kardan / tā mikonam",
   "pl": "złożyć, zwijać, zginać",
   "img": "",
