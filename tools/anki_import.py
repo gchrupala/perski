@@ -93,7 +93,8 @@ def read_notes(con):
     for nid, flds, tags in con.execute('select id, flds, tags from notes order by id'):
         f = flds.split('\x1f')
         fa, tr, pl, img = clean_persian(f[0]), clean_transcription(f[1]), strip_html(f[2]), strip_html(f[3])
-        fa, tr = FIXES.get(nid, {}).get('fa', fa), FIXES.get(nid, {}).get('tr', tr)
+        fix = FIXES.get(nid, {})
+        fa, tr, pl = fix.get('fa', fa), fix.get('tr', tr), fix.get('pl', pl)
         notes.append({'id': nid, 'fa': fa, 'tr': tr, 'pl': pl, 'img': img,
                       'kind': kind_of(fa, tr), 'leech': 'leech' in tags.split(),
                       'reviews': reviews.get(nid, 0)})
@@ -132,11 +133,14 @@ MERGE = {
 }
 
 
-# Notes whose ʿeyn and hamze the script and the transcription do not write
-# alike, by note id: the Persian or the transcription as the app has them.
-# The transcription writes ' for every ʿeyn and hamze inside or at the end of
-# a word, and none at its start. Filled in from the deck of 6 Dec 2026.
+# Corrections of notes, by note id: the Persian, transcription or Polish as
+# the app has them. Most are of ʿeyn and hamze: the transcription writes ' for
+# every ʿeyn and hamze inside or at the end of a word, and none at its start.
+# Filled in from the deck of 6 Dec 2026.
 FIXES = {
+    1744532378484: {'tr': 'cāqu, kārd'},
+    1744532378486: {'pl': 'czereśnia'},
+    1744532378544: {'fa': 'جیغ زدن / جیغ می‌زنم'},
     1744532378897: {'tr': "da'vā kardan / da'vā mikonam"},
     1744532379034: {'tr': "šo'bade-bāz"},
     1744532379093: {'tr': "In kalame ya'ni ci? In kalame be ma'ni ciye?"},

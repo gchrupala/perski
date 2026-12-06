@@ -1,0 +1,101 @@
+# Notes 1744532378391 to 1744532378500: body, clothes, food.
+a1744532378391 | A1 | home | خاموش: روشن=rowšan; خراب=xarāb; تموم=tamum
+a1744532378392 | A1 | home | روشن: خاموش=xāmuš; خراب=xarāb; درست=dorost
+v1744532378393 | A1 | home | خاموش: روشن=rowšan; باز=bāz; تمیز=tamiz | fa: تلویزیونو خاموش کردی؟ | tr: Televiziyono xāmuš kardi? | pl: Wyłączyłeś telewizor? | em: 📺
+w1744532378394 | B1 | nature | سیاره: ستاره=setāre; ماه=māh; زمین=zamin | fa: تیر نزدیک‌ترین سیاره به خورشیده. | tr: Tir nazdiktarin sayyāre be xoršide. | pl: Merkury jest planetą najbliższą Słońca.
+w1744532378395 | A2 | body | صورتش: دستش=dasteš; گوشش=gušeš; گردنش=gardaneš | fa: صورتش قرمز شد. | tr: Surateš qermez šod. | pl: Zaczerwienił się na twarzy. | em: 😳
+w1744532378396 | A1 | body | شستم: بستم=bastam; گرفتم=gereftam; دیدم=didam | fa: دستامو شستم. | tr: Dastāmo šostam. | pl: Umyłem ręce. | em: 🧼
+w1744532378397 | A1 | body | سرم: دستم=dastam; پام=pām; دلم=delam | fa: سرم درد می‌کنه. | tr: Saram dard mikone. | pl: Boli mnie głowa. | em: 🤕
+w1744532378398 | B1 | body | لپاش: دستاش=dastāš; چشماش=cešmāš; لباش=labāš | fa: لپاش گل انداخته. | tr: Lopāš gol andāxte. | pl: Ma zaróżowione policzki. | em: ☺️
+w1744532378399 | A1 | body | زبونتو: دستتو=dasteto; دندوناتو=dandunāto; گوشاتو=gušāto | fa: زبونتو نشون بده. | tr: Zabuneto nešun bede. | pl: Pokaż język.
+w1744532378400 | A2 | body | خون: آب=āb; اشک=ašk; عرق=araq | fa: از دماغش خون میاد. | tr: Az damāqeš xun miyād. | pl: Leci mu krew z nosa. | w: دماغ
+w1744532378401 | A1 | body | چشمای: دستای=dastāye; موهای=muhāye; لبای=labāye | fa: چشمای قشنگی داری. | tr: Cešmāye qašangi dāri. | pl: Masz piękne oczy.
+w1744532378402 | A2 | body | پام: دستم=dastam; سرم=saram; دلم=delam | fa: پام شکست. | tr: Pām šekast. | pl: Złamałem nogę. | em: 🦵
+w1744532378403 | B1 | body | ضعیفه: قویه=qaviye; سالمه=sāleme; بزرگه=bozorge | fa: قلبش ضعیفه. | tr: Qalbeš za'ife. | pl: Ma słabe serce.
+w1744532378404 | A2 | body | مغزم: دستم=dastam; قلبم=qalbam; چشمم=cešmam | fa: مغزم کار نمی‌کنه. | tr: Maqzam kār nemikone. | pl: Mój mózg nie pracuje.
+w1744532378405 | A1 | body | گوشاش: چشماش=cešmāš; دستاش=dastāš; پاهاش=pāhāš | fa: گوشاش بزرگن. | tr: Gušāš bozorgan. | pl: Ma duże uszy.
+w1744532378406 | A2 | body | سینه‌م: شکمم=šekamam; سرم=saram; گردنم=gardanam | fa: سینه‌م درد می‌کنه. | tr: Sinam dard mikone. | pl: Boli mnie w piersi. | em: -
+w1744532378407 | A2 | body | پوستش: موهاش=muhāš; دستاش=dastāš; لباش=labāš | fa: پوستش خیلی نرمه. | tr: Pusteš xeyli narme. | pl: Ma bardzo miękką skórę.
+w1744532378408 | A2 | clothes | گردنت: سرت=saret; دستت=dastet; کمرت=kamaret | fa: شالو دور گردنت ببند. | tr: Šālo dowre gardanet beband. | pl: Zawiąż szal na szyi. | em: 🧣 | w: 1744532378432
+w1744532378409 | A1 | body | موهاش: دستاش=dastāš; پاهاش=pāhāš; لباش=labāš | fa: موهاش بلنده. | tr: Muhāš bolande. | pl: Ma długie włosy.
+w1744532378410 | A1 | body | دهنتو: چشماتو=cešmāto; دستتو=dasteto; گوشاتو=gušāto | fa: دهنتو باز کن. | tr: Dahaneto bāz kon. | pl: Otwórz usta.
+w1744532378411 | A2 | body | دندونامو: دستامو=dastāmo; موهامو=muhāmo; صورتمو=suratamo | fa: هر شب دندونامو مسواک می‌زنم. | tr: Har šab dandunāmo mesvāk mizanam. | pl: Co wieczór myję zęby.
+w1744532378412 | B1 | body | استخون: پوست=puste; رگ=rage; ماهیچه=māhiceye | fa: استخون پاش شکست. | tr: Ostoxune pāš šekast. | pl: Złamał kość w nodze. | em: 🦴
+w1744532378413 | A2 | body | لباش: دستاش=dastāš; چشماش=cešmāš; موهاش=muhāš | fa: لباش خشک شده. | tr: Labāš xošk šode. | pl: Ma spierzchnięte wargi.
+w1744532378414 | A2 | body | انگشتمو: دستمو=dastamo; پامو=pāmo; لبمو=labamo | fa: انگشتمو بریدم. | tr: Angoštamo boridam. | pl: Skaleczyłem się w palec. | em: 🩹
+w1744532378415 | A1 | body | شکمم: سرم=saram; گوشم=gušam; دندونم=dandunam | fa: شکمم درد می‌کنه. | tr: Šekamam dard mikone. | pl: Boli mnie brzuch.
+w1744532378416 | B1 | body | ابروهاش: موهاش=muhāš; مژه‌هاش=možehāš; لباش=labāš | fa: ابروهاش پرپشته. | tr: Abruhāš porpošte. | pl: Ma krzaczaste brwi.
+w1744532378417 | B1 | food | جگر: مرغ=morqe; گوشت=gušte; ماهی=māhiye | fa: جگر کبابی دوست داری؟ | tr: Jegare kabābi dust dāri? | pl: Lubisz grillowaną wątróbkę?
+w1744532378418 | B1 | leisure | اسکلت: تخم=toxme; عکس=akse; مجسمه=mojassameye | fa: توی موزه یه اسکلت دایناسور دیدیم. | tr: Tuye muze ye eskelete dāynāsor didim. | pl: W muzeum widzieliśmy szkielet dinozaura. | em: 🦕
+w1744532378420 | A2 | clothes | لباسامو: کفشامو=kafšāmo; جورابامو=jurābāmo; شلوارمو=šalvāramo | fa: لباسامو عوض کردم. | tr: Lebāsāmo avaz kardam. | pl: Przebrałem się.
+w1744532378421 | A2 | clothes | پوتین‌هاتو: کلاهتو=kolāheto; شالتو=šāleto; دستکشاتو=dastkešāto | fa: پوتین‌هاتو بپوش، بیرون برف میاد. | tr: Putinhāto bepuš, birun barf miyād. | pl: Włóż wysokie buty, na dworze pada śnieg.
+w1744532378422 | A2 | clothes | پیراهن: دامن=dāman; شلوار=šalvār; کت=kot | fa: این پیراهن بهت میاد. | tr: In pirāhan behet miyād. | pl: W tej koszuli ci do twarzy.
+w1744532378423 | A2 | clothes | کیفمو: کلیدمو=kelidamo; گوشیمو=gušimo; کتمو=kotamo | fa: کیفمو جا گذاشتم. | tr: Kifamo jā gozāštam. | pl: Zostawiłem gdzieś torbę.
+w1744532378424 | A1 | clothes | دامن: کت=kote; شلوار=šalvāre; کلاه=kolāhe | fa: یه دامن قرمز خریدم. | tr: Ye dāmane qermez xaridam. | pl: Kupiłam czerwoną spódnicę.
+w1744532378425 | A2 | clothes | جیبمه: کیفمه=kifame; دستمه=dastame; کشومه=kešowme | fa: کلیدا توی جیبمه. | tr: Kelidā tuye jibame. | pl: Klucze są w mojej kieszeni. | em: 🔑
+w1744532378426 | A2 | city | کمربندتو: دکمه‌هاتو=dokmehāto; کفشاتو=kafšāto; درو=daro | fa: کمربندتو ببند. | tr: Kamarbandeto beband. | pl: Zapnij pas. | em: 🚗
+w1744532378427 | A1 | clothes | کلاهتو: شالتو=šāleto; کتتو=koteto; دستکشتو=dastkešeto | fa: کلاهتو سرت بذار، سرده. | tr: Kolāheto saret bezār, sarde. | pl: Włóż czapkę, jest zimno. | em: 🧢
+w1744532378428 | B1 | clothes | چادر: کلاه=kolāh; شال=šāl; روسری=rusari | fa: مادربزرگم چادر سر می‌کنه. | tr: Mādarbozorgam cādor sar mikone. | pl: Moja babcia nosi czador.
+w1744532378429 | A2 | clothes | بارونیتو: چترتو=catreto; کلاهتو=kolāheto; کتتو=koteto | fa: بارونیتو بردار، شاید بارون بیاد. | tr: Bārunito bardār, šāyad bārun biyād. | pl: Weź płaszcz przeciwdeszczowy, może będzie padać.
+w1744532378430 | A2 | clothes | شلوار: پیراهن=pirāhan; کت=kot; دامن=dāman | fa: این شلوار برام تنگه. | tr: In šalvār barām tange. | pl: Te spodnie są na mnie za ciasne.
+w1744532378431 | A1 | clothes | کتت: کیفت=kifet; کلیدت=kelidet; کفشت=kafšet | fa: کتت کجاست؟ | tr: Kotet kojāst? | pl: Gdzie twoja marynarka?
+w1744532378433 | B1 | clothes | دکمه‌ی: جیب=jibe; آستین=āstine; یقه=yaqeye | fa: یه دکمه‌ی پیراهنم افتاده. | tr: Ye dokmeye pirāhanam oftāde. | pl: Odpadł mi guzik od koszuli.
+w1744532378434 | A2 | clothes | دستکشامو: جورابامو=jurābāmo; کلیدامو=kelidāmo; کفشامو=kafšāmo | fa: دستکشامو گم کردم. | tr: Dastkešāmo gom kardam. | pl: Zgubiłem rękawiczki.
+w1744532378435 | A2 | clothes | جورابات: کفشات=kafšāt; شلوارت=šalvārat; دستکشات=dastkešāt | fa: جورابات سوراخه. | tr: Jurābāt surāxe. | pl: Masz dziurawe skarpetki.
+w1744532378436 | A2 | clothes | پالتوی: کت=kote; کلاه=kolāhe; شال=šāle | fa: پالتوی زمستونیمو بیار. | tr: Pāltoye zemestunimo biyār. | pl: Przynieś moje zimowe palto. | em: 🧥
+w1744532378437 | B1 | society | مانتو: دامن=dāman; کراوات=kerāvāt; پالتو=pāltow | fa: توی ایران خانما بیرون مانتو می‌پوشن. | tr: Tuye Irān xānumā birun mānto mipušan. | pl: W Iranie kobiety noszą poza domem manto.
+w1744532378438 | A2 | clothes | کراوات: کلاه=kolāh; عینک=einak; ساعت=sā'at | fa: امروز کراوات زدی! | tr: Emruz kerāvāt zadi! | pl: Dziś założyłeś krawat!
+w1744532378439 | B1 | clothes | روبان: گل=gole; شال=šāle; کش=keše | fa: یه روبان قرمز به موهاش بسته. | tr: Ye rubāne qermez be muhāš baste. | pl: Zawiązała we włosach czerwoną wstążkę.
+w1744532378440 | A2 | leisure | مایوتو: کلاهتو=kolāheto; کتابتو=ketābeto; کفشاتو=kafšāto | fa: مایوتو یادت نره. | tr: Māyoto yādet nare. | pl: Nie zapomnij kostiumu kąpielowego.
+w1744532378442 | A1 | clothes | ژاکت: کلاه=kolāhe; شلوار=šalvāre; جوراب=jurābe | fa: یه ژاکت گرم بپوش. | tr: Ye žākate garm bepuš. | pl: Włóż ciepły sweter.
+w1744532378443 | A1 | home | کفشاتو: کتتو=koteto; جوراباتو=jurābāto; کلاهتو=kolāheto | fa: کفشاتو دربیار. | tr: Kafšāto darbiyār. | pl: Zdejmij buty.
+w1744532378444 | A1 | food | آب: چای=cāy; شیر=šir; قهوه=qahve | fa: یه لیوان آب لطفاً. | tr: Ye livān āb lotfan. | pl: Szklankę wody, proszę. | em: 🥛
+w1744532378445 | A1 | food | خیار: سیر=sir; نون=nun; برنج=berenj | fa: ماست و خیار دوست دارم. | tr: Māsto xiyār dust dāram. | pl: Lubię jogurt z ogórkiem. | em: 🥒
+w1744532378446 | A2 | food | سیر: نمک=namak; فلفل=felfel; پیاز=piyāz | fa: این غذا خیلی سیر داره. | tr: In qazā xeyli sir dāre. | pl: W tym jedzeniu jest dużo czosnku.
+w1744532378448 | A2 | food | شوره: شیرینه=širine; تلخه=talxe; سرده=sarde | fa: سوپ یه کم شوره. | tr: Sup ye kam šure. | pl: Zupa jest trochę za słona.
+w1744532378449 | B1 | food | ماهی: مرغ=morq; گوشت=gušt; کباب=kabāb | fa: شب عید سبزی‌پلو با ماهی می‌خوریم. | tr: Šabe eyd sabzipolow bā māhi mixorim. | pl: W wigilię Nowego Roku jemy ryż z ziołami i rybą.
+w1744532378450 | A1 | food | شیرینه: تلخه=talxe; داغه=dāqe; سرده=sarde | fa: این چای خیلی شیرینه. | tr: In cāy xeyli širine. | pl: Ta herbata jest bardzo słodka. | em: 🍵
+w1744532378451 | A2 | nature | شیر: ببر=babr; فیل=fil; گرگ=gorg | fa: شیر سلطان جنگله. | tr: Šir soltāne jangale. | pl: Lew jest królem dżungli.
+w1744532378452 | A1 | food | گوشت: ماهی=māhi; نون=nun; برنج=berenj | fa: من گوشت نمی‌خورم. | tr: Man gušt nemixoram. | pl: Nie jem mięsa.
+w1744532378453 | A1 | food | نون: میوه=miveye; گوشت=gušte; ماهی=māhiye | fa: نون تازه خریدم. | tr: Nune tāze xaridam. | pl: Kupiłem świeży chleb. | em: 🍞
+w1744532378454 | A1 | food | میوه: شیرینی=širini; نون=nun; گوشت=gušt | fa: میوه بخور، برات خوبه. | tr: Mive boxor, barāt xube. | pl: Jedz owoce, są dla ciebie dobre. | em: 🍎
+w1744532378455 | A1 | food | تلخ: شیرین=širin; داغ=dāq; سرد=sard | fa: قهوه‌ی تلخ دوست دارم. | tr: Qahveye talx dust dāram. | pl: Lubię gorzką kawę. | em: ☕
+w1744532378456 | B1 | food | گندم: برنج=berenj; انگور=angur; سیب=sib | fa: از گندم نون درست می‌کنن. | tr: Az gandom nun dorost mikonan. | pl: Z pszenicy robi się chleb.
+w1744532378457 | A2 | food | برنج: نون=nun; ماهی=māhi; گوشت=gušt | fa: ایرانیا هر روز برنج می‌خورن. | tr: Irāniyā har ruz berenj mixoran. | pl: Irańczycy jedzą ryż codziennie. | em: 🍚
+w1744532378458 | A2 | food | خامه: سرده=sarde; داغه=dāqe; شوره=šure | fa: گوشت هنوز خامه. | tr: Gušt hanuz xāme. | pl: Mięso jest jeszcze surowe. | em: 🥩
+w1744532378459 | A1 | food | مرغ: ماهی=māhi; آش=āš; کباب=kabāb | fa: امشب مرغ داریم. | tr: Emšab morq dārim. | pl: Dziś na kolację jest kurczak. | em: 🍗
+w1744532378461 | A2 | food | شیرینی: میوه=mive; گل=gol; نون=nun | fa: برای مهمونی شیرینی خریدم. | tr: Barāye mehmuni širini xaridam. | pl: Kupiłem słodycze na przyjęcie. | em: 🍰
+w1744532378462 | A1 | food | شام: ناهار=nāhār; صبحانه=sobhāne; دسر=deser | fa: شام چی داریم؟ | tr: Šām ci dārim? | pl: Co mamy na kolację? | em: 🍽️
+w1744532378463 | B1 | food | سبزیجات: میوه‌های=mivehāye; شیرینی=širiniye; گوشت=gušte | fa: سبزیجات تازه برای سلامتی خوبه. | tr: Sabzijāte tāze barāye salāmati xube. | pl: Świeże warzywa są dobre dla zdrowia.
+w1744532378464 | A2 | food | فلفل: نمک=namak; شکر=šekar; سرکه=serke | fa: فلفل نریز، تنده. | tr: Felfel nariz, tonde. | pl: Nie dodawaj papryki, jest ostra. | em: 🌶️
+w1744532378465 | A1 | food | سیب: موز=mowz; پرتقال=porteqāl; گیلاس=gilās | fa: یه سیب بخور. | tr: Ye sib boxor. | pl: Zjedz jabłko.
+w1744532378466 | A1 | food | قهوه: شیر=šir; آب=āb; شراب=šarāb | fa: قهوه می‌خوری یا چای؟ | tr: Qahve mixori yā cāy? | pl: Napijesz się kawy czy herbaty?
+w1744532378467 | A2 | food | پیازو: سیرو=siro; هویجو=havijo; خیارو=xiyāro | fa: پیازو خرد کن. | tr: Piyāzo xord kon. | pl: Pokrój cebulę.
+w1744532378468 | B1 | food | آرد و: شیر و=širo; برنج و=berenjo; نمک و=namako | fa: برای کیک آرد و شکر لازم داریم. | tr: Barāye keyk ārdo šekar lāzem dārim. | pl: Do ciasta potrzebujemy mąki i cukru. | em: 🎂
+w1744532378469 | B1 | food | انگور: سیب=sib; گیلاس=gilās; گندم=gandom | fa: از انگور شراب درست می‌کنن. | tr: Az angur šarāb dorost mikonan. | pl: Z winogron robi się wino.
+w1744532378470 | A1 | food | پرتقال: سیب=sib; انگور=angur; آلبالو=ālbālu | fa: آب پرتقال می‌خوام. | tr: Āb porteqāl mixām. | pl: Poproszę sok pomarańczowy.
+w1744532378471 | B1 | food | بره: گاو=gāv; مرغ=morq; گوسفند=gusfand | fa: گوشت بره خیلی نرمه. | tr: Gušte barre xeyli narme. | pl: Jagnięcina jest bardzo miękka.
+w1744532378472 | A1 | home | آشپزخونه‌ست: حیاطه=hayāte; حمومه=hammume; اتاقه=otāqe | fa: مامان توی آشپزخونه‌ست. | tr: Māmān tuye āšpazxunas. | pl: Mama jest w kuchni.
+w1744532378473 | A1 | food | قاشق: چنگال=cangāl; بشقاب=bošqāb; لیوان=livān | fa: یه قاشق بده. | tr: Ye qāšoq bede. | pl: Daj mi łyżkę.
+w1744532378475 | A1 | food | عسل: پنیر=panir; کره=kare; مربا=morabbā | fa: نون و عسل برای صبحانه | tr: nuno asal barāye sobhāne | pl: chleb z miodem na śniadanie
+w1744532378476 | A2 | food | گردو: خیار=xiyār; سبزی=sabzi; بادام=bādām | fa: نون و پنیر و گردو | tr: nuno paniro gerdu | pl: chleb, ser i orzechy włoskie
+w1744532378478 | B1 | food | بادام: شکر=šekar; قهوه=qahve; گردو=gerdu | fa: بادام برای مغز خوبه. | tr: Bādām barāye maqz xube. | pl: Migdały są dobre dla mózgu.
+w1744532378479 | A1 | food | چنگال: قاشق=qāšoq; دست=dast; چاقو=cāqu | fa: با چنگال بخور. | tr: Bā cangāl boxor. | pl: Jedz widelcem.
+w1744532378480 | B1 | food | آش: سوپ=supe; خورش=xoreše; کوکو=kukuye | fa: مامانم آش رشته پخته. | tr: Māmānam āše rešte poxte. | pl: Mama ugotowała zupę z makaronem. | em: 🍲
+w1744532378481 | A1 | leisure | کافه: پارک=pārk; سینما=sinamā; خونه=xune | fa: بریم کافه؟ | tr: Berim kāfe? | pl: Pójdziemy do kawiarni? | em: ☕
+w1744532378482 | A2 | food | توت‌فرنگی: آلبالو=ālbālu; سیب=sib; انگور=angur | fa: مربای توت‌فرنگی خیلی خوشمزه‌ست. | tr: Morabbāye tutfarangi xeyli xošmazas. | pl: Dżem truskawkowy jest bardzo smaczny.
+w1744532378483 | A1 | food | ناهار: شام=šām; صبحانه=sobhāne; چیزی=cizi | fa: ناهار خوردی؟ | tr: Nāhār xordi? | pl: Jadłeś obiad?
+w1744532378484 | A2 | home | چاقو: قیچی=qeyci; چنگال=cangāl; قاشق=qāšoq | fa: این چاقو تیز نیست. | tr: In cāqu tiz nist. | pl: Ten nóż nie jest ostry.
+w1744532378485 | A1 | food | موز: لیمو=limu; خیار=xiyār; گیلاس=gilās | fa: موز زرده. | tr: Mowz zarde. | pl: Banan jest żółty.
+w1744532378486 | A2 | food | گیلاسا: سیبا=sibā; انگورا=angurā; پرتقالا=porteqālā | fa: گیلاسا رسیدن. | tr: Gilāsā residan. | pl: Czereśnie dojrzały.
+w1744532378487 | A1 | food | سیب‌زمینی: ماهی=māhi; مرغ=morq; بادمجون=bādemjun | fa: سیب‌زمینی سرخ‌کرده دوست دارم. | tr: Sibzamini sorxkarde dust dāram. | pl: Lubię frytki. | em: 🍟
+w1744532378488 | A1 | home | بشقابارو: لیوانارو=livānāro; قاشقارو=qāšoqāro; لباسارو=lebāsāro | fa: بشقابارو بشور. | tr: Bošqābāro bešur. | pl: Umyj talerze.
+w1744532378489 | B1 | food | ترشی: ماست=māst; سالاد=sālād; نون=nun | fa: با پلو ترشی می‌خوریم. | tr: Bā polow torši mixorim. | pl: Do ryżu jemy warzywa w occie.
+w1744532378490 | A2 | food | هویج: شکر=šekar; قهوه=qahve; نمک=namak | fa: هویج برای چشم خوبه. | tr: Havij barāye cešm xube. | pl: Marchew jest dobra na oczy.
+w1744532378491 | A2 | food | سرکه: آب=āb; نمک=namak; روغن=rowqan | fa: یه کم سرکه بریز. | tr: Ye kam serke beriz. | pl: Dolej trochę octu.
+w1744532378492 | A2 | food | لوبیاپلو: عدس‌پلو=adaspolow; باقالی‌پلو=bāqālipolow; سبزی‌پلو=sabzipolow | fa: امشب لوبیاپلو داریم. | tr: Emšab lubiyāpolow dārim. | pl: Dziś na kolację jest ryż z fasolką.
+w1744532378493 | B1 | food | آشپزیش: صداش=sedāš; خطش=xatteš; کارش=kāreš | fa: آشپزیش حرف نداره. | tr: Āšpaziš harf nadāre. | pl: Gotuje znakomicie. | em: 👨‍🍳
+w1744532378496 | A2 | food | آلبالو: هویج=havij; سیب=sib; انگور=angur | fa: مربای آلبالو درست کردیم. | tr: Morabbāye ālbālu dorost kardim. | pl: Zrobiliśmy dżem wiśniowy.
+w1744532378498 | A2 | work | آشپز: معلم=mo'alleme; راننده=rānandeye; دکتر=doktore | fa: بابام آشپز خوبیه. | tr: Bābām āšpaze xubiye. | pl: Mój tata jest dobrym kucharzem.
+w1744532378499 | B1 | food | عدس: لوبیا=lubiyā; مرغ=morq; جو=jow | fa: سوپ عدس خیلی مقویه. | tr: Supe adas xeyli moqavviye. | pl: Zupa z soczewicy jest bardzo pożywna.
+w1744532378500 | B1 | food | فندق: گردو=gerdu; بادام=bādām; کشمش=kešmeš | fa: یه مشت فندق خوردم. | tr: Ye mošt fandoq xordam. | pl: Zjadłem garść orzechów laskowych.

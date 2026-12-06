@@ -842,7 +842,7 @@
  {
   "id": 1744532378484,
   "fa": "چاقو، کارد",
-  "tr": "cāgu, kārd",
+  "tr": "cāqu, kārd",
   "pl": "nóż",
   "img": "🔪🗡️",
   "kind": "phrase",
@@ -861,7 +861,7 @@
   "id": 1744532378486,
   "fa": "گیلاس",
   "tr": "gilās",
-  "pl": "wiśnia",
+  "pl": "czereśnia",
   "img": "🍒",
   "kind": "word",
   "leech": false
@@ -1381,7 +1381,7 @@
  },
  {
   "id": 1744532378544,
-  "fa": "جیق زدن / جیق می‌زنم",
+  "fa": "جیغ زدن / جیغ می‌زنم",
   "tr": "jiq zadan / jiq mizanam",
   "pl": "krzyczeć",
   "img": "🗣️",

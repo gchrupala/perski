@@ -1,0 +1,115 @@
+# Notes 1744532378501 to 1744532378614: verbs, time phrases.
+v1744532378501 | A1 | time | شدم: میشم=mišam; شدی=šodi; بشم=bešam | fa: صبح ساعت هفت بیدار شدم. | tr: Sob sā'ate haft bidār šodam. | pl: Rano obudziłem się o siódmej. | em: ⏰
+v1744532378502 | A1 | food | می‌خوریم: خوردیم=xordim; می‌خورن=mixoran; بخوریم=boxorim | fa: داریم غذا می‌خوریم. | tr: Dārim qazā mixorim. | pl: Właśnie jemy. | em: 🍽️
+v1744532378503 | A1 | work | می‌کنه: کرد=kard; می‌کنم=mikonam; می‌کنن=mikonan | fa: برادرم توی بیمارستان کار می‌کنه. | tr: Barādaram tuye bimārestān kār mikone. | pl: Mój brat pracuje w szpitalu. | em: 🏥
+v1744532378504 | A2 | basics | می‌زنم: زدم=zadam; می‌زنه=mizane; بزنم=bezanam | fa: با مادرم فارسی حرف می‌زنم. | tr: Bā mādaram fārsi harf mizanam. | pl: Z mamą rozmawiam po persku. | em: 🗣️
+v1744532378505 | A1 | basics | می‌زنم: زدم=zadam; بزن=bezan; می‌زنی=mizani | fa: فردا بهت زنگ می‌زنم. | tr: Fardā behet zang mizanam. | pl: Jutro do ciebie zadzwonię. | em: 📞
+v1744532378506 | A2 | shopping | می‌کنیم: کردیم=kardim; می‌کنه=mikone; کنیم=konim | fa: آخر هفته‌ها خرید می‌کنیم. | tr: Āxare haftehā xarid mikonim. | pl: W weekendy robimy zakupy. | em: 🛒
+v1744532378507 | A1 | home | می‌کنم: کردم=kardam; می‌کنی=mikoni; کن=kon | fa: امشب من آشپزی می‌کنم. | tr: Emšab man āšpazi mikonam. | pl: Dziś wieczorem ja gotuję. | em: 🍳
+v1744532378508 | A2 | leisure | می‌کنم: کردم=kardam; می‌کنه=mikone; می‌کنیم=mikonim | fa: هفته‌ای سه بار ورزش می‌کنم. | tr: Hafteyi se bār varzeš mikonam. | pl: Ćwiczę trzy razy w tygodniu. | em: 🏋️
+v1744532378509 | A1 | home | می‌گیرم: گرفتم=gereftam; بگیر=begir; می‌گیره=migire | fa: صبحا دوش می‌گیرم. | tr: Sobhā duš migiram. | pl: Rano biorę prysznic.
+v1744532378510 | A2 | work | بخونم: خوندم=xundam; می‌خونم=mixunam; بخونی=bexuni | fa: باید برای امتحان درس بخونم. | tr: Bāyad barāye emtehān dars bexunam. | pl: Muszę się uczyć do egzaminu. | em: 📚
+v1744532378511 | A2 | leisure | کردیم: می‌کنیم=mikonim; کردن=kardan; کنیم=konim | fa: دیشب یه فیلم تماشا کردیم. | tr: Dišab ye film tamāšā kardim. | pl: Wczoraj wieczorem obejrzeliśmy film. | em: 🎬
+v1744532378512 | A1 | people | می‌کنه: کرد=kard; می‌کنن=mikonan; کنه=kone | fa: بچه داره گریه می‌کنه. | tr: Bacce dāre gerye mikone. | pl: Dziecko płacze. | em: 😢
+v1744532378513 | A2 | basics | گوش: نگاه=negāh; فکر=fekr; صبر=sabr | fa: به حرفم گوش کن! | tr: Be harfam guš kon! | pl: Posłuchaj, co mówię! | em: 👂
+v1744532378514 | A2 | leisure | دریا: استخر=estaxr; رودخونه=rudxune; حموم=hammum | fa: توی دریا شنا کردیم. | tr: Tuye daryā šenā kardim. | pl: Pływaliśmy w morzu. | em: 🏊
+v1744532378515 | A2 | city | کنی: کردی=kardi; می‌کنی=mikoni; کنم=konam | fa: بلدی رانندگی کنی؟ | tr: Baladi rānandegi koni? | pl: Umiesz prowadzić samochód? | em: 🚗
+v1744532378516 | A2 | leisure | کردم: می‌کنم=mikonam; کرد=kard; کنم=konam | fa: سال پیش زیاد مسافرت کردم. | tr: Sāle piš ziyād mosāferat kardam. | pl: W zeszłym roku dużo podróżowałem. | em: ✈️
+v1744532378517 | A2 | leisure | بگیری: گرفتی=gerefti; بگیرم=begiram; می‌گیری=migiri | fa: می‌شه یه عکس از ما بگیری؟ | tr: Miše ye aks az mā begiri? | pl: Możesz zrobić nam zdjęcie? | em: 📸
+v1744532378518 | A1 | basics | می‌گیرم: گرفتم=gereftam; می‌گیره=migire; بگیرم=begiram | fa: دارم فارسی یاد می‌گیرم. | tr: Dāram fārsi yād migiram. | pl: Uczę się perskiego.
+v1744532378519 | A2 | leisure | پارک: خیابون=xiyābun; حیاط=hayāt; کوچه=kuce | fa: بچه‌ها توی پارک دوچرخه‌سواری می‌کنن. | tr: Baccehā tuye pārk docarxesavāri mikonan. | pl: Dzieci jeżdżą na rowerach w parku. | em: 🚲
+v1744532378520 | A2 | leisure | می‌رم: رفتم=raftam; می‌ره=mire; برم=beram | fa: هر روز یه ساعت راه می‌رم. | tr: Har ruz ye sā'at rāh miram. | pl: Codziennie chodzę przez godzinę. | em: 🚶
+v1744532378521 | A2 | leisure | پیاده‌روی: سینما=sinamā; خرید=xarid; مهمونی=mehmuni | fa: بعد از شام رفتیم پیاده‌روی. | tr: Ba'd az šām raftim piyāderavi. | pl: Po kolacji poszliśmy na spacer.
+v1744532378522 | A1 | basics | نگاه: گوش=guš; فکر=fekr; کمک=komak | fa: به من نگاه کن. | tr: Be man negāh kon. | pl: Popatrz na mnie.
+v1744532378523 | A2 | people | شدین: شدیم=šodim; می‌شین=mišin; شدن=šodan | fa: کجا با هم آشنا شدین؟ | tr: Kojā bā ham āšnā šodin? | pl: Gdzie się poznaliście? | em: 🤝
+v1744532378524 | A2 | leisure | ساز: حرف=harf; زنگ=zang; توپ=tup | fa: ساز می‌زنی؟ | tr: Sāz mizani? | pl: Grasz na jakimś instrumencie? | em: 🎻
+v1744532378525 | A2 | leisure | کشیده: خریده=xaride; دیده=dide; آورده=āvorde | fa: دخترم یه نقاشی قشنگ کشیده. | tr: Doxtaram ye naqāšiye qašang kešide. | pl: Moja córka narysowała piękny obrazek. | em: 🎨
+v1744532378526 | A1 | home | می‌کنن: کردن=kardan; می‌کنه=mikone; کنن=konan | fa: بچه‌ها توی حیاط بازی می‌کنن. | tr: Baccehā tuye hayāt bāzi mikonan. | pl: Dzieci bawią się na podwórku. | em: ⚽
+v1744532378527 | A1 | home | تمیز: کثیف=kasif; گرم=garm; رنگ=rang | fa: امروز خونه‌رو تمیز کردم. | tr: Emruz xunaro tamiz kardam. | pl: Dziś posprzątałem mieszkanie. | em: 🧹
+v1744532378528 | A1 | basics | استراحت: صبر=sabr; کار=kār; ورزش=varzeš | fa: یه کم استراحت کن. | tr: Ye kam esterāhat kon. | pl: Odpocznij trochę. | em: 🛋️
+v1744532378529 | A2 | basics | می‌کنم: کردم=kardam; می‌کنی=mikoni; نمی‌کنم=nemikonam | fa: فکر می‌کنم حق با توئه. | tr: Fekr mikonam haq bā to'e. | pl: Myślę, że masz rację. | em: 🤔
+v1744532378530 | A1 | basics | کنی: کردی=kardi; کنم=konam; می‌کنه=mikone | fa: می‌تونی کمکم کنی؟ | tr: Mituni komakam koni? | pl: Możesz mi pomóc? | em: 🙏
+v1744532378531 | A1 | home | باز: تمیز=tamiz; پاک=pāk; خراب=xarāb | fa: پنجره‌رو باز کن. | tr: Panjararo bāz kon. | pl: Otwórz okno. | em: 🪟
+v1744532378532 | A1 | home | بزن: زدم=zadam; می‌زنم=mizanam; زدی=zadi | fa: قبل از خواب مسواک بزن. | tr: Qabl az xāb mesvāk bezan. | pl: Umyj zęby przed snem.
+v1744532378533 | A2 | body | مریض: خسته=xaste; گرسنه=gorosne; بیدار=bidār | fa: فکر کنم مریض شدم. | tr: Fekr konam mariz šodam. | pl: Chyba się rozchorowałem. | em: 🤒
+v1744532378534 | A2 | feelings | دیدم: می‌بینم=mibinam; دیدی=didi; ببینم=bebinam | fa: دیشب خواب بدی دیدم. | tr: Dišab xābe badi didam. | pl: Zeszłej nocy miałem zły sen. | em: 😴
+v1744532378535 | B1 | work | شدن: می‌شن=mišan; شد=šod; شدیم=šodim | fa: وقتی معلم اومد، همه بلند شدن. | tr: Vaqti mo'allem umad, hame boland šodan. | pl: Kiedy nauczyciel wszedł, wszyscy wstali.
+v1744532378536 | B1 | people | آینه: پنجره=panjare; در=dar; تلویزیون=televiziyon | fa: خواهرم یه ساعت جلوی آینه آرایش می‌کنه. | tr: Xāharam ye sā'at jeloye āyne ārāyeš mikone. | pl: Moja siostra maluje się godzinę przed lustrem.
+v1744532378537 | A1 | basics | صبر: کمک=komak; نگاه=negāh; فکر=fekr | fa: یه لحظه صبر کن. | tr: Ye lahze sabr kon. | pl: Zaczekaj chwilę. | em: ✋
+v1744532378538 | A2 | city | ایستگاه: خونه=xune; کافه=kāfe; مدرسه=madrese | fa: توی ایستگاه منتظرتم. | tr: Tuye istgāh montazeretam. | pl: Czekam na ciebie na przystanku. | em: 🚏
+v1744532378539 | A2 | city | اتوبوس: تاکسی=tāksi; قطار=qatār; مترو=metro | fa: سوار اتوبوس شدیم. | tr: Savāre otobus šodim. | pl: Wsiedliśmy do autobusu. | em: 🚌
+v1744532378540 | A2 | shopping | می‌دم: دادم=dādam; می‌ده=mide; بده=bede | fa: من پول شامو می‌دم. | tr: Man pule šāmo midam. | pl: Ja płacę za kolację. | em: 💳
+v1744532378541 | A2 | people | پارسال: امسال=emsāl; دیروز=diruz; فردا=fardā | fa: اونا پارسال ازدواج کردن. | tr: Unā pārsāl ezdevāj kardan. | pl: Oni pobrali się w zeszłym roku. | em: 💍
+v1744532378542 | A2 | basics | عکساتو: کتاباتو=ketābāto; لباساتو=lebāsāto; خونه‌تو=xunato | fa: عکساتو نشونم بده. | tr: Aksāto nešunam bede. | pl: Pokaż mi swoje zdjęcia.
+v1744532378543 | A2 | work | اینجارو: اونجارو=unjāro; همه‌رو=hamaro; اینو=ino | fa: اینجارو امضا کنید. | tr: Injāro emzā konid. | pl: Proszę tu podpisać.
+v1744532378544 | B1 | feelings | ترس: خوشحالی=xošhāli; درد=dard; سرما=sarmā | fa: بچه‌ها از ترس جیغ زدن. | tr: Baccehā az tars jiq zadan. | pl: Dzieci krzyczały ze strachu. | em: 😱
+v1744532378545 | B1 | work | مدیر: دکتر=doktor; معلم=mo'allem; وکیل=vakil | fa: فردا با مدیر ملاقات می‌کنم. | tr: Fardā bā modir molāqāt mikonam. | pl: Jutro spotykam się z dyrektorem.
+a1744532378546 | A1 | time | هفته: ماه=māh; سال=sāl; روز=ruz | em: 🗓️
+a1744532378547 | A2 | basics | بپرسم: بگم=begam; ببینم=bebinam; بخونم=bexunam | tr: Bezār beporsam. | pl: Pozwól, że zapytam.
+a1744532378548 | A1 | basics | برم: بیام=biyām; بمونم=bemunam; بشینم=bešinam
+a1744532378549 | A2 | time | قبل: بعد=ba'd; موقع=moqe'; وسط=vasat | tr: qabl az xābidan
+a1744532378550 | A2 | time | بعد: قبل=qabl; موقع=moqe'; وسط=vasat
+a1744532378551 | A2 | nature | غروب: طلوع=tolu'e; نور=nure; گرمای=garmāye
+a1744532378552 | A2 | nature | طلوع: غروب=qorube; نور=nure; گرمای=garmāye
+a1744532378553 | A2 | shopping | کتاب: خونه=xune; کار=kār; دوست=dust | tr: Donbāle ye ketāb hastam.
+v1744532378554 | A1 | feelings | می‌خندی: خندیدی=xandidi; می‌خنده=mixande; می‌ترسی=mitarsi | fa: چرا می‌خندی؟ | tr: Cerā mixandi? | pl: Dlaczego się śmiejesz?
+v1744532378555 | A1 | basics | می‌کنی: کردی=kardi; می‌کنه=mikone; کنی=koni | fa: چی کار می‌کنی؟ | tr: Ci kār mikoni? | pl: Co robisz? | em: -
+v1744532378556 | A1 | feelings | سگ: گربه=gorbe; تاریکی=tāriki; آب=āb | fa: از سگ می‌ترسم. | tr: Az sag mitarsam. | pl: Boję się psów.
+v1744532378557 | A1 | basics | بشینید: بخورید=boxorid; بیایید=biyāyid; بخوابید=bexābid | fa: بفرمایید بشینید. | tr: Befarmāyid bešinid. | pl: Proszę usiąść.
+v1744532378558 | A1 | basics | می‌شنوی: می‌بینی=mibini; شنیدی=šenidi; می‌فهمی=mifahmi | fa: صدامو می‌شنوی؟ | tr: Sedāmo mišnavi? | pl: Słyszysz mnie?
+v1744532378559 | B1 | home | بکش: ببند=beband; بزن=bezan; بشور=bešur | fa: درو بکش، هل نده. | tr: Daro bekeš, hol nade. | pl: Pociągnij drzwi, nie pchaj. | em: 🚪
+v1744532378560 | A2 | basics | افتاد: شکست=šekast; رفت=raft; اومد=umad | fa: گوشیم افتاد زمین. | tr: Gušim oftād zamin. | pl: Telefon spadł mi na ziemię. | em: 📱
+v1744532378561 | A1 | basics | بنویس: بگو=begu; بخون=bexun; بکش=bekeš | fa: اسمتو اینجا بنویس. | tr: Esmeto injā benevis. | pl: Napisz tu swoje imię.
+v1744532378562 | A1 | city | رفتم: می‌رم=miram; رفتی=rafti; برم=beram | fa: دیروز رفتم بازار. | tr: Diruz raftam bāzār. | pl: Wczoraj poszedłem na bazar. | em: 🛍️
+v1744532378563 | A2 | people | زد: دید=did; برد=bord; کشت=košt | fa: کی تورو زد؟ | tr: Ki toro zad? | pl: Kto cię uderzył?
+v1744532378564 | A1 | people | دیدم: می‌بینم=mibinam; دیدی=didi; ببینم=bebinam | fa: دیروز علی‌رو دیدم. | tr: Diruz Aliro didam. | pl: Wczoraj widziałem Alego.
+v1744532378565 | A2 | shopping | خریدیم: فروختیم=foruxtim; می‌خریم=mixarim; خریدن=xaridan | fa: یه ماشین نو خریدیم. | tr: Ye māšine now xaridim. | pl: Kupiliśmy nowy samochód. | em: 🚗
+v1744532378566 | A1 | basics | میای: اومدی=umadi; میام=miyām; بیای=biyāy | fa: کی میای؟ | tr: Key miyāy? | pl: Kiedy przyjdziesz?
+v1744532378567 | A1 | leisure | خوندی: نوشتی=nevešti; خریدی=xaridi; دیدی=didi | fa: این کتابو خوندی؟ | tr: In ketābo xundi? | pl: Czytałeś tę książkę? | em: 📖
+v1744532378568 | A2 | food | کیک: نون=nun; آش=āš; برنج=berenj | fa: مامانم کیک پخته. | tr: Māmānam keyk poxte. | pl: Mama upiekła ciasto. | em: 🎂
+v1744532378569 | A1 | home | شستی: خریدی=xaridi; فروختی=foruxti; دیدی=didi | fa: ماشینو شستی؟ | tr: Māšino šosti? | pl: Umyłeś samochód?
+v1744532378570 | A1 | clothes | بپوشم: بخورم=boxoram; بخرم=bexaram; بگم=begam | fa: امروز چی بپوشم؟ | tr: Emruz ci bepušam? | pl: Co mam dziś na siebie włożyć?
+v1744532378571 | A2 | leisure | می‌دوه: می‌خوابه=mixābe; می‌شینه=mišine; می‌رقصه=miraqse | fa: هر صبح توی پارک می‌دوه. | tr: Har sob tuye pārk midave. | pl: Każdego ranka biega w parku.
+v1744532378572 | A1 | time | خوابیدی: خوردی=xordi; خندیدی=xandidi; رقصیدی=raqsidi | fa: دیشب خوب خوابیدی؟ | tr: Dišab xub xābidi? | pl: Dobrze spałeś tej nocy?
+v1744532378573 | A2 | leisure | رقصیدیم: خوابیدیم=xābidim; خوردیم=xordim; دویدیم=dovidim | fa: توی عروسی تا صبح رقصیدیم. | tr: Tuye arusi tā sob raqsidim. | pl: Na weselu tańczyliśmy do rana.
+v1744532378574 | B1 | home | ایستاده: نشسته=nešaste; خوابیده=xābide; افتاده=oftāde | fa: پشت در ایستاده بود. | tr: Pošte dar istāde bud. | pl: Stał za drzwiami. | em: 🚪
+v1744532378575 | B1 | nature | کندیم: ساختیم=sāxtim; دیدیم=didim; خریدیم=xaridim | fa: یه چاله کندیم. | tr: Ye cāle kandim. | pl: Wykopaliśmy dołek. | em: 🕳️
+v1744532378576 | B1 | clothes | بافته: خریده=xaride; دوخته=duxte; آورده=āvorde | fa: مادربزرگم برام شال‌گردن بافته. | tr: Mādarbozorgam barām šālgardan bāfte. | pl: Babcia zrobiła mi na drutach szalik. | em: 🧶
+v1744532378577 | B1 | city | پل: خونه=xuneye; مدرسه=madreseye; خیابون=xiyābune | fa: دارن یه پل جدید می‌سازن. | tr: Dāran ye pole jadid misāzan. | pl: Budują nowy most.
+v1744532378578 | B1 | clothes | دوخته: بافته=bāfte; خریده=xaride; شسته=šoste | fa: خیاط این لباسو دوخته. | tr: Xayyāt in lebāso duxte. | pl: Krawiec uszył tę sukienkę.
+v1744532378579 | A2 | nature | کاشتیم: بریدیم=boridim; دیدیم=didim; خریدیم=xaridim | fa: توی حیاط یه درخت کاشتیم. | tr: Tuye hayāt ye deraxt kāštim. | pl: Posadziliśmy drzewo na podwórku.
+v1744532378580 | A2 | home | پرید: افتاد=oftād; خوابید=xābid; نشست=nešast | fa: گربه پرید روی میز. | tr: Gorbe parid ruye miz. | pl: Kot wskoczył na stół. | em: 🐈
+v1744532378581 | A1 | basics | دادم: گرفتم=gereftam; می‌دم=midam; دادی=dādi | fa: کتابو بهش دادم. | tr: Ketābo beheš dādam. | pl: Dałem mu książkę.
+v1744532378582 | A2 | basics | گرفتم: دادم=dādam; نوشتم=neveštam; فرستادم=ferestādam | fa: یه نامه از دوستم گرفتم. | tr: Ye nāme az dustam gereftam. | pl: Dostałem list od przyjaciela. | em: ✉️
+v1744532378583 | A2 | home | فروختن: خریدن=xaridan; ساختن=sāxtan; دیدن=didan | fa: خونه‌شونو فروختن. | tr: Xunešuno foruxtan. | pl: Sprzedali swój dom.
+v1744532378584 | A2 | leisure | برد: باخت=bāxt; رفت=raft; اومد=umad | fa: تیم ما برد! | tr: Time mā bord! | pl: Nasza drużyna wygrała! | em: 🏆
+v1744532378585 | A2 | leisure | باختیم: بردیم=bordim; دیدیم=didim; رفتیم=raftim | fa: دیشب فوتبال باختیم. | tr: Dišab futbāl bāxtim. | pl: Wczoraj wieczorem przegraliśmy w piłkę. | em: ⚽
+v1744532378586 | A1 | food | می‌خوری: خوردی=xordi; می‌خوره=mixore; بخوری=boxori | fa: چای می‌خوری؟ | tr: Cāy mixori? | pl: Napijesz się herbaty? | em: 🍵
+v1744532378587 | A1 | work | بپرس: بگو=begu; بنویس=benevis; بخون=bexun | fa: از معلم بپرس. | tr: Az mo'allem bepors. | pl: Zapytaj nauczyciela.
+v1744532378588 | A1 | food | بریزم: بیارم=biyāram; بخرم=bexaram; بپزم=bepazam | fa: برات چای بریزم؟ | tr: Barāt cāy berizam? | pl: Nalać ci herbaty? | em: 🫖
+v1744532378589 | A2 | food | بریدم: شکستم=šekastam; خوردم=xordam; شستم=šostam | fa: نونو با چاقو بریدم. | tr: Nuno bā cāqu boridam. | pl: Pokroiłem chleb nożem. | em: 🔪
+v1744532378590 | A2 | home | شکست: شست=šost; خرید=xarid; آورد=āvord | fa: کی این لیوانو شکست؟ | tr: Ki in livāno šekast? | pl: Kto stłukł tę szklankę?
+v1744532378591 | B1 | food | بجو: بخور=boxor; بپز=bepaz; بشور=bešur | fa: غذاتو خوب بجو. | tr: Qazāto xub bejav. | pl: Dobrze przeżuwaj jedzenie.
+v1744532378592 | B1 | food | بنوشید: بخرید=bexarid; بریزید=berizid; بیارید=biyārid | fa: قبل از غذا یه لیوان آب بنوشید. | tr: Qabl az qazā ye livān āb benušid. | pl: Przed jedzeniem wypijcie szklankę wody. | em: 🥛
+v1744532378593 | A1 | people | دارم: داری=dāri; داره=dāre; داشتم=dāštam | fa: یه برادر و دو تا خواهر دارم. | tr: Ye barādaro do tā xāhar dāram. | pl: Mam brata i dwie siostry.
+v1744532378594 | A1 | nature | شد: بود=bud; نیست=nist; هست=hast | fa: هوا سرد شد. | tr: Havā sard šod. | pl: Zrobiło się zimno. | em: 🥶
+v1744532378595 | A1 | basics | می‌خوای: می‌خوام=mixām; می‌خواد=mixād; خواستی=xāsti | fa: چی می‌خوای؟ | tr: Ci mixāy? | pl: Czego chcesz?
+v1744532378596 | B1 | body | خاروند: شست=šost; بست=bast; تراشید=tarāšid | fa: سرشو خاروند. | tr: Sarešo xārund. | pl: Podrapał się w głowę. | em: 🤔
+v1744532378597 | B1 | city | تند: آروم=ārum; خوب=xub; بد=bad | fa: ماشینو تند می‌رونه. | tr: Māšino tond mirune. | pl: Jeździ samochodem szybko.
+v1744532378598 | A1 | home | ببند: بکش=bekeš; بزن=bezan; بشور=bešur | fa: درو ببند. | tr: Daro beband. | pl: Zamknij drzwi. | em: 🚪
+v1744532378599 | A1 | home | بودم: هستم=hastam; بودی=budi; بود=bud | fa: دیروز خونه بودم. | tr: Diruz xune budam. | pl: Wczoraj byłem w domu. | em: 🏠
+v1744532378600 | B1 | home | انداختم: بردم=bordam; گذاشتم=gozāštam; آوردم=āvordam | fa: آشغالارو انداختم توی سطل. | tr: Āšqālāro andāxtam tuye satl. | pl: Wyrzuciłem śmieci do kosza. | em: 🗑️
+v1744532378601 | A1 | basics | گفتی: دیدی=didi; خوردی=xordi; خریدی=xaridi | fa: چی گفتی؟ | tr: Ci gofti? | pl: Co powiedziałeś?
+v1744532378602 | A2 | home | گذاشتم: برداشتم=bardāštam; دیدم=didam; انداختم=andāxtam | fa: کلیدو گذاشتم روی میز. | tr: Kelido gozāštam ruye miz. | pl: Położyłem klucz na stole. | em: 🔑
+v1744532378603 | A1 | time | برمی‌گردی: میای=miyāy; میری=miri; برگشتی=bargašti | fa: کی برمی‌گردی؟ | tr: Key barmigardi? | pl: Kiedy wrócisz?
+v1744532378604 | A2 | basics | فرستادم: گرفتم=gereftam; دیدم=didam; گذاشتم=gozāštam | fa: عکسارو برات فرستادم. | tr: Aksāro barāt ferestādam. | pl: Wysłałem ci zdjęcia. | em: 📤
+v1744532378605 | A1 | city | رسیدی: رفتی=rafti; خوابیدی=xābidi; برگشتی=bargašti | fa: کی رسیدی؟ | tr: Key residi? | pl: Kiedy przyjechałeś?
+v1744532378606 | A1 | home | بیار: بریز=beriz; بخر=bexar; بده=bede | fa: یه لیوان آب برام بیار. | tr: Ye livān āb barām biyār. | pl: Przynieś mi szklankę wody.
+v1744532378607 | B1 | nature | کشتم: دیدم=didam; گرفتم=gereftam; زدم=zadam | fa: پشه‌رو کشتم. | tr: Pašaro koštam. | pl: Zabiłem komara. | em: 🦟
+v1744532378608 | B1 | nature | مردن: رسیدن=residan; افتادن=oftādan; خوابیدن=xābidan | fa: گلام از بی‌آبی مردن. | tr: Golām az biābi mordan. | pl: Moje kwiaty uschły z braku wody. | em: 🥀
+v1744532378609 | A2 | basics | نتونستم: نخواستم=naxāstam; نرفتم=naraftam; ندیدم=nadidam | fa: نتونستم بیام. | tr: Natunestam biyām. | pl: Nie mogłem przyjść.
+v1744532378610 | A1 | basics | نمی‌دونم: می‌دونم=midunam; نمی‌دونی=nemiduni; ندیدم=nadidam | fa: نمی‌دونم کجاست. | tr: Nemidunam kojāst. | pl: Nie wiem, gdzie to jest. | em: 🤷
+v1744532378611 | B1 | body | گوزید: خندید=xandid; اومد=umad; رفت=raft | fa: کی گوزید؟ | tr: Ki guzid? | pl: Kto pierdnął?
+v1744532378612 | A1 | home | می‌مونم: می‌رم=miram; موندم=mundam; بمونم=bemunam | fa: امشب خونه می‌مونم. | tr: Emšab xune mimunam. | pl: Dziś wieczorem zostaję w domu.
+v1744532378613 | B1 | people | خوابوندم: شستم=šostam; بردم=bordam; آوردم=āvordam | fa: بچه‌رو خوابوندم. | tr: Baccaro xābundam. | pl: Położyłam dziecko spać. | em: 👶
+w1744532378614 | A2 | basics | کافیه: زیاده=ziyāde; کمه=kame; گرونه=gerune | fa: همین کافیه، مرسی. | tr: Hamin kāfiye, mersi. | pl: Tyle wystarczy, dziękuję.
