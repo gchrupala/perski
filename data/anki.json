@@ -14542,7 +14542,7 @@
  },
  {
   "id": 1744532380018,
-  "fa": "گل کلم",
+  "fa": "گل‌کلم",
   "tr": "golkalam",
   "pl": "kalafior",
   "img": "",
@@ -14596,8 +14596,8 @@
  },
  {
   "id": 1744532380024,
-  "fa": "تریف کردن / تریف میکنم",
-  "tr": "tarif kardan / tarif mikonam",
+  "fa": "تعریف کردن / تعریف میکنم",
+  "tr": "ta'rif kardan / ta'rif mikonam",
   "pl": "opowiadać; chwalić",
   "img": "",
   "kind": "verb",
@@ -14848,8 +14848,8 @@
  },
  {
   "id": 1744532380052,
-  "fa": "نژاد پرست",
-  "tr": "nežād parast",
+  "fa": "نژادپرست",
+  "tr": "nežādparast",
   "pl": "rasista",
   "img": "",
   "kind": "phrase",
@@ -14866,8 +14866,8 @@
  },
  {
   "id": 1744532380054,
-  "fa": "تحصیل کرده",
-  "tr": "tahsil karde",
+  "fa": "تحصیل‌کرده",
+  "tr": "tahsilkarde",
   "pl": "wykształcony",
   "img": "🎓",
   "kind": "phrase",
@@ -15326,7 +15326,7 @@
  {
   "id": 1744532380105,
   "fa": "آفتاب‌گردان",
-  "tr": "āftāb gardān",
+  "tr": "āftābgardān",
   "pl": "słonecznik",
   "img": "🌻",
   "kind": "phrase",
@@ -15595,7 +15595,7 @@
  },
  {
   "id": 1744532380135,
-  "fa": "پیچ گوشتی",
+  "fa": "پیچ‌گوشتی",
   "tr": "picgušti",
   "pl": "śrubokręt",
   "img": "",
