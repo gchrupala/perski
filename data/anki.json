@@ -11303,7 +11303,7 @@
  {
   "id": 1744532379656,
   "fa": "اتفاق",
-  "tr": "etefāq",
+  "tr": "ettefāq",
   "pl": "wydarzenie",
   "img": "🗓️",
   "kind": "word",
@@ -11312,7 +11312,7 @@
  {
   "id": 1744532379657,
   "fa": "روان‌شناس",
-  "tr": "ravān-šenās",
+  "tr": "ravānšenās",
   "pl": "psycholog",
   "img": "Ψ",
   "kind": "word",
@@ -11401,7 +11401,7 @@
  },
  {
   "id": 1744532379667,
-  "fa": "قرق شد.",
+  "fa": "غرق شد.",
   "tr": "Qarq šod.",
   "pl": "Utonęła.",
   "img": "",
@@ -11528,8 +11528,8 @@
  {
   "id": 1744532379681,
   "fa": "جو",
-  "tr": "jęczmień",
-  "pl": "jow",
+  "tr": "jow",
+  "pl": "jęczmień",
   "img": "🍺🌾",
   "kind": "word",
   "leech": false
@@ -11680,7 +11680,7 @@
  },
  {
   "id": 1744532379698,
-  "fa": "خابگاه",
+  "fa": "خوابگاه",
   "tr": "xābgāh",
   "pl": "akademik",
   "img": "",
@@ -11690,7 +11690,7 @@
  {
   "id": 1744532379699,
   "fa": "کتابخانه",
-  "tr": "ketāb-xāne",
+  "tr": "ketābxāne",
   "pl": "biblioteka",
   "img": "📚🏫",
   "kind": "word",
@@ -11699,7 +11699,7 @@
  {
   "id": 1744532379700,
   "fa": "پایان‌نامه",
-  "tr": "pāyān nāme",
+  "tr": "pāyānnāme",
   "pl": "praca dyplomowa",
   "img": "📑",
   "kind": "phrase",
@@ -11914,7 +11914,7 @@
  },
  {
   "id": 1744532379724,
-  "fa": "شانه کردن / شانه می‌کنم",
+  "fa": "شونه کردن / شونه می‌کنم",
   "tr": "šune kardan / šune mikonam",
   "pl": "czesać",
   "img": "",
@@ -11978,7 +11978,7 @@
  {
   "id": 1744532379732,
   "fa": "بچه‌دار",
-  "tr": "bacedār",
+  "tr": "baccedār",
   "pl": "dzietna, która ma dzieci",
   "img": "👩‍👧‍👦",
   "kind": "word",

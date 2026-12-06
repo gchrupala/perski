@@ -1,0 +1,124 @@
+# Notes 1744532379608 to 1744532379743: banking, films, materials, school, cooking, insects.
+w1744532379608 | B1 | city | مسیر: اتوبوس=otobus; قطار=qatār; ماشین=māšin | fa: این مسیر به دریا می‌رسه. | tr: In masir be daryā mirese. | pl: Ta ścieżka prowadzi nad morze.
+a1744532379609 | A2 | people | هفت: ده=dah; پنج=panj; دو=do | pl: Jedno ma siedem lat.
+a1744532379610 | A2 | work | مدرسه: بازار=bāzār; دکتر=doktor; پارک=pārk
+a1744532379611 | A2 | leisure | شهر: زمین=zamine; اتاق=otāqe; وقت=vaqte
+w1744532379612 | B1 | leisure | آکواریوم: دریا=daryā; باغ‌وحش=bāqvahš; فیلم=film | fa: توی آکواریوم کوسه دیدیم. | tr: Tuye ākvāriyom kuse didim. | pl: W akwarium widzieliśmy rekina.
+a1744532379613 | B1 | people | رابطه: پول=pul; وقت=vaqt; بچه=bacce
+a1744532379614 | B1 | shopping | باز: بسته=baste; گم=gom; پیدا=peydā | em: 🏦
+w1744532379615 | A2 | city | عابربانک: داروخونه=dāruxune; نونوایی=nunvāyi; ایستگاه=istgāh | fa: نزدیک‌ترین عابربانک کجاست؟ | tr: Nazdiktarin āberbānk kojāst? | pl: Gdzie jest najbliższy bankomat?
+a1744532379616 | B1 | shopping | کارتمو: پولمو=pulamo; غذامو=qazāmo; کیکمو=keykamo | em: 🏧
+a1744532379617 | B2 | shopping | مانده: ایمیل=imeyl; ساعت=sā'at; قیمت=qeymat
+a1744532379618 | B2 | shopping | موجودی: ایمیل=imeyl; قیمت=qeymat; هوا=havā
+a1744532379619 | B1 | shopping | بالاست: پایینه=pāyine; کمه=kame; ثابته=sābete
+w1744532379620 | B2 | society | تحریم‌ها: جنگ=jang; زلزله=zelzele; انتخابات=entexābāt | fa: تحریم‌ها روی اقتصاد اثر گذاشته. | tr: Tahrimhā ruye eqtesād asar gozāšte. | pl: Sankcje wpłynęły na gospodarkę.
+a1744532379621 | A2 | shopping | چنج: جمع=jam'; خرج=xarj; گم=gom | fa: پول چنج کردم. | em: 💱
+a1744532379622 | A1 | shopping | خرد: زیاد=ziyād; نقد=naqd; اضافه=ezāfe
+a1744532379623 | B2 | home | مسکن: ازدواج=ezdevāj; دانشجویی=dānešjuyi; ماشین=māšin
+a1744532379624 | B2 | society | ازدواج: مسکن=maskan; دانشجویی=dānešjuyi; ماشین=māšin
+a1744532379625 | B1 | shopping | اعتباری: بانکی=bānki; شناسایی=šenāsāyi; پستال=postāl | em: 💳
+w1744532379626 | B1 | shopping | کارتخوان: آسانسور=āsānsor; یخچال=yaxcāl; تلفن=telefon | fa: کارتخوان خرابه، نقد بدین. | tr: Kārtxān xarābe, naqd bedin. | pl: Czytnik kart nie działa, proszę zapłacić gotówką.
+a1744532379627 | B1 | nature | اطلس: آرام=ārām; هند=hend; شمالی=šomāli | em: 🌊
+w1744532379628 | B1 | work | بین‌المللی: کوچیک=kucik; خانوادگی=xānevādegi; دولتی=dowlati | fa: توی یه شرکت بین‌المللی کار می‌کنم. | tr: Tuye ye šerkate beynalmelali kār mikonam. | pl: Pracuję w międzynarodowej firmie.
+w1744532379630 | B1 | society | لتونی: آلمان=Ālmān; ایران=Irān; ژاپن=Žāpon | fa: لیتوانی و لتونی همسایه‌ان. | tr: Litvānio Letoni hamsāyean. | pl: Litwa i Łotwa są sąsiadami.
+w1744532379631 | B1 | nature | مرطوبه: خشکه=xoške; سرده=sarde; گرمه=garme | fa: هوای شمال مرطوبه. | tr: Havāye šomāl martube. | pl: Na północy jest wilgotno.
+w1744532379632 | A2 | society | لهستان: آلمان=Ālmān; ایران=Irān; فرانسه=Farānse | fa: پایتخت لهستان ورشوئه. | tr: Pāytaxte Lahestān Varšo'e. | pl: Stolicą Polski jest Warszawa.
+w1744532379633 | B1 | basics | هرجا: اگه=age; وقتی=vaqti; هروقت=harvaqt | fa: هرجا بری، منم میام. | tr: Harjā beri, manam miyām. | pl: Gdziekolwiek pójdziesz, pójdę też.
+w1744532379634 | B1 | basics | هرکی: اون=un; بچه=bacce; بابام=bābām | fa: هرکی می‌خواد بیاد. | tr: Harki mixād biyād. | pl: Kto chce, niech przyjdzie.
+w1744532379635 | A2 | food | هرچی: غذا=qazā; چای=cāy; قهوه=qahve | fa: هرچی می‌خوای سفارش بده. | tr: Harci mixāyi sefāreš bede. | pl: Zamów, co chcesz.
+w1744532379636 | A2 | basics | هروقت: هرجا=harjā; هرکی=harki; هرچی=harci | fa: هروقت خواستی زنگ بزن. | tr: Harvaqt xāsti zang bezan. | pl: Zadzwoń, kiedy tylko zechcesz.
+a1744532379637 | A2 | basics | هیچ‌جا: مدرسه=madrese; بازار=bāzār; سینما=sinamā
+w1744532379638 | A2 | city | موتورسیکلت: اتوبوس=otobus; تاکسی=tāksi; مترو=metro | fa: با موتورسیکلت رفت سر کار. | tr: Bā motorsiklet raft sare kār. | pl: Pojechał do pracy motocyklem.
+a1744532379639 | A2 | home | خواب: بیرون=birun; حموم=hammum; خسته=xaste | em: 📞
+a1744532379640 | A2 | home | خواب: تنها=tanhā; خونه=xune; گرسنه=gorosne | pl: Zaspałem. | em: ⏰
+w1744532379641 | A2 | home | فردا: دیروز=diruz; پارسال=pārsāl; دیشب=dišab | fa: الان خوابم، فردا حرف بزنیم. | tr: Alān xābam, fardā harf bezanim. | pl: Jestem teraz w łóżku, porozmawiajmy jutro. | em: 🛏️
+a1744532379642 | A2 | basics | دیر: زود=zud; گریه=gerye; عجله=ajale
+a1744532379643 | A1 | body | خوابم: گریه‌م=geryam; خنده‌م=xandam; عطسه‌م=atsam | em: 😴
+v1744532379644 | A2 | home | ناهار: شام=šām; کلاس=kelās; کار=kār | fa: بعد از ناهار یه چرت زدم. | tr: Ba'd az nāhār ye cort zadam. | pl: Po obiedzie uciąłem sobie drzemkę.
+w1744532379645 | B1 | feelings | خسته: گرسنه=gorosne; خوشحال=xošhāl; عصبانی=asabāni | fa: اونقدر خسته بودم که زود خوابیدم. | tr: Unqadr xaste budam ke zud xābidam. | pl: Byłem tak zmęczony, że wcześnie zasnąłem.
+w1744532379646 | A2 | home | سوسک: گربه=gorbe; موش=muš; مار=mār | fa: یه سوسک توی آشپزخونه دیدم! | tr: Ye susk tuye āšpazxune didam! | pl: Widziałem karalucha w kuchni!
+w1744532379647 | A2 | leisure | غذای: رنگ=range; فیلم=filme; کتاب=ketābe | fa: غذای مورد علاقه‌ت چیه؟ | tr: Qazāye mowrede alāqat ciye? | pl: Jakie jest twoje ulubione jedzenie?
+w1744532379648 | B1 | leisure | تاریخ: ورزش=varzeš; موسیقی=musiqi; سیاست=siyāsat | fa: به تاریخ علاقه‌مندم. | tr: Be tārix alāqemandam. | pl: Interesuję się historią.
+w1744532379650 | B1 | leisure | عاشقانه: ترسناک=tarsnāk; جنگی=jangi; کمدی=komedi | fa: یه فیلم عاشقانه دیدیم. | tr: Ye filme āšeqāne didim. | pl: Obejrzeliśmy film romantyczny.
+w1744532379651 | B1 | leisure | ترسناک: عاشقانه=āšeqāne; جنگی=jangi; کمدی=komedi | fa: از فیلمای ترسناک بدم میاد. | tr: Az filmāye tarsnāk badam miyād. | pl: Nie lubię horrorów.
+w1744532379652 | B2 | leisure | درام: کمدی=komediye; داستان=dāstāne; بازی=bāziye | fa: این فیلم یه درام خانوادگیه. | tr: In film ye derāme xānevādegiye. | pl: Ten film to dramat rodzinny.
+w1744532379653 | B1 | basics | مسخره‌ست: درسته=doroste; مهمه=mohemme; جالبه=jālebe | fa: این حرفا مسخره‌ست. | tr: In harfā masxaras. | pl: To gadanie jest absurdalne.
+w1744532379654 | A2 | feelings | نگو: ننویس=nanevis; نخون=naxun; نپرس=napors | fa: چرت و پرت نگو! | tr: Certo pert nagu! | pl: Nie gadaj głupot!
+w1744532379655 | B1 | leisure | کارگردان: بازیگر=bāzigare; موسیقی=musiqiye; داستان=dāstāne | fa: کارگردان این فیلم ایرانیه. | tr: Kārgardāne in film Irāniye. | pl: Reżyser tego filmu jest Irańczykiem.
+w1744532379656 | A2 | basics | اتفاقی: کتابی=ketābi; درختی=deraxti; لیوانی=livāni | fa: چه اتفاقی افتاد؟ | tr: Ce ettefāqi oftād? | pl: Co się stało?
+w1744532379657 | B1 | work | روان‌شناس: آرایشگر=ārāyešgar; مکانیک=mekānik; نجار=najjār | fa: باید بری پیش یه روان‌شناس. | tr: Bāyad beri piše ye ravānšenās. | pl: Powinieneś iść do psychologa.
+w1744532379658 | B1 | work | مشاور: بچه=bacce; راننده=rānande; همسایه=hamsāye | fa: با یه مشاور صحبت کردم. | tr: Bā ye mošāver sohbat kardam. | pl: Rozmawiałem z doradcą.
+a1744532379659 | B1 | time | اغلب: امروز=emruz; فردا=fardā; دیگه=dige | pl: Zwykle nie chodzimy tam za często.
+a1744532379660 | A2 | shopping | طولانی: کوتاه=kutāh; خالی=xāli; منظم=monazzam
+a1744532379662 | A1 | basics | کتابو: رنگو=rango; غذارو=qazāro; اسمو=esmo
+a1744532379663 | A2 | food | نوع: بشقاب=bošqāb; مقدار=meqdār; ظرف=zarf
+a1744532379664 | B1 | food | انواع: بوی=buye; طعم=ta'me; قیمت=qeymate
+w1744532379665 | A2 | basics | تقریباً: دیروز=diruz; زود=zud; تازه=tāze | fa: تقریباً رسیدیم. | tr: Taqriban residim. | pl: Prawie jesteśmy na miejscu.
+a1744532379666 | A2 | leisure | کتابو: فیلمو=filmo; غذارو=qazāro; آهنگو=āhango
+a1744532379667 | B1 | nature | غرق: گم=gom; خسته=xaste; مریض=mariz | fa: غرق شد. | em: 🌊
+a1744532379669 | B1 | body | سیبیلشو: ریششو=rišešo; سرشو=sarešo; موهاشو=muhāšo | w: 1744532379668
+w1744532379670 | B1 | home | نور: جای=jāye; هوای=havāye; صندلی=sandaliye | fa: این اتاق نور کافی نداره. | tr: In otāq nure kāfi nadāre. | pl: W tym pokoju nie ma wystarczająco światła.
+w1744532379671 | B1 | work | نجار: مکانیک=mekānik; آشپز=āšpaz; معلم=mo'allem | fa: نجار میزو درست کرد. | tr: Najjār mizo dorost kard. | pl: Cieśla naprawił stół.
+w1744532379672 | B1 | society | زندان: ارتش=arteš; دانشگاه=dānešgāh; خارج=xārej | fa: ده سال توی زندان بود. | tr: Dah sāl tuye zendān bud. | pl: Był w więzieniu dziesięć lat.
+a1744532379673 | B2 | nature | آفریقا: آسیا=āsiyā; ایران=irān; عربستان=arabestān
+w1744532379674 | A2 | home | کاغذ: نون=nun; کیک=keyk; پارچه=pārce | fa: یه تیکه کاغذ بده. | tr: Ye tike kāqaz bede. | pl: Daj kawałek papieru.
+w1744532379676 | A2 | clothes | پنبه‌ست: پشمه=pašme; ابریشمه=abrišame; کتانه=katāne | fa: این پیرهن از پنبه‌ست. | tr: In pirhan az pambas. | pl: Ta koszula jest z bawełny.
+w1744532379677 | B1 | clothes | گوسفنده: شتره=šotore; بزه=boze; خرگوشه=xarguše | fa: این شال از پشم گوسفنده. | tr: In šāl az pašme gusfande. | pl: Ten szal jest z owczej wełny. | em: 🧣
+w1744532379678 | B2 | society | ابریشم: آهن=āhan; طلا=talā; ادویه=adviye | fa: راه ابریشم | tr: Rāhe Abrišam | pl: Jedwabny Szlak | em: 🐫
+w1744532379679 | B2 | clothes | کتان: پشمی=pašmi; چرمی=carmi; نایلونی=nāyloni | fa: پیرهن کتان تابستون خنکه. | tr: Pirhane katān tābestun xonake. | pl: Lniana koszula jest latem chłodna.
+w1744532379680 | B2 | food | چاودار: سنگک=sangak; بربری=barbari; تست=tost | fa: نون چاودار دوست دارم. | tr: Nune cāvdār dust dāram. | pl: Lubię chleb żytni.
+w1744532379681 | B1 | food | جو: مرغ=morq; گوجه=goje; قارچ=qārc | fa: سوپ جو خیلی خوشمزه‌ست. | tr: Supe jow xeyli xošmazas. | pl: Zupa jęczmienna jest bardzo smaczna. | em: 🥣
+w1744532379682 | A2 | home | شیشه‌ی: دسته‌ی=dasteye; قاب=qābe; پرده‌ی=pardeye | fa: شیشه‌ی پنجره شکست. | tr: Šišeye panjere šekast. | pl: Szyba w oknie pękła. | em: 🪟
+a1744532379683 | A2 | nature | خزر: سیاه=siyāh; سرخ=sorx; مدیترانه=meditarāne
+w1744532379684 | A2 | home | فلزه: چوبه=cube; شیشه‌ست=šišas; پلاستیکه=pelāstike | fa: این میز از فلزه. | tr: In miz az feleze. | pl: Ten stół jest z metalu.
+w1744532379685 | A2 | home | آجره: چوبه=cube; سنگه=sange; شیشه‌ست=šišas | fa: دیوار از آجره. | tr: Divār az ājore. | pl: Ściana jest z cegły. | em: 🧱
+a1744532379686 | B1 | body | مردانه: زنانه=zanāne; موسیقی=musiqi; جراحی=jarrāhi | em: -
+a1744532379687 | B1 | body | - | tr: meme | em: -
+w1744532379688 | A2 | nature | گیاها: بچه‌ها=baccehā; مهمونا=mehmunā; سگا=sagā | fa: به گیاها آب دادی؟ | tr: Be giyāhā āb dādi? | pl: Podlałeś rośliny?
+w1744532379689 | A1 | time | فقط: تقریباً=taqriban; حداقل=haddeaqal; دقیقاً=daqiqan | fa: فقط یه دقیقه! | tr: Faqat ye daqiqe! | pl: Tylko minutkę!
+w1744532379690 | B1 | nature | گربه: سگ=sag; اسب=asb; مرغ=morq | fa: این گربه نره یا ماده؟ | tr: In gorbe nare yā mādde? | pl: Ten kot to samiec czy samica? | w: 1744532379691
+w1744532379693 | A1 | nature | ابریه: آفتابیه=āftābiye; بارونیه=bāruniye; گرمه=garme | fa: امروز هوا ابریه. | tr: Emruz havā abriye. | pl: Dziś jest pochmurno.
+a1744532379694 | B1 | work | ابتدایی: راهنمایی=rāhnamāyi; موسیقی=musiqi; رانندگی=rānandegi | em: 🏫
+a1744532379695 | B1 | work | راهنمایی: ابتدایی=ebtedāyi; موسیقی=musiqi; رانندگی=rānandegi | pl: szkoła średnia pierwszego stopnia (gimnazjum)
+w1744532379697 | B1 | work | شهریه‌ی: غذای=qazāye; کتابای=ketābāye; پارکینگ=pārkinge | fa: شهریه‌ی دانشگاه خیلی گرونه. | tr: Šahriyeye dānešgāh xeyli gerune. | pl: Czesne na uniwersytecie jest bardzo drogie.
+w1744532379698 | B1 | work | خوابگاه: هتل=hotel; روستا=rustā; کشتی=kešti | fa: توی خوابگاه زندگی می‌کنم. | tr: Tuye xābgāh zendegi mikonam. | pl: Mieszkam w akademiku.
+w1744532379699 | A2 | city | کتابخانه: بانک=bānk; نونوایی=nunvāyi; داروخونه=dāruxune | fa: کتابخانه تا ساعت هشت بازه. | tr: Ketābxāne tā sā'ate hašt bāze. | pl: Biblioteka jest otwarta do ósmej. | em: 📚
+w1744532379700 | B1 | work | پایان‌نامه‌مو: کتابمو=ketābamo; غذامو=qazāmo; کارمو=kāramo | fa: پایان‌نامه‌مو تموم کردم. | tr: Pāyānnāmamo tamum kardam. | pl: Skończyłem pracę dyplomową. | em: 📑
+a1744532379701 | B2 | work | تحصیلی: رانندگی=rānandegi; پزشکی=pezeški; شناسایی=šenāsāyi | em: 🎓
+w1744532379702 | B1 | people | بی‌سواد: پولدار=puldār; مریض=mariz; خوشگل=xošgel | fa: مادربزرگم بی‌سواد بود. | tr: Mādarbozorgam bisavād bud. | pl: Moja babcia była analfabetką.
+v1744532379703 | B1 | food | ماکارونی‌رو: برنجو=berenjo; سبزیارو=sabziyāro; لوبیارو=lubiyāro | fa: ماکارونی‌رو آبکش کن. | tr: Mākāroniro ābkeš kon. | pl: Odcedź makaron. | em: 🍝
+v1744532379704 | B1 | food | آبپز: سرخ=sorx; گرم=garm; سرد=sard | fa: تخم‌مرغو آبپز کن. | tr: Toxmemorqo ābpaz kon. | pl: Ugotuj jajko. | em: 🥚
+a1744532379705 | A2 | food | نمکش: شکرش=šekareš; آبش=ābeš; فلفلش=felfeleš | em: 🧂
+w1744532379706 | A2 | food | چربه: تنده=tonde; شوره=šure; سرده=sarde | fa: این غذا خیلی چربه. | tr: In qazā xeyli carbe. | pl: To jedzenie jest bardzo tłuste.
+w1744532379707 | B1 | food | ادویه‌ی: گوشت=gušte; روغن=rowqane; نمک=namake | fa: این غذا ادویه‌ی زیادی داره. | tr: In qazā adviyeye ziyādi dāre. | pl: To danie ma dużo przypraw.
+a1744532379708 | B1 | food | غذا: زبان=zabān; کار=kār; جلسه=jalase
+v1744532379709 | A2 | food | نمک: زنگ=zang; سر=sar; حرف=harf | fa: یه کم نمک بزن. | tr: Ye kam namak bezan. | pl: Posól trochę. | em: 🧂
+a1744532379710 | A2 | food | آب: نمک=namak; شکر=šekar; روغن=rowqan | em: 💧
+a1744532379711 | B1 | work | شیمی: فیزیک=fizik; تاریخ=tārix; ریاضی=riyāzi | pl: Ma doktorat z chemii. | em: 🧪
+a1744532379712 | B1 | feelings | اهمیت: جواب=javāb; گوش=guš; پول=pul | em: 🤷
+a1744532379713 | B2 | basics | وضوح: زودی=zudi; سختی=saxti; راحتی=rāhati
+w1744532379714 | B1 | nature | گراز: گاو=gāv; سگ=sag; اسب=asb | fa: خوک اهلیه، ولی گراز وحشیه. | tr: Xuk ahliye, vali gorāz vahšiye. | pl: Świnia jest domowa, a dzik dziki. | w: 1744532379731
+w1744532379716 | B1 | nature | عمیقه: سرده=sarde; تمیزه=tamize; کوچیکه=kucike | fa: این دریاچه خیلی عمیقه. | tr: In daryāce xeyli amiqe. | pl: To jezioro jest bardzo głębokie.
+a1744532379717 | A2 | clothes | کوله‌مو: بچه‌رو=baccaro; چترمو=catramo; کتابمو=ketābamo | fa: کوله‌مو می‌برم.
+w1744532379718 | B1 | body | تاول: جوش=juš; لک=lak; مو=mu | fa: پام تاول زده. | tr: Pām tāval zade. | pl: Mam pęcherz na stopie.
+w1744532379719 | A2 | leisure | انگلیس: آلمان=Ālmān; ایتالیا=Itāliyā; اسپانیا=Espāniyā | fa: تابستون رفتیم فرانسه و انگلیس. | tr: Tābestun raftim Farānseo Engelis. | pl: Latem pojechaliśmy do Francji i Anglii.
+a1744532379721 | B1 | nature | آرام: اطلس=atlas; هند=hend; منجمد=monjamed
+a1744532379722 | B1 | nature | هند: آرام=ārām; اطلس=atlas; منجمد=monjamed
+a1744532379723 | B1 | nature | مدیترانه: خزر=xazar; سیاه=siyāh; سرخ=sorx
+v1744532379724 | A2 | body | موهاتو: ریشتو=rišeto; سگو=sago; لباساتو=lebāsāto | fa: موهاتو شونه کن. | tr: Muhāto šune kon. | pl: Uczesz włosy.
+a1744532379726 | A1 | basics | توش: اسمش=esmeš; قیمتش=qeymateš; رنگش=rangeš | em: 🎁
+a1744532379727 | A2 | city | بسته‌رو: نامه‌رو=nāmaro; عکسو=akso; ایمیلو=imeylo | fa: می‌خوام این بسته‌رو بفرستم.
+w1744532379728 | B1 | time | پاییز: بهار=bahār; زمستون=zemestun; تابستون=tābestun | fa: همه‌ی فصلا قشنگن، خصوصاً پاییز. | tr: Hameye faslā qašangan, xosusan pāyiz. | pl: Wszystkie pory roku są piękne, zwłaszcza jesień. | em: 🍂
+w1744532379729 | B1 | leisure | نمایشگاه: بازار=bāzāre; خیابون=xiyābune; فروشگاه=forušgāhe | fa: نمایشگاه کتاب تهران خیلی شلوغه. | tr: Namāyešgāhe ketābe Tehrān xeyli šuluqe. | pl: Targi książki w Teheranie są bardzo zatłoczone.
+w1744532379732 | B1 | people | بچه‌دار: خوشحال=xošhāl; مریض=mariz; پولدار=puldār | fa: خواهرم بچه‌دار شد. | tr: Xāharam baccedār šod. | pl: Moja siostra urodziła dziecko. | em: 👶
+w1744532379733 | B1 | people | حامله‌ست: مریضه=marize; خسته‌ست=xastas; معلمه=mo'alleme | fa: خانومش حامله‌ست. | tr: Xānumeš hāmelas. | pl: Jego żona jest w ciąży.
+w1744532379734 | A1 | work | خودکار: کاغذ=kāqaz; فندک=fandak; چتر=catr | fa: یه خودکار داری؟ | tr: Ye xodkār dāri? | pl: Masz długopis?
+w1744532379735 | A2 | home | بخاری‌رو: تلویزیونو=televiziyono; چراغو=cerāqo; کولرو=kulero | fa: بخاری‌رو روشن کن، سرده. | tr: Boxāriro rowšan kon, sarde. | pl: Włącz piecyk, zimno jest. | em: 🔥
+w1744532379736 | B1 | nature | پشه‌ها: همسایه‌ها=hamsāyehā; بچه‌ها=baccehā; سگا=sagā | fa: پشه‌ها دیشب نذاشتن بخوابم. | tr: Pašehā dišab nazāštan bexābam. | pl: Komary nie dały mi wczoraj spać.
+w1744532379737 | A2 | society | مراکش: ایران=Irān; لهستان=Lahestān; ژاپن=Žāpon | fa: مراکش توی شمال آفریقاست. | tr: Marākeš tuye šomāle Āfriqās. | pl: Maroko jest w północnej Afryce.
+w1744532379738 | B1 | nature | حشره‌ها: سگا=sagā; مارها=mārhā; تاریکی=tāriki | fa: از حشره‌ها می‌ترسم. | tr: Az hašarehā mitarsam. | pl: Boję się owadów.
+w1744532379739 | A2 | nature | مورچه‌ها: بچه‌ها=baccehā; مهمونا=mehmunā; گربه‌ها=gorbehā | fa: مورچه‌ها اومدن توی آشپزخونه. | tr: Murcehā umadan tuye āšpazxune. | pl: Mrówki weszły do kuchni.
+w1744532379740 | B1 | nature | کفشدوزک: پشه=paše; زنبور=zambur; پروانه=parvāne | fa: یه کفشدوزک نشست روی دستم. | tr: Ye kafšduzak nešast ruye dastam. | pl: Biedronka usiadła mi na ręce.
+w1744532379741 | B2 | food | بلدرچین: مرغ=morq; اردک=ordak; غاز=qāz | fa: تخم بلدرچین کوچیکه. | tr: Toxme beldercin kucike. | pl: Jajka przepiórcze są małe.
+w1744532379742 | B1 | nature | جیرجیرک: سگ=sag; بچه=bacce; ماشین=māšin | fa: شبا صدای جیرجیرک میاد. | tr: Šabā sedāye jirjirak miyād. | pl: Nocą słychać świerszcze.
+w1744532379743 | B2 | nature | ملخا: گوسفندا=gusfandā; مرغا=morqā; موشا=mušā | fa: ملخا همه‌ی گندمارو خوردن. | tr: Malaxā hameye gandomāro xordan. | pl: Koniki polne zjadły całą pszenicę.
