@@ -1,11 +1,17 @@
 /*
  * Persian script and transcription.
  *
- * The transcription of the app writes the vowels ā a e o i u (and ow, ey),
- * the consonants b p t s j č h x d z r ž š q f k g l m n v y, and ʼ for
- * ʿeyn and hamze. The ezafe is attached to its word (ketābe man).
+ * The transcription of the app is that of the Anki deck: the vowels
+ * ā a e o i u (and ow, ey), the consonants b p t s j c h x d z r ž š q f k g
+ * l m n v y (c is the sound of چ), and ' for ʿeyn and hamze inside or at the
+ * end of a word, never at its start (ba'd, šoru', but asal). The ezafe and
+ * "and" (o) are attached to their word (ketābe man, garmo narm).
  *
- * fold() turns a transcription typed in any usual way (sh, kh, gh, ch, aa,
+ * tokens() splits a phrase into the words that the cards match one to one;
+ * a script word that is only و (and a transcription word va) belongs to the
+ * word before it, so that گرم و نرم matches garmo narm.
+ *
+ * fold() turns a transcription typed in any usual way (sh, kh, gh, ch, č, aa,
  * apostrophes) into that system, so that answers can be compared. loose()
  * also drops what an answer may get wrong and still be nearly right: the
  * length of ā, doubled consonants, ow/o and ey/e.
@@ -34,7 +40,12 @@
   }
 
   function tokens(text) {
-    return text.trim().split(/\s+/);
+    const out = [];
+    for (const t of text.trim().split(/\s+/)) {
+      if (out.length && (t === 'و' || t.toLowerCase() === 'va')) out[out.length - 1] += ' ' + t;
+      else out.push(t);
+    }
+    return out;
   }
 
   // The word of a token without the punctuation stuck to it.
@@ -54,11 +65,11 @@
       .replace(/[óò]/g, 'o')
       .replace(/[âä]/g, 'ā')
       .replace(/sh/g, 'š')
-      .replace(/ch/g, 'č')
+      .replace(/ch/g, 'c')
       .replace(/kh/g, 'x')
       .replace(/gh/g, 'q')
       .replace(/zh/g, 'ž')
-      .replace(/c/g, 'č')
+      .replace(/č/g, 'c')
       .replace(/aa/g, 'ā')
       .replace(/[ʼʻʿ'’‘`´]/g, '')
       .replace(/-/g, '')
@@ -72,7 +83,7 @@
       .replace(/ā/g, 'a')
       .replace(/ow/g, 'o')
       .replace(/ey/g, 'e')
-      .replace(/([bptsjčhxdzržšqfkglmnvy])\1/g, '$1');
+      .replace(/([bptsjchxdzržšqfkglmnvy])\1/g, '$1');
   }
 
   // ---------- misreadings ----------
@@ -85,8 +96,8 @@
     p: ['پ', ['b', 't']],
     t: ['ت', ['b', 'p', 'n']],
     n: ['ن', ['t', 'b']],
-    j: ['ج', ['č', 'x', 'h']],
-    č: ['چ', ['j', 'x']],
+    j: ['ج', ['c', 'x', 'h']],
+    c: ['چ', ['j', 'x']],
     x: ['خ', ['j', 'h']],
     h: ['ح', ['x', 'j']],
     d: ['د', ['z']],
@@ -146,11 +157,11 @@
   // capital letter of the token are kept. script: the Persian, token by token
   // the same as the transcription.
   function misreadings(text, n = 3, rng = Math.random, script = null) {
-    const toks = text.split(' ');
-    const faToks = script ? script.split(' ') : [];
+    const toks = tokens(text);
+    const faToks = script ? tokens(script) : [];
     const options = [];
     toks.forEach((t, i) => {
-      const m = /^([^a-zA-ZāĀšŠžŽčČʼ]*)(.*?)([^a-zA-ZāĀšŠžŽčČʼ]*)$/.exec(t);
+      const m = /^([^a-zA-ZāĀšŠžŽ']*)(.*?)([^a-zA-ZāĀšŠžŽ']*)$/.exec(t);
       for (const w of tokenMistakes(m[2], faToks[i])) options.push({ i, text: m[1] + w + m[3], weight: m[2].length });
     });
     const picked = [];

@@ -36,7 +36,7 @@
   const MASTERED_DAYS = 21;
 
   function tokenCount(phrase) {
-    return phrase.fa.split(' ').length;
+    return P.tokens(phrase.fa).length;
   }
 
   function kindsOf(phrase) {
@@ -242,8 +242,8 @@
         wrong = wrong.concat(more.map((x) => ({ tr: x.tr })));
       }
     } else if (kind === 'g') {
-      const toks = phrase.fa.split(' ');
-      const trs = phrase.tr.split(' ');
+      const toks = P.tokens(phrase.fa);
+      const trs = P.tokens(phrase.tr);
       right = { fa: toks[phrase.gap.i], tr: trs[phrase.gap.i] };
       wrong = phrase.gap.wrong.map(([fa, tr]) => ({ fa, tr }));
     } else {
@@ -259,8 +259,8 @@
   // of tile, ...] }
   function tiles(phrase, phrases, rng = Math.random) {
     const tile = (f, t) => ({ fa: P.bareToken(f), tr: P.bareToken(t).replace(/^./, (c) => c.toLowerCase()) });
-    const fa = phrase.fa.split(' ');
-    const tr = phrase.tr.split(' ');
+    const fa = P.tokens(phrase.fa);
+    const tr = P.tokens(phrase.tr);
     const words = fa.map((f, i) => tile(f, tr[i]));
     const extra = [];
     const has = (f) => words.concat(extra).some((w) => w.fa === P.bareToken(f));
@@ -269,8 +269,8 @@
     }
     for (const x of similarPhrases(phrase, phrases, 'fa', 6, rng)) {
       if (extra.length >= 2) break;
-      const xf = x.fa.split(' ');
-      const xt = x.tr.split(' ');
+      const xf = P.tokens(x.fa);
+      const xt = P.tokens(x.tr);
       const k = Math.floor(rng() * xf.length);
       if (!has(xf[k])) extra.push(tile(xf[k], xt[k]));
     }
@@ -283,7 +283,7 @@
   // Whether tiles put in this order give the sentence: the same words in the
   // same order (two tiles with the same word are interchangeable).
   function tilesRight(t, picked, phrase) {
-    const want = phrase.fa.split(' ').map(P.bareToken);
+    const want = P.tokens(phrase.fa).map(P.bareToken);
     return picked.length === want.length && picked.every((k, i) => t.tiles[k].fa === want[i]);
   }
 

@@ -8,7 +8,16 @@ const C = require('../cards.js');
 const P = require('../persian.js');
 
 const THEMES = 'basics people body food home clothes city time nature work shopping feelings leisure society proverbs'.split(' ');
-const TR_TOKEN = /^[«"(]?[a-zA-ZāĀšŠžŽčČʼ-]+[.,?!…»")]*$/;
+// A word of the transcription: ' (ʿeyn, hamze) never at its start.
+const TR_TOKEN = /^[«"(]?[a-zA-ZāĀšŠžŽ][a-zA-ZāĀšŠžŽ'-]*[.,?!…»")]*$/;
+// The letters of ʿeyn and hamze, and how many of them a Persian text has
+// where the transcription writes ' (inside or at the end of a word).
+const GLOTTAL = /[عءأئؤ]/;
+const glottalLetters = (fa) => fa.split(/[\s/]+/).reduce((n, w) => n + [...w.replace(/^[«"(]+/, '')].slice(1).filter((c) => GLOTTAL.test(c)).length, 0);
+// What the transcription must not have: č for c, other apostrophes than ',
+// ' at the start of a word, and "and" not joined. (sh, zh and the like are
+// real pairs of letters: eshāl, mazhab, saghā.)
+const FOREIGN = /[čČʼ’‘ʻ]|(^|[\s/])'|(^|\s)o(\s|$)/;
 const PERSIAN = /[؀-ۿ]/;
 const words = new Map(WORDS.map((w) => [Number(w[0]), w]));
 
@@ -32,26 +41,26 @@ test('Persian, transcription and Polish are in their scripts', () => {
     assert.ok(!/[a-zA-Z]/.test(p.fa), p.id + ': Latin letters in ' + p.fa);
     assert.ok(!/[يك]/.test(p.fa), p.id + ': Arabic letters in ' + p.fa);
     assert.ok(!PERSIAN.test(p.tr) && !PERSIAN.test(p.pl), p.id);
-    assert.ok(!/ch|sh|kh|gh|zh|c(?!h)|['’]/i.test(p.tr), p.id + ': ' + p.tr);
+    assert.ok(!FOREIGN.test(p.tr.toLowerCase()), p.id + ': ' + p.tr);
   }
 });
 
 test('Persian and transcription have the same tokens, one to one', () => {
   for (const p of PHRASES) {
-    const fa = p.fa.split(' ');
-    const tr = p.tr.split(' ');
+    const fa = P.tokens(p.fa);
+    const tr = P.tokens(p.tr);
     assert.equal(fa.length, tr.length, `${p.id}: ${p.fa} / ${p.tr}`);
-    assert.ok(fa.every((t) => t.length > 0), p.id + ': double space');
-    for (const t of tr) assert.match(t, TR_TOKEN, `${p.id}: ${t}`);
+    assert.ok(!/\s\s|^\s|\s$/.test(p.fa + p.tr), p.id + ': extra space');
+    for (const t of p.tr.split(' ')) assert.match(t, TR_TOKEN, `${p.id}: ${t}`);
   }
 });
 
 test('gaps: a token of the phrase and three different wrong options', () => {
   for (const p of PHRASES) {
-    if (p.fa.split(' ').length < 2) continue;
+    if (P.tokens(p.fa).length < 2) continue;
     assert.ok(p.gap, p.id + ' has no gap');
-    const fa = p.fa.split(' ');
-    const tr = p.tr.split(' ');
+    const fa = P.tokens(p.fa);
+    const tr = P.tokens(p.tr);
     assert.ok(Number.isInteger(p.gap.i) && p.gap.i >= 0 && p.gap.i < fa.length, p.id);
     assert.equal(p.gap.wrong.length, 3, p.id);
     const opts = [[fa[p.gap.i], tr[p.gap.i]]].concat(p.gap.wrong);
@@ -59,8 +68,25 @@ test('gaps: a token of the phrase and three different wrong options', () => {
     assert.equal(new Set(opts.map((o) => P.fold(o[1]))).size, 4, p.id + ': ' + opts.map((o) => o[1]));
     for (const [f, t] of p.gap.wrong) {
       assert.ok(PERSIAN.test(f) && !PERSIAN.test(t), p.id);
-      assert.equal(f.split(' ').length, t.split(' ').length, `${p.id}: ${f} / ${t}`);
+      assert.equal(P.tokens(f).length, P.tokens(t).length, `${p.id}: ${f} / ${t}`);
+      assert.ok(!FOREIGN.test(t.toLowerCase()), `${p.id}: ${t}`);
     }
+  }
+});
+
+test('ʿeyn and hamze inside a word are written \' in the transcription', () => {
+  // ' may also stand for a glottal stop the script does not write
+  // (vazife'i, bel'axare), so the transcription may have more.
+  for (const p of PHRASES) {
+    assert.ok((p.tr.match(/'/g) || []).length >= glottalLetters(p.fa), `${p.id}: ${p.fa} / ${p.tr}`);
+  }
+});
+
+test('the notes of the deck follow the same transcription', () => {
+  const anki = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/anki.json'), 'utf8'));
+  for (const n of anki) {
+    assert.ok(!FOREIGN.test(n.tr.toLowerCase()), `${n.id}: ${n.tr}`);
+    assert.ok((n.tr.match(/'/g) || []).length >= glottalLetters(n.fa), `${n.id}: ${n.fa} / ${n.tr}`);
   }
 });
 

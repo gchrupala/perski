@@ -6,7 +6,7 @@
  * answer of the phrase, the others are answers the learner counted as right
  * before with "Moja odpowiedź była dobra"). Case, punctuation, hyphens,
  * apostrophes and the way a letter is typed (sh for š, kh for x, gh for q,
- * ch or c for č, aa for ā) do not count. Returns
+ * ch or č for c, aa for ā) do not count. Returns
  *   'right'   the same after folding (PERSIAN.fold),
  *   'nearly'  different only in the length of ā, a doubled consonant, ow/o
  *             or ey/e (PERSIAN.loose): rated Hard,

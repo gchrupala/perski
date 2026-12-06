@@ -38,7 +38,7 @@ function simulate(days, wrongEvery) {
       }
       n += 1;
       const outcome = wrongEvery && n % wrongEvery === 0 ? 'wrong' : 'right';
-      cards[c.id] = SRS.answer(before, C.grade(kind, outcome, 4, before, p.fa.split(' ').length), now, SRS.DEFAULTS, rng);
+      cards[c.id] = SRS.answer(before, C.grade(kind, outcome, 4, before, C.tokenCount(p)), now, SRS.DEFAULTS, rng);
       seen.add(kind);
       last = phrase;
       answered += 1;

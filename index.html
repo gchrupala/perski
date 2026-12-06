@@ -444,7 +444,7 @@ function resume() {
 }
 
 function tokenCount(p) {
-  return p.fa.split(' ').length;
+  return PERSIAN.tokens(p.fa).length;
 }
 
 // Records the answer: the card's new schedule, the review log and today's
@@ -644,8 +644,8 @@ function emoji(p) {
 }
 
 function gapLine(p, filled) {
-  const toks = p.fa.split(' ');
-  const trs = p.tr.split(' ');
+  const toks = PERSIAN.tokens(p.fa);
+  const trs = PERSIAN.tokens(p.tr);
   const i = p.gap.i;
   const word = PERSIAN.bareToken(toks[i]);
   const punct = toks[i].slice(word.length);
@@ -742,7 +742,7 @@ function answers() {
       html += `<div class="verdict ${v[0]}">${v[1]}</div>`;
     }
     if (st !== 'done') {
-      html += `<div class="letters">${['ā', 'š', 'č', 'ž', 'x', 'q', 'ʼ'].map((l) => `<button data-letter="${l}">${l}</button>`).join('')}</div>`;
+      html += `<div class="letters">${['ā', 'š', 'ž', 'x', 'q', "'"].map((l) => `<button data-letter="${l}">${l}</button>`).join('')}</div>`;
     }
     return html;
   }

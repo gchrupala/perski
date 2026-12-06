@@ -2,7 +2,7 @@
  {
   "id": 1744532378391,
   "fa": "چراغ خاموش شد",
-  "tr": "Čerāq xāmuš šod.",
+  "tr": "Cerāq xāmuš šod.",
   "pl": "Światło zgasło.",
   "img": "",
   "kind": "phrase",
@@ -11,7 +11,7 @@
  {
   "id": 1744532378392,
   "fa": "چراغ روشن شد",
-  "tr": "Čerāq rowšan šod.",
+  "tr": "Cerāq rowšan šod.",
   "pl": "Światło się zapaliło.",
   "img": "",
   "kind": "phrase",
@@ -92,7 +92,7 @@
  {
   "id": 1744532378401,
   "fa": "چشم",
-  "tr": "češm",
+  "tr": "cešm",
   "pl": "oko",
   "img": "👁️",
   "kind": "word",
@@ -335,7 +335,7 @@
  {
   "id": 1744532378428,
   "fa": "چادر",
-  "tr": "čādor",
+  "tr": "cādor",
   "pl": "czador",
   "img": "👰🏽‍♂️🧥",
   "kind": "word",
@@ -626,7 +626,7 @@
  {
   "id": 1744532378460,
   "fa": "چای",
-  "tr": "čāy",
+  "tr": "cāy",
   "pl": "herbata",
   "img": "🍵",
   "kind": "word",
@@ -797,7 +797,7 @@
  {
   "id": 1744532378479,
   "fa": "چنگال",
-  "tr": "čangāl",
+  "tr": "cangāl",
   "pl": "widelec",
   "img": "🍴",
   "kind": "word",
@@ -842,7 +842,7 @@
  {
   "id": 1744532378484,
   "fa": "چاقو، کارد",
-  "tr": "čāgu, kārd",
+  "tr": "cāgu, kārd",
   "pl": "nóż",
   "img": "🔪🗡️",
   "kind": "phrase",
@@ -1157,7 +1157,7 @@
  {
   "id": 1744532378519,
   "fa": "دوچرخه سواری کردن / دوچرخه سواری می‌کنم",
-  "tr": "dočarxe savāri kardan / dočarxe savāri mikonam",
+  "tr": "docarxe savāri kardan / docarxe savāri mikonam",
   "pl": "jechać na rowerze",
   "img": "",
   "kind": "verb",
@@ -1436,7 +1436,7 @@
  {
   "id": 1744532378550,
   "fa": "بعد از خوردن",
-  "tr": "baʼd az xordan",
+  "tr": "ba'd az xordan",
   "pl": "po jedzeniu",
   "img": "",
   "kind": "phrase",
@@ -1454,7 +1454,7 @@
  {
   "id": 1744532378552,
   "fa": "طلوع خورشید",
-  "tr": "toluʼe xoršid",
+  "tr": "tolu'e xoršid",
   "pl": "wschód słońca",
   "img": "🌅",
   "kind": "phrase",
@@ -2111,7 +2111,7 @@
  {
   "id": 1744532378625,
   "fa": "چپ",
-  "tr": "čap",
+  "tr": "cap",
   "pl": "lewy",
   "img": "⬅️",
   "kind": "word",
@@ -2294,7 +2294,7 @@
  {
   "id": 1744532378645,
   "fa": "چوب",
-  "tr": "čub",
+  "tr": "cub",
   "pl": "drewno; patyk",
   "img": "🪵🏑",
   "kind": "word",
@@ -2357,7 +2357,7 @@
  {
   "id": 1744532378652,
   "fa": "مشکل چیه؟",
-  "tr": "Moškel čiye?",
+  "tr": "Moškel ciye?",
   "pl": "Jaki jest problem?",
   "img": "",
   "kind": "phrase",
@@ -2375,7 +2375,7 @@
  {
   "id": 1744532379179,
   "fa": "مطمئن نیستم.",
-  "tr": "Motmaʼen nistam.",
+  "tr": "Motma'en nistam.",
   "pl": "Nie jestem pewna., Nie jestem pewien.",
   "img": "",
   "kind": "phrase",
@@ -2405,7 +2405,7 @@
  {
   "id": 1744532378657,
   "fa": "هیچ‌وقت",
-  "tr": "hičvaqt",
+  "tr": "hicvaqt",
   "pl": "nigdy",
   "img": "",
   "kind": "word",
@@ -2423,7 +2423,7 @@
  {
   "id": 1744532378659,
   "fa": "بعضی وقت‌ها",
-  "tr": "baʼzi vaqt-hā",
+  "tr": "ba'zi vaqt-hā",
   "pl": "czasami",
   "img": "",
   "kind": "phrase",
@@ -2432,7 +2432,7 @@
  {
   "id": 1744532378660,
   "fa": "معمولا",
-  "tr": "maʼmulan",
+  "tr": "ma'mulan",
   "pl": "zwykle, zazwyczaj",
   "img": "",
   "kind": "word",
@@ -2507,7 +2507,7 @@
  {
   "id": 1744532378668,
   "fa": "چه ساعتی؟",
-  "tr": "Če sāʼati?",
+  "tr": "Ce sā'ati?",
   "pl": "O której godzinie?",
   "img": "⏰",
   "kind": "phrase",
@@ -2825,7 +2825,7 @@
  {
   "id": 1744532378704,
   "fa": "چرخیدن / میچرخم",
-  "tr": "čarxidan / mičarxam",
+  "tr": "carxidan / micarxam",
   "pl": "kręcić się",
   "img": "",
   "kind": "verb",
@@ -3077,7 +3077,7 @@
  {
   "id": 1744532378732,
   "fa": "چاق",
-  "tr": "čāq",
+  "tr": "cāq",
   "pl": "gruby",
   "img": "🫃🏻",
   "kind": "word",
@@ -3113,7 +3113,7 @@
  {
   "id": 1744532378736,
   "fa": "چانه / چونه",
-  "tr": "čāne / čune",
+  "tr": "cāne / cune",
   "pl": "podbródek",
   "img": "",
   "kind": "phrase",
@@ -3578,7 +3578,7 @@
  {
   "id": 1744532378789,
   "fa": "چهل",
-  "tr": "čel",
+  "tr": "cel",
   "pl": "czterdzieści",
   "img": "40",
   "kind": "word",
@@ -3812,7 +3812,7 @@
  {
   "id": 1744532378815,
   "fa": "واقعا",
-  "tr": "vāqʼan",
+  "tr": "vāq'an",
   "pl": "naprawdę",
   "img": "",
   "kind": "word",
@@ -3821,7 +3821,7 @@
  {
   "id": 1744532378816,
   "fa": "واقعی",
-  "tr": "vāqeʼi",
+  "tr": "vāqe'i",
   "pl": "prawdziwy",
   "img": "",
   "kind": "word",
@@ -3875,7 +3875,7 @@
  {
   "id": 1744532378822,
   "fa": "چطور درستش کردی؟",
-  "tr": "Četor dorosteš kardi?",
+  "tr": "Cetor dorosteš kardi?",
   "pl": "Jak to zrobiłaś?",
   "img": "",
   "kind": "phrase",
@@ -3884,7 +3884,7 @@
  {
   "id": 1744532378823,
   "fa": "چرا راستشو نگفتی؟",
-  "tr": "Čerā rāstešo nagofti?",
+  "tr": "Cerā rāstešo nagofti?",
   "pl": "Czemu nie powiedziałeś prawdy?",
   "img": "",
   "kind": "phrase",
@@ -3893,7 +3893,7 @@
  {
   "id": 1744532378824,
   "fa": "نیم ساعت دیر اومدم.",
-  "tr": "Nim sāʼat dir umadam.",
+  "tr": "Nim sā'at dir umadam.",
   "pl": "Spóźniłem się pół godziny.",
   "img": "",
   "kind": "phrase",
@@ -3902,7 +3902,7 @@
  {
   "id": 1744532378825,
   "fa": "چی گفتی بهش؟",
-  "tr": "Či gofti beheš?",
+  "tr": "Ci gofti beheš?",
   "pl": "Co mu powiedziałaś?",
   "img": "",
   "kind": "phrase",
@@ -3911,7 +3911,7 @@
  {
   "id": 1744532378826,
   "fa": "چی دادی بهش؟",
-  "tr": "Či dādi beheš?",
+  "tr": "Ci dādi beheš?",
   "pl": "Co jej dałeś?",
   "img": "",
   "kind": "phrase",
@@ -3929,7 +3929,7 @@
  {
   "id": 1744532378828,
   "fa": "شروع کردن / شروع می‌کنم",
-  "tr": "šoruʼ kardan / šoruʼ mikonam",
+  "tr": "šoru' kardan / šoru' mikonam",
   "pl": "zaczynać",
   "img": "",
   "kind": "verb",
@@ -4046,7 +4046,7 @@
  {
   "id": 1744532378841,
   "fa": "چه خبر؟",
-  "tr": "Če xabar?",
+  "tr": "Ce xabar?",
   "pl": "Co u ciebie?",
   "img": "",
   "kind": "phrase",
@@ -4055,7 +4055,7 @@
  {
   "id": 1744532378842,
   "fa": "من قهوه‌رو به چای ترجیح می‌دم.",
-  "tr": "Man qahvaro be čāy tarjih midam.",
+  "tr": "Man qahvaro be cāy tarjih midam.",
   "pl": "Wolę kawę od herbaty.",
   "img": "",
   "kind": "phrase",
@@ -4244,7 +4244,7 @@
  {
   "id": 1744532378864,
   "fa": "پنج ساعت پیش",
-  "tr": "panj sāʼate piš",
+  "tr": "panj sā'ate piš",
   "pl": "pięć godzin temu",
   "img": "",
   "kind": "phrase",
@@ -4388,7 +4388,7 @@
  {
   "id": 1744532378880,
   "fa": "بعدا",
-  "tr": "badʼan",
+  "tr": "bad'an",
   "pl": "potem",
   "img": "",
   "kind": "word",
@@ -4535,7 +4535,7 @@
  {
   "id": 1744532378896,
   "fa": "چتر",
-  "tr": "čatr",
+  "tr": "catr",
   "pl": "parasol",
   "img": "☔",
   "kind": "word",
@@ -4544,7 +4544,7 @@
  {
   "id": 1744532378897,
   "fa": "دعوا کردن / دعوا میکنم",
-  "tr": "davā kardan / davā mikonam",
+  "tr": "da'vā kardan / da'vā mikonam",
   "pl": "kłócić się",
   "img": "",
   "kind": "verb",
@@ -4553,7 +4553,7 @@
  {
   "id": 1744532378898,
   "fa": "دعوا",
-  "tr": "daʼvā",
+  "tr": "da'vā",
   "pl": "kłótnia",
   "img": "",
   "kind": "word",
@@ -4652,7 +4652,7 @@
  {
   "id": 1744532378909,
   "fa": "چندین",
-  "tr": "čandin",
+  "tr": "candin",
   "pl": "kilka",
   "img": "",
   "kind": "word",
@@ -4661,7 +4661,7 @@
  {
   "id": 1744532378910,
   "fa": "چندین بار",
-  "tr": "čandin bār",
+  "tr": "candin bār",
   "pl": "kilka razy",
   "img": "",
   "kind": "phrase",
@@ -4670,7 +4670,7 @@
  {
   "id": 1744532378911,
   "fa": "من چندین بار به استانبول رفته ام.",
-  "tr": "Man čandin bār be Estānbul rafteam.",
+  "tr": "Man candin bār be Estānbul rafteam.",
   "pl": "Byłem kilka razy w Stambule.",
   "img": "",
   "kind": "phrase",
@@ -4805,7 +4805,7 @@
  {
   "id": 1744532378926,
   "fa": "چراغ",
-  "tr": "čerāq",
+  "tr": "cerāq",
   "pl": "lampa, światło",
   "img": "",
   "kind": "word",
@@ -4895,7 +4895,7 @@
  {
   "id": 1744532378936,
   "fa": "چهارده",
-  "tr": "čārdah",
+  "tr": "cārdah",
   "pl": "czternaście",
   "img": "14",
   "kind": "word",
@@ -4967,7 +4967,7 @@
  {
   "id": 1744532378944,
   "fa": "چهارصد",
-  "tr": "čārsad",
+  "tr": "cārsad",
   "pl": "czterysta",
   "img": "400",
   "kind": "word",
@@ -5039,7 +5039,7 @@
  {
   "id": 1744532378952,
   "fa": "بعداز ظهر",
-  "tr": "baʼdaz zohr",
+  "tr": "ba'daz zohr",
   "pl": "po południu",
   "img": "",
   "kind": "phrase",
@@ -5057,7 +5057,7 @@
  {
   "id": 1744532378954,
   "fa": "تعطیلات",
-  "tr": "taʼtilāt",
+  "tr": "ta'tilāt",
   "pl": "wakacje",
   "img": "",
   "kind": "word",
@@ -5174,7 +5174,7 @@
  {
   "id": 1744532378967,
   "fa": "یخچال",
-  "tr": "yaxčāl",
+  "tr": "yaxcāl",
   "pl": "lodówka",
   "img": "🧊🍦🍧🧈",
   "kind": "word",
@@ -5192,7 +5192,7 @@
  {
   "id": 1744532378969,
   "fa": "سؤال",
-  "tr": "soʼāl",
+  "tr": "so'āl",
   "pl": "pytanie",
   "img": "❓",
   "kind": "word",
@@ -5219,7 +5219,7 @@
  {
   "id": 1744532378972,
   "fa": "هیچ جا",
-  "tr": "hičjā",
+  "tr": "hicjā",
   "pl": "nigdzie",
   "img": "",
   "kind": "word",
@@ -5228,7 +5228,7 @@
  {
   "id": 1744532378973,
   "fa": "هیچ کس",
-  "tr": "hičkas",
+  "tr": "hickas",
   "pl": "nikt",
   "img": "",
   "kind": "word",
@@ -5237,7 +5237,7 @@
  {
   "id": 1744532378974,
   "fa": "هیچ کار",
-  "tr": "hičkār, hičči",
+  "tr": "hickār, hicci",
   "pl": "nic",
   "img": "",
   "kind": "phrase",
@@ -5246,7 +5246,7 @@
  {
   "id": 1744532378975,
   "fa": "هیچ کدوم",
-  "tr": "hičkodum",
+  "tr": "hickodum",
   "pl": "żaden",
   "img": "",
   "kind": "word",
@@ -5255,7 +5255,7 @@
  {
   "id": 1744532378976,
   "fa": "هیچ وقت، هیچ گاه",
-  "tr": "hičvaqt, hičgāh",
+  "tr": "hicvaqt, hicgāh",
   "pl": "nigdy",
   "img": "",
   "kind": "phrase",
@@ -5318,7 +5318,7 @@
  {
   "id": 1744532378983,
   "fa": "چونکه",
-  "tr": "čonke",
+  "tr": "conke",
   "pl": "bo",
   "img": "",
   "kind": "word",
@@ -5588,7 +5588,7 @@
  {
   "id": 1744532379013,
   "fa": "سعی کردن / سعی میکنم",
-  "tr": "saʼi kardan / saʼi mikonam",
+  "tr": "sa'i kardan / sa'i mikonam",
   "pl": "próbować, usiłować (coś zrobić)",
   "img": "",
   "kind": "verb",
@@ -5633,7 +5633,7 @@
  {
   "id": 1744532379018,
   "fa": "پستچی",
-  "tr": "postči",
+  "tr": "postci",
   "pl": "listonosz",
   "img": "📮",
   "kind": "word",
@@ -5777,7 +5777,7 @@
  {
   "id": 1744532379034,
   "fa": "شعبده باز",
-  "tr": "šobade-bāz",
+  "tr": "šo'bade-bāz",
   "pl": "magik",
   "img": "🎩",
   "kind": "word",
@@ -5786,7 +5786,7 @@
  {
   "id": 1744532379035,
   "fa": "نظافت‌چی",
-  "tr": "nezāfat-či",
+  "tr": "nezāfat-ci",
   "pl": "sprzątaczka",
   "img": "🧹",
   "kind": "word",
@@ -5804,7 +5804,7 @@
  {
   "id": 1744532379037,
   "fa": "معلم",
-  "tr": "moʼallem",
+  "tr": "mo'allem",
   "pl": "nauczycielka",
   "img": "👩‍🏫",
   "kind": "word",
@@ -5921,7 +5921,7 @@
  {
   "id": 1744532379051,
   "fa": "هم، همچنین",
-  "tr": "ham, hamčenin",
+  "tr": "ham, hamcenin",
   "pl": "też, także, również",
   "img": "",
   "kind": "phrase",
@@ -5948,7 +5948,7 @@
  {
   "id": 1744532379054,
   "fa": "دریاچه",
-  "tr": "daryāče",
+  "tr": "daryāce",
   "pl": "jezioro",
   "img": "🏞️",
   "kind": "word",
@@ -5966,7 +5966,7 @@
  {
   "id": 1744532379056,
   "fa": "شغلتون چیه؟",
-  "tr": "Šoqletun čiye?",
+  "tr": "Šoqletun ciye?",
   "pl": "Czym się Pani zajmuje?",
   "img": "",
   "kind": "phrase",
@@ -6302,7 +6302,7 @@
  {
   "id": 1744532379093,
   "fa": "این کلمه یعنی چی؟ این کلمه به معنی چیه؟",
-  "tr": "In kalame yani či? In kalame be maʼni čiye?",
+  "tr": "In kalame ya'ni ci? In kalame be ma'ni ciye?",
   "pl": "Co oznacza to słowo?",
   "img": "",
   "kind": "phrase",
@@ -6311,7 +6311,7 @@
  {
   "id": 1744532379094,
   "fa": "منظورت چیه؟",
-  "tr": "Manzuret čiye?",
+  "tr": "Manzuret ciye?",
   "pl": "Co masz na myśli? O co ci chodzi?",
   "img": "",
   "kind": "phrase",
@@ -6320,7 +6320,7 @@
  {
   "id": 1744532379095,
   "fa": "جعبه",
-  "tr": "jaʼbe",
+  "tr": "ja'be",
   "pl": "pudło",
   "img": "🎁",
   "kind": "word",
@@ -6392,7 +6392,7 @@
  {
   "id": 1744532379103,
   "fa": "اعتراض",
-  "tr": "eʼterāz",
+  "tr": "e'terāz",
   "pl": "protest",
   "img": "",
   "kind": "word",
@@ -6689,7 +6689,7 @@
  {
   "id": 1744532379137,
   "fa": "ناتوان، ضعیف",
-  "tr": "nātavān, zaʼif",
+  "tr": "nātavān, za'if",
   "pl": "słaby",
   "img": "",
   "kind": "phrase",
@@ -6758,7 +6758,7 @@
  {
   "id": 1744532379144,
   "fa": "رئیس",
-  "tr": "raʼis",
+  "tr": "ra'is",
   "pl": "szef",
   "img": "👔",
   "kind": "word",
@@ -6830,7 +6830,7 @@
  {
   "id": 1744532379152,
   "fa": "معماری",
-  "tr": "meʼmāri",
+  "tr": "me'māri",
   "pl": "architektura",
   "img": "🏛️",
   "kind": "word",
@@ -6857,7 +6857,7 @@
  {
   "id": 1744532379155,
   "fa": "چند سال داری؟ / چند سالته؟",
-  "tr": "Čand sāl dāri? / Čand sālete?",
+  "tr": "Cand sāl dāri? / Cand sālete?",
   "pl": "Ile masz lat?",
   "img": "",
   "kind": "phrase",
@@ -6875,7 +6875,7 @@
  {
   "id": 1744532379157,
   "fa": "طبیعت",
-  "tr": "tabiʼat",
+  "tr": "tabi'at",
   "pl": "przyroda",
   "img": "🌳",
   "kind": "word",
@@ -7019,7 +7019,7 @@
  {
   "id": 1744532379173,
   "fa": "همه چیز آلیه.",
-  "tr": "Hamečiz āliye.",
+  "tr": "Hameciz āliye.",
   "pl": "Wszystko w porządku.",
   "img": "",
   "kind": "phrase",
@@ -7046,7 +7046,7 @@
  {
   "id": 1744532379176,
   "fa": "امروز حالت چطوره؟",
-  "tr": "Emruz hālet četore?",
+  "tr": "Emruz hālet cetore?",
   "pl": "Jak się dzisiaj masz?",
   "img": "",
   "kind": "phrase",
@@ -7064,7 +7064,7 @@
  {
   "id": 1744532379178,
   "fa": "مطمئن",
-  "tr": "motmaʼen",
+  "tr": "motma'en",
   "pl": "pewny",
   "img": "✅",
   "kind": "word",
@@ -7091,7 +7091,7 @@
  {
   "id": 1744532379183,
   "fa": "بعضی",
-  "tr": "baʼzi",
+  "tr": "ba'zi",
   "pl": "trochę, parę",
   "img": "",
   "kind": "word",
@@ -7100,7 +7100,7 @@
  {
   "id": 1744532379184,
   "fa": "معمولی",
-  "tr": "maʼmuli",
+  "tr": "ma'muli",
   "pl": "zwyczajny",
   "img": "",
   "kind": "word",
@@ -7166,7 +7166,7 @@
  {
   "id": 1744532379191,
   "fa": "جمعیت",
-  "tr": "jamʼiyyat",
+  "tr": "jam'iyyat",
   "pl": "ludność",
   "img": "",
   "kind": "word",
@@ -7175,7 +7175,7 @@
  {
   "id": 1744532379192,
   "fa": "اون کوچه خیلی خلوت بود.",
-  "tr": "Un kuče xeyli xalvat bud.",
+  "tr": "Un kuce xeyli xalvat bud.",
   "pl": "Ta aleja była bardzo spokojna.",
   "img": "",
   "kind": "phrase",
@@ -7193,7 +7193,7 @@
  {
   "id": 1744532379194,
   "fa": "چرخریسک",
-  "tr": "čarxrisak",
+  "tr": "carxrisak",
   "pl": "sikorka",
   "img": "🐦",
   "kind": "word",
@@ -7373,7 +7373,7 @@
  {
   "id": 1744532379215,
   "fa": "رسانه‌های اجتماعی",
-  "tr": "resānehāye ejtemāyi",
+  "tr": "resānehāye ejtemā'i",
   "pl": "media społecznościowe",
   "img": "",
   "kind": "phrase",
@@ -7436,7 +7436,7 @@
  {
   "id": 1744532379222,
   "fa": "دختر هنوز چشم‌هایش را نبسته بود که تلفن زنگ زد.",
-  "tr": "Doxtar hanuz češm-hā-yaš rā nabaste bud, ke telefon zang zad.",
+  "tr": "Doxtar hanuz cešm-hā-yaš rā nabaste bud, ke telefon zang zad.",
   "pl": "Ledwo dziewczyna zamknęła oczy, jak zadzwonił telefon.",
   "img": "",
   "kind": "phrase",
@@ -7499,7 +7499,7 @@
  {
   "id": 1744532379229,
   "fa": "ساعت",
-  "tr": "sāʼat",
+  "tr": "sā'at",
   "pl": "godzina",
   "img": "⏰⌚",
   "kind": "word",
@@ -7544,7 +7544,7 @@
  {
   "id": 1744532379234,
   "fa": "متأهل",
-  "tr": "moteʼahhel",
+  "tr": "mote'ahhel",
   "pl": "żonaty, mężatka",
   "img": "",
   "kind": "word",
@@ -7940,7 +7940,7 @@
  {
   "id": 1744532379278,
   "fa": "هوش مصنوعی",
-  "tr": "huše masnuʼi",
+  "tr": "huše masnu'i",
   "pl": "sztuczna inteligencja",
   "img": "",
   "kind": "phrase",
@@ -7967,7 +7967,7 @@
  {
   "id": 1744532379281,
   "fa": "باغ، باغچه",
-  "tr": "bāq, bāqče",
+  "tr": "bāq, bāqce",
   "pl": "ogród, sad",
   "img": "",
   "kind": "phrase",
@@ -8066,7 +8066,7 @@
  {
   "id": 1744532379292,
   "fa": "چادرنشین",
-  "tr": "čādor nešin",
+  "tr": "cādor nešin",
   "pl": "nomad, koczownik",
   "img": "",
   "kind": "phrase",
@@ -8129,7 +8129,7 @@
  {
   "id": 1744532379299,
   "fa": "معروف",
-  "tr": "maʼruf",
+  "tr": "ma'ruf",
   "pl": "słynny, znany",
   "img": "",
   "kind": "word",
@@ -8192,7 +8192,7 @@
  {
   "id": 1744532379306,
   "fa": "ژوئن",
-  "tr": "žuʼan",
+  "tr": "žu'an",
   "pl": "czerwiec",
   "img": "☀️",
   "kind": "word",
@@ -8201,7 +8201,7 @@
  {
   "id": 1744532379307,
   "fa": "ژوئیه",
-  "tr": "žuʼiye",
+  "tr": "žu'iye",
   "pl": "lipiec",
   "img": "☀️",
   "kind": "word",
@@ -8291,7 +8291,7 @@
  {
   "id": 1744532379317,
   "fa": "چهارشنبه",
-  "tr": "čāršambe",
+  "tr": "cāršambe",
   "pl": "środa",
   "img": "",
   "kind": "word",
@@ -8309,7 +8309,7 @@
  {
   "id": 1744532379319,
   "fa": "جمعه",
-  "tr": "jomʼe",
+  "tr": "jom'e",
   "pl": "piątek",
   "img": "",
   "kind": "word",
@@ -8372,7 +8372,7 @@
  {
   "id": 1744532379326,
   "fa": "پیچیدن",
-  "tr": "pičidan / mipičam",
+  "tr": "picidan / mipicam",
   "pl": "skręcić",
   "img": "",
   "kind": "verb",
@@ -8516,7 +8516,7 @@
  {
   "id": 1744532379342,
   "fa": "دست راست/چپ",
-  "tr": "daste rāst/čap",
+  "tr": "daste rāst/cap",
   "pl": "po prawej/lewej stronie",
   "img": "",
   "kind": "phrase",
@@ -8525,7 +8525,7 @@
  {
   "id": 1744532379343,
   "fa": "چراغ راهنما، چراغ قرمز",
-  "tr": "čerāqe rāhnamā, čerāqe qermez",
+  "tr": "cerāqe rāhnamā, cerāqe qermez",
   "pl": "światła sygnalizacyjne, czerwone światło",
   "img": "🚦",
   "kind": "phrase",
@@ -8552,7 +8552,7 @@
  {
   "id": 1744532379346,
   "fa": "چهارراه",
-  "tr": "čahārrāh",
+  "tr": "cahārrāh",
   "pl": "skrzyżowanie",
   "img": "🚥",
   "kind": "word",
@@ -8561,7 +8561,7 @@
  {
   "id": 1744532379347,
   "fa": "سر کوچه",
-  "tr": "sare kuče",
+  "tr": "sare kuce",
   "pl": "na końcu alei",
   "img": "",
   "kind": "phrase",
@@ -8777,7 +8777,7 @@
  {
   "id": 1744532379372,
   "fa": "وضعیت",
-  "tr": "vazʼiyat",
+  "tr": "vaz'iyat",
   "pl": "sytuacja",
   "img": "",
   "kind": "word",
@@ -8785,8 +8785,8 @@
  },
  {
   "id": 1744532379373,
-  "fa": "متاسفم",
-  "tr": "Motʼassefam.",
+  "fa": "متأسفم",
+  "tr": "Mot'assefam.",
   "pl": "Przykro mi.",
   "img": "😔",
   "kind": "word",
@@ -8795,7 +8795,7 @@
  {
   "id": 1744532379374,
   "fa": "چند ایرانی رو میشناسی؟",
-  "tr": "Čand irāniro mišnāsi?",
+  "tr": "Cand irāniro mišnāsi?",
   "pl": "Ilu znasz Irańczyków?",
   "img": "",
   "kind": "phrase",
@@ -8930,7 +8930,7 @@
  {
   "id": 1744532379389,
   "fa": "دوست داری چی کنیم؟",
-  "tr": "Dust dāri či konim?",
+  "tr": "Dust dāri ci konim?",
   "pl": "Co chciałabyś robić?",
   "img": "",
   "kind": "phrase",
@@ -8984,7 +8984,7 @@
  {
   "id": 1744532379395,
   "fa": "چقدر دوره؟",
-  "tr": "Čeqadr dure?",
+  "tr": "Ceqadr dure?",
   "pl": "Jak daleko to jest?",
   "img": "",
   "kind": "phrase",
@@ -9128,7 +9128,7 @@
  {
   "id": 1744532379412,
   "fa": "هم‌معنی",
-  "tr": "ham maʼni",
+  "tr": "ham ma'ni",
   "pl": "synonim",
   "img": "",
   "kind": "phrase",
@@ -9173,7 +9173,7 @@
  {
   "id": 1744532379417,
   "fa": "پرچم",
-  "tr": "parčam",
+  "tr": "parcam",
   "pl": "flaga",
   "img": "🚩🏳️🏴🇿🇼",
   "kind": "word",
@@ -9254,7 +9254,7 @@
  {
   "id": 1744532379426,
   "fa": "تعطیل",
-  "tr": "taʼtil",
+  "tr": "ta'til",
   "pl": "święto, wolny dzień",
   "img": "🗓️",
   "kind": "word",
@@ -9317,7 +9317,7 @@
  {
   "id": 1744532379434,
   "fa": "رعد و برق",
-  "tr": "radobarq",
+  "tr": "ra'dobarq",
   "pl": "błyskawica",
   "img": "⚡",
   "kind": "word",
@@ -9533,7 +9533,7 @@
  {
   "id": 1744532379458,
   "fa": "این ممنوعه.",
-  "tr": "In mamnuʼe.",
+  "tr": "In mamnu'e.",
   "pl": "To jest zabronione.",
   "img": "",
   "kind": "phrase",
@@ -9560,7 +9560,7 @@
  {
   "id": 1744532379461,
   "fa": "تعجب کردن / تعجب میکنم",
-  "tr": "taʼajjob kardan / taʼajjob mikonam",
+  "tr": "ta'ajjob kardan / ta'ajjob mikonam",
   "pl": "być zdumionym",
   "img": "",
   "kind": "verb",
@@ -9659,7 +9659,7 @@
  {
   "id": 1744532379472,
   "fa": "فردا چی کاری؟",
-  "tr": "Fardā či kāreyi?",
+  "tr": "Fardā ci kāreyi?",
   "pl": "Jakie masz jutro plany?",
   "img": "",
   "kind": "phrase",
@@ -9704,7 +9704,7 @@
  {
   "id": 1744532379477,
   "fa": "چه میدونم",
-  "tr": "Če midunam?",
+  "tr": "Ce midunam?",
   "pl": "Skąd mam wiedzieć?",
   "img": "",
   "kind": "phrase",
@@ -9803,7 +9803,7 @@
  {
   "id": 1744532379488,
   "fa": "چه روز بدیه",
-  "tr": "Če ruze badiye.",
+  "tr": "Ce ruze badiye.",
   "pl": "Ale zły dzień.",
   "img": "",
   "kind": "phrase",
@@ -9857,7 +9857,7 @@
  {
   "id": 1744532379494,
   "fa": "چیزی یادم نمیاد",
-  "tr": "Čizi yādam nemiyād.",
+  "tr": "Cizi yādam nemiyād.",
   "pl": "Nic nie pamiętam.",
   "img": "",
   "kind": "phrase",
@@ -9923,7 +9923,7 @@
  {
   "id": 1744532379502,
   "fa": "همه چیز، همه چی",
-  "tr": "hamečiz, hameči",
+  "tr": "hameciz, hameci",
   "pl": "wszystko",
   "img": "",
   "kind": "phrase",
@@ -9995,7 +9995,7 @@
  {
   "id": 1744532379510,
   "fa": "صد درصد مطمئنم.",
-  "tr": "Sad darsad motmaʼennam.",
+  "tr": "Sad darsad motma'ennam.",
   "pl": "Jestem pewna na sto procent.",
   "img": "",
   "kind": "phrase",
@@ -10031,7 +10031,7 @@
  {
   "id": 1744532379514,
   "fa": "اطلاعات",
-  "tr": "ettelāʼāt",
+  "tr": "ettelā'āt",
   "pl": "informacja",
   "img": "📄",
   "kind": "word",
@@ -10067,7 +10067,7 @@
  {
   "id": 1744532379518,
   "fa": "کوچ کردن / کوچ می‌کنم",
-  "tr": "kuč kardan / kuč mikonam",
+  "tr": "kuc kardan / kuc mikonam",
   "pl": "emigrować",
   "img": "🏠",
   "kind": "verb",
@@ -10148,7 +10148,7 @@
  {
   "id": 1744532379528,
   "fa": "دعوت کردن / دعوت می‌کنم",
-  "tr": "daʼvat kardan / daʼvat mikonam",
+  "tr": "da'vat kardan / da'vat mikonam",
   "pl": "zapraszać",
   "img": "",
   "kind": "verb",
@@ -10412,7 +10412,7 @@
  {
   "id": 1744532379557,
   "fa": "به رغم همه چیز",
-  "tr": "be raqme hamečiz",
+  "tr": "be raqme hameciz",
   "pl": "pomimo wszystko",
   "img": "",
   "kind": "phrase",
@@ -10466,7 +10466,7 @@
  {
   "id": 1744532379563,
   "fa": "شمع",
-  "tr": "šamʼ",
+  "tr": "šam'",
   "pl": "świeczka",
   "img": "🕯️",
   "kind": "word",
@@ -10475,7 +10475,7 @@
  {
   "id": 1744532379564,
   "fa": "شمع هارو فوت کن.",
-  "tr": "Šamhāro fut kon.",
+  "tr": "Šam'hāro fut kon.",
   "pl": "Zdmuchnij świeczki.",
   "img": "🌬️🕯️🕯️",
   "kind": "phrase",
@@ -10700,7 +10700,7 @@
  {
   "id": 1744532379589,
   "fa": "بریم سیب بچینیم",
-  "tr": "Berim sib bečinim.",
+  "tr": "Berim sib becinim.",
   "pl": "Chodźmy zbierać jabłka.",
   "img": "🍎",
   "kind": "phrase",
@@ -10817,7 +10817,7 @@
  {
   "id": 1744532379602,
   "fa": "هر چی خواستم.",
-  "tr": "Har či xāstam.",
+  "tr": "Har ci xāstam.",
   "pl": "Czegokolwiek chciałem.",
   "img": "",
   "kind": "phrase",
@@ -10862,7 +10862,7 @@
  {
   "id": 1744532379607,
   "fa": "این بچه خیلی لوسه.",
-  "tr": "In bače xeyli luse.",
+  "tr": "In bace xeyli luse.",
   "pl": "To dziecko jest rozpuszczone.",
   "img": "",
   "kind": "phrase",
@@ -10952,7 +10952,7 @@
  {
   "id": 1744532379617,
   "fa": "مانده چک می‌کنم.",
-  "tr": "Mānde ček mikonam.",
+  "tr": "Mānde cek mikonam.",
   "pl": "Sprawdzę stan konta.",
   "img": "",
   "kind": "phrase",
@@ -10961,7 +10961,7 @@
  {
   "id": 1744532379618,
   "fa": "موجودی چک کرد.",
-  "tr": "Mojudi ček kard.",
+  "tr": "Mojudi cek kard.",
   "pl": "Sprawdziła stan konta.",
   "img": "",
   "kind": "phrase",
@@ -10988,7 +10988,7 @@
  {
   "id": 1744532379621,
   "fa": "پول صرافی کردم.",
-  "tr": "Pul čeynj kardam.",
+  "tr": "Pul ceynj kardam.",
   "pl": "Wymieniłem pieniądze.",
   "img": "",
   "kind": "phrase",
@@ -11024,7 +11024,7 @@
  {
   "id": 1744532379625,
   "fa": "کارت اعتباری",
-  "tr": "kārte etebāri",
+  "tr": "kārte e'tebāri",
   "pl": "karta kredytowa",
   "img": "",
   "kind": "phrase",
@@ -11114,7 +11114,7 @@
  {
   "id": 1744532379635,
   "fa": "هرچی",
-  "tr": "harči",
+  "tr": "harci",
   "pl": "cokolwiek",
   "img": "",
   "kind": "word",
@@ -11132,7 +11132,7 @@
  {
   "id": 1744532379637,
   "fa": "هیچ‌جا نرفتم.",
-  "tr": "Hičjā naraftam.",
+  "tr": "Hicjā naraftam.",
   "pl": "Nigdzie nie poszedłem.",
   "img": "",
   "kind": "phrase",
@@ -11195,7 +11195,7 @@
  {
   "id": 1744532379644,
   "fa": "چرت زدن / چرت میزنم",
-  "tr": "čort zadan / čort mizanam",
+  "tr": "cort zadan / cort mizanam",
   "pl": "drzemać",
   "img": "😴",
   "kind": "verb",
@@ -11285,7 +11285,7 @@
  {
   "id": 1744532379654,
   "fa": "چرت و پرت",
-  "tr": "čerto pert",
+  "tr": "certo pert",
   "pl": "głupie gadanie",
   "img": "🗣️",
   "kind": "phrase",
@@ -11348,7 +11348,7 @@
  {
   "id": 1744532379661,
   "fa": "نوع",
-  "tr": "now",
+  "tr": "now'",
   "pl": "typ",
   "img": "",
   "kind": "word",
@@ -11366,7 +11366,7 @@
  {
   "id": 1744532379663,
   "fa": "این نوع غذا.",
-  "tr": "In now qazā.",
+  "tr": "In now' qazā.",
   "pl": "Ten rodzaj jedzenia.",
   "img": "",
   "kind": "phrase",
@@ -11375,7 +11375,7 @@
  {
   "id": 1744532379664,
   "fa": "انواع غذا",
-  "tr": "anvāʼe qazā",
+  "tr": "anvā'e qazā",
   "pl": "rodzaje jedzenia",
   "img": "",
   "kind": "phrase",
@@ -11474,7 +11474,7 @@
  {
   "id": 1744532379675,
   "fa": "پارچه",
-  "tr": "pārče",
+  "tr": "pārce",
   "pl": "materiał, tkanina, płótno",
   "img": "",
   "kind": "word",
@@ -11519,7 +11519,7 @@
  {
   "id": 1744532379680,
   "fa": "چاودار",
-  "tr": "čāvdār",
+  "tr": "cāvdār",
   "pl": "żyto",
   "img": "🌾",
   "kind": "word",
@@ -11528,7 +11528,7 @@
  {
   "id": 1744532379681,
   "fa": "جو",
-  "tr": "jęčzmień",
+  "tr": "jęczmień",
   "pl": "jow",
   "img": "🍺🌾",
   "kind": "word",
@@ -11753,7 +11753,7 @@
  {
   "id": 1744532379706,
   "fa": "چرب",
-  "tr": "čarb",
+  "tr": "carb",
   "pl": "tłusty",
   "img": "",
   "kind": "word",
@@ -11924,7 +11924,7 @@
  {
   "id": 1744532379726,
   "fa": "توش چیه؟",
-  "tr": "Tuš čiye?",
+  "tr": "Tuš ciye?",
   "pl": "Co jest w środku?",
   "img": "",
   "kind": "phrase",
@@ -11978,7 +11978,7 @@
  {
   "id": 1744532379732,
   "fa": "بچه‌دار",
-  "tr": "bačedār",
+  "tr": "bacedār",
   "pl": "dzietna, która ma dzieci",
   "img": "👩‍👧‍👦",
   "kind": "word",
@@ -12041,7 +12041,7 @@
  {
   "id": 1744532379739,
   "fa": "مورچه",
-  "tr": "murče",
+  "tr": "murce",
   "pl": "mrówka",
   "img": "🐜",
   "kind": "word",
@@ -12059,7 +12059,7 @@
  {
   "id": 1744532379741,
   "fa": "بلدرچین",
-  "tr": "belderčin",
+  "tr": "beldercin",
   "pl": "przepiórka",
   "img": "",
   "kind": "word",
@@ -12500,7 +12500,7 @@
  {
   "id": 1744532379790,
   "fa": "سفره‌رو بچین",
-  "tr": "Sofraro bečin!",
+  "tr": "Sofraro becin!",
   "pl": "Nakryj stół!",
   "img": "",
   "kind": "phrase",
@@ -12545,7 +12545,7 @@
  {
   "id": 1744532379795,
   "fa": "چسب زدن / می‌چسبانم",
-  "tr": "časbundan / mičasbunam",
+  "tr": "casbundan / micasbunam",
   "pl": "nakleić, przylepić",
   "img": "",
   "kind": "verb",
@@ -12554,7 +12554,7 @@
  {
   "id": 1744532379796,
   "fa": "چسب، چسب زخم",
-  "tr": "časb, časbe zaxm",
+  "tr": "casb, casbe zaxm",
   "pl": "plasterek",
   "img": "🩹",
   "kind": "phrase",
@@ -12815,7 +12815,7 @@
  {
   "id": 1744532379825,
   "fa": "حدس بزن چی شده.",
-  "tr": "Hads bezan či šode.",
+  "tr": "Hads bezan ci šode.",
   "pl": "Zgadnij co się stało.",
   "img": "",
   "kind": "phrase",
@@ -12842,7 +12842,7 @@
  {
   "id": 1744532379828,
   "fa": "جدی؟ واقعا؟",
-  "tr": "Jeddi? Vāqan?",
+  "tr": "Jeddi? Vāqe'an?",
   "pl": "Na serio? Naprawdę?",
   "img": "",
   "kind": "phrase",
@@ -12851,7 +12851,7 @@
  {
   "id": 1744532379829,
   "fa": "مبوراکه، چه قشنگه.",
-  "tr": "Mobārake, če qašange.",
+  "tr": "Mobārake, ce qašange.",
   "pl": "Gratulacje, jak dobrze.",
   "img": "",
   "kind": "phrase",
@@ -12878,7 +12878,7 @@
  {
   "id": 1744532379832,
   "fa": "چیزی دیگه لازم داری؟",
-  "tr": "Čize dige lāzem dāri?",
+  "tr": "Cize dige lāzem dāri?",
   "pl": "Coś jeszcze potrzebujesz?",
   "img": "",
   "kind": "phrase",
@@ -12887,7 +12887,7 @@
  {
   "id": 1744532379833,
   "fa": "چی بیارم؟",
-  "tr": "Či biyāram?",
+  "tr": "Ci biyāram?",
   "pl": "Co mam przynieść?",
   "img": "",
   "kind": "phrase",
@@ -12914,7 +12914,7 @@
  {
   "id": 1744532379836,
   "fa": "چطور بگم؟",
-  "tr": "Četor begam?",
+  "tr": "Cetor begam?",
   "pl": "Jak to powiedzieć?",
   "img": "",
   "kind": "phrase",
@@ -12968,7 +12968,7 @@
  {
   "id": 1744532379842,
   "fa": "طعم، مزه",
-  "tr": "taʼm, maze",
+  "tr": "ta'm, maze",
   "pl": "smak",
   "img": "",
   "kind": "phrase",
@@ -13139,7 +13139,7 @@
  {
   "id": 1744532379861,
   "fa": "چنار",
-  "tr": "čenār",
+  "tr": "cenār",
   "pl": "platan",
   "img": "",
   "kind": "word",
@@ -13193,7 +13193,7 @@
  {
   "id": 1744532379867,
   "fa": "سرشار از پروتئین",
-  "tr": "saršār az porotein",
+  "tr": "saršār az porote'in",
   "pl": "bogaty w białko",
   "img": "",
   "kind": "phrase",
@@ -13211,7 +13211,7 @@
  {
   "id": 1744532379869,
   "fa": "کوچه باریک",
-  "tr": "kučeye bārik",
+  "tr": "kuceye bārik",
   "pl": "wąska uliczka",
   "img": "",
   "kind": "phrase",
@@ -13265,7 +13265,7 @@
  {
   "id": 1744532379875,
   "fa": "قلعه",
-  "tr": "qale",
+  "tr": "qal'e",
   "pl": "zamek, forteca",
   "img": "🏰",
   "kind": "word",
@@ -13391,7 +13391,7 @@
  {
   "id": 1744532379889,
   "fa": "اون مؤدبه.",
-  "tr": "Un moʼaddabe.",
+  "tr": "Un mo'addabe.",
   "pl": "Jest uprzejma.",
   "img": "",
   "kind": "phrase",
@@ -13544,7 +13544,7 @@
  {
   "id": 1744532379906,
   "fa": "سرعت نور",
-  "tr": "sorʼate nur",
+  "tr": "sor'ate nur",
   "pl": "prędkość światła",
   "img": "💢💡",
   "kind": "phrase",
@@ -13553,7 +13553,7 @@
  {
   "id": 1744532379907,
   "fa": "محدودیت سرعت",
-  "tr": "mahdudiyate sorʼat",
+  "tr": "mahdudiyate sor'at",
   "pl": "ograniczenie prędkości",
   "img": "",
   "kind": "phrase",
@@ -13598,7 +13598,7 @@
  {
   "id": 1744532379912,
   "fa": "سفره شما چقدر طول کشید؟",
-  "tr": "Safare šomā čeqadr tul kešid?",
+  "tr": "Safare šomā ceqadr tul kešid?",
   "pl": "Ile zajęła pani podróż?",
   "img": "",
   "kind": "phrase",
@@ -13607,7 +13607,7 @@
  {
   "id": 1744532379913,
   "fa": "معادل فارسیش میشه \"پلو”.",
-  "tr": "Moʼādele fārsiš miše \"polow”.",
+  "tr": "Mo'ādele fārsiš miše \"polow”.",
   "pl": "Perski odpowiednik tego to \"polow\".",
   "img": "",
   "kind": "phrase",
@@ -13616,7 +13616,7 @@
  {
   "id": 1744532379914,
   "fa": "ساعت هشت راه افتادیم.",
-  "tr": "Sāʼate hašt rāh oftādim.",
+  "tr": "Sā'ate hašt rāh oftādim.",
   "pl": "Wyruszyliśmy o ósmej.",
   "img": "",
   "kind": "phrase",
@@ -13751,7 +13751,7 @@
  {
   "id": 1744532379930,
   "fa": "موضوع",
-  "tr": "mowzuʼ",
+  "tr": "mowzu'",
   "pl": "temat",
   "img": "",
   "kind": "word",
@@ -13769,7 +13769,7 @@
  {
   "id": 1744532379932,
   "fa": "لبو؛ چغندر",
-  "tr": "labu; čoqondar",
+  "tr": "labu; coqondar",
   "pl": "burak",
   "img": "🫜",
   "kind": "phrase",
@@ -13858,8 +13858,8 @@
  },
  {
   "id": 1744532379942,
-  "fa": "تاثیر میذاره.",
-  "tr": "Taʼsir mizāre.",
+  "fa": "تأثیر میذاره.",
+  "tr": "Ta'sir mizāre.",
   "pl": "To ma wpływ.",
   "img": "",
   "kind": "phrase",
@@ -13922,7 +13922,7 @@
  {
   "id": 1744532379949,
   "fa": "تعادل",
-  "tr": "taʼādol",
+  "tr": "ta'ādol",
   "pl": "równowaga",
   "img": "⚖️",
   "kind": "word",
@@ -13940,7 +13940,7 @@
  {
   "id": 1744532379951,
   "fa": "آب و هوای معتدل",
-  "tr": "ābo havāye motadel",
+  "tr": "ābo havāye mo'tadel",
   "pl": "klimat umiarkowany",
   "img": "",
   "kind": "phrase",
@@ -14129,7 +14129,7 @@
  {
   "id": 1744532379972,
   "fa": "هفت و ربع",
-  "tr": "hafto rob",
+  "tr": "hafto rob'",
   "pl": "kwadrans po siódmej",
   "img": "",
   "kind": "phrase",
@@ -14156,7 +14156,7 @@
  {
   "id": 1744532379975,
   "fa": "یک ربع به دوازده",
-  "tr": "ye rob be davāzdah",
+  "tr": "ye rob' be davāzdah",
   "pl": "kwadrans do dwunastej",
   "img": "",
   "kind": "phrase",
@@ -14201,7 +14201,7 @@
  {
   "id": 1744532379980,
   "fa": "چهل و پنج",
-  "tr": "čelo panj",
+  "tr": "celo panj",
   "pl": "45",
   "img": "",
   "kind": "phrase",
@@ -14246,7 +14246,7 @@
  {
   "id": 1744532379985,
   "fa": "چطور اینو تلفظ کنیم؟",
-  "tr": "Četor ino talaffoz konim?",
+  "tr": "Cetor ino talaffoz konim?",
   "pl": "Jak to wymówić?",
   "img": "",
   "kind": "phrase",
@@ -14354,7 +14354,7 @@
  {
   "id": 1744532379997,
   "fa": "جعبه کبریت",
-  "tr": "jaʼabeye kebrit",
+  "tr": "ja'abeye kebrit",
   "pl": "pudełko zapałek",
   "img": "",
   "kind": "phrase",
@@ -14363,7 +14363,7 @@
  {
   "id": 1744532379998,
   "fa": "چرخ دستی",
-  "tr": "čarx dasti",
+  "tr": "carx dasti",
   "pl": "taczka, wózek w sklepie",
   "img": "🛒",
   "kind": "phrase",
@@ -14381,7 +14381,7 @@
  {
   "id": 1744532380000,
   "fa": "دنبال چی میگردی؟",
-  "tr": "Dombāle či migardi?",
+  "tr": "Dombāle ci migardi?",
   "pl": "Czego szukasz?",
   "img": "",
   "kind": "phrase",
@@ -14417,7 +14417,7 @@
  {
   "id": 1744532380004,
   "fa": "چطور میتونم کمکت کنم؟",
-  "tr": "Četor mitunam komaket konam?",
+  "tr": "Cetor mitunam komaket konam?",
   "pl": "Jak mogę ci pomóc?",
   "img": "",
   "kind": "phrase",
@@ -14471,7 +14471,7 @@
  {
   "id": 1744532380010,
   "fa": "چکمه",
-  "tr": "čekme, čakme",
+  "tr": "cekme, cakme",
   "pl": "buty, trzewiki",
   "img": "👢🥾",
   "kind": "phrase",
@@ -14678,7 +14678,7 @@
  {
   "id": 1744532380033,
   "fa": "چه سطح هستی؟",
-  "tr": "Če sath hasti?",
+  "tr": "Ce sath hasti?",
   "pl": "Na którym jesteś poziomie?",
   "img": "",
   "kind": "phrase",
@@ -14723,7 +14723,7 @@
  {
   "id": 1744532380038,
   "fa": "با اینکه خیلی سعی کردیم، نتونستیم اونو راضی کنیم با ما بیاد.",
-  "tr": "Bā inke xeyli saʼi kardim, natunestim uno rāzi konim bā mā biyād.",
+  "tr": "Bā inke xeyli sa'i kardim, natunestim uno rāzi konim bā mā biyād.",
   "pl": "Mimo że próbowaliśmy, nie udało się nam go przekonać by z nami przyszedł.",
   "img": "",
   "kind": "phrase",
@@ -14732,7 +14732,7 @@
  {
   "id": 1744532380039,
   "fa": "پیچیده",
-  "tr": "pičide",
+  "tr": "picide",
   "pl": "skomplikowany",
   "img": "",
   "kind": "word",
@@ -14813,7 +14813,7 @@
  {
   "id": 1744532380048,
   "fa": "چند نفر زخمی شدن؟",
-  "tr": "Čand nafar zaxmi šodan?",
+  "tr": "Cand nafar zaxmi šodan?",
   "pl": "Ile osób zostało rannych?",
   "img": "",
   "kind": "phrase",
@@ -14885,7 +14885,7 @@
  {
   "id": 1744532380056,
   "fa": "اینجا رأی ندارم.",
-  "tr": "Injā raʼi nadāram.",
+  "tr": "Injā ra'i nadāram.",
   "pl": "Tutaj nie mam prawa głosu.",
   "img": "",
   "kind": "phrase",
@@ -14921,7 +14921,7 @@
  {
   "id": 1744532380060,
   "fa": "سمعک",
-  "tr": "samʼak",
+  "tr": "sam'ak",
   "pl": "aparat słuchowy",
   "img": "🦻",
   "kind": "word",
@@ -14956,8 +14956,8 @@
  },
  {
   "id": 1744532380064,
-  "fa": "ازا چطوره؟",
-  "tr": "Ozāʼ četore?",
+  "fa": "اوضاع چطوره؟",
+  "tr": "Owzā' cetore?",
   "pl": "Jak ze wszystkim?",
   "img": "",
   "kind": "phrase",
@@ -15002,7 +15002,7 @@
  {
   "id": 1744532380069,
   "fa": "همه چیز مرتبه؟",
-  "tr": "Hamečiz moratabe?",
+  "tr": "Hameciz moratabe?",
   "pl": "Wszystko w porządku?",
   "img": "",
   "kind": "phrase",
@@ -15047,7 +15047,7 @@
  {
   "id": 1744532380074,
   "fa": "فعلا.",
-  "tr": "Felʼan.",
+  "tr": "Fel'an.",
   "pl": "Na razie.",
   "img": "",
   "kind": "word",
@@ -15056,7 +15056,7 @@
  {
   "id": 1744532380075,
   "fa": "بعدا میبینمت.",
-  "tr": "Badʼan mibinamet.",
+  "tr": "Bad'an mibinamet.",
   "pl": "Do zobaczenia potem.",
   "img": "",
   "kind": "phrase",
@@ -15092,7 +15092,7 @@
  {
   "id": 1744532380079,
   "fa": "لطفا سر کوچه منو پیاده کن.",
-  "tr": "Lotfan sare kuče mano piyāde kon.",
+  "tr": "Lotfan sare kuce mano piyāde kon.",
   "pl": "Proszę wysadzić mnie na końcu ulicy.",
   "img": "",
   "kind": "phrase",
@@ -15110,7 +15110,7 @@
  {
   "id": 1744532380081,
   "fa": "حسین از فاطمه تعریف کرد.",
-  "tr": "Hosein az Fāteme taʼrif kard.",
+  "tr": "Hosein az Fāteme ta'rif kard.",
   "pl": "Hosejn pochwalił Fatimę.",
   "img": "",
   "kind": "phrase",
@@ -15191,7 +15191,7 @@
  {
   "id": 1744532380090,
   "fa": "این تبرو تیز کن چونکه کنده.",
-  "tr": "In tabaro tiz kon čonke konde.",
+  "tr": "In tabaro tiz kon conke konde.",
   "pl": "Naostrz ten topór, bo jest tępy.",
   "img": "",
   "kind": "phrase",
@@ -15209,7 +15209,7 @@
  {
   "id": 1744532380092,
   "fa": "من قانونو رعایت نمی‌کنم.",
-  "tr": "Man qānuno reʼāyat nemikonam.",
+  "tr": "Man qānuno re'āyat nemikonam.",
   "pl": "Nie przestrzegam zasad.",
   "img": "",
   "kind": "phrase",
@@ -15416,7 +15416,7 @@
  {
   "id": 1744532380115,
   "fa": "قیچی",
-  "tr": "qeyči",
+  "tr": "qeyci",
   "pl": "nożyczki",
   "img": "✂️",
   "kind": "word",
@@ -15542,7 +15542,7 @@
  {
   "id": 1744532380129,
   "fa": "چوپان",
-  "tr": "čupān",
+  "tr": "cupān",
   "pl": "pasterz",
   "img": "🐏🐑 🐕🚶🏽‍♂️",
   "kind": "word",
@@ -15551,7 +15551,7 @@
  {
   "id": 1744532380130,
   "fa": "چشمه",
-  "tr": "češme",
+  "tr": "cešme",
   "pl": "źródło",
   "img": "💧",
   "kind": "word",
@@ -15560,7 +15560,7 @@
  {
   "id": 1744532380131,
   "fa": "چاه",
-  "tr": "čāh",
+  "tr": "cāh",
   "pl": "studnia",
   "img": "",
   "kind": "word",
@@ -15569,7 +15569,7 @@
  {
   "id": 1744532380132,
   "fa": "مچ دست",
-  "tr": "moče dast",
+  "tr": "moce dast",
   "pl": "nadgarstek",
   "img": "",
   "kind": "phrase",
@@ -15578,7 +15578,7 @@
  {
   "id": 1744532380133,
   "fa": "گچ",
-  "tr": "gač",
+  "tr": "gac",
   "pl": "gips, tynk; kreda",
   "img": "",
   "kind": "word",
@@ -15587,7 +15587,7 @@
  {
   "id": 1744532380134,
   "fa": "پیچ",
-  "tr": "pič",
+  "tr": "pic",
   "pl": "śruba",
   "img": "",
   "kind": "word",
@@ -15596,7 +15596,7 @@
  {
   "id": 1744532380135,
   "fa": "پیچ گوشتی",
-  "tr": "pičgušti",
+  "tr": "picgušti",
   "pl": "śrubokręt",
   "img": "",
   "kind": "word",
@@ -15605,7 +15605,7 @@
  {
   "id": 1744532380136,
   "fa": "چرم",
-  "tr": "čarm",
+  "tr": "carm",
   "pl": "skóra (materiał)",
   "img": "",
   "kind": "word",
@@ -15614,7 +15614,7 @@
  {
   "id": 1744532380137,
   "fa": "دفترچه",
-  "tr": "daftarče",
+  "tr": "daftarce",
   "pl": "notatnik",
   "img": "📓",
   "kind": "word",
@@ -15623,7 +15623,7 @@
  {
   "id": 1744532380138,
   "fa": "دارچین",
-  "tr": "dārčin",
+  "tr": "dārcin",
   "pl": "cynamon",
   "img": "",
   "kind": "word",
@@ -15668,7 +15668,7 @@
  {
   "id": 1744532380143,
   "fa": "اسرائیل",
-  "tr": "Esrāʼil",
+  "tr": "Esrā'il",
   "pl": "Izrael",
   "img": "🇮🇱",
   "kind": "word",
@@ -15740,7 +15740,7 @@
  {
   "id": 1744532380151,
   "fa": "وعده صادق",
-  "tr": "vaʼdeye sādeq",
+  "tr": "va'deye sādeq",
   "pl": "prawdziwa obietnica",
   "img": "",
   "kind": "phrase",
@@ -15776,7 +15776,7 @@
  {
   "id": 1744532380155,
   "fa": "وزارت دفاع",
-  "tr": "vezārate defāʼ",
+  "tr": "vezārate defā'",
   "pl": "ministerstwo obrony",
   "img": "",
   "kind": "phrase",
@@ -15785,7 +15785,7 @@
  {
   "id": 1744532380156,
   "fa": "دفاع شخصی",
-  "tr": "defāʼe šaxsi",
+  "tr": "defā'e šaxsi",
   "pl": "samoobrona",
   "img": "",
   "kind": "phrase",
@@ -15794,7 +15794,7 @@
  {
   "id": 1744532380157,
   "fa": "وسایلتو جمع کن!",
-  "tr": "Vasāyeleto jamʼ kon!",
+  "tr": "Vasāyeleto jam' kon!",
   "pl": "Pozbieraj swoje rzeczy!",
   "img": "",
   "kind": "phrase",
@@ -15812,7 +15812,7 @@
  {
   "id": 1744532380159,
   "fa": "دعا",
-  "tr": "doʼā",
+  "tr": "do'ā",
   "pl": "modlitwa",
   "img": "🛐",
   "kind": "word",
@@ -15821,7 +15821,7 @@
  {
   "id": 1744532380160,
   "fa": "اقرب ساعت",
-  "tr": "aqrabeye sāʼat",
+  "tr": "aqrabeye sā'at",
   "pl": "wskazówka",
   "img": "🕒",
   "kind": "phrase",
@@ -15830,7 +15830,7 @@
  {
   "id": 1744532380161,
   "fa": "شاعر",
-  "tr": "šāʼer",
+  "tr": "šā'er",
   "pl": "poeta",
   "img": "🖋",
   "kind": "word",
@@ -15839,7 +15839,7 @@
  {
   "id": 1744532380162,
   "fa": "شعر",
-  "tr": "šer",
+  "tr": "še'r",
   "pl": "poezja",
   "img": "✒",
   "kind": "word",
@@ -15857,7 +15857,7 @@
  {
   "id": 1744532380164,
   "fa": "مزرعه‌ش خیلی بزرگه.",
-  "tr": "Mazraʼeš xeyli bozorge.",
+  "tr": "Mazra'eš xeyli bozorge.",
   "pl": "Jej gospodarstwo rolne jest bardzo duże.",
   "img": "",
   "kind": "phrase",
@@ -15947,7 +15947,7 @@
  {
   "id": 1744532380174,
   "fa": "اون دوچرخورو تمیر کرد.",
-  "tr": "Un dočarxaro tamir kard.",
+  "tr": "Un docarxaro tamir kard.",
   "pl": "Naprawiła rower.",
   "img": "",
   "kind": "phrase",
@@ -15983,7 +15983,7 @@
  {
   "id": 1744532380178,
   "fa": "قیمتش چنده؟",
-  "tr": "Qeymateš čande?",
+  "tr": "Qeymateš cande?",
   "pl": "W jakiej to jest cenie?",
   "img": "",
   "kind": "phrase",
@@ -16118,7 +16118,7 @@
  {
   "id": 1744532380193,
   "fa": "غنچه",
-  "tr": "qonče",
+  "tr": "qonce",
   "pl": "pąk, kwiat",
   "img": "🌾",
   "kind": "word",
@@ -16172,7 +16172,7 @@
  {
   "id": 1744532380199,
   "fa": "در رؤیام تو رو دیدم.",
-  "tr": "Dar ruyām toro didam.",
+  "tr": "Dar ru'yām toro didam.",
   "pl": "Widziałem cię we śnie.",
   "img": "",
   "kind": "phrase",
@@ -16217,7 +16217,7 @@
  {
   "id": 1744532380204,
   "fa": "وظیفه‌ای که به او داده شده بود را نتوانست درست انجام دهد.",
-  "tr": "Vazifeʼi ke be u dāde šode bud rā na-tavānest dorost anjām dehad.",
+  "tr": "Vazife'i ke be u dāde šode bud rā na-tavānest dorost anjām dehad.",
   "pl": "Nie potrafił należycie wykonać powierzonego mu zadania.",
   "img": "",
   "kind": "phrase",
@@ -16307,7 +16307,7 @@
  {
   "id": 1744532380214,
   "fa": "ته کوچه بود.",
-  "tr": "Tah kuče bud.",
+  "tr": "Tah kuce bud.",
   "pl": "To było na końcu alei.",
   "img": "",
   "kind": "phrase",
@@ -16388,7 +16388,7 @@
  {
   "id": 1744532380223,
   "fa": "همه‌یه شعرهارا به یاد دارم.",
-  "tr": "Hameye šeʼrhārā be yād dāram.",
+  "tr": "Hameye še'rhārā be yād dāram.",
   "pl": "Pamiętam wszystkie wiersze.",
   "img": "",
   "kind": "phrase",
@@ -16433,7 +16433,7 @@
  {
   "id": 1744532380228,
   "fa": "چه کسی اینجا مسئوله؟",
-  "tr": "Če kasi injā masʼule?",
+  "tr": "Ce kasi injā mas'ule?",
   "pl": "Kto tu jest szefem?",
   "img": "",
   "kind": "phrase",
@@ -16631,7 +16631,7 @@
  {
   "id": 1744532380250,
   "fa": "طبیعت بیجان",
-  "tr": "tabiʼate bijān",
+  "tr": "tabi'ate bijān",
   "pl": "martwa natura",
   "img": "",
   "kind": "phrase",
@@ -16667,7 +16667,7 @@
  {
   "id": 1744532380254,
   "fa": "صد صفحه اولش به من چسبیده.",
-  "tr": "Sad safhe avaleš be man časbide.",
+  "tr": "Sad safhe avaleš be man casbide.",
   "pl": "Pierwsze 100 stron wryło mi się w pamięć.",
   "img": "",
   "kind": "phrase",
@@ -16694,7 +16694,7 @@
  {
   "id": 1744532380257,
   "fa": "عربستان سعودی",
-  "tr": "Arabestāne Soʼudi",
+  "tr": "Arabestāne So'udi",
   "pl": "Arabia Saudyjska",
   "img": "",
   "kind": "phrase",
@@ -16766,7 +16766,7 @@
  {
   "id": 1744532380265,
   "fa": "اون معلم فیزیکه.",
-  "tr": "Un moaleme fizike.",
+  "tr": "Un mo'alleme fizike.",
   "pl": "Jest nauczycielką fizyki.",
   "img": "",
   "kind": "phrase",
@@ -16847,7 +16847,7 @@
  {
   "id": 1744532380274,
   "fa": "چار جفت کفش",
-  "tr": "čār joft kafš",
+  "tr": "cār joft kafš",
   "pl": "cztery pary butów",
   "img": "👞👞👟👟👠👠🥾🥾",
   "kind": "phrase",
@@ -16883,7 +16883,7 @@
  {
   "id": 1744532380278,
   "fa": "مقنعه‌ش مشکیه.",
-  "tr": "Maqnaʼeš meškiye.",
+  "tr": "Maqna'eš meškiye.",
   "pl": "Jej welon jest czarny",
   "img": "👰‍♀️⚫",
   "kind": "phrase",
@@ -16901,7 +16901,7 @@
  {
   "id": 1744532380280,
   "fa": "هیئت",
-  "tr": "heyʼat",
+  "tr": "hey'at",
   "pl": "komisja, komitet",
   "img": "",
   "kind": "word",
@@ -16910,7 +16910,7 @@
  {
   "id": 1744532380281,
   "fa": "سفیر کشور همسایه عراق",
-  "tr": "safire kešvare hamsāye ʼerāq",
+  "tr": "safire kešvare hamsāye Erāq",
   "pl": "Ambasador sąsiedniego kraju Iraku",
   "img": "",
   "kind": "phrase",
@@ -16973,7 +16973,7 @@
  {
   "id": 1744532380288,
   "fa": "آماده کردن غذای مجلسی برای جشن نوروز ساعتها زمان برد.",
-  "tr": "Āmāde-kardane qazāye majlesi barāye jašne Nowruz sāʼathā zamān bord.",
+  "tr": "Āmāde-kardane qazāye majlesi barāye jašne Nowruz sā'athā zamān bord.",
   "pl": "Przygotowanie ceremonialnych potraw na Noruz zajęło wiele godzin.",
   "img": "",
   "kind": "phrase",
@@ -17009,7 +17009,7 @@
  {
   "id": 1744532380292,
   "fa": "شراب طبیعی با خمیر مایه وحشی درست میشه.",
-  "tr": "Šarābe tabiʼi bā xamir māyeye vahši dorost miše.",
+  "tr": "Šarābe tabi'i bā xamir māyeye vahši dorost miše.",
   "pl": "Wino naturalne wytwarzane jest z użyciem dzikich drożdży.",
   "img": "",
   "kind": "phrase",
@@ -17108,7 +17108,7 @@
  {
   "id": 1744532380303,
   "fa": "اون توانایی حل مسئله داره.",
-  "tr": "Un tavānāyi-ye halemasʼale dāre.",
+  "tr": "Un tavānāyi-ye halemas'ale dāre.",
   "pl": "Ma zdolność rozwiązywania problemów.",
   "img": "",
   "kind": "phrase",
@@ -17116,8 +17116,8 @@
  },
  {
   "id": 1744532380304,
-  "fa": "ارایه اطلاعات",
-  "tr": "erāʼe-ye ettelāʼāt",
+  "fa": "ارائه اطلاعات",
+  "tr": "erā'e-ye ettelā'āt",
   "pl": "prezentacja informacji",
   "img": "",
   "kind": "phrase",
@@ -17126,7 +17126,7 @@
  {
   "id": 1744532380305,
   "fa": "بالاخره اومدی.",
-  "tr": "Belʼaxare umadi.",
+  "tr": "Bel'axare umadi.",
   "pl": "W końcu przyszłaś.",
   "img": "",
   "kind": "phrase",
@@ -17216,7 +17216,7 @@
  {
   "id": 1744532380316,
   "fa": "میشه ساعت را به بیست و پنج دقیقه بزاری؟",
-  "tr": "Miše sāʼato be bisto panj daqiqe bezāri?",
+  "tr": "Miše sā'ato be bisto panj daqiqe bezāri?",
   "pl": "Czy możesz ustawić minutnik na 25 minut?",
   "img": "",
   "kind": "phrase",
@@ -17225,7 +17225,7 @@
  {
   "id": 1744532380317,
   "fa": "چشم پزشک",
-  "tr": "češmpezešk",
+  "tr": "cešmpezešk",
   "pl": "okulista",
   "img": "",
   "kind": "word",
@@ -17234,7 +17234,7 @@
  {
   "id": 1744532380318,
   "fa": "معلم ریاضی",
-  "tr": "Moʼalleme riyāzi.",
+  "tr": "Mo'alleme riyāzi.",
   "pl": "Nauczycielka matematyki.",
   "img": "",
   "kind": "phrase",
@@ -17288,7 +17288,7 @@
  {
   "id": 1744532380324,
   "fa": "اون مارو معرفی کرد",
-  "tr": "Un māro moarrefi kard.",
+  "tr": "Un māro mo'arrefi kard.",
   "pl": "Przedstawiła nas.",
   "img": "",
   "kind": "phrase",
@@ -17333,7 +17333,7 @@
  {
   "id": 1744532380329,
   "fa": "پرجمعیت‌ترین شهر ایران",
-  "tr": "por jamiyatarin šahre Irān",
+  "tr": "por jam'iyatarin šahre Irān",
   "pl": "Najludniejsze miasto w Iranie",
   "img": "",
   "kind": "phrase",
@@ -17342,7 +17342,7 @@
  {
   "id": 1744532380330,
   "fa": "بازیگر معروف",
-  "tr": "bāzigare maruf",
+  "tr": "bāzigare ma'ruf",
   "pl": "słynny aktor",
   "img": "",
   "kind": "phrase",
@@ -17396,7 +17396,7 @@
  {
   "id": 1744532380336,
   "fa": "ثروت زیادی جمع کرده",
-  "tr": "Servate ziyādi jam karde",
+  "tr": "Servate ziyādi jam' karde",
   "pl": "Zgromadziła zbyt wielki majątek.",
   "img": "",
   "kind": "phrase",
@@ -17531,7 +17531,7 @@
  {
   "id": 1746189061628,
   "fa": "معمار",
-  "tr": "meʼmār",
+  "tr": "me'mār",
   "pl": "architekt",
   "img": "🧑‍💼🏢",
   "kind": "word",
@@ -17540,7 +17540,7 @@
  {
   "id": 1746688215946,
   "fa": "وقتی من سر سینا حامله بودم همش هوس چیزهای ترش کردم",
-  "tr": "Vaqti man sare Sinā hāmele budam hamaš havase čizhāye torš kardam.",
+  "tr": "Vaqti man sare Sinā hāmele budam hamaš havase cizhāye torš kardam.",
   "pl": "Kiedy byłam w ciąży z Siną, cały czas miałam ochotę na kwaśne jedzenie.",
   "img": "",
   "kind": "phrase",
@@ -17549,7 +17549,7 @@
  {
   "id": 1746688803422,
   "fa": "کارد و چنگال",
-  "tr": "kārdo čangāl",
+  "tr": "kārdo cangāl",
   "pl": "nóż i widelec",
   "img": "🍴",
   "kind": "phrase",
@@ -17576,7 +17576,7 @@
  {
   "id": 1746946863094,
   "fa": "بچه باتربیت",
-  "tr": "Bačeye bātarbiyat.",
+  "tr": "Baceye bātarbiyat.",
   "pl": "Dobrze wychowane dziecko.",
   "img": "",
   "kind": "phrase",
@@ -17621,7 +17621,7 @@
  {
   "id": 1747120263817,
   "fa": "اعتصاب غذا",
-  "tr": "eʼtesābe qazā",
+  "tr": "e'tesābe qazā",
   "pl": "strajk głodowy",
   "img": "",
   "kind": "phrase",
@@ -17648,7 +17648,7 @@
  {
   "id": 1747480195374,
   "fa": "مؤسسه تحقیقاتی",
-  "tr": "moʼasseseye tahqiqāti",
+  "tr": "mo'asseseye tahqiqāti",
   "pl": "instytut badawczy",
   "img": "",
   "kind": "phrase",
@@ -17657,7 +17657,7 @@
  {
   "id": 1747633076320,
   "fa": "اینجا کتابهای متنوعی هست",
-  "tr": "Injā ketābhāye motenaveʼi hast.",
+  "tr": "Injā ketābhāye motenave'i hast.",
   "pl": "Znajdziesz tu różne książki.",
   "img": "",
   "kind": "phrase",
@@ -17666,7 +17666,7 @@
  {
   "id": 1747633403148,
   "fa": "اون خیلی تنوع طلبه",
-  "tr": "Un xeyli tanavoʼ-talabe.",
+  "tr": "Un xeyli tanavo'-talabe.",
   "pl": "Ona zawsze szuka nowości.",
   "img": "",
   "kind": "phrase",
@@ -17702,7 +17702,7 @@
  {
   "id": 1748580354290,
   "fa": "موضوع به من مربوط نیست",
-  "tr": "Mowzuʼ be man marbut nist.",
+  "tr": "Mowzu' be man marbut nist.",
   "pl": "Ta sprawa mnie nie dotyczy.",
   "img": "",
   "kind": "phrase",
@@ -17810,7 +17810,7 @@
  {
   "id": 1750144938190,
   "fa": "معلوم نیست",
-  "tr": "Maʼlum nist.",
+  "tr": "Ma'lum nist.",
   "pl": "To nie jest jasne.",
   "img": "",
   "kind": "phrase",
@@ -17828,7 +17828,7 @@
  {
   "id": 1750228644873,
   "fa": "جمعا چقدر میشه؟",
-  "tr": "Jamʼan čeqadr miše?",
+  "tr": "Jam'an ceqadr miše?",
   "pl": "Ile to jest w sumie?",
   "img": "",
   "kind": "phrase",
@@ -17846,7 +17846,7 @@
  {
   "id": 1750228853765,
   "fa": "ما باید چیکار کنیم؟",
-  "tr": "Mā bāyad či kār konim?",
+  "tr": "Mā bāyad ci kār konim?",
   "pl": "Co powinniśmy zrobić?",
   "img": "",
   "kind": "phrase",
@@ -17999,7 +17999,7 @@
  {
   "id": 1756366545471,
   "fa": "چرا شکایت می‌کنی",
-  "tr": "Čerā šekāyat mikoni?",
+  "tr": "Cerā šekāyat mikoni?",
   "pl": "Dlaczego narzekasz?",
   "img": "",
   "kind": "phrase",
@@ -18044,7 +18044,7 @@
  {
   "id": 1758178447605,
   "fa": "واقع گرا هستم",
-  "tr": "Vāqeʼgarā hastam.",
+  "tr": "Vāqe'garā hastam.",
   "pl": "Jestem realistą.",
   "img": "",
   "kind": "phrase",
@@ -18053,7 +18053,7 @@
  {
   "id": 1758178556910,
   "fa": "چته؟",
-  "tr": "Čete?",
+  "tr": "Cete?",
   "pl": "Co ci jest?",
   "img": "",
   "kind": "word",
@@ -18071,7 +18071,7 @@
  {
   "id": 1758783159319,
   "fa": "ان فعال نیست",
-  "tr": "Un faʼāl nist.",
+  "tr": "Un fa'āl nist.",
   "pl": "Nie jest aktywna.",
   "img": "",
   "kind": "phrase",
@@ -18125,7 +18125,7 @@
  {
   "id": 1760248651641,
   "fa": "چرخ خیاطی",
-  "tr": "čarxe xayāti",
+  "tr": "carxe xayāti",
   "pl": "maszyna do szycia",
   "img": "🧵🤖",
   "kind": "phrase",
@@ -18143,7 +18143,7 @@
  {
   "id": 1760248955933,
   "fa": "چمدون را بزار روی ترازو",
-  "tr": "Čameduno bezār ruye tarāzu.",
+  "tr": "Cameduno bezār ruye tarāzu.",
   "pl": "Połóż walizkę na wadze.",
   "img": "⚖️🧳",
   "kind": "phrase",
@@ -18224,7 +18224,7 @@
  {
   "id": 1761851155797,
   "fa": "دو گرم طلا چقدر می‌ارزه؟",
-  "tr": "Do geram talā čeqadr miyarze?",
+  "tr": "Do geram talā ceqadr miyarze?",
   "pl": "Ile są warte 2 gramy złota?",
   "img": "2️⃣🪙🪙❔",
   "kind": "phrase",
@@ -18323,7 +18323,7 @@
  {
   "id": 1763801651094,
   "fa": "گاوها روی علفزار چرا می‌کنن",
-  "tr": "Gāvhā ruye alfazār čerā mikonan.",
+  "tr": "Gāvhā ruye alfazār cerā mikonan.",
   "pl": "",
   "img": "🐄☘️",
   "kind": "phrase",
@@ -18341,7 +18341,7 @@
  {
   "id": 1764834949619,
   "fa": "جمعیت شهری که توش زندگی می‌کنی چقدره",
-  "tr": "Jamiyate šahri ke tuš zendegi mikoni čeqadre?",
+  "tr": "Jam'iyate šahri ke tuš zendegi mikoni ceqadre?",
   "pl": "Jaka jest ludność miasta co w nim mieszkasz?",
   "img": "",
   "kind": "phrase",
@@ -18530,7 +18530,7 @@
  {
   "id": 1768465103771,
   "fa": "پرواز ما تأخیر داشت",
-  "tr": "Parvāze mā taʼxir dāšt.",
+  "tr": "Parvāze mā ta'xir dāšt.",
   "pl": "Nasz lot był opóźniony.",
   "img": "✈️🫩⏳",
   "kind": "phrase",
@@ -18566,7 +18566,7 @@
  {
   "id": 1770111958712,
   "fa": "باید که دسته کم هشت ساعت بخوابم",
-  "tr": "Man bāyad daste kam hašt sāʼat bexābam.",
+  "tr": "Man bāyad daste kam hašt sā'at bexābam.",
   "pl": "Muszę spać co najmniej osiem godzin.",
   "img": "8️😴",
   "kind": "phrase",
@@ -18629,7 +18629,7 @@
  {
   "id": 1775545954088,
   "fa": "بچه‌ها بعد از شنیدن خبر مصیبت، سکوت کردند.",
-  "tr": "Bačehā baʼdaz šenidane xabare mosibat, sokut kardand.",
+  "tr": "Bacehā ba'daz šenidane xabare mosibat, sokut kardand.",
   "pl": "Dzieci ucichły, gdy usłyszały wieści o nieszczęściu.",
   "img": "",
   "kind": "phrase",
@@ -18638,7 +18638,7 @@
  {
   "id": 1775548376265,
   "fa": "چند روز یکبار ازشون خبر می گیریم.",
-  "tr": "Čand ruz yekbār azešun xabar migirim.",
+  "tr": "Cand ruz yekbār azešun xabar migirim.",
   "pl": "Mamy z nimi kontakt co kilka dni.",
   "img": "",
   "kind": "phrase",
@@ -18692,7 +18692,7 @@
  {
   "id": 1775897739989,
   "fa": "همراهمون چتر داشتیم",
-  "tr": "Hamrāhemun čatr dāštim.",
+  "tr": "Hamrāhemun catr dāštim.",
   "pl": "Mieliśmy ze sobą parasole.",
   "img": "☔🌂",
   "kind": "phrase",
@@ -18728,7 +18728,7 @@
  {
   "id": 1775898152261,
   "fa": "اگر برق قطع بشه",
-  "tr": "Agar barq qat beše...",
+  "tr": "Agar barq qat' beše...",
   "pl": "Jak nie będzie prądu...",
   "img": "🔌⚡🚫",
   "kind": "phrase",
@@ -18791,7 +18791,7 @@
  {
   "id": 1778218418019,
   "fa": "ماهیچه پام گرفت",
-  "tr": "māhičeye pām gereft",
+  "tr": "māhiceye pām gereft",
   "pl": "mam skurcz mięśnia nogi",
   "img": "🦵🏻😖",
   "kind": "phrase",
@@ -18845,7 +18845,7 @@
  {
   "id": 1789717306225,
   "fa": "پروازم تأخیر داشت",
-  "tr": "Parvāzam taʼxir dāšt.",
+  "tr": "Parvāzam ta'xir dāšt.",
   "pl": "Mój lot miał opóźnienie.",
   "img": "⏰🛬",
   "kind": "phrase",

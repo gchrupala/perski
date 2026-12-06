@@ -84,7 +84,7 @@ Each kind has a letter, as in JęzykiMax. A note gives cards of several kinds; t
 
 The wrong answers of `r` are misreadings of the same script, not other words, so that the card tests reading and not recognising a word by its shape. They are made from the transcription by the mistakes the script invites:
 
-- letters that differ only in their dots: ب پ ت ث ن ی (b p t s n y), ج چ ح خ (j č h x), د ذ (d z), ر ز ژ (r z ž), س ش (s š), ص ض, ط ظ, ع غ, ف ق (f q), ک گ (k g);
+- letters that differ only in their dots: ب پ ت ث ن ی (b p t s n y), ج چ ح خ (j c h x), د ذ (d z), ر ز ژ (r z ž), س ش (s š), ص ض, ط ظ, ع غ, ف ق (f q), ک گ (k g);
 - short vowels, which the script leaves out: کرم *kerm*, *karam*, *kerem*, *korm*;
 - و read as *u*, *o*, *ow* or *v*, and ی as *i*, *y*, *ey* or *e*.
 
@@ -110,7 +110,7 @@ At most one wrong answer may be a real word of the deck with a similar script.
 | `z` spelling | transcription and Polish | pick the right spelling of 4 | words with a letter that sounds like another (~1000) | `r` |
 | `l` letters | a letter in one of its forms, or a word with one letter marked | pick its sound of 4 | the 32 letters | – |
 
-The wrong answers of `z` swap letters that sound the same: ت ط (t), س ص ث (s), ز ذ ض ظ (z), ه ح (h), ق غ (q), ا ع (vowel or ʼ). None of them may be a real word. `l` is for a beginner and is switched off by default.
+The wrong answers of `z` swap letters that sound the same: ت ط (t), س ص ث (s), ز ذ ض ظ (z), ه ح (h), ق غ (q), ا ع (vowel or '). None of them may be a real word. `l` is for a beginner and is switched off by default.
 
 ### From JęzykiMax, with new content
 
@@ -148,7 +148,7 @@ With all the deck's notes: about 2100 each of `m`, `t` and `r`, 1400 of `k` and 
 
 The times are guesses, to be checked against the review log once there is one (the Anki times above are a start).
 
-**Typed transcription.** The deck's transcription is one system (ā š č ž x q, ʼ for ʿeyn and hamze), but keyboards and habits differ. Before comparing, both the answer and the deck are folded: *sh* = š, *ch* = *c* = č, *kh* = x, *gh* = q, *zh* = ž, *aa* = ā, apostrophes and stress marks dropped, case, punctuation and hyphens ignored. Then:
+**Typed transcription.** The deck's transcription is one system (ā š ž x q, *c* for چ, ' for ʿeyn and hamze inside or at the end of a word), but keyboards and habits differ. Before comparing, both the answer and the deck are folded: *sh* = š, *ch* = *č* = c, *kh* = x, *gh* = q, *zh* = ž, *aa* = ā, apostrophes and stress marks dropped, case, punctuation and hyphens ignored. Then:
 
 - the same after folding: right;
 - different only in ā/a, a doubled consonant (*morabbi*/*morabi*), the ezafe (*-e*/*-ye*) or *ow*/*o*: nearly right, Hard (as an accent in JęzykiMax);
@@ -168,7 +168,7 @@ After a wrong answer the right one is shown, and for typed answers the learner t
 - The transcription is shown with the script on `m` and `t`, as in Anki, and never on cards where it is the answer (`r`, `e`, `z`). The setting "Transkrypcja" shows it always, only after the answer, or never, for a learner who wants to read only the script.
 - The picture is shown next to the Polish, as on the Anki pl-fa card.
 - Once a card is answered, the whole note is shown under it: script, transcription, Polish, picture. After a right answer it stays at least 2 seconds (3.5 for a sentence), as translations do in JęzykiMax.
-- Typing transcription: the letters ā š č ž ʼ are buttons under the field. Typing script: an on-screen Persian keyboard (standard layout, with a half-space key), since a tablet may not have one installed; the device keyboard works too.
+- Typing transcription: the letters ā š ž x q ' are buttons under the field. Typing script: an on-screen Persian keyboard (standard layout, with a half-space key), since a tablet may not have one installed; the device keyboard works too.
 
 The screens are the JęzykiMax ones without the shop: the card, the progress view (a square per card, grouped by kind, with the counts of new, learning, learned and mastered), and the settings.
 
@@ -202,14 +202,15 @@ The import fixes what can be fixed mechanically; the rest is listed by the tool 
 | Problem | Notes | At import |
 | --- | --- | --- |
 | HTML: `<br>` between two verbs, `<strong data-start=…>` pasted from a chat | 15 | `<br>` splits variants, other tags are removed |
-| `&#x27;` for ʼ in the transcription (*ba&#x27;d az*) | 67 | decoded |
+| `&#x27;` for ' in the transcription (*ba&#x27;d az*) | 67 | decoded |
 | Right-to-left marks (U+200F), non-breaking spaces | 315 | removed |
 | Arabic ي and ك instead of Persian ی and ک | 17 | replaced |
 | The same note twice (زبان – język, شیر – lew, دور – daleko) | 12 | merged, keeping the one with more reviews |
 | The same Persian, the Polish worded differently (معمولا: zwykle, zazwyczaj) | 2 | merged, both Polish kept as variants |
 | One script, two meanings (مه: mgła, maj; مشتری: Jowisz, klient; سبک, خودکار) | 4 | kept, marked as homographs so they are never each other's wrong answers |
 | No Polish (گاوها روی علفزار چرا می‌کنن) | 1 | left out, listed |
-| *c* and *č* both for the same sound (*cešm*, *čangāl*), stress marks (*xúbi*) | many | folded when checking answers; to be made consistent in Anki |
+| *č* for the sound written *c* elsewhere (*čāy*, *čangāl*; *c* in all the rest), ’ or ʼ for ', stress marks (*xúbi*) | a few | written *c* and ', stress marks removed |
+| ʿeyn and hamze written in the script but not in the transcription (*davā*, *šer*, *motadel*), a hamze missing in the script (متاسفم, تاثیر), ' at the start of a word (*ʼerāq*) | 29 | fixed (`FIXES` in `tools/anki_import.py`); to be fixed in Anki too |
 | Formal script with colloquial transcription (ترافیک افتضاح است – *Terāfik efezāhe*) | some | listed; such a note cannot be a reading card until script and transcription agree |
 | Pictures that need the Polish next to them (⬜💤 poduszka, 骨 kość) | many of the 849 | `p` cards only for pictures marked clear by themselves |
 | Slips in the Polish (*I'm większy dach*) | a few | listed |

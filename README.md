@@ -29,7 +29,8 @@ LEVEL_ROWS
 - Each verb of the deck ("infinitive / present") was put into a sentence with the verb conjugated, in various persons and tenses (`v<note id>`).
 - Each phrase has a level (A1 to B2, judged by its words, grammar and topic), a theme (food, city, feelings and so on), the Anki words it uses (shown under the card once it is answered, from `data/words.js`), and a gap: the token left out on gap cards, with three wrong options.
 - Script and transcription are in the same register: colloquial (اون – *un*, می‌رم – *miram*, خونه – *xune*), except proverbs and the language of news at B2, which are formal in both.
-- The transcription writes ā a e o i u, ow, ey, b p t s j č h x d z r ž š q f k g l m n v y, and ʼ for ʿeyn and hamze. The ezafe is joined to its word (*ketābe man*, *xuneye mā*).
+- The transcription is that of the Anki deck. It writes ā a e o i u, ow, ey, b p t s j c h x d z r ž š q f k g l m n v y, with *c* for چ (*Cerāq*, *cešm*). It writes ' for ʿeyn and hamze inside a word or at its end (*ba'd*, *sā'at*, *šoru'*), and nothing at its start (*asal*, *aks*). The ezafe is joined to its word (*ketābe man*, *xuneye mā*), and so is "and" (*garmo narm*, *mano to*, *šasto panj*).
+- The script and the transcription of a phrase match word for word (`PERSIAN.tokens`), for gap and building cards. A script word that is only و belongs to the word before it, so گرم و نرم matches *garmo narm*. In formal Persian, *va* is written apart and belongs to the word before it in the same way.
 
 The content has not been checked by a teacher.
 
@@ -76,7 +77,7 @@ After a wrong pick the right answer is marked, and tapping it goes on. After a w
 
 ### Typed answers
 
-The writing card is answered in transcription. Before comparing (`ANSWER.check`), both the answer and the phrase are folded: case, punctuation, hyphens and apostrophes do not count, and letters may be typed the usual ways: *sh* for š, *ch* or *c* for č, *kh* for x, *gh* for q, *zh* for ž, *aa* for ā. Then:
+The writing card is answered in transcription. Before comparing (`ANSWER.check`), both the answer and the phrase are folded: case, punctuation, hyphens and apostrophes do not count, and letters may be typed the usual ways: *sh* for š, *ch* or *č* for c, *kh* for x, *gh* for q, *zh* for ž, *aa* for ā. Then:
 
 - the same: right;
 - different only in ā/a, a doubled consonant (*morabbi*/*morabi*), *ow*/*o* or *ey*/*e*: nearly right, rated Hard;
@@ -84,7 +85,7 @@ The writing card is answered in transcription. Before comparing (`ANSWER.check`)
 
 After a wrong answer, "Moja odpowiedź była dobra" counts it as right (Good) and keeps it as an answer that counts for that card from then on: colloquial and formal Persian both have right answers the phrase does not list. The review log marks such answers "(uznana)".
 
-The buttons under the field type ā š č ž x q ʼ, for keyboards without them.
+The buttons under the field type ā š ž x q ', for keyboards without them.
 
 ## The screen
 
@@ -122,7 +123,7 @@ Loading `anki-progress.json` in the settings adds the Anki cards fa-pl, pl-fa an
 - `srs.js`: FSRS, from MaxApki.
 - `data/phrases.js`: the phrases.
 - `data/words.js`: the Anki words the phrases use; made by `tools/anki_import.py words data/anki.json data/phrases.js`.
-- `data/anki.json`: the notes of the Anki deck, cleaned up; made by `tools/anki_import.py notes Perski.apkg` (HTML and invisible marks removed, Arabic ي ك replaced, *c* written *č*, duplicates merged).
+- `data/anki.json`: the notes of the Anki deck, cleaned up; made by `tools/anki_import.py notes Perski.apkg` (HTML and invisible marks removed, Arabic ي ك replaced, the few *č* and *ʼ* of the deck written *c* and ', duplicates merged, and the ʿeyn and hamze of 29 notes made to agree between script and transcription: `FIXES` in the tool).
 - `tools/anki_import.py`: reads the Anki deck (notes, words, progress).
 - `tools/make_icons.js`, `icons/icon.html`: the app icon and how the PNG files are made.
 - `manifest.webmanifest`, `sw.js`, `icons/`, `fonts/`: the installable, offline app. Lexend and Vazirmatn are under the SIL Open Font License.

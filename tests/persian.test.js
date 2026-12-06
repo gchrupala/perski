@@ -3,7 +3,8 @@ const assert = require('node:assert/strict');
 const P = require('../persian.js');
 
 test('fold: the usual ways of typing a letter', () => {
-  assert.equal(P.fold('Cheshm'), 'češm');
+  assert.equal(P.fold('Cheshm'), 'cešm');
+  assert.equal(P.fold('češm'), 'cešm');
   assert.equal(P.fold('khoob'), 'xoob');
   assert.equal(P.fold('ghaza'), 'qaza');
   assert.equal(P.fold('zhāle'), 'žāle');
@@ -11,7 +12,7 @@ test('fold: the usual ways of typing a letter', () => {
   assert.equal(P.fold("ma'ruf"), 'maruf');
   assert.equal(P.fold('maʼruf'), 'maruf');
   assert.equal(P.fold('ketāb-e man'), 'ketābe man');
-  assert.equal(P.fold('  Salām,  hālet čtore? '), 'salām hālet čtore');
+  assert.equal(P.fold('  Salām,  hālet cetore? '), 'salām hālet cetore');
   assert.equal(P.fold('xúbi'), 'xubi');
 });
 
@@ -31,8 +32,16 @@ test('normalizeScript: Arabic letters, vowel marks and half-spaces', () => {
 
 test('bareToken keeps the word without its punctuation', () => {
   assert.equal(P.bareToken('شستم.'), 'شستم');
-  assert.equal(P.bareToken('Čiye?'), 'Čiye');
+  assert.equal(P.bareToken('Ciye?'), 'Ciye');
   assert.equal(P.bareToken('سلام،'), 'سلام');
+});
+
+test('tokens: a word that is only "and" belongs to the word before', () => {
+  assert.deepEqual(P.tokens('گرم و نرم'), ['گرم و', 'نرم']);
+  assert.deepEqual(P.tokens('garmo narm'), ['garmo', 'narm']);
+  assert.deepEqual(P.tokens('دولت و ملت'), ['دولت و', 'ملت']);
+  assert.deepEqual(P.tokens('Dowlat va mellat'), ['Dowlat va', 'mellat']);
+  assert.deepEqual(P.tokens('  سرم   درد می‌کنه. '), ['سرم', 'درد', 'می‌کنه.']);
 });
 
 test('misreadings: one token misread, never the right reading', () => {

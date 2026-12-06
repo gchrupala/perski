@@ -68,10 +68,10 @@ def clean_persian(text):
 
 def clean_transcription(text):
     text = strip_html(text)
-    text = text.replace("'", 'ʼ').replace('’', 'ʼ').replace('‘', 'ʼ')
-    # The deck writes c for the sound of č (Cerāq, cešm); the app writes č.
-    text = re.sub('c(?!h)', 'č', text)
-    text = re.sub('C(?!h)', 'Č', text)
+    # The deck writes ' for ʿeyn and hamze (ba'd, šoru') and c for the sound
+    # of چ (Cerāq, cešm), with a few ’ ʼ and č among them.
+    text = re.sub('[’‘ʼʻ]', "'", text)
+    text = text.replace('č', 'c').replace('Č', 'C')
     # Stress marks (xúbi) are not part of the transcription.
     text = text.replace('́', '')
     for a, b in (('á', 'a'), ('é', 'e'), ('í', 'i'), ('ú', 'u'), ('ó', 'o')):
@@ -93,6 +93,7 @@ def read_notes(con):
     for nid, flds, tags in con.execute('select id, flds, tags from notes order by id'):
         f = flds.split('\x1f')
         fa, tr, pl, img = clean_persian(f[0]), clean_transcription(f[1]), strip_html(f[2]), strip_html(f[3])
+        fa, tr = FIXES.get(nid, {}).get('fa', fa), FIXES.get(nid, {}).get('tr', tr)
         notes.append({'id': nid, 'fa': fa, 'tr': tr, 'pl': pl, 'img': img,
                       'kind': kind_of(fa, tr), 'leech': 'leech' in tags.split(),
                       'reviews': reviews.get(nid, 0)})
@@ -128,6 +129,43 @@ def merge_duplicates(notes):
 MERGE = {
     1744532378654: (1744532379179,),  # مطمئن نیستم: Nie jestem pewien / pewna
     1744532378660: (1744532379182,),  # معمولا: zwykle / zazwyczaj
+}
+
+
+# Notes whose ʿeyn and hamze the script and the transcription do not write
+# alike, by note id: the Persian or the transcription as the app has them.
+# The transcription writes ' for every ʿeyn and hamze inside or at the end of
+# a word, and none at its start. Filled in from the deck of 6 Dec 2026.
+FIXES = {
+    1744532378897: {'tr': "da'vā kardan / da'vā mikonam"},
+    1744532379034: {'tr': "šo'bade-bāz"},
+    1744532379093: {'tr': "In kalame ya'ni ci? In kalame be ma'ni ciye?"},
+    1744532379215: {'tr': "resānehāye ejtemā'i"},
+    1744532379373: {'fa': 'متأسفم'},
+    1744532379434: {'tr': "ra'dobarq"},
+    1744532379564: {'tr': "Šam'hāro fut kon."},
+    1744532379625: {'tr': "kārte e'tebāri"},
+    1744532379661: {'tr': "now'"},
+    1744532379663: {'tr': "In now' qazā."},
+    1744532379828: {'tr': "Jeddi? Vāqe'an?"},
+    1744532379867: {'tr': "saršār az porote'in"},
+    1744532379875: {'tr': "qal'e"},
+    1744532379942: {'fa': 'تأثیر میذاره.'},
+    1744532379951: {'tr': "ābo havāye mo'tadel"},
+    1744532379972: {'tr': "hafto rob'"},
+    1744532379975: {'tr': "ye rob' be davāzdah"},
+    1744532380064: {'fa': 'اوضاع چطوره؟', 'tr': "Owzā' cetore?"},  # was ازا
+    1744532380162: {'tr': "še'r"},
+    1744532380199: {'tr': "Dar ru'yām toro didam."},
+    1744532380265: {'tr': "Un mo'alleme fizike."},
+    1744532380281: {'tr': 'safire kešvare hamsāye Erāq'},
+    1744532380304: {'fa': 'ارائه اطلاعات'},
+    1744532380324: {'tr': "Un māro mo'arrefi kard."},
+    1744532380329: {'tr': "por jam'iyatarin šahre Irān"},
+    1744532380330: {'tr': "bāzigare ma'ruf"},
+    1744532380336: {'tr': "Servate ziyādi jam' karde"},
+    1764834949619: {'tr': "Jam'iyate šahri ke tuš zendegi mikoni ceqadre?"},
+    1775898152261: {'tr': "Agar barq qat' beše..."},
 }
 
 

@@ -5,9 +5,11 @@ const A = require('../answer.js');
 test('a typed transcription that is right', () => {
   assert.equal(A.check('saram dard mikone', ['Saram dard mikone.']), 'right');
   assert.equal(A.check('Saram dard mikone.', ['Saram dard mikone.']), 'right');
-  assert.equal(A.check('cheshmash abiye', ['Češmāš ābiye.']), 'nearly');
-  assert.equal(A.check('cheshmaash aabiye', ['Češmāš ābiye.']), 'right');
-  assert.equal(A.check("ma'ruf", ['maʼruf']), 'right');
+  assert.equal(A.check('cheshmash abiye', ['Cešmāš ābiye.']), 'nearly');
+  assert.equal(A.check('cheshmaash aabiye', ['Cešmāš ābiye.']), 'right');
+  assert.equal(A.check('češmāš ābiye', ['Cešmāš ābiye.']), 'right');
+  assert.equal(A.check('maʼruf', ["ma'ruf"]), 'right');
+  assert.equal(A.check('maruf', ["ma'ruf"]), 'right');
   assert.equal(A.check('ketab-e man', ['ketābe man']), 'nearly');
 });
 
