@@ -39,7 +39,7 @@ w1744532379512 | A1 | food | بفرمایید: ببخشید=bebaxšid; خداح�
 w1744532379513 | A2 | food | قوطی: لیوان=livān; بطری=botri; جعبه=ja'be | fa: یه قوطی نوشابه بده. | tr: Ye quti nušābe bede. | pl: Daj puszkę napoju.
 w1744532379514 | B1 | work | اطلاعات: وقت=vaqte; پول=pule; غذای=qazāye | fa: اطلاعات بیشتری لازم دارم. | tr: Ettelā'āte bištari lāzem dāram. | pl: Potrzebuję więcej informacji.
 w1744532379515 | B1 | basics | حقیقتو: اسمتو=esmeto; جوابو=javābo; شعرو=še'ro | fa: حقیقتو بگو. | tr: Haqiqato begu. | pl: Powiedz prawdę.
-w1744532379516 | A2 | basics | عدد: کلمه=kalame; اسم=esm; رنگ=rang | fa: یه عدد بین یک و ده بگو. | tr: Ye adad beyne yeko dah begu. | pl: Podaj liczbę od jednego do dziesięciu.
+w1744532379516 | A2 | basics | عدد: کلمه=kalame; اسم=esm; رنگ=rang | fa: یه عدد بین یک و ده بگو. | tr: Ye adad beyne yeko dah begu. | pl: Podaj liczbę od jednego do dziesięciu. | w: 1744532379075
 w1744532379517 | B1 | nature | وحشی: اهلی=ahli; کوچیک=kucik; خوشگل=xošgel | fa: اینجا حیوونای وحشی زیاده. | tr: Injā heyvunāye vahši ziyāde. | pl: Tu jest dużo dzikich zwierząt.
 v1744532379518 | B2 | society | کانادا: آلمان=Ālmān; ترکیه=Torkiye; استرالیا=Ostorāliyā | fa: خانواده‌ش به کانادا کوچ کردن. | tr: Xānevādaš be Kānādā kuc kardan. | pl: Jego rodzina wyemigrowała do Kanady. | em: ✈️
 w1744532379519 | B2 | society | سنت: غذای=qazāye; خونه‌ی=xuneye; شهر=šahre | fa: این یه سنت قدیمی ایرانیه. | tr: In ye sonnate qadimiye Irāniye. | pl: To stara irańska tradycja.

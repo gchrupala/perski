@@ -54,7 +54,7 @@ a1744532379933 | B2 | work | نظریه‌رو: غذارو=qazāro; ماشینو
 w1744532379934 | B1 | society | سیاست: ورزش=varzeš; فوتبال=futbāl; ریاضی=riyāzi | fa: از سیاست خوشم نمیاد. | tr: Az siyāsat xošam nemiyād. | pl: Nie lubię polityki.
 a1744532379935 | A2 | feelings | مخالف: موافق=movāfeq; خسته=xaste; آماده=āmāde
 w1744532379936 | B2 | society | انتخابات: عروسی=arusi; کنسرت=konsert; جلسه=jalase | fa: انتخابات کی برگزار می‌شه؟ | tr: Entexābāt key bargozār miše? | pl: Kiedy odbędą się wybory? | em: 🗳️
-w1744532379937 | B2 | society | تنش: تجارت=tejārat; دوستی=dusti; فاصله=fāsele | fa: تنش بین دو کشور زیاد شده. | tr: Taneš beyne do kešvar ziyād šode. | pl: Napięcie między dwoma krajami wzrosło.
+w1744532379937 | B2 | society | تنش: تجارت=tejārat; دوستی=dusti; فاصله=fāsele | fa: تنش بین دو کشور زیاد شده. | tr: Taneš beyne do kešvar ziyād šode. | pl: Napięcie między dwoma krajami wzrosło. | w: 1744532379075
 w1744532379938 | B1 | feelings | استرس: وقت=vaqt; پول=pul; کار=kār | fa: این روزا خیلی استرس دارم. | tr: In ruzā xeyli esteres dāram. | pl: Ostatnio mam dużo stresu. | em: 😫
 w1744532379939 | B2 | society | سیاسی: مالی=māli; خانوادگی=xānevādegi; کاری=kāri | fa: درباره‌ی مسائل سیاسی حرف نزنیم. | tr: Darbāreye masā'ele siyāsi harf nazanim. | pl: Nie rozmawiajmy o sprawach politycznych.
 a1744532379940 | B1 | people | پدربزرگم: مادرم=mādaram; عموم=amum; داییم=dāyim

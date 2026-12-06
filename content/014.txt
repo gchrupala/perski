@@ -1,0 +1,118 @@
+# Notes 1744532380154 to 1744532380274: religion, animals, buildings, studies, proverbs.
+w1744532380154 | B2 | basics | مبهم: کوتاه=kutāh; درست=dorost; خنده‌دار=xandedār | fa: جوابش مبهم بود. | tr: Javābeš mobham bud. | pl: Jego odpowiedź była niejasna.
+a1744532380155 | B2 | society | دفاع: آموزش=āmuzeš; بهداشت=behdāšt; خارجه=xāreje
+a1744532380156 | B2 | society | شخصی: ملی=melli; هوایی=havāyi; قانونی=qānuni | em: 🥋
+a1744532380157 | A2 | home | وسایلتو: کتاباتو=ketābāto; ظرفارو=zarfāro; پولاتو=pulāto | em: 🎒
+w1744532380158 | B1 | society | نماز: کتاب=ketāb; روزنامه=ruznāme; شعر=še'r | fa: مادربزرگم هر روز نماز می‌خونه. | tr: Mādarbozorgam har ruz namāz mixune. | pl: Moja babcia codziennie się modli. | em: 🕌
+w1744532380159 | B1 | society | دعا: کار=kār; آشپزی=āšpazi; خرید=xarid | fa: برات دعا می‌کنم. | tr: Barāt do'ā mikonam. | pl: Będę się za ciebie modlić. | em: 🤲
+a1744532380160 | B2 | home | ساعت: ترازو=tarāzu; قطب‌نما=qotbnamā; سرعت‌سنج=sor'atsanj | fa: عقربه‌ی ساعت
+w1744532380161 | B1 | society | حافظ: رستم=Rostam; کوروش=Kuroš; فاطمه=Fāteme | fa: حافظ شاعر بزرگیه. | tr: Hāfez šā'ere bozorgiye. | pl: Hafez to wielki poeta. | em: 🖋️
+w1744532380162 | B1 | leisure | شعر: کتاب=ketāb; آهنگ=āhang; داستان=dāstān | fa: یه شعر از حفظ بخون. | tr: Ye še'r az hefz bexun. | pl: Wyrecytuj wiersz z pamięci. | em: 📜
+a1744532380163 | B1 | basics | علامت: جواب=javāb; پول=pul; غذا=qazā | fa: علامت داد. | em: 👋
+a1744532380164 | B1 | nature | مزرعه‌ش: خونه‌ش=xunaš; ماشینش=māšineš; اتاقش=otāqeš | em: 🚜
+a1744532380165 | B1 | basics | نهایی: اول=avval; سخت=saxt; بد=bad
+a1744532380166 | A1 | home | مسواک: زنگ=zang; حرف=harf; دست=dast
+a1744532380167 | A2 | city | زنانه: مردانه=mardāne; عمومی=omumi; فرنگی=farangi | fa: سرویس بهداشتی زنانه | tr: servise behdāštiye zanāne | pl: toaleta damska
+w1744532380168 | B2 | basics | اومد: رفت=raft; موند=mund; نشست=nešast | fa: تک و تنها اومد. | tr: Tako tanhā umad. | pl: Przyszedł zupełnie sam.
+a1744532380169 | A2 | leisure | اصفهان: تهران=Tehrān; شیراز=Širāz; تبریز=Tabriz
+a1744532380170 | A1 | food | تازه: خشک=xošk; بیات=bayāt; سفید=sefid
+w1744532380171 | A2 | body | عطرت: گلت=golet; صابونت=sābunet; کیکت=keyket | fa: عطرت خیلی خوش‌بوئه. | tr: Atret xeyli xošbu'e. | pl: Twoje perfumy pięknie pachną.
+w1744532380172 | A1 | time | عصر: صبح=sobh; ظهر=zohr; فردا=fardā | fa: عصر میام پیشت. | tr: Asr miyām pišet. | pl: Przyjdę do ciebie wieczorem. | em: 🌆
+a1744532380173 | A2 | basics | امتحان: کمک=komak; شروع=šoru'; بازی=bāzi
+a1744532380174 | A2 | city | دوچرخه‌رو: ماشینو=māšino; ساعتو=sā'ato; یخچالو=yaxcālo | fa: اون دوچرخه‌رو تعمیر کرد. | tr: Un docarxaro ta'mir kard. | em: 🚲
+w1744532380175 | A2 | body | قدت: سنت=sennet; وزنت=vaznet; شماره‌ت=šomārat | fa: قدت چنده؟ | tr: Qadet cande? | pl: Ile masz wzrostu? | em: 📏
+a1744532380176 | B1 | body | دنده‌شو: دستشو=dastešo; پاشو=pāšo; انگشتشو=angoštešo | fa: اون یه دنده‌شو شکست.
+a1744532380178 | A1 | shopping | قیمتش: سنش=senneš; قدش=qadeš; شماره‌ش=šomāraš | em: 🏷️
+a1744532380179 | A2 | feelings | قربونت: پیشت=pišet; خونه=xune; بیرون=birun | em: 🥰
+a1744532380180 | A2 | home | آشغال: آب=āb; شیر=šir; رنگ=rang
+a1744532380181 | A1 | clothes | جورابو: کلیدو=kelido; کتابو=ketābo; کیفو=kifo | em: 🧦
+w1744532380182 | A2 | home | گرد: چوبی=cubi; بزرگ=bozorg; کوچیک=kucik | fa: یه میز گرد خریدیم. | tr: Ye mize gerd xaridim. | pl: Kupiliśmy okrągły stół.
+w1744532380183 | B1 | nature | تمساح: شتر=šotor; ماهی=māhi; گاو=gāv | fa: توی رود نیل تمساح زندگی می‌کنه. | tr: Tuye rude Nil temsāh zendegi mikone. | pl: W Nilu żyją krokodyle. | em: 🐊
+a1744532380184 | B1 | city | اضطراری: اصلی=asli; عمومی=omumi; شمالی=šomāli
+w1744532380185 | B1 | nature | جغدا: بچه‌ها=baccehā; سگا=sagā; مرغا=morqā | fa: جغدا شبا بیدارن. | tr: Joqdā šabā bidāran. | pl: Sowy w nocy nie śpią.
+w1744532380186 | B1 | nature | خفاشا: ماهیا=māhiyā; گاوا=gāvā; اسبا=asbā | fa: خفاشا توی غار زندگی می‌کنن. | tr: Xofāšā tuye qār zendegi mikonan. | pl: Nietoperze żyją w jaskini.
+w1744532380187 | B2 | nature | آبگیر: آشپزخونه=āšpazxune; خیابون=xiyābun; آسمون=āsemun | fa: اردکا توی آبگیر شنا می‌کنن. | tr: Ordakā tuye ābgir šenā mikonan. | pl: Kaczki pływają w stawie.
+w1744532380188 | A2 | nature | غاز: گنجشک=gonješk; کبوتر=kabutar; جوجه=juje | fa: غاز از اردک بزرگ‌تره. | tr: Qāz az ordak bozorgtare. | pl: Gęś jest większa od kaczki.
+w1744532380189 | B1 | nature | تیغ: گل=gole; برگ=barge; ریشه‌ی=rišeye | fa: تیغ کاکتوس رفت توی دستم. | tr: Tiqe kāktus raft tuye dastam. | pl: Kolec kaktusa wbił mi się w rękę. | em: 🌵
+w1744532380190 | B1 | nature | لاک‌پشتا: سگا=sagā; گربه‌ها=gorbehā; مرغا=morqā | fa: لاک‌پشتا صد سال عمر می‌کنن. | tr: Lākpoštā sad sāl omr mikonan. | pl: Żółwie żyją sto lat.
+a1744532380191 | B2 | food | قوره: انار=anār; پرتقال=porteqāl; هویج=havij | tr: ābe qure | em: 🍇
+w1744532380193 | B1 | nature | غنچه‌های: برگای=bargāye; شاخه‌های=šāxehāye; ریشه‌های=rišehāye | fa: غنچه‌های گل رز باز شدن. | tr: Qoncehāye gole roz bāz šodan. | pl: Pąki róży się otworzyły. | em: 🌹
+w1744532380194 | B1 | work | غایب: مریض=mariz; خسته=xaste; گرسنه=gorosne | fa: امروز سه نفر غایب بودن. | tr: Emruz se nafar qāyeb budan. | pl: Dziś trzy osoby były nieobecne.
+w1744532380195 | A2 | people | دوقلوان: برادرن=barādaran; همسایه‌ان=hamsāyean; دوستن=dustan | fa: اونا دوقلوان. | tr: Unā doqoluan. | pl: Oni są bliźniakami. | em: 👯
+w1744532380196 | B1 | home | همکفه: سومه=sevvome; دومه=dovvome; آخره=āxare | fa: آپارتمانمون طبقه‌ی همکفه. | tr: Āpārtemānemun tabaqeye hamkafe. | pl: Nasze mieszkanie jest na parterze.
+a1744532380197 | A1 | feelings | شاده: ناراحته=nārāhate; خسته‌ست=xastas; عصبانیه=asabāniye | em: 😊
+w1744532380198 | A2 | clothes | ساده: گرون=gerun; قرمز=qermez; بلند=boland | fa: یه لباس ساده پوشید. | tr: Ye lebāse sāde pušid. | pl: Założyła prostą sukienkę. | em: 👗
+a1744532380199 | B1 | feelings | تورو: اونو=uno; مادرمو=mādaramo; دریارو=daryāro | fa: در رؤیام تورو دیدم. | em: 💭
+a1744532380200 | A2 | basics | خداحافظی: گریه=gerye; عجله=ajale; شوخی=šuxi | em: 👋
+w1744532380201 | B2 | society | ظلم: کار=kār; ترافیک=terāfik; گرما=garmā | fa: مردم از ظلم خسته شدن. | tr: Mardom az zolm xaste šodan. | pl: Ludzie są zmęczeni uciskiem.
+w1744532380202 | B2 | body | ظریفی: بزرگی=bozorgi; زبری=zebri; کثیفی=kasifi | fa: دستای ظریفی داره. | tr: Dastāye zarifi dāre. | pl: Ma delikatne dłonie.
+a1744532380203 | B2 | home | زیباست: زشته=zešte; معمولیه=ma'muliye; تاریکه=tārike | fa: منظره‌ی این اتاق به بیرون بسیار زیباست. | em: 🪟
+a1744532380204 | B2 | work | درست: زود=zud; تنها=tanhā; امروز=emruz | tr: Vazife'i ke be u dāde šode bud rā natavānest dorost anjām dehad.
+a1744532380205 | A2 | feelings | غمگین: خوشحال=xošhāl; خسته=xaste; عصبانی=asabāni | fa: این فیلم منو خیلی غمگین کرد. | em: 😢
+w1744532380208 | B1 | society | بزرگترا: بچه‌ها=baccehā; حیوونا=heyvunā; همسایه‌ها=hamsāyehā | fa: به بزرگترا احترام بذار. | tr: Be bozorgtarā ehterām bezār. | pl: Szanuj starszych.
+a1744532380209 | A2 | food | من: اون=un; تو=to; بابام=bābām
+w1744532380210 | A2 | nature | خوبی: بدی=badi; سردی=sardi; گرمی=garmi | fa: عجب هوای خوبی! | tr: Ajab havāye xubi! | pl: Ale piękna pogoda!
+w1744532380211 | A2 | people | بی‌ادبه: باادبه=bāadabe; مهربونه=mehrabune; خجالتیه=xejālatiye | fa: اون پسر خیلی بی‌ادبه. | tr: Un pesar xeyli biadabe. | pl: Ten chłopak jest bardzo niegrzeczny.
+w1744532380212 | A2 | people | باادبه: بی‌ادبه=biadabe; تنبله=tanbale; شیطونه=šeytune | fa: دخترشون خیلی باادبه. | tr: Doxtarešun xeyli bāadabe. | pl: Ich córka jest bardzo grzeczna.
+w1744532380213 | A2 | home | برق: آب=āb; گاز=gāz; اینترنت=internet | fa: برق رفت! | tr: Barq raft! | pl: Nie ma prądu! | em: 🔌
+a1744532380214 | A2 | city | کوچه: دنیا=donyā; خط=xat; کلاس=kelās
+a1744532380215 | A1 | basics | خدا: بچه=bacce; پلیس=polis; مامان=māmān | em: 👋
+a1744532380216 | B2 | home | آبدار: کتاب=ketāb; گل=gol; دارو=dāru
+w1744532380217 | A2 | shopping | سکه: انگشتر=angoštar; ساعت=sā'at; گردنبند=gardanband | fa: یه سکه طلا پیدا کردم. | tr: Ye sekke talā peydā kardam. | pl: Znalazłem złotą monetę.
+w1744532380218 | B1 | nature | خاک: آب=āb; نور=nur; گلدون=goldun | fa: این خاک برای گل خوبه. | tr: In xāk barāye gol xube. | pl: Ta gleba jest dobra dla kwiatów.
+w1744532380219 | B1 | nature | گلخانه: آشپزخونه=āšpazxune; حموم=hammum; ماشین=māšin | fa: گوجه‌هارو توی گلخانه می‌کاریم. | tr: Gojehāro tuye golxāne mikārim. | pl: Sadzimy pomidory w szklarni.
+a1744532380220 | A2 | work | زبان: غذا=qazā; کار=kār; جلسه=jalase
+w1744532380221 | A2 | city | راه‌آهن: اتوبوس=otobus; مترو=metro; آتش‌نشانی=ātašnešāni | fa: ایستگاه راه‌آهن کجاست؟ | tr: Istgāhe rāhāhan kojās? | pl: Gdzie jest dworzec kolejowy? | em: 🚉
+a1744532380222 | A2 | home | اتاقمو: موهامو=muhāmo; کمدمو=komodamo; کیفمو=kifamo | tr: Otāqamo morattab kardam. | w: 1744532380206 | em: 🧹
+a1744532380223 | B1 | leisure | شعرهارا: اسم‌هارا=esmhārā; عددهارا=adadhārā; کلمه‌هارا=kalamehārā | fa: همه‌ی شعرهارا به یاد دارم. | w: 1744532380207 | em: 📜
+a1744532380224 | A2 | nature | سایه‌ست: آفتابه=āftābe; گرمه=garme; شلوغه=šuluqe | fa: اینجا سایه‌ست. | em: 🌳
+w1744532380225 | A2 | city | داروخانه: بانک=bānk; نونوایی=nunvāyi; کتابخانه=ketābxāne | fa: داروخانه تا ساعت ده بازه. | tr: Dāruxāne tā sā'ate dah bāze. | pl: Apteka jest otwarta do dziesiątej. | em: 💊
+w1744532380226 | A2 | shopping | فروشگاه: بچه=bacce; آشپزخونه=āšpazxune; یخچال=yaxcāl | fa: این فروشگاه همه چی داره. | tr: In forušgāh hame ci dāre. | pl: Ten sklep ma wszystko. | em: 🏬
+w1744532380227 | B1 | work | کتابدار: راننده=rānande; پلیس=polis; آشپز=āšpaz | fa: از کتابدار بپرس. | tr: Az ketābdār bepors. | pl: Zapytaj bibliotekarza. | em: 📚
+a1744532380228 | B1 | work | مسئوله: مریضه=marize; گرسنه‌ست=gorosnas; ایرانیه=Irāniye
+a1744532380229 | B1 | work | عبور: آخر=āxar; سخت=saxt; خوب=xub
+a1744532380230 | B1 | society | شناسایی: بانکی=bānki; اعتباری=e'tebāri; پستال=postāl
+w1744532380231 | B1 | work | منشی: پلیس=polis; بچه=bacce; همسایه=hamsāye | fa: منشی گفت دکتر نیست. | tr: Monši goft doktor nist. | pl: Sekretarka powiedziała, że lekarza nie ma. | em: 👩‍💼
+a1744532380232 | B2 | feelings | عمرم: پولم=pulam; وقتم=vaqtam; غذام=qazām | tr: Heyf ke omram be pāyat hadar šod.
+a1744532380233 | B1 | people | جهان: غذا=qazā; ماشین=māšin; فوتبال=futbāl
+w1744532380234 | B2 | city | سرآزیر: خلوت=xalvat; شلوغ=šuluq; خراب=xarāb | fa: جاده سرآزیر بود. | tr: Jādde sarāzir bud. | pl: Droga szła w dół. | em: ⬇️
+a1744532380235 | B1 | society | گفتاری: نوشتاری=neveštāri; خارجی=xāreji; مادری=mādari | fa: زبون گفتاری | em: 🗣️
+a1744532380236 | A2 | city | ماشین: تلفن=telefon; کامپیوتر=kāmpiyuter; دوچرخه=docarxe
+a1744532380237 | B1 | basics | هزار: میلیون=miliyon; تومن=toman; دلار=dolār | em: -
+a1744532380238 | A2 | leisure | شانزده: شش=šiš; شصت=šast; ده=dah
+a1744532380239 | B2 | society | سالمندان: فرهنگ=farhang; هنرمندان=honarmandān; دانشجویان=dānešjuyān | em: 👴
+a1744532380240 | B2 | proverbs | راستی: خستگی=xastegi; شادی=šādi; دوستی=dusti | em: 🍷
+a1744532380241 | B1 | proverbs | شیطونه: آدمه=ādame; بچه‌ست=baccas; خداست=xodās | em: 😈
+a1744532380242 | B1 | proverbs | شور: خوشمزه=xošmaze; سرد=sard; سوخته=suxte | em: 🍲
+w1744532380243 | B1 | nature | لانه: ماشین=māšin; پل=pol; دیوار=divār | fa: پرنده‌ها روی درخت لانه ساختن. | tr: Parandehā ruye deraxt lāne sāxtan. | pl: Ptaki zbudowały gniazdo na drzewie. | em: 🪺
+a1744532380244 | A2 | leisure | عکس: نامه=nāme; سنگ=sang; توپ=tup | em: 📸
+a1744532380245 | B1 | time | دفعه: روز=ruz; کم=kam; جا=jā | fa: یه دفعه | tr: ye daf'e
+a1744532380246 | A2 | leisure | سخته: گرونه=gerune; قدیمیه=qadimiye; سنگینه=sangine
+a1744532380247 | B1 | leisure | کتابو: ماشینو=māšino; گلارو=golāro; درو=daro
+w1744532380248 | B1 | body | پاتو: دستتو=dasteto; کیفتو=kifeto; گوشیتو=gušito | fa: پاتو گذاشتی توی گه سگ! | tr: Pāto gozāšti tuye gohe sag! | pl: Wdepnąłeś w psią kupę!
+a1744532380249 | A2 | clothes | لکه: پول=pul; وقت=vaqt; سؤال=so'āl
+a1744532380250 | B2 | leisure | بیجان: زیبا=zibā; وحشی=vahši; ایران=irān | em: 🍎
+w1744532380251 | B1 | basics | ترجیحاً: دیروز=diruz; فقط=faqat; هرگز=hargez | fa: ترجیحاً صبح بیا. | tr: Tarjihan sobh biyā. | pl: Najlepiej przyjdź rano.
+a1744532380252 | B2 | leisure | پرجزئیات: رنگی=rangi; قدیمی=qadimi; کوچیک=kucik | fa: نقاشی پرجزئیات | tr: naqqāšiye porjoz'iyāt
+a1744532380253 | B1 | city | نقلیه: آشپزی=āšpazi; ورزشی=varzeši; برقی=barqi
+a1744532380254 | B2 | leisure | صد: ده=dah; دو=do; پنج=panj | tr: Sad safhe avvaleš be man casbide.
+a1744532380255 | B1 | city | ولگرد: کوچیک=kucik; خونگی=xungi; سیاه=siyāh | em: 🐕
+a1744532380256 | B1 | leisure | اپرا: دریا=daryā; دانشگاه=dānešgāh; فرودگاه=forudgāh | em: 🎭
+a1744532380257 | B1 | society | عربستان: پاکستان=Pākestān; افغانستان=Afqānestān; ترکمنستان=Torkamanestān | em: 🇸🇦
+a1744532380258 | A2 | home | نشیمن: خواب=xāb; غذا=qazā; کار=kār | em: 🛋️
+a1744532380259 | B2 | work | مقاله‌مو: عکسمو=aksamo; شعرمو=še'ramo; نامه‌مو=nāmamo | fa: این مجله مقاله‌مو منتشر کرد. | tr: In majalle maqālamo montašer kard. | em: 📰
+a1744532380260 | B2 | work | محاسباتی: تاریخی=tārixi; اجتماعی=ejtemā'i; مقابله‌ای=moqābeleyi | fa: زبان‌شناسی محاسباتی | tr: zabānšenāsiye mohāsebāti | em: 💻
+w1744532380261 | B2 | work | مردم‌شناسیه: پزشکیه=pezeškiye; حقوقه=hoquqe; ریاضیه=riyāziye | fa: رشته‌م مردم‌شناسیه. | tr: Reštam mardomšenāsiye. | pl: Studiuję antropologię.
+w1744532380262 | A2 | people | پنج: ده=dah; دو=do; سه=se | fa: خواهرزاده‌م پنج سالشه. | tr: Xāharzādam panj sāleše. | pl: Moja siostrzenica ma pięć lat.
+w1744532380263 | B1 | people | برادرزاده‌م: مادرم=mādaram; همسایه‌م=hamsāyam; معلمم=mo'allemam | fa: برادرزاده‌م دانشجوئه. | tr: Barādarzādam dānešju'e. | pl: Mój bratanek jest studentem.
+a1744532380264 | B1 | work | زیست‌شناسی: فیزیک=fizik; ریاضی=riyāzi; تاریخ=tārix | fa: اون زیست‌شناسی می‌خونه. | tr: Un zistšenāsi mixune. | em: 🧬
+a1744532380265 | A2 | work | فیزیکه: ریاضیه=riyāziye; تاریخه=tārixe; شیمیه=šimiye
+a1744532380266 | B2 | work | کامپیوتر: اجتماعی=ejtemā'i; سیاسی=siyāsi; پزشکی=pezeški | em: 💻
+w1744532380267 | A2 | leisure | باشگاه: مدرسه=madrese; بازار=bāzār; سینما=sinamā | fa: هر روز می‌رم باشگاه. | tr: Har ruz miram bāšgāh. | pl: Codziennie chodzę na siłownię. | em: 🏋️
+w1744532380268 | B1 | body | ریه‌هام: پاهام=pāhām; دستام=dastām; چشمام=cešmām | fa: ریه‌هام درد می‌کنه. | tr: Riyehām dard mikone. | pl: Bolą mnie płuca. | em: 🫁
+a1744532380269 | B2 | society | اسقفه: پادشاهه=pādešāhe; شاعره=šā'ere; کتابه=ketābe | em: 🎅
+a1744532380270 | B1 | leisure | کتابه: بازیه=bāziye; آهنگه=āhange; نقاشیه=naqqāšiye | em: 🎬
+a1744532380271 | B1 | body | دندونم: موهام=muhām; دکمه‌م=dokmam; ناخنم=nāxonam | em: 🦷
+a1744532380272 | B2 | society | قبر: چاه=cāh; باغچه=bāqce; تونل=tunel | fa: گورکن‌ها یه قبر کندن. | tr: Gurkanhā ye qabr kandan. | em: ⚰️
+a1744532380273 | A2 | clothes | تیره: روشن=rowšan; زرد=zard; کم‌رنگ=kamrang | em: 🟩
+a1744532380274 | A2 | clothes | چار: دو=do; پنج=panj; ده=dah
