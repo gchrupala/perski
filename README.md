@@ -1,0 +1,138 @@
+# Perski
+
+A browser app for an adult learning colloquial (Tehrani) Persian from Polish. It works like [JęzykiMax](https://github.com/gchrupala/maxapki#językimax): it shows a card, checks the answer by itself, rates it and schedules the card with FSRS. It has no coins or rewards, and for now nothing is read aloud. The cards are phrases and sentences, not single words, at the levels A1 to B2.
+
+The plan is in [docs/design.md](docs/design.md); this file describes what is built.
+
+## Running it
+
+Open `index.html` in a browser. There is no build step and no server is needed.
+
+Run the tests with Node 18 or later:
+
+```
+npm test
+```
+
+To install it on a tablet or phone, the files need an https address, such as GitHub Pages (repository Settings → Pages → Deploy from a branch). Then, in Safari, Share → "Add to Home Screen", or in Chrome, ⋮ → "Install app". It then opens full screen and works without internet (`sw.js` keeps a copy and checks for a new one at each start). Progress is stored on the device only; to keep it or move it, save it to a file (see [Progress](#progress)).
+
+## Content
+
+`data/phrases.js` holds PHRASE_COUNT phrases, written for this app from the Anki deck "Perski":
+
+| Level | Phrases |
+| --- | --- |
+LEVEL_ROWS
+
+- The phrases and sentences of the deck were kept, corrected where needed (ids `a<Anki note id>`).
+- Each single word of the deck was put into a short phrase or sentence where it is used as people use it (*Saram dard mikone.* for سر, head), with the id `w<note id>`. Several words may share one phrase.
+- Each verb of the deck ("infinitive / present") was put into a sentence with the verb conjugated, in various persons and tenses (`v<note id>`).
+- Each phrase has a level (A1 to B2, judged by its words, grammar and topic), a theme (food, city, feelings and so on), the Anki words it uses (shown under the card once it is answered, from `data/words.js`), and a gap: the token left out on gap cards, with three wrong options.
+- Script and transcription are in the same register: colloquial (اون – *un*, می‌رم – *miram*, خونه – *xune*), except proverbs and the language of news at B2, which are formal in both.
+- The transcription writes ā a e o i u, ow, ey, b p t s j č h x d z r ž š q f k g l m n v y, and ʼ for ʿeyn and hamze. The ezafe is joined to its word (*ketābe man*, *xuneye mā*).
+
+The content has not been checked by a teacher.
+
+## Cards
+
+Each phrase gives cards of up to six kinds:
+
+| Kind | Shows | Answer | Phrases |
+| --- | --- | --- | --- |
+| Znaczenie (meaning) | the Persian, with its transcription | pick the Polish of 4 | all |
+| Tłumaczenie (translation) | the Polish, with its picture | pick the Persian of 4 | all |
+| Czytanie (reading) | the Persian script alone | pick the transcription of 4 | all |
+| Luka (gap) | the Polish, and the Persian with a gap | pick the missing word of 4 | 2+ words |
+| Układanie zdań (building) | the Polish | tap the Persian words in order | 3+ words |
+| Pisanie (writing) | the Polish | type the transcription | up to 4 words |
+
+- **Reading.** The wrong answers are misreadings of the same script, not other phrases, so the card tests reading and not recognising a phrase by its shape (`PERSIAN.misreadings`). Each one misreads one word, a different word in each, by a mistake the script invites: a short vowel, which the script does not write (*dast* → *dost*); a letter that differs only in its dots, when the word has that letter (ب پ ت ن, ج چ خ ح, د ذ, ر ز ژ, س ش, ف ق, ک گ); or و and ی read otherwise (*u* → *o*, *ow*; *i* → *e*, *ey*). The first letter of a word is left alone.
+- **Meaning and translation.** The wrong answers are other phrases, of the same theme and level where possible and of a similar length.
+- **Building.** The tiles are the words of the sentence and two that do not belong (wrong options of its gap, or a word of a similar phrase), without punctuation or capital letters, which would give away the first and last word. Tapping a placed tile takes it back. The sentence is checked once all its words are placed; only the order of the phrase counts.
+- **Writing.** See [Typed answers](#typed-answers).
+
+A phrase starts with its meaning card. Translation, reading and gap cards come once the meaning is learned (past its first-day steps), building and writing once the translation is. No new card of a phrase comes on a day when another card of it was answered (as Anki buries siblings). With a kind switched off, the kinds after it wait for the one before it; with meaning switched off, a phrase starts with its translation.
+
+### New cards
+
+- Two daily limits: **new phrases** (10 by default), started with their meaning card, and **new exercises** (20), the later kinds of phrases already started. When both are used up, "+5 nowych wyrażeń" and "+10 nowych ćwiczeń" add more for the day.
+- New phrases come level by level, at random within a level. A level starts once half of the one before has started; the two then mix in proportion to their sizes (`NEXT_LEVEL_AT` in `cards.js`, as in JęzykiMax). Levels can be switched off in the settings; started cards of a level switched off do not come either.
+- Cards due in their learning steps come first; otherwise the next card is drawn at random from today's reviews and new cards, never one of the phrase answered just before unless nothing else is left.
+
+### Scheduling and ratings
+
+`srs.js` is the FSRS-6 scheduler of MaxApki, unchanged: learning steps of 1 and 10 minutes, a relearning step of 10 minutes, a day that starts at 4 am, fuzz, and a target recall of 90% (80% to 95% in the settings). The app chooses the rating:
+
+| Answer | Rating |
+| --- | --- |
+| Wrong, "Nie wiem", or the time limit | Again |
+| Nearly right (typed), or right but slow (over 3 times the Easy time) | Hard |
+| Right | Good |
+| Right within the Easy time | Easy |
+
+The Easy time is 5 seconds for meaning, translation and gap cards (0.7 s more for each word past two), 7 seconds for reading (1 s more a word), 4 seconds plus 1.5 a word for building, and the first letter within 6 seconds for writing. A right answer picked among four the first time a card is seen is never Easy, since it may be a guess; nor is any answer during the learning steps. These times are guesses, to be checked against the review log.
+
+After a wrong pick the right answer is marked, and tapping it goes on. After a wrong sentence the right one is shown.
+
+### Typed answers
+
+The writing card is answered in transcription. Before comparing (`ANSWER.check`), both the answer and the phrase are folded: case, punctuation, hyphens and apostrophes do not count, and letters may be typed the usual ways: *sh* for š, *ch* or *c* for č, *kh* for x, *gh* for q, *zh* for ž, *aa* for ā. Then:
+
+- the same: right;
+- different only in ā/a, a doubled consonant (*morabbi*/*morabi*), *ow*/*o* or *ey*/*e*: nearly right, rated Hard;
+- otherwise wrong. The right answer is shown and is typed out to go on.
+
+After a wrong answer, "Moja odpowiedź była dobra" counts it as right (Good) and keeps it as an answer that counts for that card from then on: colloquial and formal Persian both have right answers the phrase does not list. The review log marks such answers "(uznana)".
+
+The buttons under the field type ā š č ž x q ʼ, for keyboards without them.
+
+## The screen
+
+- Persian is set in Vazirmatn, right to left; the interface and the transcription in Lexend.
+- "Transkrypcja": shown with the script ("zawsze", by default), or only once a card is answered ("po odpowiedzi"). On reading cards it is the answer, so it never shows before.
+- Once a card is answered, the phrase is shown under it in full (script, transcription, Polish, picture), with the Anki words it uses and when the card comes back. The next card comes after 4 seconds ("Następna karta po": at once, 2, 4 or 8 seconds, or on "Dalej"); "Zatrzymaj" keeps the card on the screen.
+- "Cofnij" (or Ctrl+Z, ⌘Z) takes back the last answer and asks the card again with the same answers, through all the answers given since the app was opened that day.
+- Keys: 1 to 4 pick an answer, Enter or Space go on, Enter checks a typed answer.
+- The header counts the cards due now, and the new phrases and exercises of the day against their limits.
+- A time limit for an answer can be set (30, 60 or 90 seconds; none by default). It pauses while a panel is open or the app is hidden.
+
+## Progress
+
+"Postępy" shows, by level, how many phrases are started, learned (all their cards past the first-day steps) and mastered (all their cards with an interval of 21 days or more); by kind, how many cards are in their steps, learned and mastered; and a square for each phrase, coloured by how far it is, which shows the phrase and the state of its cards when tapped.
+
+The settings save the progress to a file (`Perski-<date>.json`) and load it again, on this or another device; loading replaces the progress (the app warns when this device has newer answers). They also copy the review log as CSV, whose first five columns are the input of the [FSRS optimizer](https://github.com/open-spaced-repetition/fsrs-optimizer); move the clock a day ahead, to see reviews come back; and erase the progress (two taps; the settings stay).
+
+### Progress from Anki
+
+The phrases kept from the deck (`a` ids) can take their Anki progress along:
+
+```
+pip install zstandard
+python3 tools/anki_import.py progress Perski.apkg data/phrases.js > anki-progress.json
+```
+
+Loading `anki-progress.json` in the settings adds the Anki cards fa-pl, pl-fa and Persian->Latin of those phrases as their meaning, translation and reading cards, with their FSRS stability, difficulty, last review and due date, and their reviews in the review log. Cards already started in the app are kept. The other kinds of those phrases then come as new exercises, and the phrases written for single words start new. The file is personal: do not commit it (the repository is public).
+
+## Files
+
+- `index.html`: the page, styles and interface.
+- `cards.js`: the cards of a phrase, what each waits for, today's queues, the answers to pick from, the tiles and the ratings.
+- `persian.js`: the script and the transcription: comparing, folding, misreadings.
+- `answer.js`: whether a typed answer is right, nearly right or wrong.
+- `srs.js`: FSRS, from MaxApki.
+- `data/phrases.js`: the phrases.
+- `data/words.js`: the Anki words the phrases use; made by `tools/anki_import.py words data/anki.json data/phrases.js`.
+- `data/anki.json`: the notes of the Anki deck, cleaned up; made by `tools/anki_import.py notes Perski.apkg` (HTML and invisible marks removed, Arabic ي ك replaced, *c* written *č*, duplicates merged).
+- `tools/anki_import.py`: reads the Anki deck (notes, words, progress).
+- `tools/make_icons.js`, `icons/icon.html`: the app icon and how the PNG files are made.
+- `manifest.webmanifest`, `sw.js`, `icons/`, `fonts/`: the installable, offline app. Lexend and Vazirmatn are under the SIL Open Font License.
+- `docs/design.md`: the plan.
+- `tests/`: FSRS against py-fsrs (from MaxApki), the script and transcription, typed answers, the cards and queues, and the content (ids, levels, themes, matching tokens, gaps, every Anki word in a phrase, four different answers on every card).
+- `perski.tsv`, `perski_fixed.tsv`, `tasks.py`: the earlier start, from before the deck was read directly.
+
+## Limitations
+
+- Nothing is read aloud and nothing is listened to.
+- Typing is in transcription only, not in Persian script.
+- The default FSRS parameters were fitted on Anki users in general; the Anki deck's own parameters are not used.
+- Progress stays on one device unless moved as a file; there is no backup on GitHub yet.

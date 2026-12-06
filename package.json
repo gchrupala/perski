@@ -1,0 +1,9 @@
+{
+    "name": "perski",
+    "version": "0.1.0",
+    "private": true,
+    "description": "Perski: a browser app for learning colloquial Persian from Polish, scheduled with FSRS",
+    "scripts": {
+        "test": "node --test"
+    }
+}

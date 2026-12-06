@@ -4,7 +4,14 @@ A browser app for an adult learning Persian from Polish. It works like [JęzykiM
 
 The words and sentences come from the Anki deck "Perski" (2109 notes), and the progress made in Anki moves over with them.
 
-This is a plan; nothing is built yet. [Open questions](#open-questions) lists what still needs a decision.
+This is the plan. The first version is built and differs from it; the [README](../README.md) describes it as it is:
+
+- **Phrases, not words.** There are no cards of single words. The deck's phrases and sentences were kept, each single word was put into a short phrase that uses it, and each verb into a sentence with the verb conjugated; the words are shown under the card once it is answered.
+- **Levels.** Every phrase has a level, A1 to B2, and new phrases come level by level, as in JęzykiMax.
+- **Kinds.** Built: meaning (`m`), translation (`t`), reading (`r`), gap (`g`, with written wrong options, the Polish shown), building (`b`) and writing (`k`, transcription only). Not yet: `e`, `v` (the verbs are practised in the gaps of their sentences), `z`, `l`, `p`, `q`, `o`, `h`.
+- **Content written anew** with a language model from the deck, script and transcription in one register (colloquial, formal for proverbs and news), not checked by a teacher.
+
+[Open questions](#open-questions) lists what still needs a decision.
 
 ## The Anki deck
 
