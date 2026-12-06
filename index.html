@@ -190,12 +190,19 @@
   .legend span { display: flex; align-items: center; gap: 4px; }
   .detail { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 8px; font-size: 14.5px; }
   .detail .fa { font-size: 21px; }
+  .sync-form { display: flex; flex-direction: column; gap: 4px; max-width: 24rem; margin-top: 6px; }
+  .sync-form label { font-size: 14px; }
+  .sync-form input { padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font: inherit; }
+  .steps { font-size: 14px; color: var(--muted); margin: 4px 0; padding-inline-start: 1.2rem; }
+  .steps a { color: var(--accent); overflow-wrap: anywhere; }
+  #syncFlag { color: var(--bad); }
 </style>
 </head>
 <body>
 <header>
   <h1>Perski <span class="fa" lang="fa">پارسی</span></h1>
   <div class="counts" id="counts"></div>
+  <button class="link-btn" id="syncFlag" title="Synchronizacja się nie udała: zobacz ustawienia" hidden>⚠ Synchronizacja</button>
   <button class="icon-btn" id="progressBtn" title="Postępy">Postępy</button>
   <button class="icon-btn" id="settingsBtn" title="Ustawienia" aria-label="Ustawienia">⚙</button>
 </header>
@@ -219,6 +226,7 @@
 <script src="data/phrases.js"></script>
 <script src="data/words.js"></script>
 <script src="cards.js"></script>
+<script src="sync.js"></script>
 <script>
 'use strict';
 
@@ -277,6 +285,8 @@ function fresh() {
     settings: { ...DEFAULT_SETTINGS, seed: Math.floor(Math.random() * 2 ** 31) },
     day: { index: -1, items: 0, exercises: 0, extraPhrases: 0, extraExercises: 0 },
     variants: {},
+    undone: [],
+    settingsAt: 0,
     offset: 0,
   };
 }
@@ -303,12 +313,23 @@ function withDefaults(s) {
 }
 
 let S = load();
+// Saves the progress here and, if it is synced, syncs it a minute later.
 function save() {
+  saveHere();
+  scheduleSync();
+}
+function saveHere() {
   try {
     localStorage.setItem(KEY, JSON.stringify(S));
   } catch (e) {
     console.error(e);
   }
+}
+// A new start of the progress (erased, or replaced from a file), which the
+// sync keeps from mixing with the old progress of other devices.
+function newGen() {
+  S.gen = Math.random().toString(36).slice(2, 10);
+  S.genAt = now();
 }
 
 const now = () => Date.now() + (S.offset || 0);
@@ -460,7 +481,7 @@ function commit(outcome, seconds, answerText) {
     id: cur.id,
     had: cur.id in S.cards,
     before: S.cards[cur.id],
-    logLen: S.log.length,
+    time: t,
     day: { ...d },
     variants: JSON.stringify(S.variants[cur.id] || null),
     card: { id: cur.id, kind: cur.kind, phrase: cur.phrase, start: cur.start },
@@ -489,7 +510,9 @@ function undo() {
   clearTimers();
   if (u.had) S.cards[u.id] = u.before;
   else delete S.cards[u.id];
-  S.log.length = u.logLen;
+  // By its card and time: a sync may have added answers of another device.
+  S.log = S.log.filter((r) => !(r[5] === u.id && r[1] === u.time));
+  S.undone = (S.undone || []).concat(u.id + '@' + u.time);
   S.day = u.day;
   const v = JSON.parse(u.variants);
   if (v) S.variants[u.id] = v;
@@ -1012,7 +1035,10 @@ function drawSettings(msg = '') {
     </div>
     <p class="explain">Plik z postępami z Anki (tools/anki_import.py progress) wczytuje się tak samo: dodaje karty znaczenia, tłumaczenia i czytania wyrażeń wziętych z Anki, z ich historią.</p>
     ${loadedFile ? `<div class="detail">${loadedFile.text} <div class="buttons"><button class="btn" id="applyFile">${loadedFile.anki ? 'Dodaj' : 'Zastąp postępy'}</button><button class="btn secondary" id="cancelFile">Anuluj</button></div></div>` : ''}
-    <div class="buttons" style="margin-top:12px">
+    <h3>Synchronizacja</h3>
+    <div id="syncBox">${syncHtml()}</div>
+    <h3>Inne</h3>
+    <div class="buttons">
       <button class="btn secondary" id="clockBtn">Przesuń zegar o dzień${S.offset ? ` (teraz +${Math.round(S.offset / 86400000)})` : ''}</button>
       <button class="btn secondary" id="eraseBtn" style="color:var(--bad)">${eraseArmed ? 'Na pewno? Stuknij jeszcze raz' : 'Usuń postępy'}</button>
     </div>
@@ -1035,6 +1061,7 @@ $('#settingsBody').addEventListener('change', (e) => {
     return readFile(t.files[0]);
   } else return;
   settingsChanged = true;
+  S.settingsAt = now();
   save();
 });
 
@@ -1042,6 +1069,8 @@ $('#settingsBody').addEventListener('click', (e) => {
   const t = e.target.closest('button');
   if (!t) return;
   if (t.id !== 'eraseBtn') eraseArmed = false;
+  if (t.id === 'syncNow') return syncNow();
+  if (t.id === 'syncOff') return syncOff(t);
   if (t.id === 'saveFile') return saveFile();
   if (t.id === 'copyLog') return copyLog();
   if (t.id === 'applyFile') return applyFile();
@@ -1058,6 +1087,7 @@ $('#settingsBody').addEventListener('click', (e) => {
     const keep = S.settings;
     S = fresh();
     S.settings = keep;
+    newGen();
     undoStack.length = 0;
     lastPhrase = null;
     save();
@@ -1126,7 +1156,8 @@ function applyFile() {
     settingsChanged = true;
     return drawSettings(`Dodano ${added} kart z Anki.`);
   }
-  S = withDefaults(data);
+  S = withDefaults({ ...data, offset: S.offset });
+  newGen();
   undoStack.length = 0;
   lastPhrase = null;
   save();
@@ -1134,12 +1165,242 @@ function applyFile() {
   drawSettings('Postępy wczytane.');
 }
 
+// ---------- sync with GitHub ----------
+//
+// The progress is synced with <person>/perski.json in a private GitHub
+// repository (see sync.js), like Przepisy, Doczytania and Myo on the same
+// site. The connection is kept on this device only, under its own key, so
+// the token never goes into a progress file or the repository:
+// { repo, person, token, at, error }.
+//   at: when the last sync succeeded; error: why the last one failed (a kind
+//   of SYNC.SyncError).
+
+const SYNC_KEY = 'perski:sync';
+// The apps on the same site whose connection is offered when this one has none.
+const SYNC_OTHERS = { 'przepisy:sync': 'Przepisów', 'doczytania:sync': 'Doczytań', 'myo:sync': 'Myo' };
+const SYNC_DELAY = 60 * 1000;
+const SYNC_ERRORS = {
+  auth: 'GitHub nie przyjął tokenu (zły albo wygasły). Zrób nowy i połącz jeszcze raz.',
+  forbidden: 'Token nie pozwala zapisywać w tym repozytorium (potrzebne „Contents: Read and write”).',
+  notFound: 'Nie ma takiego repozytorium albo token do niego nie sięga.',
+  public: 'To repozytorium jest publiczne. Postępy można synchronizować tylko z prywatnym.',
+  conflict: 'Plik zmieniał się w tym samym czasie. Spróbuję jeszcze raz przy następnej zmianie.',
+  badFile: 'Plik perski.json w repozytorium nie jest plikiem z postępami Perskiego.',
+  bad: 'Synchronizacja się nie udała.',
+  repoFormat: 'Podaj repozytorium jako właściciel/nazwa.',
+  person: 'Podaj imię.',
+  token: 'Podaj token.',
+};
+let syncConfig = loadSyncConfig();
+const syncState = { busy: false, again: false };
+// What is typed in the form, so that drawing the settings again keeps it.
+const syncForm = { repo: SYNC.DEFAULT_REPO, person: '', token: '', from: '' };
+
+function readJson(key) {
+  try {
+    return JSON.parse(localStorage.getItem(key));
+  } catch (e) {
+    return null;
+  }
+}
+
+function loadSyncConfig() {
+  const c = readJson(SYNC_KEY);
+  return c && c.repo && c.person && c.token ? c : null;
+}
+
+function offerOtherConnection() {
+  if (syncConfig || syncForm.token) return;
+  for (const [key, name] of Object.entries(SYNC_OTHERS)) {
+    const other = readJson(key);
+    if (other && other.repo && other.token) {
+      Object.assign(syncForm, { repo: other.repo, person: other.person || '', token: other.token, from: name });
+      return;
+    }
+  }
+}
+
+function saveSyncConfig() {
+  try {
+    if (syncConfig) localStorage.setItem(SYNC_KEY, JSON.stringify(syncConfig));
+    else localStorage.removeItem(SYNC_KEY);
+  } catch (e) {
+    /* storage unavailable: the connection lasts for this visit only */
+  }
+}
+
+const remoteFor = (c) => SYNC.gitHubRemote({ repo: c.repo, token: c.token, path: SYNC.pathFor(c.person) });
+
+// After a change, waits a minute for more before syncing. save() calls it,
+// possibly before the code here has run, so it keeps its timer on itself.
+function scheduleSync() {
+  clearTimeout(scheduleSync.timer);
+  scheduleSync.timer = setTimeout(() => syncNow(), SYNC_DELAY);
+}
+
+async function syncNow() {
+  clearTimeout(scheduleSync.timer);
+  scheduleSync.timer = 0;
+  const c = syncConfig;
+  if (!c) return;
+  if (syncState.busy) {
+    syncState.again = true;
+    return;
+  }
+  syncState.busy = true;
+  showSync();
+  let result = {};
+  try {
+    await SYNC.syncOnce({
+      remote: remoteFor(c),
+      getLocal: () => S,
+      apply: (merged) => {
+        S = withDefaults(merged);
+        saveHere();
+        if (!cur || cur.state === 'ask' || cur.state === 'done') showCounts(getQueues());
+      },
+    });
+    result = { at: Date.now(), error: null };
+  } catch (e) {
+    // Being offline is not shown as an error: the next change, a return to
+    // the app or getting back online tries again.
+    result = e && e.kind === 'network' ? {} : { error: (e && e.kind) || 'bad' };
+  } finally {
+    syncState.busy = false;
+    if (syncConfig === c) {
+      syncConfig = { ...c, ...result };
+      saveSyncConfig();
+    }
+    showSync();
+    if (syncState.again) {
+      syncState.again = false;
+      scheduleSync();
+    }
+  }
+}
+
+function syncStatus() {
+  const c = syncConfig;
+  if (!c) return '';
+  if (syncState.busy) return 'Synchronizuję…';
+  if (c.error) return SYNC_ERRORS[c.error] || SYNC_ERRORS.bad;
+  return c.at ? `Ostatnia synchronizacja: ${new Date(c.at).toLocaleString('pl')}.` : 'Jeszcze nie zsynchronizowano.';
+}
+
+function syncHtml() {
+  const c = syncConfig;
+  if (c) {
+    return `<p>Postępy są synchronizowane z plikiem <b>${esc(SYNC.pathFor(c.person))}</b> w repozytorium <b>${esc(c.repo)}</b>.</p>
+      <div class="buttons">
+        <button class="btn secondary" id="syncNow"${syncState.busy ? ' disabled' : ''}>Synchronizuj teraz</button>
+        <button class="btn secondary" id="syncOff">Odłącz</button>
+      </div>
+      <div class="msg" id="syncStatus" role="status">${esc(syncStatus())}</div>
+      <p class="explain">Synchronizacja odbywa się minutę po odpowiedzi lub zmianie ustawień, przy otwarciu i opuszczeniu aplikacji oraz po odzyskaniu internetu. Odpowiedzi z kilku urządzeń się sumują. Usunięcie postępów albo wczytanie ich z pliku zastępuje je też na innych urządzeniach. „Odłącz” usuwa token z tego urządzenia; postępy i plik zostają.</p>`;
+  }
+  offerOtherConnection();
+  return `<p class="explain">Postępy mogą być w prywatnym repozytorium na GitHubie, w pliku <i>imię</i>/perski.json, jak dane Przepisów i Doczytań. Wtedy są na każdym połączonym urządzeniu.</p>
+    ${syncForm.from ? `<p class="explain">Połączenie wzięte z ${esc(syncForm.from)} na tym urządzeniu: wystarczy stuknąć „Połącz”.</p>` : `<ol class="steps">
+      <li>Prywatne repozytorium, np. app-data: <a href="https://github.com/new?name=app-data&amp;visibility=private" target="_blank" rel="noopener">github.com/new</a></li>
+      <li>Token z uprawnieniem „Contents: Read and write” tylko do tego repozytorium: <a href="https://github.com/settings/personal-access-tokens/new?name=Perski&amp;description=Perski+sync&amp;expires_in=366&amp;contents=write" target="_blank" rel="noopener">github.com/settings/personal-access-tokens</a></li>
+    </ol>`}
+    <form class="sync-form" id="syncForm" novalidate>
+      <label for="syncRepo">Repozytorium</label>
+      <input id="syncRepo" data-sync="repo" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(syncForm.repo)}" placeholder="właściciel/nazwa">
+      <label for="syncPerson">Imię</label>
+      <input id="syncPerson" data-sync="person" autocomplete="off" spellcheck="false" value="${esc(syncForm.person)}">
+      <label for="syncToken">Token</label>
+      <input id="syncToken" data-sync="token" type="password" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(syncForm.token)}" placeholder="github_pat_…">
+      <div class="buttons"><button class="btn" id="syncConnect" type="submit">Połącz</button></div>
+    </form>
+    <div class="msg" id="syncStatus" role="status">${esc(syncStatus())}</div>`;
+}
+
+// Shows the state of the sync in the settings, if open, and a warning in the
+// header while the last sync failed.
+function showSync() {
+  $('#syncFlag').hidden = !(syncConfig && syncConfig.error);
+  const box = $('#syncBox');
+  if (!box || !$('#settings').open) return;
+  if (syncConfig && $('#syncNow')) {
+    $('#syncNow').disabled = syncState.busy;
+    $('#syncStatus').textContent = syncStatus();
+  } else {
+    box.innerHTML = syncHtml();
+  }
+}
+
+$('#settingsBody').addEventListener('input', (e) => {
+  const k = e.target.dataset.sync;
+  if (k) {
+    syncForm[k] = e.target.value;
+    syncForm.from = '';
+  }
+});
+
+$('#settingsBody').addEventListener('submit', async (e) => {
+  if (e.target.id !== 'syncForm') return;
+  e.preventDefault();
+  const repo = SYNC.parseRepo(syncForm.repo);
+  const person = SYNC.parsePerson(syncForm.person);
+  const token = syncForm.token.trim();
+  const problem = !repo ? 'repoFormat' : !person ? 'person' : !token ? 'token' : null;
+  const status = $('#syncStatus');
+  if (problem) {
+    status.textContent = SYNC_ERRORS[problem];
+    return;
+  }
+  $('#syncConnect').disabled = true;
+  status.textContent = 'Łączę…';
+  try {
+    await remoteFor({ repo, person, token }).checkRepo();
+  } catch (err) {
+    status.textContent = err && err.kind === 'network' ? 'Brak połączenia z GitHubem.' : SYNC_ERRORS[err && err.kind] || SYNC_ERRORS.bad;
+    $('#syncConnect').disabled = false;
+    return;
+  }
+  syncConfig = { repo, person, token, at: null, error: null };
+  saveSyncConfig();
+  Object.assign(syncForm, { person: '', token: '', from: '' });
+  settingsChanged = true; // the progress of other devices may come
+  showSync();
+  syncNow();
+});
+
+let syncOffTimer = null;
+function syncOff(btn) {
+  if (!btn.dataset.armed) {
+    btn.dataset.armed = '1';
+    btn.textContent = 'Na pewno? Stuknij jeszcze raz';
+    syncOffTimer = setTimeout(() => {
+      delete btn.dataset.armed;
+      btn.textContent = 'Odłącz';
+    }, 4000);
+    return;
+  }
+  clearTimeout(syncOffTimer);
+  syncConfig = null;
+  saveSyncConfig();
+  showSync();
+}
+
+$('#syncFlag').addEventListener('click', () => $('#settingsBtn').click());
+
+// Leaving the app syncs a pending change now rather than never; coming back
+// or getting back online fetches what other devices answered.
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' || scheduleSync.timer) syncNow();
+});
+window.addEventListener('online', () => syncNow());
+
 // ---------- start ----------
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 nextCard();
+showSync();
+syncNow();
 </script>
 </body>
 </html>

@@ -14,7 +14,7 @@ Run the tests with Node 18 or later:
 npm test
 ```
 
-To install it on a tablet or phone, the files need an https address, such as GitHub Pages (repository Settings → Pages → Deploy from a branch). Then, in Safari, Share → "Add to Home Screen", or in Chrome, ⋮ → "Install app". It then opens full screen and works without internet (`sw.js` keeps a copy and checks for a new one at each start). Progress is stored on the device only; to keep it or move it, save it to a file (see [Progress](#progress)).
+To install it on a tablet or phone, the files need an https address, such as GitHub Pages (repository Settings → Pages → Deploy from a branch). Then, in Safari, Share → "Add to Home Screen", or in Chrome, ⋮ → "Install app". It then opens full screen and works without internet (`sw.js` keeps a copy and checks for a new one at each start). Progress is stored on the device, and can be synced through a private GitHub repository (see [Sync](#sync)) or moved as a file.
 
 ## Content
 
@@ -116,6 +116,14 @@ The buttons under the field type ā š ž x q ', for keyboards without them.
 
 The settings save the progress to a file (`Perski-<date>.json`) and load it again, on this or another device; loading replaces the progress (the app warns when this device has newer answers). They also copy the review log as CSV, whose first five columns are the input of the [FSRS optimizer](https://github.com/open-spaced-repetition/fsrs-optimizer); move the clock a day ahead, to see reviews come back; and erase the progress (two taps; the settings stay).
 
+### Sync
+
+The progress can be synced with `<person>/perski.json` in a private GitHub repository, such as `gchrupala/app-data`, next to the data of Przepisy, Doczytania and Myo. In the settings, under "Synchronizacja", enter the repository, a name and a fine-grained personal access token with "Contents: Read and write" for that repository only, then tap "Połącz". If Przepisy, Doczytania or Myo is already connected in the same browser (they are on the same site), its connection is filled in.
+
+A sync pulls the file, merges it with the progress of the device, and pushes the result when it differs (`sync.js`). It runs a minute after an answer or a change of settings, when the app is opened, left or brought back, and when the device gets back online; "Synchronizuj teraz" runs it at once. The merge keeps, for each card, the copy answered last, and every answer of both logs, so several devices add up. An answer taken back with "Cofnij" is remembered for 90 days, so its copy on another device does not come back. Erasing the progress or loading it from a file starts it anew, and other devices then keep only what they answered after that. The newer settings win; the clock moved for testing stays on its device. Each push is a commit, so the history of the file keeps every earlier version. The file has the format of a saved progress file, one card and one answer a line.
+
+The connection is stored on the device only (`perski:sync`), not in progress files or the repository. "Odłącz" removes it; the progress and the file stay. A failed sync shows "⚠ Synchronizacja" in the header; being offline does not count as failing.
+
 ### Progress from Anki
 
 The phrases kept from the deck (`a` ids) can take their Anki progress along:
@@ -134,6 +142,7 @@ Loading `anki-progress.json` in the settings adds the Anki cards fa-pl, pl-fa an
 - `persian.js`: the script and the transcription: comparing, folding, misreadings.
 - `answer.js`: whether a typed answer is right, nearly right or wrong.
 - `srs.js`: FSRS, from MaxApki.
+- `sync.js`: the sync with GitHub and the merge of two progresses.
 - `data/phrases.js`: the phrases.
 - `data/words.js`: the Anki words the phrases use; made by `tools/anki_import.py words data/anki.json data/phrases.js`.
 - `data/anki.json`: the notes of the Anki deck, cleaned up; made by `tools/anki_import.py notes Perski.apkg` (HTML and invisible marks removed, Arabic ي ك replaced, the few *č* and *ʼ* of the deck written *c* and ', duplicates merged, and 129 notes corrected: typing mistakes, compounds joined with a half-space, and the ʿeyn and hamze made to agree between script and transcription (`FIXES` in the tool).
@@ -143,7 +152,7 @@ Loading `anki-progress.json` in the settings adds the Anki cards fa-pl, pl-fa an
 - `tools/make_icons.js`, `icons/icon.html`: the app icon and how the PNG files are made.
 - `manifest.webmanifest`, `sw.js`, `icons/`, `fonts/`: the installable, offline app. Lexend and Vazirmatn are under the SIL Open Font License.
 - `docs/design.md`: the plan.
-- `tests/`: FSRS against py-fsrs (from MaxApki), the script and transcription, typed answers, the cards and queues, and the content (ids, levels, themes, matching tokens, gaps, every Anki word in a phrase, four different answers on every card).
+- `tests/`: FSRS against py-fsrs (from MaxApki), the script and transcription, typed answers, the cards and queues, and the content (ids, levels, themes, matching tokens, gaps, every Anki word in a phrase, four different answers on every card), and the sync (merging, the file, the calls to GitHub).
 - `perski.tsv`, `perski_fixed.tsv`, `tasks.py`: the earlier start, from before the deck was read directly.
 
 ## Limitations
@@ -151,4 +160,4 @@ Loading `anki-progress.json` in the settings adds the Anki cards fa-pl, pl-fa an
 - Nothing is read aloud and nothing is listened to.
 - Typing is in transcription only, not in Persian script.
 - The default FSRS parameters were fitted on Anki users in general; the Anki deck's own parameters are not used.
-- Progress stays on one device unless moved as a file; there is no backup on GitHub yet.
+- The sync merges cards and answers; today's counts of new cards add up as the larger of the two, so an answer undone on one device is still counted there for the day on the other.

@@ -7,7 +7,7 @@
  * CACHE_PREFIX...). Change CACHE when the list of app files changes.
  * Taken from MaxApki.
  */
-const CACHE = 'perski-v1';
+const CACHE = 'perski-v2';
 const CACHE_PREFIX = 'perski-';
 const APP_FILES = [
   './',
@@ -16,6 +16,7 @@ const APP_FILES = [
   './persian.js',
   './answer.js',
   './cards.js',
+  './sync.js',
   './data/phrases.js',
   './data/words.js',
   './manifest.webmanifest',
