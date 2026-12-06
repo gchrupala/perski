@@ -1,0 +1,116 @@
+# Notes 1744532378889 to 1744532379026: animals, numbers, jobs, conditional sentences.
+v1744532378889 | B1 | home | قایم: پیدا=peydā; گم=gom; جمع=jam' | fa: پولشو زیر فرش قایم کرد. | tr: Pulešo zire farš qāyem kard. | pl: Schował pieniądze pod dywanem.
+v1744532378890 | A2 | leisure | قایم: گم=gom; بلند=boland; جمع=jam' | fa: بچه‌ها پشت درخت قایم شدن. | tr: Baccehā pošte deraxt qāyem šodan. | pl: Dzieci schowały się za drzewem. | em: 🙈
+a1744532378891 | B1 | home | آشامیدنی: گرم=garm; سرد=sard; معدنی=ma'dani
+w1744532379048 | A2 | work | رشته‌ت: اسمت=esmet; کارت=kāret; شغلت=šoqlet | fa: رشته‌ت چیه؟ | tr: Reštat ciye? | pl: Co studiujesz? | em: 🎓
+w1744532378893 | A2 | nature | درجه‌ست: متره=metre; کیلوئه=kilo'e; دقیقه‌ست=daqiqas | fa: هوا سی درجه‌ست. | tr: Havā si darajas. | pl: Jest trzydzieści stopni. | em: 🌡️
+w1744532378894 | B1 | leisure | ثانیه: دقیقه=daqiqe; ساعت=sā'at; روز=ruz | fa: صد مترو توی ده ثانیه دوید. | tr: Sad metro tuye dah sāniye david. | pl: Przebiegł sto metrów w dziesięć sekund. | em: ⏱️
+w1744532378895 | A2 | nature | دمشو: سرشو=sarešo; پاشو=pāšo; گوششو=gušešo | fa: سگه دمشو تکون می‌ده. | tr: Sage domešo tekun mide. | pl: Pies macha ogonem. | em: 🐕
+w1744532378896 | A1 | nature | چترتو: کلاهتو=kolāheto; کیفتو=kifeto; کلیدتو=kelideto | fa: چترتو بردار، بارون میاد. | tr: Catreto bardār, bārun miyād. | pl: Weź parasol, pada deszcz.
+v1744532378897 | A2 | people | دعوا: آشتی=āšti; مهمونی=mehmuni; ورزش=varzeš | fa: همسایه‌ها دیشب دعوا کردن. | tr: Hamsāyehā dišab da'vā kardan. | pl: Sąsiedzi kłócili się wczoraj wieczorem. | em: 😠
+w1744532378898 | B1 | people | دعوا: جلسه=jalase; مهمونی=mehmuni; جنگ=jang | fa: دعوا سر چی بود؟ | tr: Da'vā sare ci bud? | pl: O co była kłótnia?
+w1744532378899 | B1 | society | جنگ: زندان=zendān; بیمارستان=bimārestān; ارتش=arteš | fa: پدربزرگم توی جنگ بود. | tr: Pedarbozorgam tuye jang bud. | pl: Mój dziadek był na wojnie.
+w1744532378900 | A1 | work | مداد: خودکار=xodkār; کاغذ=kāqaz; کتاب=ketāb | fa: یه مداد داری؟ | tr: Ye medād dāri? | pl: Masz ołówek?
+a1744532378901 | A2 | home | کنترل: دید=did; صدا=sedā; عکس=aks | em: 📺
+v1744532378902 | B1 | people | آشتی: دعوا=da'vā; ازدواج=ezdevāj; خداحافظی=xodāhāfezi | fa: بالاخره آشتی کردن. | tr: Bel'axare āšti kardan. | pl: W końcu się pogodzili.
+a1744532378905 | B2 | society | صلح: عشق=ešq; زندگی=zendegi; آزادی=āzādi
+w1744532378906 | B1 | nature | کوسه: نهنگ=nahang; دلفین=dolfin; هشت‌پا=haštpā | fa: توی خلیج فارس کوسه هست. | tr: Tuye xalije Fārs kuse hast. | pl: W Zatoce Perskiej są rekiny. | em: 🦈
+w1744532378907 | B1 | nature | نهنگ: فیل=fil; کوسه=kuse; زرافه=zarāfe | fa: نهنگ بزرگ‌ترین حیوون دنیاست. | tr: Nahang bozorgtarin heyvune donyāst. | pl: Wieloryb jest największym zwierzęciem świata.
+v1744532378908 | B2 | society | دیدار: صحبت=sohbat; کار=kār; دعوا=da'vā | fa: رئیس‌جمهور با نخست‌وزیر دیدار کرد. | tr: Ra'isjomhur bā naxostvazir didār kard. | pl: Prezydent spotkał się z premierem.
+a1744532378910 | A2 | time | بار: روز=ruz; سال=sāl; نفر=nafar
+a1744532378911 | B1 | leisure | استانبول: تهران=Tehrān; پاریس=Pāris; لندن=London | fa: من چندین بار به استانبول رفته‌ام.
+w1744532378912 | A2 | nature | خطرناکه: آسونه=āsune; سرده=sarde; ممنوعه=mamnu'e | fa: شنا توی این رودخونه خطرناکه. | tr: Šenā tuye in rudxune xatarnāke. | pl: Pływanie w tej rzece jest niebezpieczne.
+w1744532378913 | A2 | body | صافه: فرفریه=ferferiye; بلنده=bolande; کوتاهه=kutāhe | fa: موهاش صافه. | tr: Muhāš sāfe. | pl: Ma proste włosy.
+w1744532378914 | B1 | society | تفنگ: کتاب=ketāb; کلاه=kolāh; نامه=nāme | fa: سرباز یه تفنگ داشت. | tr: Sarbāz ye tofang dāšt. | pl: Żołnierz miał karabin.
+w1744532378915 | B1 | city | خلبان: پرستار=parastār; راننده=rānande; مهندس=mohandes | fa: خلبان گفت به‌زودی فرود میایم. | tr: Xalabān goft bezudi forud miyāyim. | pl: Pilot powiedział, że niedługo wylądujemy.
+w1744532378916 | A2 | leisure | خنده‌دار: ترسناک=tarsnāk; طولانی=tulāni; غمگین=qamgin | fa: این فیلم خیلی خنده‌دار بود. | tr: In film xeyli xandedār bud. | pl: Ten film był bardzo śmieszny. | em: 😂
+v1744532378917 | A2 | leisure | برنده: بازنده=bāzande; خسته=xaste; گم=gom | fa: کی برنده شد؟ | tr: Ki barande šod? | pl: Kto wygrał? | em: 🏆
+w1744532378918 | B1 | society | دانشمندا: دکترا=doktorā; بچه‌ها=baccehā; کشاورزا=kešāvarzā | fa: دانشمندا یه داروی جدید پیدا کردن. | tr: Dānešmandā ye dāruye jadid peydā kardan. | pl: Naukowcy znaleźli nowy lek.
+w1744532378919 | A1 | work | پرستاره: معلمه=mo'alleme; مهندسه=mohandese; وکیله=vakile | fa: مامانم پرستاره. | tr: Māmānam parastāre. | pl: Moja mama jest pielęgniarką.
+w1744532378920 | A2 | work | مهندس: معلم=mo'alleme; دانشجوی=dānešjuye; استاد=ostāde | fa: برادرم مهندس کامپیوتره. | tr: Barādaram mohandese kāmpiyutere. | pl: Mój brat jest inżynierem informatykiem. | em: 💻
+w1744532378922 | B1 | food | گشنیز: نمک=namak; سرکه=serke; فلفل=felfel | fa: یه کم گشنیز بریز روی سالاد. | tr: Ye kam gešniz beriz ruye sālād. | pl: Posyp sałatkę odrobiną kolendry. | em: 🌿
+w1744532378923 | A2 | city | کبوترا: گنجشکا=gonješkā; کلاغا=kalāqā; مرغا=morqā | fa: کبوترا توی میدون دونه می‌خورن. | tr: Kabutarā tuye meydun dune mixoran. | pl: Gołębie jedzą ziarno na placu.
+w1744532378924 | B1 | nature | پرستوها: کبوترا=kabutarā; گنجشکا=gonješkā; کلاغا=kalāqā | fa: پرستوها بهار برمی‌گردن. | tr: Parastuhā bahār barmigardan. | pl: Jaskółki wracają na wiosnę.
+w1744532378925 | B1 | nature | گنجشک: کبوتر=kabutar; گربه=gorbe; زنبور=zanbur | fa: یه گنجشک اومد لب پنجره. | tr: Ye gonješk umad labe panjare. | pl: Na parapet przyleciał wróbel. | em: 🐦
+w1744532378927 | B1 | home | سقف: شیر=šir; پنجره=panjare; دیوار=divār | fa: سقف چکه می‌کنه. | tr: Saqf cekke mikone. | pl: Sufit przecieka. | em: 💧
+w1744532378928 | B1 | home | بوم: تخت=taxt; زمین=zamin; فرش=farš | fa: شبای تابستون روی بوم می‌خوابیدیم. | tr: Šabāye tābestun ruye bum mixābidim. | pl: W letnie noce spaliśmy na dachu. | em: 🏠
+w1744532378929 | B1 | body | نافش: شکمش=šekameš; کمرش=kamareš; دستش=dasteš | fa: پیراهنش کوتاهه، نافش پیداست. | tr: Pirāhaneš kutāhe, nāfeš peydāst. | pl: Ma krótką koszulkę, widać mu pępek.
+w1744532378930 | B1 | body | کوره: سالمه=sāleme; بازه=bāze; قرمزه=qermeze | fa: مادربزرگم یه چشمش کوره. | tr: Mādarbozorgam ye cešmeš kure. | pl: Moja babcia jest ślepa na jedno oko.
+w1744532378931 | A1 | home | در: زنگ=zang; حرف=harf; داد=dād | fa: یکی در می‌زنه. | tr: Yeki dar mizane. | pl: Ktoś puka do drzwi. | em: 🚪
+w1744532378932 | B1 | society | ملیتت: اسمت=esmet; شغلت=šoqlet; سنت=sennet | fa: ملیتت چیه؟ | tr: Melliyatet ciye? | pl: Jakiej jesteś narodowości?
+w1744532378933 | A2 | time | یازده: ده=dah; نه=noh; هشت=hašt | fa: کلاس از یازده تا دوازده‌ست. | tr: Kelās az yāzdah tā davāzdas. | pl: Lekcja jest od jedenastej do dwunastej. | em: 🕚 | w: دوازده
+w1744532378935 | A2 | people | سیزده: سه=se; سی=si; شونزده=šunzdah | fa: دخترم سیزده سالشه، پسرم چهارده. | tr: Doxtaram sizdah sālaše, pesaram cārdah. | pl: Moja córka ma trzynaście lat, a syn czternaście. | em: -
+w1744532378937 | A2 | time | پونزده: پنج=panj; پنجاه=panjāh; ده=dah | fa: پونزده دقیقه دیر کردی. | tr: Punzdah daqiqe dir kardi. | pl: Spóźniłeś się piętnaście minut. | em: -
+w1744532378938 | B1 | people | شونزده: شش=šiš; شصت=šast; سیزده=sizdah | fa: شونزده یا هفده سالش بود. | tr: Šunzdah yā hivdah sāleš bud. | pl: Miał szesnaście albo siedemnaście lat. | em: - | w: هفده
+w1744532378940 | A2 | people | هجده: هشت=hašt; هشتاد=haštād; شونزده=šunzdah | fa: هجده سالمه، خواهرم نوزده. | tr: Hiždah sālame, xāharam nuzdah. | pl: Mam osiemnaście lat, a moja siostra dziewiętnaście. | em: -
+w1744532378942 | A2 | shopping | دویست: بیست=bist; دو=do; دوازده=davāzdah | fa: دویست یا سیصد تومن؟ | tr: Divist yā sisad toman? | pl: Dwieście czy trzysta tomanów? | em: -
+w1744532378944 | B1 | city | چهارصد: چهل=cel; چهارده=cārdah; چهار=cahār | fa: چهارصد کیلومتر رانندگی کردیم. | tr: Cārsad kilometr rānandegi kardim. | pl: Przejechaliśmy czterysta kilometrów. | em: 🚗
+w1744532378945 | B1 | shopping | پونصد: پنجاه=panjāh; پونزده=punzdah; پنج=panj | fa: پونصد تومن کم دارم. | tr: Punsad toman kam dāram. | pl: Brakuje mi pięciuset tomanów. | em: -
+w1744532378946 | B1 | society | ششصد: شصت=šast; شونزده=šunzdah; شش=šiš | fa: ششصد یا هفتصد نفر اومدن. | tr: Šešsad yā hafsad nafar umadan. | pl: Przyszło sześćset albo siedemset osób. | em: -
+w1744532378948 | B1 | society | هشتصد: هشتاد=haštād; هجده=hiždah; هشت=hašt | fa: این مسجد هشتصد سال قدمت داره. | tr: In masjed hašsad sāl qedmat dāre. | pl: Ten meczet ma osiemset lat. | em: 🕌
+w1744532378949 | B1 | city | نهصد: نود=navad; نوزده=nuzdah; نه=noh | fa: نهصد متر تا ایستگاه راهه. | tr: Nohsad metr tā istgāh rāhe. | pl: Do przystanku jest dziewięćset metrów. | em: -
+a1744532378952 | A1 | time | ظهر: شام=šām; کار=kār; مدرسه=madrese
+w1744532378953 | A1 | food | بدون: با=bā; کم=kam; پر=por | fa: چای بدون شکر لطفاً. | tr: Cāy bedune šekar lotfan. | pl: Herbatę bez cukru, proszę. | em: 🍵
+w1744532378954 | A2 | leisure | تعطیلات: دیروز=diruz; امروز=emruz; صبح=sob | fa: تعطیلات کجا رفتین؟ | tr: Ta'tilāt kojā raftin? | pl: Gdzie byliście na wakacjach? | em: 🏖️
+v1744532378955 | B1 | leisure | مساوی: تموم=tamum; شروع=šoru'; خراب=xarāb | fa: بازی مساوی شد. | tr: Bāzi mosāvi šod. | pl: Mecz zakończył się remisem. | em: ⚽
+w1744532378956 | B2 | nature | زهره: مریخ=merix; مشتری=moštari; زحل=zohal | fa: زهره درخشان‌ترین سیاره‌ی آسمونه. | tr: Zohre deraxšāntarin sayyāreye āsemune. | pl: Wenus jest najjaśniejszą planetą na niebie.
+w1744532378957 | A2 | nature | مریخ: زهره=zohre; زحل=zohal; مشتری=moštari | fa: مریخ سیاره‌ی سرخه. | tr: Merix sayyāreye sorxe. | pl: Mars to czerwona planeta.
+w1744532378958 | B1 | nature | مشتری: زحل=zohal; مریخ=merix; زمین=zamin | fa: مشتری بزرگ‌ترین سیاره‌ست. | tr: Moštari bozorgtarin sayyāras. | pl: Jowisz jest największą planetą.
+w1744532378959 | B1 | nature | زحل: مریخ=merix; زهره=zohre; ماه=māh | fa: زحل حلقه داره. | tr: Zohal halqe dāre. | pl: Saturn ma pierścienie.
+w1744532378961 | B1 | nature | نپتون: زمین=zamin; مریخ=merix; زهره=zohre | fa: اورانوس و نپتون خیلی دورن. | tr: Urānuso nepton xeyli duran. | pl: Uran i Neptun są bardzo daleko.
+w1744532378963 | A2 | nature | ستاره‌ها: ابرا=abrā; پرنده‌ها=parandehā; چراغا=cerāqā | fa: امشب ستاره‌ها پیدان. | tr: Emšab setārehā peydān. | pl: Dziś w nocy widać gwiazdy. | em: ✨
+a1744532378964 | B2 | nature | شمسی: قمری=qamari; ما=mā; دیگه=dige | em: 🪐
+w1744532378965 | A1 | basics | جالب: بد=bad; زشت=zešt; خسته=xaste | fa: چه جالب! | tr: Ce jāleb! | pl: Jak ciekawie! | em: 🤩
+a1744532378966 | A2 | basics | دست: سر=sare; پا=pāye; گوش=guše | em: 🙏
+w1744532378970 | A2 | basics | جوابمو: پولمو=pulamo; کتابمو=ketābamo; کلیدمو=kelidamo | fa: جوابمو ندادی. | tr: Javābamo nadādi. | pl: Nie odpowiedziałeś mi.
+w1744532378971 | B1 | leisure | اغلب: هیچ‌وقت=hicvaqt; دیروز=diruz; پارسال=pārsāl | fa: اغلب با دوستام می‌رم کوه. | tr: Aqlab bā dustām miram kuh. | pl: Często chodzę z przyjaciółmi w góry. | em: ⛰️
+w1744532378972 | A2 | home | هیچ‌جا: همه‌جا=hamejā; اونجا=unjā; خونه=xune | fa: امروز هیچ‌جا نرفتم. | tr: Emruz hicjā naraftam. | pl: Dziś nigdzie nie wychodziłem.
+w1744532378973 | A2 | home | هیچ‌کس: همه=hame; بابام=bābām; اونا=unā | fa: هیچ‌کس خونه نیست. | tr: Hickas xune nist. | pl: Nikogo nie ma w domu.
+w1744532378974 | A2 | basics | هیچ‌کاری: خرید=xarid; ورزش=varzeš; غذا=qazā | fa: امروز هیچ‌کاری نکردم. | tr: Emruz hickāri nakardam. | pl: Dziś nic nie zrobiłem.
+w1744532378975 | B1 | people | هیچ‌کدومشونو: همه‌شونو=hamašuno; اونو=uno; تورو=toro | fa: هیچ‌کدومشونو نمی‌شناسم. | tr: Hickodumešuno nemišnāsam. | pl: Nie znam żadnego z nich.
+w1744532378976 | B2 | feelings | هیچ‌گاه: همیشه=hamiše; امروز=emruz; فردا=fardā | fa: هیچ‌گاه فراموشت نمی‌کنم. | tr: Hicgāh farāmušet nemikonam. | pl: Nigdy cię nie zapomnę.
+a1744532378978 | A1 | home | خونه: مدرسه=madrese; در=dar; ماشین=māšin | w: جلو
+w1744532378979 | B1 | home | اجاره‌ی: قیمت=qeymate; پول=pule; هزینه‌ی=hazineye | fa: اجاره‌ی خونه خیلی گرونه. | tr: Ejāreye xune xeyli gerune. | pl: Czynsz za mieszkanie jest bardzo wysoki.
+w1744532378980 | B1 | clothes | مناسب: گرون=gerun; بزرگ=bozorg; تمیز=tamiz | fa: این لباس برای مهمونی مناسب نیست. | tr: In lebās barāye mehmuni monāseb nist. | pl: Ta sukienka nie nadaje się na przyjęcie.
+w1744532378981 | A2 | people | زرنگه: تنبله=tanbale; خسته‌ست=xastas; گرسنه‌ست=gorosnas | fa: پسرت خیلی زرنگه. | tr: Pesaret xeyli zerange. | pl: Twój syn jest bardzo bystry.
+w1744532378982 | B1 | people | احمقم: خسته‌م=xastam; پیرم=piram; مریضم=marizam | fa: فکر کردی من احمقم؟ | tr: Fekr kardi man ahmaqam? | pl: Myślisz, że jestem głupi?
+w1744532378983 | A2 | basics | چونکه: ولی=vali; اگه=age; وقتی=vaqti | fa: نیومدم چونکه مریض بودم. | tr: Nayumadam conke mariz budam. | pl: Nie przyszedłem, bo byłem chory.
+v1744532378985 | A2 | city | دزدیدن: خریدن=xaridan; فروختن=foruxtan; آوردن=āvordan | fa: دوچرخه‌مو دزدیدن. | tr: Docarxamo dozdidan. | pl: Ukradli mi rower. | em: 🚲
+a1744532378986 | B1 | people | سگ: خر=xar; گربه=gorbe; مرغ=morq
+v1744532378987 | B2 | body | می‌زد: می‌زنه=mizane; زد=zad; بزنه=bezane | fa: داشت جلق می‌زد. | tr: Dāšt jalq mizad. | pl: Walił konia. | em: -
+a1744532378988 | A2 | basics | مگر: چرا=cerā; اگه=age; کی=key
+w1744532378989 | B1 | leisure | شتر: ماشین=māšin; اسب=asb; اتوبوس=otobus | fa: توی کویر با شتر سفر کردیم. | tr: Tuye kavir bā šotor safar kardim. | pl: Podróżowaliśmy po pustyni na wielbłądach.
+a1744532378990 | B1 | society | مذهبی: خسته=xaste; ایرانی=Irāni; مریض=mariz | pl: Nie jestem religijny.
+w1744532378991 | B2 | society | مستهجن: ترسناک=tarsnāk; خارجی=xāreji; قدیمی=qadimi | fa: فیلم مستهجن ممنوعه. | tr: Filme mostahjan mamnu'e. | pl: Filmy pornograficzne są zakazane.
+a1744532378992 | B1 | basics | گوش: فکر=fekr; نگاه=negāh; صبر=sabr | tr: Age harfamo guš mikardi, eštebāh nemikardi.
+a1744532378993 | A2 | basics | زنگ: فکر=fekr; نگاه=negāh; کمک=komak
+a1744532378994 | B1 | work | وقت: پول=pul; حوصله=howsele; کار=kār
+a1744532378995 | A1 | basics | هم: الان=alān; فردا=fardā; تنها=tanhā | pl: Ja też pójdę.
+a1744532378996 | A2 | basics | بگو: بپرس=bepors; بنویس=benevis; بده=bede
+a1744532378997 | A2 | body | بمون: برو=boro; بیا=biyā; بخواب=bexāb
+a1744532378998 | A2 | leisure | ببره: ببازه=bebāze; بیاد=biyād; بره=bere
+a1744532378999 | B1 | leisure | فیلمو: کتابو=ketābo; شهرو=šahro; عکسارو=aksāro
+a1744532379000 | B1 | leisure | بلندتر: کوتاه‌تر=kutāhtar; چاق‌تر=cāqtar; پیرتر=pirtar | em: 🏀
+a1744532379001 | A1 | basics | بگو: بده=bede; بنویس=benevis; بخون=bexun
+a1744532379002 | A1 | basics | بخوای: بیای=biyāy; بتونی=betuni; بری=beri
+a1744532379003 | B1 | basics | بدوی: بخوابی=bexābi; بشینی=bešini; بخندی=bexandi
+a1744532379004 | A1 | basics | خبر: پول=pul; جواب=javāb; آب=āb
+w1744532379005 | B1 | leisure | نویسنده‌ی: اسم=esme; عکس=akse; قیمت=qeymate | fa: نویسنده‌ی این کتاب ایرانیه. | tr: Nevisandeye in ketāb Irāniye. | pl: Autor tej książki jest Irańczykiem.
+w1744532379006 | A1 | people | بوس: دست=dast; پول=pul; سیب=sib | fa: یه بوس بده. | tr: Ye bus bede. | pl: Daj buziaka.
+a1744532379008 | A1 | time | فردا: دیروز=diruz; پریروز=pariruz; پارسال=pārsāl
+w1744532379009 | A2 | nature | لاله: درخت=deraxt; گندم=gandom; سیب‌زمینی=sibzamini | fa: توی باغ لاله کاشتیم. | tr: Tuye bāq lāle kāštim. | pl: W ogrodzie posadziliśmy tulipany.
+w1744532379010 | B1 | food | پسته‌ی: فرش=farše; خرمای=xormāye; زعفرون=za'farune | fa: پسته‌ی کرمان معروفه. | tr: Pesteye Kermān ma'rufe. | pl: Pistacje z Kermanu są słynne. | em: 🥜
+w1744532379011 | B1 | work | علمیه: قدیمیه=qadimiye; طولانیه=tulāniye; جالبه=jālebe | fa: این یه مقاله‌ی علمیه. | tr: In ye maqāleye elmiye. | pl: To artykuł naukowy. | w: 1744532379012
+v1744532379013 | A2 | basics | زود: دیر=dir; تنها=tanhā; فردا=fardā | fa: سعی می‌کنم زود بیام. | tr: Sa'i mikonam zud biyām. | pl: Postaram się przyjść wcześnie.
+v1744532379014 | A2 | leisure | پیانو: فوتبال=futbāl; فارسی=fārsi; نقاشی=naqāši | fa: هر روز پیانو تمرین می‌کنه. | tr: Har ruz piyāno tamrin mikone. | pl: Codziennie ćwiczy grę na pianinie. | em: 🎹
+a1744532379015 | A1 | basics | هم: نه=na; الان=alān; بیا=biyā
+w1744532379016 | B2 | society | قاضی: وکیل=vakil; معلم=mo'allem; پلیس=polis | fa: قاضی حکمو خوند. | tr: Qāzi hokmo xund. | pl: Sędzia odczytał wyrok.
+w1744532379017 | B1 | society | وکیل: قاضی=qāzi; دکتر=doktor; معلم=mo'allem | fa: باید یه وکیل بگیری. | tr: Bāyad ye vakil begiri. | pl: Musisz wziąć prawnika.
+w1744532379018 | A2 | city | پستچی: پرستار=parastār; خلبان=xalabān; آشپز=āšpaz | fa: پستچی یه نامه آورد. | tr: Postci ye nāme āvord. | pl: Listonosz przyniósł list.
+w1744532379019 | A2 | society | آتش‌نشانا: پلیسا=polisā; سربازا=sarbāzā; کارگرا=kārgarā | fa: آتش‌نشانا آتیشو خاموش کردن. | tr: Ātašnešānā ātišo xāmuš kardan. | pl: Strażacy ugasili ogień.
+w1744532379020 | B1 | work | کارگرا: بچه‌ها=baccehā; سربازا=sarbāzā; دانشجوها=dānešjuhā | fa: کارگرا دارن خیابونو تعمیر می‌کنن. | tr: Kārgarā dāran xiyābuno ta'mir mikonan. | pl: Robotnicy naprawiają ulicę. | em: 👷
+w1744532379021 | A2 | leisure | خواننده: نویسنده=nevisande; خلبان=xalabān; دانشمند=dānešmand | fa: این خواننده خیلی معروفه. | tr: In xānande xeyli ma'rufe. | pl: Ten piosenkarz jest bardzo znany.
+w1744532379022 | B2 | leisure | گزارشگر: بازیکن=bāzikone; مربی=morabbiye; داور=dāvare | fa: گزارشگر فوتبال خیلی هیجان‌زده بود. | tr: Gozārešgare futbāl xeyli hayajānzade bud. | pl: Komentator meczu był bardzo podekscytowany.
+w1744532379023 | B2 | society | خبرنگار: سرباز=sarbāz; پرستار=parastār; کارگر=kārgar | fa: یه خبرنگار با وزیر مصاحبه کرد. | tr: Ye xabarnegār bā vazir mosāhebe kard. | pl: Dziennikarz przeprowadził wywiad z ministrem.
+w1744532379024 | B1 | work | فیلم‌بردار: آشپز=āšpaze; خواننده‌ی=xānandeye; عکاس=akkāse | fa: فیلم‌بردار عروسی دیر اومد. | tr: Filmbardāre arusi dir umad. | pl: Kamerzysta na weselu się spóźnił.
+w1744532379025 | A2 | city | سلمونی: نونوایی=nunvāyi; بانک=bānk; دکتر=doktor | fa: رفتم سلمونی موهامو کوتاه کردم. | tr: Raftam salmuni muhāmo kutāh kardam. | pl: Poszedłem do fryzjera obciąć włosy. | em: 💇

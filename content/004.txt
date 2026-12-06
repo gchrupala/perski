@@ -33,8 +33,8 @@ w1744532378781 | A1 | nature | خنکه: گرمه=garme; داغه=dāqe; شرج�
 w1744532378782 | A2 | home | نرمه: سفته=sefte; سنگینه=sangine; کثیفه=kasife | fa: این بالش خیلی نرمه. | tr: In bāleš xeyli narme. | pl: Ta poduszka jest bardzo miękka.
 a1744532378783 | A2 | home | نرم: سرد=sard; سفت=seft; خیس=xis
 w1744532378784 | A2 | people | نود: هشتاد=haštād; هفتاد=haftād; شصت=šast | fa: مادربزرگم نود سالشه. | tr: Mādarbozorgam navad sālaše. | pl: Moja babcia ma dziewięćdziesiąt lat.
-w1744532378785 | A2 | shopping | هشتاد: هجده=hejdah; نود=navad; هشت=hašt | fa: قیمتش هشتاد هزار تومنه. | tr: Qeymateš haštād hezār tomane. | pl: Kosztuje osiemdziesiąt tysięcy tomanów.
-w1744532378786 | A2 | leisure | هفتاد: هفده=hefdah; هفت=haft; شصت=šast | fa: این کتاب هفتاد صفحه داره. | tr: In ketāb haftād safhe dāre. | pl: Ta książka ma siedemdziesiąt stron.
+w1744532378785 | A2 | shopping | هشتاد: هجده=hiždah; نود=navad; هشت=hašt | fa: قیمتش هشتاد هزار تومنه. | tr: Qeymateš haštād hezār tomane. | pl: Kosztuje osiemdziesiąt tysięcy tomanów.
+w1744532378786 | A2 | leisure | هفتاد: هفده=hivdah; هفت=haft; شصت=šast | fa: این کتاب هفتاد صفحه داره. | tr: In ketāb haftād safhe dāre. | pl: Ta książka ma siedemdziesiąt stron.
 w1744532378787 | A1 | time | شصت: سی=si; صد=sad; پنجاه=panjāh | fa: یه ساعت شصت دقیقه‌ست. | tr: Ye sā'at šast daqiqas. | pl: Godzina ma sześćdziesiąt minut.
 w1744532378788 | A2 | leisure | پنجاه: پونزده=punzdah; پنج=panj; چهل=cel | fa: پنجاه نفر اومده بودن. | tr: Panjāh nafar umade budan. | pl: Przyszło pięćdziesiąt osób.
 w1744532378789 | A2 | time | چهل: چهارده=cārdah; چهار=cahār; سی=si | fa: چهل روز تا عید مونده. | tr: Cel ruz tā eyd munde. | pl: Do Nowego Roku zostało czterdzieści dni.
