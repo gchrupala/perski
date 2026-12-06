@@ -5759,7 +5759,7 @@
  {
   "id": 1744532379032,
   "fa": "نقاش",
-  "tr": "naqāš",
+  "tr": "naqqāš",
   "pl": "malarz",
   "img": "👨🏻‍🎨🎨🖌️",
   "kind": "word",
@@ -6001,7 +6001,7 @@
  },
  {
   "id": 1744532379060,
-  "fa": "فارق التحصیل",
+  "fa": "فارغ‌التحصیل",
   "tr": "fāreq-ol-tahsil",
   "pl": "absolwent",
   "img": "🎓",
@@ -6518,8 +6518,8 @@
  {
   "id": 1744532379118,
   "fa": "شورتتو عوض کن.",
-  "tr": "Zmień majtki.",
-  "pl": "Šorteto avaz kon.",
+  "tr": "Šorteto avaz kon.",
+  "pl": "Zmień majtki.",
   "img": "",
   "kind": "phrase",
   "leech": false
@@ -6571,7 +6571,7 @@
  },
  {
   "id": 1744532379124,
-  "fa": "توتی",
+  "fa": "طوطی",
   "tr": "tuti",
   "pl": "papuga",
   "img": "🦜",

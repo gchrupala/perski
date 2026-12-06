@@ -23,7 +23,7 @@ w1744532378636 | A2 | work | جمله‌رو: کلمه‌رو=kalamaro; کتاب
 w1744532378862 | A1 | home | دوره: نزدیکه=nazdike; بزرگه=bozorge; قشنگه=qašange | fa: خونه‌مون از اینجا دوره. | tr: Xunamun az injā dure. | pl: Nasz dom jest daleko stąd.
 a1744532378638 | A1 | basics | بنویسی: بخونی=bexuni; بگی=begi; ببینی=bebini | fa: می‌شه این کلمه‌رو بنویسی؟ | w: 1744532378635
 w1744532378639 | A1 | basics | لهستانم: ایرانم=Irānam; یونانم=Yunānam; آلمانم=Ālmānam | fa: من اهل لهستانم. | tr: Man ahle Lahestānam. | pl: Jestem z Polski.
-a1744532378640 | A1 | feelings | ناراحت: خسته=xaste; عصبانی=asabāni; نگران=negarān | tr: Nārāhat nabāš. | pl: Nie smuć się.
+a1744532378640 | A1 | feelings | ناراحت: خسته=xaste; عصبانی=asabāni; تنبل=tanbal | tr: Nārāhat nabāš. | pl: Nie smuć się.
 a1744532378641 | A1 | basics | خوشحالم: ناراحتم=nārāhatam; خسته‌م=xastam; متعجبم=mote'ajjebam | fa: از دیدنت خوشحالم. | tr: Az didanet xošhālam. | em: 😊
 w1744532378642 | A1 | food | عالی: بد=bad; سرد=sard; شور=šur | fa: غذا عالی بود! | tr: Qazā āli bud! | pl: Jedzenie było świetne!
 w1744532378643 | B1 | work | بخش: جلد=jelde; اسم=esme; عکس=akse | fa: این بخش کتاب سخته. | tr: In baxše ketāb saxte. | pl: Ta część książki jest trudna.
