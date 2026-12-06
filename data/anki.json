@@ -17980,8 +17980,8 @@
  },
  {
   "id": 1756016899223,
-  "fa": "بهار نارنج",
-  "tr": "bahār-nārenj",
+  "fa": "بهارنارنج",
+  "tr": "bahārnārenj",
   "pl": "kwiat pomarańczy",
   "img": "🌼🍊",
   "kind": "word",
@@ -18043,7 +18043,7 @@
  },
  {
   "id": 1758178447605,
-  "fa": "واقع گرا هستم",
+  "fa": "واقع‌گرا هستم",
   "tr": "Vāqe'garā hastam.",
   "pl": "Jestem realistą.",
   "img": "",
@@ -18061,7 +18061,7 @@
  },
  {
   "id": 1758178807293,
-  "fa": "گونه ی جانوری",
+  "fa": "گونه‌ی جانوری",
   "tr": "guneye jānevari",
   "pl": "gatunki zwierząt",
   "img": "🦘🐂🐸🐊🐢🦎🐍🐲🐉 / 🦖🐳🐋🐬🦭🐟🐠🐡🦈 / 🐙🐚🪸🪼🦀🦞🐌🦋🐛 / 🐜🐝🪲🐞🐌🦋🐛🐜🐝",
@@ -18070,7 +18070,7 @@
  },
  {
   "id": 1758783159319,
-  "fa": "ان فعال نیست",
+  "fa": "اون فعال نیست",
   "tr": "Un fa'āl nist.",
   "pl": "Nie jest aktywna.",
   "img": "",
@@ -18079,7 +18079,7 @@
  },
  {
   "id": 1758783288538,
-  "fa": "شما شماره تو بزار",
+  "fa": "شما شماره‌تو بذار",
   "tr": "Šomā šomārato bezār.",
   "pl": "Proszę zostawić swój numer.",
   "img": "",
@@ -18115,7 +18115,7 @@
  },
  {
   "id": 1760248544656,
-  "fa": "رشته اش اقتصاده",
+  "fa": "رشته‌ش اقتصاده",
   "tr": "Rešteš eqtesāde.",
   "pl": "Jego kierunkiem studiów jest ekonomia.",
   "img": "💹",
@@ -18142,7 +18142,7 @@
  },
  {
   "id": 1760248955933,
-  "fa": "چمدون را بزار روی ترازو",
+  "fa": "چمدونو بذار روی ترازو",
   "tr": "Cameduno bezār ruye tarāzu.",
   "pl": "Połóż walizkę na wadze.",
   "img": "⚖️🧳",
@@ -18160,7 +18160,7 @@
  },
  {
   "id": 1760249443755,
-  "fa": "کاتانای",
+  "fa": "کتونی",
   "tr": "katuni",
   "pl": "trampki, tenisówki",
   "img": "👟",
@@ -18270,7 +18270,7 @@
   "id": 1763193686979,
   "fa": "اشتباه گرفتید",
   "tr": "Eštebāh gereftid.",
-  "pl": "Pomyłka; zły numery.",
+  "pl": "Pomyłka, zły numer.",
   "img": "☎️❌😣",
   "kind": "phrase",
   "leech": false
@@ -18323,8 +18323,8 @@
  {
   "id": 1763801651094,
   "fa": "گاوها روی علفزار چرا می‌کنن",
-  "tr": "Gāvhā ruye alfazār cerā mikonan.",
-  "pl": "",
+  "tr": "Gāvhā ruye alafzār carā mikonan.",
+  "pl": "Krowy pasą się na łące.",
   "img": "🐄☘️",
   "kind": "phrase",
   "leech": false
@@ -18332,7 +18332,7 @@
  {
   "id": 1763972634792,
   "fa": "جنسیت اسم‌ها",
-  "tr": "jensiyate esm-hā",
+  "tr": "jensiyate esmhā",
   "pl": "rodzaj rzeczowników",
   "img": "🚹🚺💬",
   "kind": "phrase",
@@ -18358,8 +18358,8 @@
  },
  {
   "id": 1764835077552,
-  "fa": "ایالت متحده آمریکا",
-  "tr": "Eyālate Mottahedeye Āmrikā",
+  "fa": "ایالات متحده آمریکا",
+  "tr": "Eyālāte Mottahedeye Āmrikā",
   "pl": "Stany Zjednoczone Ameryki",
   "img": "🇺🇸",
   "kind": "phrase",
@@ -18403,7 +18403,7 @@
  },
  {
   "id": 1766512548737,
-  "fa": "دل‌ش بستنی خواست.",
+  "fa": "دلش بستنی خواست.",
   "tr": "Deleš bastani xāst.",
   "pl": "Zachciało jej się lodów.",
   "img": "🙋🏻‍♀️🍨",
@@ -18439,7 +18439,7 @@
  },
  {
   "id": 1766849939958,
-  "fa": "سیر شدن",
+  "fa": "سیر شدم",
   "tr": "Sir šodam.",
   "pl": "Mam już dość.",
   "img": "🥘🫄🏼",
@@ -18493,7 +18493,7 @@
  },
  {
   "id": 1768377486999,
-  "fa": "این شلوار پاره رو نپوش",
+  "fa": "این شلوار پاره‌رو نپوش",
   "tr": "In šalvāre pāraro napuš.",
   "pl": "Nie ubieraj tych podartych spodni.",
   "img": "👖💔",
@@ -18548,7 +18548,7 @@
  {
   "id": 1770111440908,
   "fa": "من میوه‌ها را دوست دارم، به‌ویژه سیب",
-  "tr": "Man mivehārā dust dāram, be viže sib.",
+  "tr": "Man mivehā rā dust dāram, beviže sib.",
   "pl": "Lubię owoce, szczególnie jabłka.",
   "img": "🍎",
   "kind": "phrase",
@@ -18565,8 +18565,8 @@
  },
  {
   "id": 1770111958712,
-  "fa": "باید که دسته کم هشت ساعت بخوابم",
-  "tr": "Man bāyad daste kam hašt sā'at bexābam.",
+  "fa": "من باید دست‌کم هشت ساعت بخوابم",
+  "tr": "Man bāyad dastekam hašt sā'at bexābam.",
   "pl": "Muszę spać co najmniej osiem godzin.",
   "img": "8️😴",
   "kind": "phrase",
@@ -18575,7 +18575,7 @@
  {
   "id": 1770112117469,
   "fa": "حداقل باید ده صفحه بخونم.",
-  "tr": "Hade aqal bāyad dah safhe bexunam.",
+  "tr": "Haddeaqal bāyad dah safhe bexunam.",
   "pl": "Muszę przeczytać co najmniej dziesięć stron.",
   "img": "📃",
   "kind": "phrase",
@@ -18592,8 +18592,8 @@
  },
  {
   "id": 1771323790299,
-  "fa": "اندازه‌ی تو اه",
-  "tr": "Andāzeye to e?",
+  "fa": "اندازه‌ی توئه؟",
+  "tr": "Andāzeye to'e?",
   "pl": "To twój rozmiar?",
   "img": "👢📏",
   "kind": "phrase",
@@ -18602,7 +18602,7 @@
  {
   "id": 1772621561378,
   "fa": "سپاه پاسداران انقلاب اسلامی",
-  "tr": "Sepāhe Pāsgārāne Enqelābe Eslāmi",
+  "tr": "Sepāhe Pāsdārāne Enqelābe Eslāmi",
   "pl": "Korpus Strażników Rewolucji Islamskiej",
   "img": "☪️🪖",
   "kind": "phrase",
@@ -18610,8 +18610,8 @@
  },
  {
   "id": 1773395703514,
-  "fa": "هم خانه",
-  "tr": "ham xune",
+  "fa": "هم‌خونه",
+  "tr": "hamxune",
   "pl": "współlokator",
   "img": "",
   "kind": "phrase",
@@ -18629,7 +18629,7 @@
  {
   "id": 1775545954088,
   "fa": "بچه‌ها بعد از شنیدن خبر مصیبت، سکوت کردند.",
-  "tr": "Bacehā ba'daz šenidane xabare mosibat, sokut kardand.",
+  "tr": "Baccehā ba'd az šenidane xabare mosibat, sokut kardand.",
   "pl": "Dzieci ucichły, gdy usłyszały wieści o nieszczęściu.",
   "img": "",
   "kind": "phrase",
@@ -18637,7 +18637,7 @@
  },
  {
   "id": 1775548376265,
-  "fa": "چند روز یکبار ازشون خبر می گیریم.",
+  "fa": "چند روز یکبار ازشون خبر می‌گیریم.",
   "tr": "Cand ruz yekbār azešun xabar migirim.",
   "pl": "Mamy z nimi kontakt co kilka dni.",
   "img": "",
@@ -18682,8 +18682,8 @@
  },
  {
   "id": 1775897594889,
-  "fa": "ترافیک افتضاح است",
-  "tr": "Terāfik efezāhe.",
+  "fa": "ترافیک افتضاحه.",
+  "tr": "Terāfik eftezāhe.",
   "pl": "Ruch jest okropny.",
   "img": "🚗🚖🚕🚦🚥",
   "kind": "phrase",
@@ -18709,8 +18709,8 @@
  },
  {
   "id": 1775897978343,
-  "fa": "یک کنگره برگزار می‌کنند",
-  "tr": "Ye kongere bar gozār mikonan.",
+  "fa": "یه کنگره برگزار می‌کنن",
+  "tr": "Ye kongere bargozār mikonan.",
   "pl": "Organizują kongres.",
   "img": "",
   "kind": "phrase",
@@ -18754,8 +18754,8 @@
  },
  {
   "id": 1778217651033,
-  "fa": "همایشی که من هماهنگ کننده ش هستم",
-  "tr": "Hamāyeši ke man hamāhang konandeš hastam.",
+  "fa": "همایشی که من هماهنگ‌کننده‌ش هستم",
+  "tr": "Hamāyeši ke man hamāhangkonandeš hastam.",
   "pl": "Konferencja, którą koordynuję.",
   "img": "🗣️💬📄🗂️",
   "kind": "phrase",
@@ -18799,9 +18799,9 @@
  },
  {
   "id": 1779865961131,
-  "fa": "هر که بامش بیش برفش بیشتر",
+  "fa": "هرکه بامش بیش برفش بیشتر",
   "tr": "harke bāmeš biš barfeš bištar",
-  "pl": "I'm większy dach, tym więcej śniegu.",
+  "pl": "Im większy dach, tym więcej śniegu.",
   "img": "",
   "kind": "phrase",
   "leech": false
@@ -18881,7 +18881,7 @@
  {
   "id": 1792220501448,
   "fa": "باشگاه کتابخوانی",
-  "tr": "bāšgāhe ketāb xāni",
+  "tr": "bāšgāhe ketābxāni",
   "pl": "klub czytelniczy",
   "img": "📖📚👓",
   "kind": "phrase",

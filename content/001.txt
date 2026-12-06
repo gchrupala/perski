@@ -47,7 +47,7 @@ w1744532378437 | B1 | society | مانتو: دامن=dāman; کراوات=kerāv
 w1744532378438 | A2 | clothes | کراوات: کلاه=kolāh; عینک=einak; ساعت=sā'at | fa: امروز کراوات زدی! | tr: Emruz kerāvāt zadi! | pl: Dziś założyłeś krawat!
 w1744532378439 | B1 | clothes | روبان: گل=gole; شال=šāle; کش=keše | fa: یه روبان قرمز به موهاش بسته. | tr: Ye rubāne qermez be muhāš baste. | pl: Zawiązała we włosach czerwoną wstążkę.
 w1744532378440 | A2 | leisure | مایوتو: کلاهتو=kolāheto; کتابتو=ketābeto; کفشاتو=kafšāto | fa: مایوتو یادت نره. | tr: Māyoto yādet nare. | pl: Nie zapomnij kostiumu kąpielowego.
-w1744532378442 | A1 | clothes | ژاکت: کلاه=kolāhe; شلوار=šalvāre; جوراب=jurābe | fa: یه ژاکت گرم بپوش. | tr: Ye žākate garm bepuš. | pl: Włóż ciepły sweter.
+w1744532378442 | A1 | clothes | ژاکت: کلاه=kolāhe; شلوار=šalvāre; جوراب=jurābe | fa: یه ژاکت گرم بپوش. | tr: Ye žākate garm bepuš. | pl: Włóż ciepły sweter. | w: 1744532378780
 w1744532378443 | A1 | home | کفشاتو: کتتو=koteto; جوراباتو=jurābāto; کلاهتو=kolāheto | fa: کفشاتو دربیار. | tr: Kafšāto darbiyār. | pl: Zdejmij buty.
 w1744532378444 | A1 | food | آب: چای=cāy; شیر=šir; قهوه=qahve | fa: یه لیوان آب لطفاً. | tr: Ye livān āb lotfan. | pl: Szklankę wody, proszę. | em: 🥛
 w1744532378445 | A1 | food | خیار: سیر=sir; نون=nun; برنج=berenj | fa: ماست و خیار دوست دارم. | tr: Māsto xiyār dust dāram. | pl: Lubię jogurt z ogórkiem. | em: 🥒

@@ -1,0 +1,106 @@
+# Notes 1750438349395 onward: the last notes of the deck.
+a1750438349395 | A2 | basics | نگهدارت: نگهدارم=negahdāram; نگهدارش=negahdāreš; نگهدارشون=negahdārešun | em: 👋
+a1750438461741 | B1 | feelings | شدم: شدی=šodi; شد=šod; شدیم=šodim
+a1750438688628 | B1 | body | حالم: حالت=hālet; حالش=hāleš; حالمون=hālemun
+a1751779427418 | B1 | society | ترکیه: عراق=Arāq; افغانستان=Afqānestān; ارمنستان=Armanestān | em: 🛂
+w1754131158659 | B1 | leisure | پیکان: توپ=tup; سنگ=sang; گلوله=golule | fa: پیکان به هدف خورد. | tr: Peykān be hadaf xord. | pl: Strzała trafiła w cel.
+w1754131323713 | A2 | leisure | کیسه‌خوابمو: چترمو=catramo; کلیدمو=kelidamo; کتابمو=ketābamo | fa: کیسه‌خوابمو یادم رفت. | tr: Kisexābamo yādam raft. | pl: Zapomniałem śpiwora. | em: 🏕️
+w1754214431588 | B2 | society | تریاک: سیگار=sigār; پیپ=pip; قلیون=qalyun | fa: پدربزرگش تریاک می‌کشید. | tr: Pedarbozorgeš tariyāk mikešid. | pl: Jego dziadek palił opium. | em: -
+w1754577241802 | B1 | nature | قاصدکو: شمعو=šam'o; بادکنکو=bādkonako; چراغو=cerāqo | fa: بچه قاصدکو فوت کرد. | tr: Bacce qāsedako fut kard. | pl: Dziecko zdmuchnęło dmuchawiec.
+w1756016899223 | B2 | nature | بهارنارنج: نون=nun; دود=dud; ماهی=māhi | fa: بوی بهارنارنج شیرازو پر کرده. | tr: Buye bahārnārenj Širāzo por karde. | pl: Zapach kwiatu pomarańczy wypełnia Sziraz.
+w1756366431456 | B2 | work | کولبرها: دانشجوها=Dānešjuhā; معلم‌ها=Mo'allemhā; بچه‌ها=Baccehā | fa: کولبرها بارهای سنگینو از مرز رد می‌کنن. | tr: Kulbarhā bārhāye sangino az marz rad mikonan. | pl: Tragarze przenoszą ciężkie ładunki przez granicę. | em: 🎒
+a1756366545471 | A2 | feelings | شکایت: گریه=gerye; عجله=ajale; فرار=farār | em: -
+a1757573286505 | B1 | shopping | مسافرتی: هواپیمایی=havāpeymāyi; املاک=amlāk; تبلیغاتی=tabliqāti | em: 🧳
+a1757573407205 | A2 | feelings | شکایت: گریه=gerye; عجله=ajale; دعوا=da'vā | em: -
+a1757749138809 | A2 | home | کامپیوترم: گوشیم=gušim; کیفم=kifam; ماشینم=māšinam
+a1758178331376 | B1 | feelings | دلم: دلت=delet; دلش=deleš; دلمون=delemun
+a1758178447605 | B2 | people | واقع‌گرا: خوش‌بین=xošbin; بدبین=badbin; خیال‌باف=xiyālbāf | em: -
+w1758178556910 | A2 | feelings | ناراحتی: ساکتی=sāketi; خوشحالی=xošhāli; اینجایی=injāyi | fa: چته؟ چرا ناراحتی؟ | tr: Cete? Cerā nārāhati? | pl: Co ci jest? Dlaczego jesteś smutny? | em: 😟
+a1758178807293 | B2 | nature | جانوری: گیاهی=giyāhi; انسانی=ensāni; ادبی=adabi | em: 🦘
+a1758783159319 | B1 | work | فعال: آماده=āmāde; خراب=xarāb; مهم=mohem | em: -
+a1758783288538 | A2 | basics | شماره‌تو: اسمتو=esmeto; آدرستو=ādreseto; کیفتو=kifeto | em: 📞
+a1758783668882 | B1 | home | سی: بیست=bist; پنجاه=panjāh; صد=sad | em: 🏢
+w1760248030185 | B1 | city | تهرانه: اصفهانه=Esfahāne; شیرازه=Širāze; تبریزه=Tabrize | fa: کاخ گلستان توی تهرانه. | tr: Kāxe Golestān tuye Tehrāne. | pl: Pałac Golestan jest w Teheranie.
+a1760248159165 | A2 | leisure | عروسیش: تولدش=tavallodeš; خونه‌ش=xuneš; کلاسش=kelāseš
+a1760248544656 | B1 | work | اقتصاده: پزشکیه=pezeškiye; حقوقه=hoquqe; ریاضیه=riyāziye
+a1760248651641 | B1 | home | خیاطی: گوشت=gušt; دنده=dande; ماشین=māšin
+w1760248722077 | A2 | body | آرایشگرم: مامانم=Māmānam; خواهرم=Xāharam; دوستم=Dustam | fa: آرایشگرم موهامو خیلی کوتاه کرد. | tr: Ārāyešgaram muhāmo xeyli kutāh kard. | pl: Fryzjer obciął mi włosy bardzo krótko.
+a1760248955933 | B1 | city | ترازو: تخت=taxt; میز=miz; زمین=zamin
+a1760249136515 | B1 | leisure | وزنه: توپ=Tup; طناب=Tanāb; کفش=Kafš
+w1760249443755 | A2 | clothes | کتونی: جوراب=jurāb; دستکش=dastkeš; دمپایی=dampāyi | fa: یه جفت کتونی سفید خریدم. | tr: Ye joft katuni sefid xaridam. | pl: Kupiłem parę białych trampek. | em: 👟
+a1760250554172 | A2 | clothes | بلند: کوتاه=kutāh; صاف=sāf; پهن=pahn
+a1760338107685 | B2 | proverbs | پاییز: زمستان=zemestān; تابستان=tābestān; بهار=bahār
+a1760338677681 | B2 | proverbs | دشمن: دوست=Dust; همسایه=Hamsāye; استاد=Ostād
+a1760340342460 | B1 | city | کج: بلند=bolande; قدیمی=qadimiye; سفید=sefide
+a1760723260347 | B2 | society | دین: پول=pul; جنگ=jang; مرز=marz
+a1761851155797 | B1 | shopping | طلا: نقره=noqre; زعفران=za'farān; گوشت=gušt
+a1763192375747 | B1 | leisure | اسلواکی: لهستان=Lahestān; ایران=Irān; ترکیه=Torkiye
+a1763192713965 | B1 | leisure | پر: خراب=xarāb; گم=gom; پاک=pāk
+a1763193122523 | B1 | people | حافظه‌اش: خطش=xatteš; صداش=sedāš; ماشینش=māšineš
+a1763193335035 | A2 | basics | شدم: نشدم=našodam; شدی=šodi; شد=šod
+a1763193686979 | A2 | basics | گرفتید: گرفتم=gereftam; گرفتن=gereftan; گرفت=gereft
+a1763194119431 | B1 | basics | میاد: میره=mire; می‌شه=miše; بود=bud
+a1763194263054 | B2 | people | مادر: خواهر=xāhare; دختر=doxtare; معلم=mo'alleme
+a1763194455346 | B2 | nature | سفینه: هواپیما=Havāpeymā; ماهواره=Māhvāre; موشک=Mušak
+a1763194834913 | B2 | society | مدرسه: دانشگاه=dānešgāh; سینما=sinamā; پارک=pārk
+a1763196075629 | B2 | work | نوشتاری: گفتاری=goftāri; رسمی=rasmi; مادری=mādari
+a1763801651094 | B1 | nature | گاوها: گوسفندها=Gusfandhā; اسبها=Asbhā; بزها=Bozhā
+a1763972634792 | B2 | work | جنسیت: تعداد=te'dāde; معنی=ma'niye; ریشه=rišeye | em: -
+a1764834949619 | B1 | city | جمعیت: اسم=Esme; قدمت=Qedmate; مساحت=Masāhate | em: 🏙️
+a1764835012480 | B1 | leisure | آخرین: اولین=Avvalin; بهترین=Behtarin; طولانی‌ترین=Tulānitarin | em: 🧳
+a1764835077552 | B1 | society | ایالات: کشورهای=Kešvarhāye; شهرهای=Šahrhāye; جزایر=Jazāyere
+a1764835305211 | B1 | society | امارات: ایالات=Eyālāte; کشورهای=Kešvarhāye; جزایر=Jazāyere
+a1766236390930 | B2 | body | بشکه: توپ=tup; خرس=xers; فیل=fil
+a1766490716017 | B1 | food | لوکس: ارزون=arzun; سنتی=sonnati; کوچیک=kucik
+a1766491104755 | A2 | work | سرم: سرت=Saret; سرش=Sareš; سرمون=Saremun
+a1766512548737 | A2 | food | بستنی: پیتزا=pitzā; شکلات=šokolāt; کیک=keyk
+a1766669222142 | B1 | body | خمیازه: سیگار=sigār; نفس=nafas; آه=āh
+a1766673394973 | A2 | food | اصلی: خونگی=xungi; سرد=sard; تند=tond
+a1766673519591 | B2 | society | سازمان: مجلس=majlese; بانک=bānke; ارتش=arteše
+a1766849939958 | A2 | food | شدم: شدی=šodi; شد=šod; شدیم=šodim
+w1767117112476 | A1 | home | دستمال: مداد=medād; لیوان=livān; خودکار=xodkār | fa: یه دستمال بهم می‌دی؟ | tr: Ye dastmāl behem midi? | pl: Dasz mi chusteczkę?
+w1767258141656 | A2 | people | دوستی: دعوا=Da'vāye; آشنایی=Āšnāyiye; کار=Kāre | fa: دوستی ما از دبستان شروع شد. | tr: Dustiye mā az dabestān šoru' šod. | pl: Nasza przyjaźń zaczęła się w podstawówce.
+a1767258348158 | B2 | nature | شفق: خرس=xerse; ستاره=setāreye; دایره=dāyereye
+a1767686222857 | A1 | basics | نشدم: شدم=šodam; نشد=našod; نشدی=našodi
+a1767864487684 | B1 | leisure | ترمز: رانندگی=rānandegi; شنا=šenā; اسکی=eski
+a1768377486999 | A2 | clothes | پاره‌رو: کثیفو=kasifo; گشادو=gošādo; قرمزو=qermezo
+a1768421040395 | A1 | food | انار: پرتقال=porteqāl; سیب=sib; هویج=havij
+a1768464825132 | B2 | society | زنان: کودکان=kudakān; حیوانات=heyvānāt; مردان=mardān
+a1768464925859 | B1 | nature | آبکی: سنگین=sangin; سبک=sabok; تازه=tāze
+a1768465103771 | A2 | city | ما: اونا=unā; شما=šomā; تو=to
+a1770111298204 | A2 | leisure | شنا: یوگا=yogā; رقص=raqs; تنیس=tenis
+a1770111440908 | A2 | food | سیب: موز=moz; هلو=holu; انگور=angur
+a1770111826085 | B1 | work | مشتری: وقت=vaqt; پول=pul; جا=jā | w: 1773395763041 | em: -
+a1770111958712 | A2 | time | هشت: شش=šiš; ده=dah; پنج=panj
+a1770112117469 | A2 | leisure | ده: پنج=panj; بیست=bist; صد=sad
+a1771153688242 | B1 | body | بالاست: پایینه=pāyine; نرماله=normāle; خوبه=xube
+a1771323790299 | A2 | clothes | توئه: منه=mane; اونه=une; مامانه=māmāne
+a1772621561378 | B2 | society | سپاه: ارتش=Arteše; وزارت=Vezārate; دولت=Dowlate
+w1773395703514 | B1 | home | هم‌خونه‌م: داداشم=Dādāšam; شوهرم=Šowharam; پسرم=Pesaram | fa: هم‌خونه‌م خیلی شلخته‌ست. | tr: Hamxunam xeyli šelaxtas. | pl: Mój współlokator jest bardzo niechlujny. | em: 🏠
+a1775545954088 | B2 | feelings | بچه‌ها: دانشجوها=Dānešjuhā; مردم=Mardom; کارگرها=Kārgarhā | em: 🤫
+a1775548376265 | B1 | people | روز: هفته=hafte; ماه=māh; ساعت=sā'at | em: 📞
+w1775895166151 | A2 | home | دشک: تخت=taxt; مبل=mobl; میز=miz | fa: ملافه‌رو روی دشک پهن کن. | tr: Malāfaro ruye došak pahn kon. | pl: Rozłóż prześcieradło na materacu. | w: ملافه | em: 🛏️
+a1775897460482 | A2 | basics | پیامتو: نامه‌تو=nāmato; بسته‌تو=bastato; عکستو=akseto
+a1775897594889 | A2 | city | افتضاحه: سبکه=saboke; روانه=ravāne; کمه=kame
+a1775897739989 | A2 | nature | چتر: نقشه=naqše; غذا=qazā; دوربین=durbin
+a1775897834218 | B1 | feelings | بهم: بهش=beheš; بهشون=behešun; بهمون=behemun
+a1775897978343 | B2 | work | کنگره: جشن=jašn; مسابقه=mosābeqe; کنسرت=konsert | em: -
+w1775898028581 | B2 | society | جنازه‌رو: ماشینو=māšino; کیفو=kifo; گوشیو=gušiyo | fa: پلیس جنازه‌رو توی رودخونه پیدا کرد. | tr: Polis jenāzaro tuye rudxune peydā kard. | pl: Policja znalazła zwłoki w rzece. | em: -
+a1775898152261 | B1 | home | برق: آب=āb; گاز=gāz; اینترنت=internet
+a1775929597716 | B1 | people | اصرار: قبول=qabul; گریه=gerye; عجله=ajale | em: -
+a1776150405899 | B1 | work | امروزه: فرداست=fardāst; شنبه‌ست=šanbas; جمعه‌ست=jom'ast | em: 📅
+a1778217651033 | B2 | work | همایشی: جشنی=Jašni; مسابقه‌ای=Mosābeqeyi; کلاسی=Kelāsi
+a1778217897689 | B1 | work | سرم: سرت=saret; سرش=sareš; سرمون=saremun
+a1778218093795 | B1 | work | خوب: بد=bad; زود=zud; دیر=dir | em: 🤞
+w1778218183465 | B1 | body | عضله‌هام: پاهام=pāhām; دستام=dastām; کمرم=kamaram | fa: بعد از ورزش عضله‌هام درد می‌کنه. | tr: Ba'd az varzeš azolehām dard mikone. | pl: Po treningu bolą mnie mięśnie.
+a1778218418019 | B1 | body | پام: دستم=dastam; کمرم=kamaram; گردنم=gardanam
+a1779865961131 | B2 | proverbs | برفش: بارونش=bāruneš; آبش=ābeš; خاکش=xākeš | em: ❄️
+w1789716889710 | B2 | people | جناب: دوست=Duste; همسر=Hamsare; پسر=Pesare | fa: جناب آقای رضایی، خوش اومدین. | tr: Janābe āqāye Rezāyi, xoš umadin. | pl: Szanowny panie Rezai, witamy.
+a1789716971357 | A2 | basics | می‌خوام: می‌خواد=mixād; می‌خوایم=mixāyim; می‌خوای=mixāy
+a1789717109378 | B1 | city | گذشتین: گذشتم=gozaštam; گذشتن=gozaštan; گذشت=gozašt | em: -
+a1789717306225 | A2 | city | پروازم: قطارم=Qatāram; اتوبوسم=Otobusam; کشتیم=Keštim
+w1789717425437 | B2 | leisure | رمان: فیلم=filme; شعر=še're; نمایشنامه=namāyešnāmeye | fa: بی‌نوایان رمان معروف ویکتور هوگوئه. | tr: Binavāyān romāne ma'rufe Viktor Hugo'e. | pl: Nędznicy to słynna powieść Victora Hugo.
+a1789717661033 | B1 | home | کرکره: پرده=parde; نقشه=naqše; سیگار=sigār
+a1789717745859 | A2 | leisure | ورزش: کتاب=ketāb; سفر=safar; موسیقی=musiqi
+a1792220501448 | B1 | leisure | کتابخوانی: ورزشی=varzeši; شطرنج=šatranj; فیلم=film
+w1792220597678 | B2 | work | انتشارات: روزنامه=ruznāmeye; مجله=majalleye; دانشگاه=dānešgāhe | fa: کتابشو یه انتشارات معروف چاپ کرد. | tr: Ketābešo ye entešārāte ma'ruf cāp kard. | pl: Jego książkę wydało znane wydawnictwo.
