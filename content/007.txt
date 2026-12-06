@@ -1,0 +1,114 @@
+# Notes 1744532379184 to 1744532379333: city, birds, studies, months and days.
+w1744532379181 | A2 | basics | غلط: کلمه=kalame; فعل=fe'l; اسم=esm | fa: این جمله یه غلط داره. | tr: In jomle ye qalat dāre. | pl: To zdanie ma błąd. | em: ❌
+w1744532379184 | A2 | time | معمولی: خاص=xās; عجیب=ajib; بد=bad | fa: یه روز معمولی بود. | tr: Ye ruze ma'muli bud. | pl: To był zwyczajny dzień.
+a1744532379186 | B1 | city | اصفهان: تهران=Tehrān; شیراز=Širāz; تبریز=Tabriz
+w1744532379187 | A2 | home | گوشه‌ی: وسط=vasate; بیرون=birune; در=dare | fa: کیفمو گذاشتم گوشه‌ی اتاق. | tr: Kifamo gozāštam gušeye otāq. | pl: Postawiłem torbę w kącie pokoju.
+w1744532379188 | A2 | leisure | استخر: سینما=sinamā; باشگاه=bāšgāh; پارک=pārk | fa: هفته‌ای دو بار می‌رم استخر. | tr: Hafteyi do bār miram estaxr. | pl: Chodzę na basen dwa razy w tygodniu. | em: 🏊
+v1744532379189 | A2 | city | تصادف: خرید=xarid; ورزش=varzeš; دعوا=da'vā | fa: دیروز تصادف کردم. | tr: Diruz tasādof kardam. | pl: Wczoraj miałem wypadek.
+w1744532379190 | B1 | society | رایجه: قدیمیه=qadimiye; سخته=saxte; زشته=zešte | fa: این اسم توی ایران خیلی رایجه. | tr: In esm tuye Irān xeyli rāyeje. | pl: To imię jest bardzo popularne w Iranie.
+w1744532379191 | B1 | city | جمعیت: مساحت=masāhate; هوای=havāye; قیمت=qeymate | fa: جمعیت تهران چقدره؟ | tr: Jam'iyyate Tehrān ceqadre? | pl: Ile ludności ma Teheran? | em: 👥
+a1744532379192 | A2 | city | خلوت: شلوغ=šuluq; تمیز=tamiz; تاریک=tārik
+w1744532379194 | B1 | nature | سینه‌سرخ: کلاغ=kalāq; کبوتر=kabutar; گنجشک=gonješk | fa: توی باغمون چرخ‌ریسک و سینه‌سرخ هست. | tr: Tuye bāqemun carxrisako sinesorx hast. | pl: W naszym ogrodzie są sikorki i rudziki.
+w1744532379196 | B2 | nature | جیجاق‌ها: بچه‌ها=baccehā; همسایه‌ها=hamsāyehā; گنجشکا=gonješkā | fa: جیجاق‌ها خیلی سروصدا می‌کنن. | tr: Jeyjāqhā xeyli sarosedā mikonan. | pl: Sójki bardzo hałasują.
+w1744532379197 | B2 | nature | قراب: گنجشک=gonješk; کبوتر=kabutar; پرستو=parastu | fa: قراب از کلاغ بزرگ‌تره. | tr: Qorāb az kalāq bozorgtare. | pl: Kruk jest większy od wrony. | em: 🐦‍⬛
+a1744532379199 | B2 | nature | طلایی: سیاه=siyāh; قرمز=qermez; سبز=sabz | w: سهره
+w1744532379200 | B1 | nature | بلبل: کلاغ=kalāq; سگ=sag; گربه=gorbe | fa: صدای بلبل خیلی قشنگه. | tr: Sedāye bolbol xeyli qašange. | pl: Śpiew bilbila jest bardzo piękny.
+w1744532379201 | B2 | nature | حواصیل: قو=qu; اردک=ordak; لک‌لک=laklak | fa: یه حواصیل کنار رودخونه ایستاده بود. | tr: Ye havāsil kenāre rudxune istāde bud. | pl: Nad rzeką stała czapla.
+w1744532379202 | A2 | nature | روباه: خر=xar; گاو=gāv; خرس=xers | fa: روباه خیلی زرنگه. | tr: Rubāh xeyli zerange. | pl: Lis jest bardzo sprytny. | em: 🦊
+w1744532379203 | A1 | basics | اینجا: بیرون=birun; خونه=xune; پایین=pāyin | fa: بیارش اینجا. | tr: Biyāreš injā. | pl: Przynieś to tutaj.
+w1744532379206 | B1 | city | امنه: شلوغه=šuluqe; خلوته=xalvate; گرونه=gerune | fa: این محله امنه. | tr: In mahalle amne. | pl: Ta dzielnica jest bezpieczna.
+a1744532379207 | A2 | people | بلندی: کوتاهی=kutāhi; چاقی=cāqi; لاغری=lāqari
+w1744532379209 | A2 | nature | برگا: میوه‌ها=mivehā; گلا=golā; شاخه‌ها=šāxehā | fa: برگا ریختن. | tr: Bargā rixtan. | pl: Liście opadły. | em: 🍂
+w1744532379210 | B1 | nature | منطقه: خیابون=xiyābun; اتاق=otāq; کوچه=kuce | fa: این منطقه خیلی سرسبزه. | tr: In mantaqe xeyli sarsabze. | pl: Ten region jest bardzo zielony.
+a1744532379211 | B1 | people | هنوز: فردا=fardā; همیشه=hamiše; دیروز=diruz | em: 👶
+a1744532379213 | A2 | basics | هوشمند: قدیمی=qadimi; ارزون=arzun; خراب=xarāb
+a1744532379214 | B1 | work | فکس: کپی=kopi; قهوه=qahve; بازی=bāzi | tr: dastgāhe faks | em: 📠
+a1744532379215 | B2 | society | اجتماعی: محلی=mahalli; قدیمی=qadimi; دولتی=dowlati
+w1744532379216 | B1 | basics | مفیده: گرونه=gerune; قدیمیه=qadimiye; سخته=saxte | fa: این برنامه خیلی مفیده. | tr: In barnāme xeyli mofide. | pl: Ta aplikacja jest bardzo przydatna.
+a1744532379218 | A2 | basics | وقت: پول=pul; غذا=qazā; آب=āb | w: 1744532379217
+w1744532379219 | A2 | basics | مزاحم: ناراحت=nārāhat; عصبانی=asabāni; خسته=xaste | fa: مزاحم نشو! | tr: Mozāhem našo! | pl: Nie przeszkadzaj!
+a1744532379220 | A2 | time | وقت: کار=kār; کوچه=kuce; میز=miz
+v1744532379221 | A2 | city | قطار: اتوبوس=otobus; هواپیما=havāpeymā; کشتی=kešti | fa: قطار ساعت هشت حرکت می‌کنه. | tr: Qatār sā'ate hašt harekat mikone. | pl: Pociąg odjeżdża o ósmej. | em: 🚆
+a1744532379222 | B2 | people | تلفن: در=dar; ساعت=sā'at; بچه=bacce | tr: Doxtar hanuz cešmhāyaš rā nabaste bud ke telefon zang zad.
+a1744532379225 | A2 | basics | احتیاج: عادت=ādat; علاقه=alāqe; وقت=vaqt | fa: به کمکت احتیاج دارم. به کمکت نیاز دارم. کمکتو لازم دارم. | tr: Be komaket ehtiyāj dāram. Be komaket niyāz dāram. Komaketo lāzem dāram. | w: 1744532379224
+a1744532379230 | B2 | time | محض: خاطر=xāter; جای=jāye; زودی=zudi
+v1744532379231 | A2 | food | سفارش: پول=pul; گوش=guš; نشون=nešun | fa: غذا سفارش دادین؟ | tr: Qazā sefāreš dādin? | pl: Zamówiliście już jedzenie?
+w1744532379232 | B1 | people | مجردی: بیداری=bidāri; خسته‌ای=xasteyi; اینجایی=injāyi | fa: هنوز مجردی؟ | tr: Hanuz mojarradi? | pl: Jesteś jeszcze singlem?
+w1744532379233 | A2 | people | همسرم: خواهرم=xāharam; دخترم=doxtaram; مادرم=mādaram | fa: همسرم معلمه. | tr: Hamsaram mo'alleme. | pl: Moja żona jest nauczycielką.
+w1744532379234 | B1 | people | متأهلی: خسته‌ای=xasteyi; ایرانی=Irāni; بیداری=bidāri | fa: متأهلی یا مجرد؟ | tr: Mote'ahheli yā mojarrad? | pl: Jesteś żonaty czy kawaler? | em: 💍
+w1744532379235 | A2 | food | خانگی: خارجی=xāreji; سرد=sard; تند=tond | fa: غذای خانگی بهتره. | tr: Qazāye xānegi behtare. | pl: Domowe jedzenie jest lepsze.
+w1744532379236 | B1 | shopping | کیفیت: قیمت=qeymate; رنگ=range; اندازه‌ی=andāzeye | fa: کیفیت این پارچه خوب نیست. | tr: Keyfiyate in pārce xub nist. | pl: Jakość tego materiału nie jest dobra.
+w1744532379237 | A2 | people | آلمان: مجارستان=Majārestān; لهستان=Lahestān; یونان=Yunān | fa: برادرم توی آلمان زندگی می‌کنه. | tr: Barādaram tuye Ālmān zendegi mikone. | pl: Mój brat mieszka w Niemczech.
+w1744532379238 | B1 | work | محقق: دانشجو=dānešju; استاد=ostād; کارمند=kārmand | fa: اون یه محقق توی دانشگاهه. | tr: Un ye mohaqqeq tuye dānešgāhe. | pl: Ona jest pracownikiem naukowym na uniwersytecie. | em: 🔬
+v1744532379239 | A2 | work | درس: پول=pul; گوش=guš; نشون=nešun | fa: مادرم توی دبیرستان درس می‌ده. | tr: Mādaram tuye dabirestān dars mide. | pl: Moja mama uczy w liceum.
+v1744532379240 | B2 | work | زبان‌های: شهرهای=šahrhāye; غذاهای=qazāhāye; کوه‌های=kuhhāye | fa: درباره‌ی زبان‌های ایرانی تحقیق می‌کنم. | tr: Darbāreye zabānhāye Irāni tahqiq mikonam. | pl: Prowadzę badania nad językami irańskimi.
+w1744532379242 | A2 | work | همکارام: همسایه‌هام=hamsāyehām; دوستام=dustām; معلمام=mo'allemām | fa: همکارام خیلی مهربونن. | tr: Hamkārām xeyli mehrabunan. | pl: Moi współpracownicy są bardzo mili.
+a1744532379244 | B1 | work | لیسانس: دیپلم=diplom; دکترا=doktorā; گواهینامه=govāhināme | w: 1744532379243 | em: 🎓
+w1744532379245 | B1 | work | دکتراشو: لیسانسشو=lisānsešo; گواهینامه‌شو=govāhināmašo; حقوقشو=hoquqešo | fa: داره دکتراشو می‌گیره. | tr: Dāre doktorāšo migire. | pl: Kończy doktorat.
+v1744532379246 | A2 | work | ریاضی: فارسی=fārsi; تاریخ=tārix; رانندگی=rānandegi | fa: فردا امتحان ریاضی می‌دم. | tr: Fardā emtehāne riyāzi midam. | pl: Jutro zdaję egzamin z matematyki. | em: 📝
+v1744532379247 | B1 | work | گرفت: داد=dād; کرد=kard; زد=zad | fa: استاد امروز ازمون امتحان گرفت. | tr: Ostād emruz azmun emtehān gereft. | pl: Profesor zrobił nam dziś egzamin.
+v1744532379248 | B1 | work | قبول: رد=rad; مریض=mariz; خسته=xaste | fa: توی کنکور قبول شد. | tr: Tuye konkur qabul šod. | pl: Zdał egzamin wstępny na studia. | em: 🎉
+w1744532379249 | B1 | basics | حرفی: کلمه‌ای=kalameyi; رنگی=rangi; عددی=adadi | fa: اسمت با چه حرفی شروع می‌شه؟ | tr: Esmet bā ce harfi šoru' miše? | pl: Na jaką literę zaczyna się twoje imię? | em: 🔤
+v1744532379250 | B1 | city | رد: قبول=qabul; خسته=xaste; اول=avval | fa: توی امتحان رانندگی رد شدم. | tr: Tuye emtehāne rānandegi rad šodam. | pl: Oblałem egzamin na prawo jazdy.
+w1744532379251 | B1 | food | خربزه‌ی: هندونه‌ی=hendunaye; انگور=angure; سیب=sibe | fa: خربزه‌ی مشهد خیلی شیرینه. | tr: Xarbozeye Mašhad xeyli širine. | pl: Melony z Meszhedu są bardzo słodkie. | em: 🍈
+w1744532379253 | B1 | people | دخترباز: تنبل=tanbal; زرنگ=zerang; خجالتی=xejālati | fa: اون یه پسر دخترباز بود. | tr: Un ye pesare doxtarbāz bud. | pl: On był kobieciarzem.
+w1744532379254 | B2 | leisure | فاحشه‌رو: پرستارو=parastāro; معلمو=mo'allemo; ملکه‌رو=malakaro | fa: نقش یه فاحشه‌رو بازی کرد. | tr: Naqše ye fāhešaro bāzi kard. | pl: Zagrała rolę prostytutki. | em: 🎭
+w1744532379255 | B1 | body | کونم: سرم=saram; پام=pām; کمرم=kamaram | fa: کونم درد گرفت از بس نشستم. | tr: Kunam dard gereft az bas nešastam. | pl: Rozbolała mnie dupa od siedzenia. | em: -
+w1744532379256 | B2 | people | کون‌گشادی: زرنگی=zerangi; مهربونی=mehrabuni; باهوشی=bāhuši | fa: خیلی کون‌گشادی! | tr: Xeyli kungošādi! | pl: Ale z ciebie leń! | em: 🦥
+w1744532379257 | A2 | people | تنبل: نگران=negarān; ساکت=sāket; عصبانی=asabāni | fa: تنبل نباش، پاشو! | tr: Tanbal nabāš, pāšo! | pl: Nie bądź leniwy, wstawaj!
+w1744532379259 | B1 | work | سختکوشه: تنبله=tanbale; خسته‌ست=xastas; پولداره=puldāre | fa: خیلی سختکوشه. | tr: Xeyli saxtkuše. | pl: Jest bardzo pracowity.
+w1744532379260 | A1 | leisure | کادو: کتاب=ketāb; گل=gol; کیک=keyk | fa: برات یه کادو خریدم. | tr: Barāt ye kādo xaridam. | pl: Kupiłem ci prezent.
+a1744532379261 | A1 | basics | خواهش: کار=kār; فکر=fekr; صبر=sabr
+w1744532379262 | A2 | basics | شرمنده: خسته=xaste; ناراحت=nārāhat; خوشحال=xošhāl | fa: شرمنده، دیر کردم. | tr: Šarmande, dir kardam. | pl: Wstyd mi, spóźniłem się. | em: 🫢
+w1744532379263 | A1 | basics | حتماً: شاید=šāyad; هیچ‌وقت=hicvaqt; دیروز=diruz | fa: حتماً میام. | tr: Hatman miyām. | pl: Na pewno przyjdę.
+v1744532379264 | A2 | city | گیر: صبر=sabr; گریه=gerye; کار=kār | fa: توی ترافیک گیر کردیم. | tr: Tuye terāfik gir kardim. | pl: Utknęliśmy w korku. | em: 🚗
+w1744532379265 | B1 | basics | گپ: قدم=qadam; غذا=qazā; توپ=tup | fa: بیا یه کم گپ بزنیم. | tr: Biyā ye kam gap bezanim. | pl: Chodź, trochę pogadamy.
+v1744532379268 | A2 | leisure | موسیقی: ورزش=varzeš; تاریخ=tārix; سیاست=siyāsat | fa: به موسیقی علاقه دارم. | tr: Be musiqi alāqe dāram. | pl: Interesuję się muzyką. | em: 🎵
+w1744532379269 | B1 | city | جاده‌ی: هوای=havāye; دریای=daryāye; خونه‌ی=xuneye | fa: جاده‌ی شمال خیلی قشنگه. | tr: Jāddeye šomāl xeyli qašange. | pl: Droga na północ jest bardzo ładna. | em: 🛣️
+w1744532379270 | A1 | city | خیابونا: بازار=bāzār; مدرسه=madrese; پارک=pārk | fa: خیابونا شلوغه. | tr: Xiyābunā šuluqe. | pl: Na ulicach jest tłoczno.
+a1744532379271 | B1 | leisure | دیدنی: خوردنی=xordani; شلوغ=šuluq; قدیمی=qadimi
+w1744532379273 | B1 | city | اطراف: وسط=vasate; خیابونای=xiyābunāye; خونه‌های=xunehāye | fa: اطراف تهرون کوه زیاده. | tr: Atrāfe Tehrun kuh ziyāde. | pl: W okolicach Teheranu jest dużo gór. | em: ⛰️
+w1744532379274 | A2 | people | مهمون‌نوازن: تنبلن=tanbalan; پولدارن=puldāran; عصبانی‌ان=asabāniyan | fa: ایرانیا خیلی مهمون‌نوازن. | tr: Irāniyā xeyli mehmunnavāzan. | pl: Irańczycy są bardzo gościnni.
+v1744532379275 | B1 | people | خانواده: دوستام=dustām; همکارام=hamkārām; بچه‌ها=baccehā | fa: آخر هفته با خانواده وقت می‌گذرونم. | tr: Āxare hafte bā xānevāde vaqt migozarunam. | pl: W weekend spędzam czas z rodziną.
+v1744532379276 | A2 | leisure | قدم: حرف=harf; توپ=tup; گپ=gap | fa: کنار دریا قدم زدیم. | tr: Kenāre daryā qadam zadim. | pl: Spacerowaliśmy nad morzem. | em: 🌊
+w1744532379277 | A2 | leisure | کوهنوردی: شنا=šenā; آشپزی=āšpazi; نقاشی=naqāši | fa: کوهنوردی دوست داری؟ | tr: Kuhnavardi dust dāri? | pl: Lubisz chodzić po górach?
+a1744532379278 | B2 | society | مصنوعی: طبیعی=tabi'i; زیاد=ziyād; کم=kam | em: 🤖
+w1744532379279 | B1 | work | کاربردیه: قدیمیه=qadimiye; گرونه=gerune; سنگینه=sangine | fa: این کتاب خیلی کاربردیه. | tr: In ketāb xeyli kārbordiye. | pl: Ta książka jest bardzo praktyczna.
+w1744532379282 | B1 | home | تبر: چاقو=cāqu; دست=dast; قیچی=qeyci | fa: با تبر هیزم شکست. | tr: Bā tabar hizom šekast. | pl: Rąbał drewno siekierą. | em: 🪓
+a1744532379283 | A2 | basics | بسه: خوبه=xube; بیا=biyā; برو=boro | em: ✋
+w1744532379285 | B1 | nature | ریشه‌ی: برگ=barge; شاخه‌ی=šāxeye; میوه‌ی=miveye | fa: ریشه‌ی درخت خیلی عمیقه. | tr: Rišeye deraxt xeyli amiqe. | pl: Korzeń drzewa sięga bardzo głęboko. | em: 🌳
+a1744532379287 | A1 | basics | فرق: ربط=rabt; عیب=eyb; اشکال=eškāl
+a1744532379289 | B1 | society | سیریلیک: فارسی=fārsi; لاتین=lātin; عربی=arabi | w: الفبا
+w1744532379290 | A2 | people | باباش: مامانش=māmāneš; معلمش=mo'allemeš; بچه‌ها=baccehā | fa: مثه باباش حرف می‌زنه. | tr: Mese bābāš harf mizane. | pl: Mówi jak jego tata.
+w1744532379292 | B1 | society | چادرنشینن: شهرنشینن=šahrnešinan; روستایی‌ان=rustāyiyan; کشاورزن=kešāvarzan | fa: اونا چادرنشینن. | tr: Unā cādornešinan. | pl: Oni są koczownikami. | em: ⛺
+a1744532379294 | A2 | people | منه: توئه=to'e; اونه=une; باباشه=bābāše
+a1744532379295 | A2 | basics | بستگی: فرق=farq; ربط=rabt; عیب=eyb
+a1744532379296 | B1 | basics | کل: واقع=vāqe'; ضمن=zemn; آخر=āxar
+a1744532379297 | A2 | basics | فرقی: کاری=kāri; چیزی=cizi; دردی=dardi
+a1744532379300 | A2 | leisure | کمتر: بیشتر=bištar; زودتر=zudtar; دیرتر=dirtar | tr: Man kamtar unjā miram. | pl: Jeżdżę tam rzadziej.
+w1744532379301 | A2 | time | فوریه: مارس=mārs; اوت=ut; ژوئن=žu'an | fa: ژانویه و فوریه خیلی سردن. | tr: Žānviyeo fevriye xeyli sardan. | pl: Styczeń i luty są bardzo zimne.
+w1744532379303 | A2 | society | مارسه: آوریله=āvrile; ژوئنه=žu'ane; اوته=ute | fa: نوروز توی ماه مارسه. | tr: Nowruz tuye māhe mārse. | pl: Nowruz jest w marcu. | em: 🌷
+w1744532379304 | A2 | time | آوریله: مارسه=mārse; اوته=ute; دسامبره=desāmbre | fa: تولدم توی آوریله. | tr: Tavallodam tuye āvrile. | pl: Moje urodziny są w kwietniu. | em: 🎂
+w1744532379305 | A2 | nature | مه: ژانویه=žānviye; دسامبر=desāmbr; فوریه=fevriye | fa: ماه مه هوا خوبه. | tr: Māhe me havā xube. | pl: W maju jest ładna pogoda.
+w1744532379306 | A2 | time | اوت: مه=me; مارس=mārs; آوریل=āvril | fa: ژوئن، ژوئیه و اوت ماه‌های تابستونن. | tr: Žu'an, žu'iyeo ut māhhāye tābestunan. | pl: Czerwiec, lipiec i sierpień to miesiące letnie.
+w1744532379309 | A2 | time | سپتامبر: ژانویه=žānviye; مه=me; ژوئیه=žu'iye | fa: مدرسه‌ها از سپتامبر شروع می‌شن. | tr: Madresehā az septāmbr šoru' mišan. | pl: Szkoła zaczyna się we wrześniu.
+w1744532379310 | A2 | nature | نوامبر: ژوئیه=žu'iye; اوت=ut; ژوئن=žu'an | fa: اکتبر و نوامبر بارونی‌ان. | tr: Oktobro novāmbr bāruniyan. | pl: Październik i listopad są deszczowe.
+w1744532379312 | A2 | society | دسامبره: نوامبره=novāmbre; ژانویه‌ست=žānviyas; اوته=ute | fa: کریسمس توی دسامبره. | tr: Kerismas tuye desāmbre. | pl: Boże Narodzenie jest w grudniu.
+w1744532379313 | A2 | time | شنبه: جمعه=jom'e; دوشنبه=došambe; یک‌شنبه=yekšambe | fa: شنبه اول هفته‌ست. | tr: Šambe avvale haftas. | pl: Sobota to pierwszy dzień tygodnia.
+w1744532379314 | A2 | time | یک‌شنبه: جمعه=jom'e; شنبه=šambe; سه‌شنبه=sešambe | fa: یک‌شنبه یا دوشنبه میام. | tr: Yekšambe yā došambe miyām. | pl: Przyjdę w niedzielę albo w poniedziałek.
+w1744532379316 | A2 | body | سه‌شنبه: پنج‌شنبه=panjšambe; شنبه=šambe; جمعه=jom'e | fa: سه‌شنبه وقت دکتر دارم. | tr: Sešambe vaqte doktor dāram. | pl: We wtorek mam wizytę u lekarza.
+w1744532379317 | B1 | society | چهارشنبه‌ی: شنبه‌ی=šambeye; جمعه‌ی=jom'eye; روز=ruze | fa: چهارشنبه‌سوری آخرین چهارشنبه‌ی ساله. | tr: Cāršambesuri āxarin cāršambeye sāle. | pl: Czaharszanbe Suri wypada w ostatnią środę roku. | em: 🔥
+w1744532379318 | A2 | leisure | پنج‌شنبه: دوشنبه=došambe; یک‌شنبه=yekšambe; سه‌شنبه=sešambe | fa: پنج‌شنبه شب مهمونی داریم. | tr: Panjšambe šab mehmuni dārim. | pl: W czwartek wieczorem mamy przyjęcie.
+w1744532379319 | A1 | time | جمعه: شنبه=šambe; دوشنبه=došambe; چهارشنبه=cāršambe | fa: جمعه تعطیله. | tr: Jom'e ta'tile. | pl: Piątek jest wolny.
+a1744532379320 | B1 | nature | مه: گرد=gard; دود=dud; غبار=qobār | w: 1744532379284, 1744532379293 | em: 🌫️
+a1744532379321 | B2 | society | عشایر: دانشجو=dānešju; سرباز=sarbāz; کشاورز=kešāvarz | w: 1744532379291
+w1744532379322 | B1 | people | مجارستان: آلمان=Ālmān; لهستان=Lahestān; یونان=Yunān | fa: دوستم مجاره، از مجارستان اومده. | tr: Dustam majāre, az Majārestān umade. | pl: Mój przyjaciel jest Węgrem, przyjechał z Węgier.
+w1744532379323 | B2 | nature | مهتاب: سرد=sard; طولانی=tulāni; تاریک=tārik | fa: شب مهتاب لب دریا نشستیم. | tr: Šabe mahtāb labe daryā nešastim. | pl: W księżycową noc siedzieliśmy nad morzem. | em: 🌕
+w1744532379324 | A2 | body | سالمه: مریضه=marize; گرسنه‌ست=gorosnas; خوابه=xābe | fa: بچه سالمه، نگران نباش. | tr: Bacce sāleme, negarān nabāš. | pl: Dziecko jest zdrowe, nie martw się.
+v1744532379326 | A2 | city | چپ: راست=rāst; بالا=bālā; عقب=aqab | fa: سر کوچه پیچیدیم به چپ. | tr: Sare kuce picidim be cap. | pl: Na rogu skręciliśmy w lewo.
+w1744532379327 | A2 | city | مستقیم: عقب=aqab; بالا=bālā; پایین=pāyin | fa: مستقیم برو، بعد بپیچ به راست. | tr: Mostaqim boro, ba'd bepic be rāst. | pl: Idź prosto, potem skręć w prawo.
+a1744532379329 | A2 | city | خیابون: کوچه=kuce; رودخونه=rudxune; میدون=meydun | fa: اون طرف خیابون
+w1744532379325 | A2 | city | آزادی: انقلاب=Enqelāb; ولیعصر=Vali'asr; فردوسی=Ferdowsi | fa: خیابان آزادی | tr: Xiyābāne Āzādi | pl: Ulica Azadi (napis na tabliczce) | em: 🪧
+a1744532379330 | A1 | home | کنار: پشت=pošte; جلوی=jeloye; بالای=bālāye
+w1744532379331 | A2 | shopping | بقالی: نونوایی=nunvāyi; قصابی=qassābi; داروخونه=dāruxune | fa: از بقالی شیر بخر. | tr: Az baqāli šir bexar. | pl: Kup mleko w sklepiku.
+a1744532379333 | B1 | city | دریا: پارک=pārk; مسجد=masjed; بازار=bāzār | fa: کافه‌ی روبروی دریا | tr: kāfeye ruberuye daryā | w: 1744532379332 | em: ☕
