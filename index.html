@@ -1310,7 +1310,7 @@ function syncHtml() {
       <label for="syncPerson">Imię</label>
       <input id="syncPerson" data-sync="person" autocomplete="off" spellcheck="false" value="${esc(syncForm.person)}">
       <label for="syncToken">Token</label>
-      <input id="syncToken" data-sync="token" type="password" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(syncForm.token)}" placeholder="github_pat_…">
+      <input id="syncToken" data-sync="token" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(syncForm.token)}" placeholder="github_pat_…">
       <div class="buttons"><button class="btn" id="syncConnect" type="submit">Połącz</button></div>
     </form>
     <div class="msg" id="syncStatus" role="status">${esc(syncStatus())}</div>`;
