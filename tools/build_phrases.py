@@ -45,7 +45,7 @@ LEAD = '«"('
 TRAIL = '.،,؟?!؛;:»")…'
 # Forms of more than one meaning, left out of the automatic match of words.
 NO_AUTO = {'سر', 'تیر', 'شیر', 'سیر', 'شور', 'کت', 'شال', 'مو', 'پا', 'به', 'گل', 'دارم', 'درست', 'رشته',
-           'حرف', 'بسته', 'دور', 'گوش', 'هم', 'درو', 'هل', 'در', 'پر'}
+           'حرف', 'بسته', 'دور', 'گوش', 'هم', 'درو', 'هل', 'در', 'پر', 'خاله'}
 END = {'.': '.', '?': '؟', '!': '!'}
 
 
@@ -98,6 +98,24 @@ def load_notes():
     return notes, by_id, by_fa
 
 
+def fix_zwnj(fa, tr, by_fa):
+    """Puts the half-space the deck often leaves out after the verb prefix
+    می or نمی (میکنم → می‌کنم), where the transcription has mi or nemi and
+    the word is not a word of the deck (میز, میوه)."""
+    fat, trt = fa.split(' '), tr.split(' ')
+    if len(fat) != len(trt):
+        return fa
+    for i, (f, t) in enumerate(zip(fat, trt)):
+        t = bare(t).lower()
+        for pre, lat in (('نمی', 'nemi'), ('می', 'mi')):
+            if f.startswith(pre) and len(f) > len(pre) + 1 and f[len(pre)] not in '\u200cا' and t.startswith(lat):
+                if pre == 'می' and norm_fa(f) in by_fa:
+                    break
+                fat[i] = pre + '\u200c' + f[len(pre):]
+                break
+    return ' '.join(fat)
+
+
 def parse_line(line, where):
     fields = [f.strip() for f in line.split(' | ')]
     if len(fields) < 4:
@@ -131,6 +149,7 @@ def build_phrase(pid, level, theme, gap, extra, by_id, by_fa, where):
         fa, tr, pl = extra['fa'], extra['tr'], extra['pl']
     if not pl:
         raise Error(f'{where}: no Polish')
+    fa = fix_zwnj(fa, tr, by_fa)
     if tr[-1:] in END and fa[-1:] not in TRAIL:
         fa += END[tr[-1]]
     em = extra.get('em', note.get('img', ''))
