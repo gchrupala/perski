@@ -1,0 +1,121 @@
+# Notes 1744532378615 to 1744532378742: everyday words, weather, home, family.
+w1744532378615 | A1 | work | سرکارم: خونه‌م=xunam; مدرسه‌م=madrasam; بیرونم=birunam | fa: الان سرکارم. | tr: Alān sarekāram. | pl: Jestem teraz w pracy.
+w1744532378616 | B1 | work | دانشجوی: استاد=ostāde; دکتر=doktore; معلم=mo'alleme | fa: خواهرم دانشجوی پزشکیه. | tr: Xāharam dānešjuye pezeškiye. | pl: Moja siostra studiuje medycynę.
+w1744532378617 | A2 | basics | همینطور: اینجا=injā; زیاد=ziyād; هیچ‌وقت=hicvaqt | fa: منم همینطور فکر می‌کنم. | tr: Manam hamintor fekr mikonam. | pl: Ja też tak myślę.
+a1744532378618 | B1 | time | تازگی: ندرت=nodrat; زودی=zudi; سختی=saxti
+a1744532378619 | A2 | feelings | تنگ: خوش=xoš; گرم=garm; پر=por | em: 🥺
+v1744532378620 | B1 | people | فوت: کار=kār; صبر=sabr; گریه=gerye | fa: پدربزرگش سال پیش فوت کرد. | tr: Pedarbozorgeš sāle piš fowt kard. | pl: Jego dziadek zmarł w zeszłym roku.
+v1744532378621 | A2 | leisure | تولدشو: عروسیشو=arusišo; عیدو=eydo; موفقیتشو=movaffaqiyatešo | fa: تولدشو جشن گرفتیم. | tr: Tavallodešo jašn gereftim. | pl: Świętowaliśmy jego urodziny. | em: 🎉
+v1744532378622 | A2 | basics | تبریک: تسلیت=tasliyat; دروغ=duruq; سلام=salām | fa: تولدتو تبریک می‌گم! | tr: Tavallodeto tabrik migam! | pl: Wszystkiego najlepszego z okazji urodzin! | em: 🎂
+w1744532378623 | B1 | people | تسلیت: تبریک=tabrik; سلام=salām; دروغ=duruq | fa: فوت پدرتونو تسلیت می‌گم. | tr: Fowte pedaretuno tasliyat migam. | pl: Przyjmij kondolencje z powodu śmierci ojca.
+w1744532378624 | A2 | city | راست: چپ=cap; بالا=bālā; پایین=pāyin | fa: سر چهارراه بپیچ به راست. | tr: Sare cahārrāh bepic be rāst. | pl: Na skrzyżowaniu skręć w prawo.
+w1744532378625 | A1 | body | چپم: راستم=rāstam; بزرگم=bozorgam; کوچیکم=kucikam | fa: دست چپم درد می‌کنه. | tr: Daste capam dard mikone. | pl: Boli mnie lewa ręka.
+w1744532378626 | A1 | home | بالا: پایین=pāyin; اینجا=injā; بیرون=birun | fa: بیا بالا! | tr: Biyā bālā! | pl: Chodź na górę!
+w1744532378627 | A1 | home | پایین: بالا=bālā; تو=tu; بیرون=birun | fa: بیا پایین، شام حاضره. | tr: Biyā pāyin, šām hāzere. | pl: Zejdź na dół, kolacja gotowa.
+w1744532378628 | A2 | food | نفر: تا=tā; بار=bār; روز=ruz | fa: یه میز برای چهار نفر لطفاً. | tr: Ye miz barāye cahār nafar lotfan. | pl: Stolik dla czterech osób, proszę.
+w1744532378629 | A1 | people | مرد: زن=zan; بچه=bacce; پسر=pesar | fa: اون مرد کیه؟ | tr: Un mard kiye? | pl: Kim jest ten mężczyzna?
+w1744532378630 | A2 | city | شلوغه: خلوته=xalvate; تمیزه=tamize; بزرگه=bozorge | fa: بازار خیلی شلوغه. | tr: Bāzār xeyli šuluqe. | pl: Na bazarze jest bardzo tłoczno.
+w1744532378631 | B1 | city | بندره: دریاست=daryāst; خیابونه=xiyābune; فرودگاهه=forudgāhe | fa: کشتی توی بندره. | tr: Kešti tuye bandare. | pl: Statek jest w porcie. | em: 🚢
+w1744532378632 | A2 | feelings | آروم: ساکت=sāket; مواظب=movāzeb; خوشحال=xošhāl | fa: آروم باش! | tr: Ārum bāš! | pl: Uspokój się!
+w1744532378633 | A1 | work | آسونه: سخته=saxte; طولانیه=tulāniye; جالبه=jālebe | fa: این سؤال آسونه. | tr: In so'āl āsune. | pl: To pytanie jest łatwe.
+w1744532378634 | A1 | basics | سخت: آسون=āsun; بد=bad; زشت=zešt | fa: فارسی سخت نیست. | tr: Fārsi saxt nist. | pl: Perski nie jest trudny.
+w1744532378636 | A2 | work | جمله‌رو: کلمه‌رو=kalamaro; کتابو=ketābo; نامه‌رو=nāmaro | fa: این جمله‌رو ترجمه کن. | tr: In jomlaro tarjome kon. | pl: Przetłumacz to zdanie.
+w1744532378862 | A1 | home | دوره: نزدیکه=nazdike; بزرگه=bozorge; قشنگه=qašange | fa: خونه‌مون از اینجا دوره. | tr: Xunamun az injā dure. | pl: Nasz dom jest daleko stąd.
+a1744532378638 | A1 | basics | بنویسی: بخونی=bexuni; بگی=begi; ببینی=bebini | fa: می‌شه این کلمه‌رو بنویسی؟ | w: 1744532378635
+w1744532378639 | A1 | basics | لهستانم: ایرانم=Irānam; یونانم=Yunānam; آلمانم=Ālmānam | fa: من اهل لهستانم. | tr: Man ahle Lahestānam. | pl: Jestem z Polski.
+a1744532378640 | A1 | feelings | ناراحت: خسته=xaste; عصبانی=asabāni; نگران=negarān | tr: Nārāhat nabāš. | pl: Nie smuć się.
+a1744532378641 | A1 | basics | خوشحالم: ناراحتم=nārāhatam; خسته‌م=xastam; متعجبم=mote'ajjebam | fa: از دیدنت خوشحالم. | tr: Az didanet xošhālam. | em: 😊
+w1744532378642 | A1 | food | عالی: بد=bad; سرد=sard; شور=šur | fa: غذا عالی بود! | tr: Qazā āli bud! | pl: Jedzenie było świetne!
+w1744532378643 | B1 | work | بخش: جلد=jelde; اسم=esme; عکس=akse | fa: این بخش کتاب سخته. | tr: In baxše ketāb saxte. | pl: Ta część książki jest trudna.
+v1744532378644 | A1 | work | تموم: شروع=šoru'; خراب=xarāb; ول=vel | fa: کارتو تموم کردی؟ | tr: Kāreto tamum kardi? | pl: Skończyłeś pracę?
+w1744532378645 | A2 | home | چوبه: آهنه=āhane; شیشه‌ست=šišas; سنگه=sange | fa: این میز از چوبه. | tr: In miz az cube. | pl: Ten stół jest z drewna.
+w1744532378646 | A1 | nature | بهار: زمستون=zemestun; تابستون=tābestun; پاییز=pāyiz | fa: بهار هوا خیلی خوبه. | tr: Bahār havā xeyli xube. | pl: Wiosną pogoda jest bardzo dobra.
+w1744532378647 | A2 | leisure | تابستون: زمستون=zemestun; بهار=bahār; پاییز=pāyiz | fa: تابستون می‌ریم شمال. | tr: Tābestun mirim šomāl. | pl: Latem jedziemy na północ, nad morze.
+w1744532378648 | A2 | nature | پاییز: بهار=bahār; تابستون=tābestun; زمستون=zemestun | fa: پاییز برگا زرد می‌شن. | tr: Pāyiz bargā zard mišan. | pl: Jesienią liście żółkną.
+w1744532378649 | A1 | nature | زمستون: تابستون=tābestun; بهار=bahār; پاییز=pāyiz | fa: زمستون خیلی برف میاد. | tr: Zemestun xeyli barf miyād. | pl: Zimą pada dużo śniegu.
+w1744532378650 | A1 | shopping | گرونه: ارزونه=arzune; خوبه=xube; بزرگه=bozorge | fa: خیلی گرونه! | tr: Xeyli gerune! | pl: To bardzo drogie!
+w1744532378651 | A1 | shopping | ارزونه: گرونه=gerune; تازه‌ست=tāzas; خوبه=xube | fa: اینجا میوه ارزونه. | tr: Injā mive arzune. | pl: Tu owoce są tanie. | em: 🍎
+a1744532378652 | A1 | basics | مشکل: اسمت=esmet; کارت=kāret; جواب=javāb
+a1744532378653 | A2 | body | سردرد: دندون‌درد=dandundard; دل‌درد=deldard; تب=tab | em: 🤕
+a1744532379179 | A2 | feelings | مطمئن: خسته=xaste; گرسنه=gorosne; بیدار=bidār | pl: Nie jestem pewien.
+w1744532378655 | A1 | work | درسته: غلطه=qalate; سخته=saxte; کوتاهه=kutāhe | fa: جوابت درسته. | tr: Javābet doroste. | pl: Twoja odpowiedź jest prawidłowa. | em: ✅
+w1744532378656 | A1 | time | همیشه: هیچ‌وقت=hicvaqt; امروز=emruz; دوباره=dobāre | fa: همیشه دیر میای! | tr: Hamiše dir miyāy! | pl: Zawsze się spóźniasz!
+w1744532378657 | A2 | leisure | هیچ‌وقت: همیشه=hamiše; امسال=emsāl; دیروز=diruz | fa: هیچ‌وقت ایران نرفتم. | tr: Hicvaqt Irān naraftam. | pl: Nigdy nie byłem w Iranie.
+a1744532378658 | B1 | time | ندرت: تازگی=tāzegi; زودی=zudi; سختی=saxti
+a1744532378659 | A2 | time | بعضی: همه=hame; این=in; اون=un | tr: ba'zi vaqthā
+w1744532378660 | A2 | work | معمولاً: هیچ‌وقت=hicvaqt; دیروز=diruz; فردا=fardā | fa: معمولاً ساعت هشت می‌رم سرکار. | tr: Ma'mulan sā'ate hašt miram sarekār. | pl: Zwykle idę do pracy o ósmej.
+w1744532378661 | A2 | basics | اصلاً: همیشه=hamiše; واقعاً=vāqe'an; زود=zud | fa: اصلاً نمی‌دونستم. | tr: Aslan nemidunestam. | pl: W ogóle nie wiedziałem.
+a1744532378662 | A2 | basics | ممکن: لازم=lāzem; درست=dorost; خوب=xub | tr: Momken nist. | pl: To niemożliwe.
+a1744532378663 | A1 | basics | بپرسم: بگیرم=begiram; بخرم=bexaram; بشنوم=bešnavam
+a1744532378664 | A1 | basics | بگم: بدم=bedam; بنویسم=benevisam; بفرستم=beferestam
+a1744532378665 | A1 | basics | می‌دونه: می‌خونه=mixune; میاد=miyād; می‌گه=mige | fa: کی می‌دونه؟
+a1744532378666 | A2 | people | تنها: اونجا=unjā; خونه=xune; بیدار=bidār | fa: اون نمی‌تونه تنها بمونه. | tr: Un nemitune tanhā bemune. | pl: Ona nie może zostać sama.
+a1744532378667 | A1 | basics | برم: بشینم=bešinam; بمونم=bemunam; بخوابم=bexābam
+a1744532378668 | A1 | time | ساعتی: روزی=ruzi; ماهی=māhi; سالی=sāli
+w1744532378669 | B1 | shopping | کهربا: طلا=talā; نقره=noqre; مروارید=morvārid | fa: یه گردنبند کهربا خریدم. | tr: Ye gardanbande kahrobā xaridam. | pl: Kupiłam bursztynowy naszyjnik.
+w1744532378670 | A2 | food | استکان: فنجون=fenjun; لیوان=livān; قوری=quri | fa: یه استکان چای بریز. | tr: Ye estekān cāy beriz. | pl: Nalej szklaneczkę herbaty.
+w1744532378671 | A1 | food | فنجون: استکان=estekān; بشقاب=bošqāb; کاسه=kāse | fa: یه فنجون قهوه می‌خوام. | tr: Ye fenjun qahve mixām. | pl: Poproszę filiżankę kawy. | em: ☕
+w1744532378672 | B1 | people | پوشک: لباس=lebāse; کفش=kafše; جوراب=jurābe | fa: پوشک بچه‌رو عوض کردم. | tr: Pušake baccaro avaz kardam. | pl: Zmieniłem dziecku pieluchę. | em: 👶
+w1744532378674 | B1 | food | نبات: شیر=šir; لیمو=limu; عسل=asal | fa: چای نبات برای سرماخوردگی خوبه. | tr: Cāy nabāt barāye sarmāxordegi xube. | pl: Herbata z cukrem nabat jest dobra na przeziębienie. | em: 🍵
+w1744532378675 | A2 | leisure | سوغاتی: کتاب=ketāb; غذا=qazā; گل=gol | fa: برات سوغاتی آوردم. | tr: Barāt sowqāti āvordam. | pl: Przywiozłem ci pamiątkę.
+w1744532378676 | B1 | society | خرما: نون=nun; آب=āb; شیرینی=širini | fa: ماه رمضون با خرما افطار می‌کنن. | tr: Māhe ramezun bā xormā eftār mikonan. | pl: W ramadanie przerywają post daktylami.
+w1744532378677 | B1 | society | آجیل و: نون و=nuno; پنیر و=paniro; انار و=anāro | fa: شب یلدا آجیل و هندونه می‌خوریم. | tr: Šabe yaldā ājilo hendune mixorim. | pl: W noc Yaldy jemy bakalie i arbuza. | em: 🍉
+w1744532378678 | A2 | shopping | نونوایی: قصابی=qassābi; میوه‌فروشی=miveforuši; داروخونه=dāruxune | fa: از نونوایی نون بگیر. | tr: Az nunvāyi nun begir. | pl: Kup chleb w piekarni.
+w1744532378679 | A2 | leisure | یونان: ترکیه=Torkiye; ایتالیا=Itāliyā; مالزی=Mālezi | fa: تابستون رفتیم یونان. | tr: Tābestun raftim Yunān. | pl: Latem pojechaliśmy do Grecji.
+w1744532378680 | A2 | time | به‌زودی: دیروز=diruz; هیچ‌وقت=hicvaqt; پارسال=pārsāl | fa: به‌زودی برمی‌گردم. | tr: Bezudi barmigardam. | pl: Niedługo wrócę.
+w1744532378682 | A1 | home | کثیفه: تمیزه=tamize; سرده=sarde; خیسه=xise | fa: دستات کثیفه، برو بشورشون. | tr: Dastāt kasife, boro bešurešun. | pl: Masz brudne ręce, idź je umyć.
+w1744532378683 | A1 | nature | آفتابیه: ابریه=abriye; بارونیه=bāruniye; سرده=sarde | fa: امروز هوا آفتابیه. | tr: Emruz havā āftābiye. | pl: Dziś jest słonecznie.
+w1744532378684 | A2 | nature | طوفان: بارون=bārun; برف=barf; مه=meh | fa: دیشب طوفان بود. | tr: Dišab tufān bud. | pl: Wczoraj w nocy była burza.
+a1744532378685 | A2 | nature | باد: برف=barf; آب=āb; دود=dud
+w1744532378686 | B1 | nature | دلگیره: آفتابیه=āftābiye; گرمه=garme; خوبه=xube | fa: هوا دلگیره. | tr: Havā delgire. | pl: Pogoda jest ponura.
+w1744532378687 | A2 | food | یخ: شکر=šekar; آب=āb; چای=cāy | fa: یه کم یخ بریز توی لیوانم. | tr: Ye kam yax beriz tuye livānam. | pl: Wrzuć mi trochę lodu do szklanki.
+w1744532378688 | A2 | nature | یخبندونه: آفتابیه=āftābiye; شلوغه=šuluqe; تاریکه=tārike | fa: بیرون یخبندونه. | tr: Birun yaxbandune. | pl: Na dworze jest mróz.
+w1744532378689 | A2 | city | جنوب: شمال=šomāle; شرق=šarqe; غرب=qarbe | fa: شیراز توی جنوب ایرانه. | tr: Širāz tuye janube Irāne. | pl: Sziraz leży na południu Iranu.
+w1744532378691 | A2 | nature | شرق: غرب=qarb; شمال=šomāl; جنوب=janub | fa: خورشید از شرق طلوع می‌کنه. | tr: Xoršid az šarq tolu' mikone. | pl: Słońce wschodzi na wschodzie. | em: 🌅
+w1744532378692 | A2 | nature | غرب: شرق=šarq; شمال=šomāl; جنوب=janub | fa: خورشید توی غرب غروب می‌کنه. | tr: Xoršid tuye qarb qorub mikone. | pl: Słońce zachodzi na zachodzie. | em: 🌇
+w1744532378693 | B1 | nature | شرجیه: سرده=sarde; خشکه=xoške; آفتابیه=āftābiye | fa: هوای بندرعباس خیلی شرجیه. | tr: Havāye Bandar'abbās xeyli šarjiye. | pl: W Bandar Abbas jest bardzo parno.
+v1744532378694 | A2 | feelings | لبخند: حرف=harf; داد=dād; زنگ=zang | fa: همیشه لبخند می‌زنه. | tr: Hamiše labxand mizane. | pl: Zawsze się uśmiecha. | em: 😊
+w1744532378695 | B1 | people | خوشرو: بداخلاق=badaxlāq; خسته=xaste; پیر=pir | fa: فروشنده خیلی خوشرو بود. | tr: Forušande xeyli xošru bud. | pl: Sprzedawca był bardzo uśmiechnięty.
+a1744532378696 | B1 | basics | روشن: تیره=tire; سوخته=suxte; سیر=sir | fa: قهوه‌ای روشن
+w1744532378697 | A2 | people | بوره: چاقه=cāqe; پیره=pire; لاغره=lāqare | fa: دوست‌دخترش بوره. | tr: Dustdoxtaraš bure. | pl: Jego dziewczyna jest blondynką.
+w1744532378699 | A1 | home | تاریکه: سرده=sarde; کثیفه=kasife; شلوغه=šuluqe | fa: اتاق تاریکه، چراغو روشن کن. | tr: Otāq tārike, cerāqo rowšan kon. | pl: W pokoju jest ciemno, zapal światło. | em: 💡
+w1744532378701 | A2 | nature | فصلو: رنگو=rango; ماهو=māho; روزو=ruzo | fa: کدوم فصلو دوست داری؟ | tr: Kodum faslo dust dāri? | pl: Którą porę roku lubisz?
+w1744532378702 | A2 | home | دود: آب=āb; صدا=sedā; بو=bu | fa: از آشپزخونه دود میاد! | tr: Az āšpazxune dud miyād! | pl: Z kuchni leci dym! | em: 💨
+a1744532378703 | B1 | food | دودی: سرخ‌کرده=sorxkarde; تازه=tāze; کبابی=kabābi | em: 🐟
+v1744532378704 | B1 | nature | می‌چرخه: می‌خوابه=mixābe; می‌افته=miyofte; می‌دوه=midave | fa: زمین دور خورشید می‌چرخه. | tr: Zamin dowre xoršid micarxe. | pl: Ziemia krąży wokół Słońca. | em: 🌍
+v1744532378705 | A1 | basics | دروغ: فحش=fohš; اینو=ino; چیزی=cizi | fa: دروغ نگو! | tr: Duruq nagu! | pl: Nie kłam!
+w1744532378706 | A1 | basics | بریم: بخوریم=boxorim; بمونیم=bemunim; بخونیم=bexunim | fa: بیا با هم بریم. | tr: Biyā bā ham berim. | pl: Chodźmy razem.
+w1744532378707 | B1 | feelings | همی: خسته‌ای=xaste'i; خوشحالی=xošhāli; اینجایی=injāyi | fa: چرا اینقدر تو همی؟ | tr: Cerā inqadr tu hami? | pl: Czemu jesteś taki markotny?
+w1744532378708 | B1 | leisure | مالزی: یونان=Yunān; ترکیه=Torkiye; هند=Hend | fa: پارسال رفتیم مالزی. | tr: Pārsāl raftim Mālezi. | pl: W zeszłym roku pojechaliśmy do Malezji.
+w1744532378709 | A2 | home | آیینه: پنجره=panjare; عکس=aks; آب=āb | fa: خودشو توی آیینه نگاه کرد. | tr: Xodešo tuye āyine negāh kard. | pl: Przejrzał się w lustrze.
+w1744532378710 | B1 | home | فرش: پسته=pesteye; زعفرون=za'farune; خاویار=xāviyāre | fa: فرش ایرانی خیلی معروفه. | tr: Farše Irāni xeyli ma'rufe. | pl: Perskie dywany są bardzo znane.
+w1744532378711 | A2 | home | تابلو: ساعت=sā'at; آیینه=āyine; قفسه=qafase | fa: یه تابلو روی دیوار زدیم. | tr: Ye tāblo ruye divār zadim. | pl: Powiesiliśmy obraz na ścianie.
+w1744532378712 | A2 | home | خراب: روشن=rowšan; تموم=tamum; پر=por | fa: ماشین لباسشویی خراب شده. | tr: Māšine lebāsšuyi xarāb šode. | pl: Pralka się zepsuła.
+w1744532378714 | A2 | home | قفسه: کمد=komod; کیف=kif; جعبه=ja'be | fa: کتابارو بذار توی قفسه. | tr: Ketābāro bezār tuye qafase. | pl: Połóż książki na półce. | em: 📚
+w1744532378715 | A2 | home | ظرفشویی: لباسشویی=lebāsšuyi; تحریر=tahrir; حساب=hesāb | fa: ظرفارو بذار توی ماشین ظرفشویی. | tr: Zarfāro bezār tuye māšine zarfšuyi. | pl: Włóż naczynia do zmywarki.
+w1744532378716 | A2 | home | گازه: میزه=mize; یخچاله=yaxcāle; بشقابه=bošqābe | fa: غذا روی گازه. | tr: Qazā ruye gāze. | pl: Jedzenie stoi na kuchence.
+w1744532378717 | A2 | home | گلدونو: کتابو=ketābo; لیوانو=livāno; ساعتو=sā'ato | fa: گلدونو بذار کنار پنجره. | tr: Golduno bezār kenāre panjare. | pl: Postaw doniczkę przy oknie. | em: 🪴
+w1744532378718 | A2 | home | شوفاژ: آب=āb; غذا=qazā; چای=cāy | fa: شوفاژ گرم نیست. | tr: Šofāž garm nist. | pl: Kaloryfer nie grzeje.
+w1744532378719 | A2 | home | سالن: آشپزخونه=āšpazxune; حیاط=hayāt; اتاق=otāq | fa: مهمونا توی سالن نشستن. | tr: Mehmunā tuye sālon nešastan. | pl: Goście siedzą w salonie. | em: 🛋️
+w1744532378720 | B1 | people | نیمکت: صندلی=sandali; زمین=zamin; فرش=farš | fa: یه پیرمرد و یه پیرزن روی نیمکت نشسته بودن. | tr: Ye piremardo ye pirezan ruye nimkat nešaste budan. | pl: Na ławce siedzieli staruszek i staruszka. | em: 👴👵 | w: پیرزن
+w1744532378722 | A2 | home | دمپاییاتو: جوراباتو=jurābāto; کفشاتو=kafšāto; دستکشاتو=dastkešāto | fa: دمپاییاتو بپوش، زمین سرده. | tr: Dampāyiyāto bepuš, zamin sarde. | pl: Włóż kapcie, podłoga jest zimna.
+a1744532378723 | A2 | home | ناهارخوری: تحریر=tahrir; آشپزخونه=āšpazxune; کار=kār
+w1744532378724 | A2 | home | کمد: کیف=kif; ماشین=māšin; یخچال=yaxcāl | fa: لباسامو گذاشتم توی کمد. | tr: Lebāsāmo gozāštam tuye komod. | pl: Włożyłem ubrania do szafy.
+w1744532378725 | A2 | home | مبل: فرش=farš; تخت=taxt; صندلی=sandali | fa: روی مبل خوابش برد. | tr: Ruye mobl xābeš bord. | pl: Zasnął na kanapie. | em: 🛋️
+w1744532378726 | A2 | home | کاناپه‌ی: میز=mize; فرش=farše; یخچال=yaxcāle | fa: یه کاناپه‌ی جدید خریدیم. | tr: Ye kānāpeye jadid xaridim. | pl: Kupiliśmy nową sofę.
+w1744532378727 | B1 | city | کتابخونه‌ی: موزه‌ی=muzeye; بازار=bāzāre; استخر=estaxre | fa: کتابخونه‌ی شهر شنبه‌ها بازه. | tr: Ketābxuneye šahr šanbehā bāze. | pl: Biblioteka miejska jest otwarta w soboty. | em: 📚
+w1744532378728 | B1 | home | زیرشیروانی: حیاط=hayāt; زیرزمین=zirzamin; پارکینگ=pārking | fa: وسایل قدیمی‌رو بردیم زیرشیروانی. | tr: Vasāyele qadimiro bordim zirširvāni. | pl: Zanieśliśmy stare rzeczy na strych.
+w1744532378729 | B1 | city | ساختمان: خیابون=xiyābune; درخت=deraxte; کوه=kuhe | fa: اون ساختمان بلند بیمارستانه. | tr: Un sāxtemāne boland bimārestāne. | pl: Ten wysoki budynek to szpital. | em: 🏢
+w1744532378730 | A2 | home | سوم: اول=avval; دوم=dovvom; پنجم=panjom | fa: ما طبقه‌ی سوم زندگی می‌کنیم. | tr: Mā tabaqeye sevvom zendegi mikonim. | pl: Mieszkamy na trzecim piętrze.
+a1744532378731 | A2 | home | مهمان: خواب=xāb; بچه=bacce; کار=kār
+w1744532378732 | A1 | nature | چاقه: لاغره=lāqare; پیره=pire; کوچیکه=kucike | fa: گربه‌مون خیلی چاقه. | tr: Gorbamun xeyli cāqe. | pl: Nasz kot jest bardzo gruby. | em: 🐈
+w1744532378733 | A2 | people | داییم: عموم=amum; خاله‌م=xālam; عمه‌م=ammam | fa: داییم توی شیراز زندگی می‌کنه. | tr: Dāyim tuye Širāz zendegi mikone. | pl: Brat mojej mamy mieszka w Szirazie.
+a1744532378734 | A2 | basics | می‌بینیم: دیدیم=didim; می‌بینن=mibinan; ببینیم=bebinim | fa: همدیگه‌رو می‌بینیم. | tr: Hamdigaro mibinim.
+v1744532378735 | A1 | basics | بردار: بذار=bezār; ببند=beband; بخر=bexar | fa: کیفتو بردار. | tr: Kifeto bardār. | pl: Weź swoją torbę.
+w1744532378736 | B1 | body | چونه‌ش: دستش=dasteš; پاش=pāš; زانوش=zānuš | fa: چونه‌ش زخم شده. | tr: Cunaš zaxm šode. | pl: Ma ranę na podbródku. | em: 🩹
+w1744532378737 | A1 | people | ریش: سبیل=sebil; عینک=einak; ماشین=māšin | fa: بابام ریش داره. | tr: Bābām riš dāre. | pl: Mój tata ma brodę.
+w1744532378738 | A2 | home | سوراخ: عکس=aks; ساعت=sā'at; تابلو=tāblo | fa: یه سوراخ توی دیوار هست. | tr: Ye surāx tuye divār hast. | pl: W ścianie jest dziura.
+w1744532378739 | B1 | basics | گفتگوی: سفر=safare; جلسه‌ی=jalaseye; روز=ruze | fa: یه گفتگوی طولانی داشتیم. | tr: Ye goftoguye tulāni dāštim. | pl: Mieliśmy długą rozmowę. | em: 💬
+w1744532378740 | A2 | people | خاله‌م: داییم=dāyim; عموم=amum; عمه‌م=ammam | fa: خاله‌م برامون شیرینی آورد. | tr: Xālam barāmun širini āvord. | pl: Siostra mojej mamy przyniosła nam słodycze.
+w1744532378741 | A2 | people | عمه‌م: خاله‌م=xālam; داییم=dāyim; عموم=amum | fa: عمه‌م معلمه. | tr: Ammam mo'alleme. | pl: Siostra mojego taty jest nauczycielką.
+w1744532378742 | A2 | people | عموم: داییم=dāyim; خاله‌م=xālam; عمه‌م=ammam | fa: عموم دو تا بچه داره. | tr: Amum do tā bacce dāre. | pl: Brat mojego taty ma dwoje dzieci.

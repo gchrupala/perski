@@ -34,7 +34,7 @@ v1744532378532 | A1 | home | بزن: زدم=zadam; می‌زنم=mizanam; زدی
 v1744532378533 | A2 | body | مریض: خسته=xaste; گرسنه=gorosne; بیدار=bidār | fa: فکر کنم مریض شدم. | tr: Fekr konam mariz šodam. | pl: Chyba się rozchorowałem. | em: 🤒
 v1744532378534 | A2 | feelings | دیدم: می‌بینم=mibinam; دیدی=didi; ببینم=bebinam | fa: دیشب خواب بدی دیدم. | tr: Dišab xābe badi didam. | pl: Zeszłej nocy miałem zły sen. | em: 😴
 v1744532378535 | B1 | work | شدن: می‌شن=mišan; شد=šod; شدیم=šodim | fa: وقتی معلم اومد، همه بلند شدن. | tr: Vaqti mo'allem umad, hame boland šodan. | pl: Kiedy nauczyciel wszedł, wszyscy wstali.
-v1744532378536 | B1 | people | آینه: پنجره=panjare; در=dar; تلویزیون=televiziyon | fa: خواهرم یه ساعت جلوی آینه آرایش می‌کنه. | tr: Xāharam ye sā'at jeloye āyne ārāyeš mikone. | pl: Moja siostra maluje się godzinę przed lustrem.
+v1744532378536 | B1 | people | آیینه: پنجره=panjare; در=dar; تلویزیون=televiziyon | fa: خواهرم یه ساعت جلوی آیینه آرایش می‌کنه. | tr: Xāharam ye sā'at jeloye āyine ārāyeš mikone. | pl: Moja siostra maluje się godzinę przed lustrem.
 v1744532378537 | A1 | basics | صبر: کمک=komak; نگاه=negāh; فکر=fekr | fa: یه لحظه صبر کن. | tr: Ye lahze sabr kon. | pl: Zaczekaj chwilę. | em: ✋
 v1744532378538 | A2 | city | ایستگاه: خونه=xune; کافه=kāfe; مدرسه=madrese | fa: توی ایستگاه منتظرتم. | tr: Tuye istgāh montazeretam. | pl: Czekam na ciebie na przystanku. | em: 🚏
 v1744532378539 | A2 | city | اتوبوس: تاکسی=tāksi; قطار=qatār; مترو=metro | fa: سوار اتوبوس شدیم. | tr: Savāre otobus šodim. | pl: Wsiedliśmy do autobusu. | em: 🚌
