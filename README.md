@@ -18,11 +18,14 @@ To install it on a tablet or phone, the files need an https address, such as Git
 
 ## Content
 
-`data/phrases.js` holds PHRASE_COUNT phrases, written for this app from the Anki deck "Perski":
+`data/phrases.js` holds 1902 phrases, written for this app from the Anki deck "Perski":
 
 | Level | Phrases |
 | --- | --- |
-LEVEL_ROWS
+| A1 | 284 |
+| A2 | 721 |
+| B1 | 658 |
+| B2 | 239 |
 
 - The phrases and sentences of the deck were kept, corrected where needed (ids `a<Anki note id>`).
 - Each single word of the deck was put into a short phrase or sentence where it is used as people use it (*Saram dard mikone.* for سر, head), with the id `w<note id>`. Several words may share one phrase.
@@ -30,7 +33,17 @@ LEVEL_ROWS
 - Each phrase has a level (A1 to B2, judged by its words, grammar and topic), a theme (food, city, feelings and so on), the Anki words it uses (shown under the card once it is answered, from `data/words.js`), and a gap: the token left out on gap cards, with three wrong options.
 - Script and transcription are in the same register: colloquial (اون – *un*, می‌رم – *miram*, خونه – *xune*), except proverbs and the language of news at B2, which are formal in both.
 - The transcription is that of the Anki deck. It writes ā a e o i u, ow, ey, b p t s j c h x d z r ž š q f k g l m n v y, with *c* for چ (*Cerāq*, *cešm*). It writes ' for ʿeyn and hamze inside a word or at its end (*ba'd*, *sā'at*, *šoru'*), and nothing at its start (*asal*, *aks*). The ezafe is joined to its word (*ketābe man*, *xuneye mā*), and so is "and" (*garmo narm*, *mano to*, *šasto panj*).
-- The script and the transcription of a phrase match word for word (`PERSIAN.tokens`), for gap and building cards. A script word that is only و belongs to the word before it, so گرم و نرم matches *garmo narm*. In formal Persian, *va* is written apart and belongs to the word before it in the same way.
+- The object marker را is joined in colloquial phrases, as *-o* after a consonant and *-ro* after a vowel (کتابو – *ketābo*, خونه‌رو – *xunaro*). The indefinite *-i* after a vowel is written *-yi* (*bacceyi*).
+- The script and the transcription of a phrase match word for word (`PERSIAN.tokens`), for gap and building cards. A script word that is only و belongs to the word before it, so گرم و نرم matches *garmo narm*. In formal Persian, *va* is written apart and belongs to the word before it in the same way. A compound is written with a half-space (ZWNJ) and is one word in both (کیسه‌خواب – *kisexāb*).
+
+The phrases are written in `content/*.txt`, one line each, and `tools/build_phrases.py` makes `data/phrases.js` from them and the notes of `data/anki.json`:
+
+```
+python3 tools/build_phrases.py          # write data/phrases.js
+python3 tools/build_phrases.py todo 20  # the next 20 notes no phrase keeps or uses
+```
+
+A line gives the id, level, theme and gap of a phrase, and its Persian, transcription, Polish and picture where they differ from the note (the format is at the top of the tool). The tool finds the Anki words of a phrase by their Persian, except forms with more than one meaning (`NO_AUTO`), which a line names with `w:`. It also puts the half-space the deck often leaves out after the verb prefix می or نمی (میکنم → می‌کنم), but not in words such as میز or میوه (`NOT_PREFIX`, `NOT_VERB`).
 
 The content has not been checked by a teacher.
 
@@ -123,7 +136,9 @@ Loading `anki-progress.json` in the settings adds the Anki cards fa-pl, pl-fa an
 - `srs.js`: FSRS, from MaxApki.
 - `data/phrases.js`: the phrases.
 - `data/words.js`: the Anki words the phrases use; made by `tools/anki_import.py words data/anki.json data/phrases.js`.
-- `data/anki.json`: the notes of the Anki deck, cleaned up; made by `tools/anki_import.py notes Perski.apkg` (HTML and invisible marks removed, Arabic ي ك replaced, the few *č* and *ʼ* of the deck written *c* and ', duplicates merged, and the ʿeyn and hamze of 29 notes made to agree between script and transcription: `FIXES` in the tool).
+- `data/anki.json`: the notes of the Anki deck, cleaned up; made by `tools/anki_import.py notes Perski.apkg` (HTML and invisible marks removed, Arabic ي ك replaced, the few *č* and *ʼ* of the deck written *c* and ', duplicates merged, and 129 notes corrected: typing mistakes, compounds joined with a half-space, and the ʿeyn and hamze made to agree between script and transcription (`FIXES` in the tool).
+- `content/*.txt`: the phrases, as written; see [Content](#content).
+- `tools/build_phrases.py`: makes `data/phrases.js` from `content/` and lists the notes left.
 - `tools/anki_import.py`: reads the Anki deck (notes, words, progress).
 - `tools/make_icons.js`, `icons/icon.html`: the app icon and how the PNG files are made.
 - `manifest.webmanifest`, `sw.js`, `icons/`, `fonts/`: the installable, offline app. Lexend and Vazirmatn are under the SIL Open Font License.
