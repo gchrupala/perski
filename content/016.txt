@@ -64,7 +64,7 @@ a1767258348158 | B2 | nature | شفق: خرس=xerse; ستاره=setāreye; دا�
 a1767686222857 | A1 | basics | نشدم: شدم=šodam; نشد=našod; نشدی=našodi
 a1767864487684 | B1 | leisure | ترمز: رانندگی=rānandegi; شنا=šenā; اسکی=eski
 a1768377486999 | A2 | clothes | پاره‌رو: کثیفو=kasifo; گشادو=gošādo; قرمزو=qermezo
-a1768421040395 | A1 | food | انار: پرتقال=porteqāl; سیب=sib; هویج=havij
+a1768421040395 | A1 | food | انار: پرتقال=porteqāl; سیب=sib; هویج=havij | tr: āb anār
 a1768464825132 | B2 | society | زنان: کودکان=kudakān; حیوانات=heyvānāt; مردان=mardān
 a1768464925859 | B1 | nature | آبکی: سنگین=sangin; سبک=sabok; تازه=tāze
 a1768465103771 | A2 | city | ما: اونا=unā; شما=šomā; تو=to

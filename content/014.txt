@@ -35,7 +35,7 @@ w1744532380187 | B2 | nature | آبگیر: آشپزخونه=āšpazxune; خیا�
 w1744532380188 | A2 | nature | غاز: گنجشک=gonješk; کبوتر=kabutar; جوجه=juje | fa: غاز از اردک بزرگ‌تره. | tr: Qāz az ordak bozorgtare. | pl: Gęś jest większa od kaczki.
 w1744532380189 | B1 | nature | تیغ: گل=gole; برگ=barge; ریشه‌ی=rišeye | fa: تیغ کاکتوس رفت توی دستم. | tr: Tiqe kāktus raft tuye dastam. | pl: Kolec kaktusa wbił mi się w rękę. | em: 🌵
 w1744532380190 | B1 | nature | لاک‌پشتا: سگا=sagā; گربه‌ها=gorbehā; مرغا=morqā | fa: لاک‌پشتا صد سال عمر می‌کنن. | tr: Lākpoštā sad sāl omr mikonan. | pl: Żółwie żyją sto lat.
-a1744532380191 | B2 | food | قوره: انار=anār; پرتقال=porteqāl; هویج=havij | tr: ābe qure | em: 🍇
+a1744532380191 | B2 | food | قوره: انار=anār; پرتقال=porteqāl; هویج=havij | em: 🍇
 w1744532380193 | B1 | nature | غنچه‌های: برگای=bargāye; شاخه‌های=šāxehāye; ریشه‌های=rišehāye | fa: غنچه‌های گل رز باز شدن. | tr: Qoncehāye gole roz bāz šodan. | pl: Pąki róży się otworzyły. | em: 🌹
 w1744532380194 | B1 | work | غایب: مریض=mariz; خسته=xaste; گرسنه=gorosne | fa: امروز سه نفر غایب بودن. | tr: Emruz se nafar qāyeb budan. | pl: Dziś trzy osoby były nieobecne.
 w1744532380195 | A2 | people | دوقلوان: برادرن=barādaran; همسایه‌ان=hamsāyean; دوستن=dustan | fa: اونا دوقلوان. | tr: Unā doqoluan. | pl: Oni są bliźniakami. | em: 👯
