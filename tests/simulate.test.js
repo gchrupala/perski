@@ -29,7 +29,7 @@ function simulate(days, wrongEvery) {
       if (!c) break;
       const { phrase, kind } = C.splitId(c.id);
       const p = BY_ID.get(phrase);
-      if ('mtrg'.includes(kind)) C.choices(kind, p, PHRASES, rng);
+      if ('mtg'.includes(kind)) C.choices(kind, p, PHRASES, rng);
       if (kind === 'b') C.tiles(p, PHRASES, rng);
       const before = cards[c.id] || SRS.newCard(c.id);
       if (before.type === 'new') {

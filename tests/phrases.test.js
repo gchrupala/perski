@@ -6,6 +6,7 @@ const { PHRASES } = require('../data/phrases.js');
 const { WORDS } = require('../data/words.js');
 const C = require('../cards.js');
 const P = require('../persian.js');
+const A = require('../answer.js');
 
 const THEMES = 'basics people body food home clothes city time nature work shopping feelings leisure society proverbs'.split(' ');
 // A word of the transcription: ' (ʿeyn, hamze) never at its start.
@@ -114,7 +115,7 @@ test('every level has phrases of many themes', () => {
 
 test('every card with answers to pick from has four different answers', () => {
   for (const p of PHRASES) {
-    for (const kind of C.kindsOf(p).filter((k) => 'mtrg'.includes(k))) {
+    for (const kind of C.kindsOf(p).filter((k) => 'mtg'.includes(k))) {
       const { options, right } = C.choices(kind, p, PHRASES);
       const text = options.map((o) => (o.pl || o.fa || o.tr));
       assert.equal(new Set(text).size, 4, `${p.id}.${kind}: ${text}`);
@@ -123,12 +124,24 @@ test('every card with answers to pick from has four different answers', () => {
   }
 });
 
-test('reading cards: the wrong answers are misreadings of the same script', () => {
-  let short = 0;
+test('typed cards: one kind for each phrase of up to three words, none for longer', () => {
+  const n = { k: 0, r: 0, z: 0 };
+  let cards = 0;
   for (const p of PHRASES) {
-    const m = P.misreadings(p.tr, 3, Math.random, p.fa);
-    if (m.length < 3) short += 1;
+    const kinds = C.kindsOf(p);
+    cards += kinds.length;
+    const typed = kinds.filter((k) => C.TYPED.includes(k));
+    assert.equal(typed.length, C.tokenCount(p) <= C.MAX_TYPED_TOKENS ? 1 : 0, p.id);
+    for (const k of typed) n[k] += 1;
   }
-  // only very short phrases may need other phrases to fill up
-  assert.ok(short < PHRASES.length * 0.02, String(short));
+  for (const k of C.TYPED) assert.ok(n[k] > 250, JSON.stringify(n));
+  // typing stays rare: under one card in seven
+  assert.ok((n.k + n.r + n.z) / cards < 1 / 7, JSON.stringify(n) + ' of ' + cards);
+});
+
+test('spelling cards: the Persian of the phrase is right typed as it is, and without its half-spaces', () => {
+  for (const p of PHRASES.filter((x) => C.kindsOf(x).includes('z'))) {
+    assert.equal(A.checkScript(p.fa, [p.fa]), 'right', p.id);
+    assert.equal(A.checkScript(p.fa.replace(/\u200c/g, ' '), [p.fa]), 'right', p.id);
+  }
 });

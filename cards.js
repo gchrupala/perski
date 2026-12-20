@@ -2,18 +2,20 @@
  * The cards made from the phrases, what each waits for, the answers to pick
  * from, today's queues and the ratings.
  *
- * Each phrase (data/phrases.js) gives cards of up to six kinds:
+ * Each phrase (data/phrases.js) gives cards of up to five kinds:
  *   m  meaning: the Persian; pick the Polish of 4          (every phrase)
  *   t  translation: the Polish; pick the Persian of 4      (every phrase)
- *   r  reading: the script alone; pick the transcription of 4, the wrong
- *      ones misreadings of the same script                 (every phrase)
  *   g  gap: the Polish and the Persian with a gap; pick the missing word
  *      of 4                                                 (phrases with a gap)
  *   b  building: the Polish; put the Persian words in order (3+ words)
- *   k  writing: the Polish; type the transcription          (up to 4 words)
+ * and, if it has up to MAX_TYPED_TOKENS words, one card typed, of one of
+ * three kinds (typedKind: the same for a phrase on every device):
+ *   k  writing: the Polish; type the transcription
+ *   r  reading: the script alone; type the transcription
+ *   z  spelling: the transcription and the Polish; type the script
  * A phrase starts with m. t, r and g wait until m is learned (past its
- * first-day steps), b and k until t is. No new card of a phrase comes on a
- * day when another card of it was answered.
+ * first-day steps), b, k and z until t is. No new card of a phrase comes on
+ * a day when another card of it was answered.
  *
  * New phrases come level by level (A1, A2, B1, B2), in a random order within
  * a level. A level starts once NEXT_LEVEL_AT of the one before has started;
@@ -28,25 +30,47 @@
   const SRS = isNode ? require('./srs.js') : root.SRS;
   const P = isNode ? require('./persian.js') : root.PERSIAN;
 
-  const KINDS = ['m', 't', 'r', 'g', 'b', 'k'];
-  const BASE = { m: null, t: 'm', r: 'm', g: 'm', b: 't', k: 't' };
+  // The letters stay those of the saved progress: r was a reading card with
+  // four answers to pick from, and its progress goes on with the typed one.
+  const KINDS = ['m', 't', 'r', 'g', 'b', 'k', 'z'];
+  const BASE = { m: null, t: 'm', r: 'm', g: 'm', b: 't', k: 't', z: 't' };
+  const TYPED = ['k', 'r', 'z'];
   const LEVELS = ['A1', 'A2', 'B1', 'B2'];
   const NEXT_LEVEL_AT = 0.5;
-  const MAX_WRITE_TOKENS = 4;
+  const MAX_TYPED_TOKENS = 3;
   const MASTERED_DAYS = 21;
 
   function tokenCount(phrase) {
     return P.tokens(phrase.fa).length;
   }
 
+  // The one typed kind of a phrase, or null: typing is slow, so a phrase of
+  // up to MAX_TYPED_TOKENS words has one typed card, and a longer one none.
+  // The kind comes from the phrase id (FNV-1a), so a third of the phrases
+  // get each.
+  function typedKind(phrase) {
+    if (tokenCount(phrase) > MAX_TYPED_TOKENS) return null;
+    let h = 0x811c9dc5;
+    for (let i = 0; i < phrase.id.length; i++) h = Math.imul(h ^ phrase.id.charCodeAt(i), 16777619) >>> 0;
+    return TYPED[h % TYPED.length];
+  }
+
+  // The kinds of a phrase, worked out once per phrase (queues asks for them
+  // for every phrase, at every card).
+  const kindsCache = new WeakMap();
   function kindsOf(phrase) {
+    let kinds = kindsCache.get(phrase);
+    if (kinds) return kinds;
     const n = tokenCount(phrase);
-    return KINDS.filter((k) => {
+    const typed = typedKind(phrase);
+    kinds = KINDS.filter((k) => {
       if (k === 'g') return !!phrase.gap;
       if (k === 'b') return n >= 3;
-      if (k === 'k') return n <= MAX_WRITE_TOKENS;
+      if (TYPED.includes(k)) return k === typed;
       return true;
     });
+    kindsCache.set(phrase, kinds);
+    return kinds;
   }
 
   function cardId(phraseId, kind) {
@@ -279,7 +303,7 @@
 
   /*
    * The answers of a card with answers to pick from: { options, right }.
-   * An option is { pl } for m, { fa, tr } for t and g, { tr } for r.
+   * An option is { pl } for m, { fa, tr } for t and g.
    */
   function choices(kind, phrase, phrases, rng = Math.random) {
     let right;
@@ -290,13 +314,6 @@
     } else if (kind === 't') {
       right = { fa: phrase.fa, tr: phrase.tr };
       wrong = similarPhrases(phrase, phrases, 'fa', 3, rng).map((x) => ({ fa: x.fa, tr: x.tr }));
-    } else if (kind === 'r') {
-      right = { tr: phrase.tr };
-      wrong = P.misreadings(phrase.tr, 3, rng, phrase.fa).map((tr) => ({ tr }));
-      if (wrong.length < 3) {
-        const more = similarPhrases(phrase, phrases, 'tr', 3 - wrong.length, rng);
-        wrong = wrong.concat(more.map((x) => ({ tr: x.tr })));
-      }
     } else if (kind === 'g') {
       const toks = P.tokens(phrase.fa);
       const trs = P.tokens(phrase.tr);
@@ -345,30 +362,33 @@
 
   // ---------- ratings ----------
 
-  // Seconds within which a right answer is Easy, by kind and length.
+  // Seconds within which a right answer is Easy, by kind and length. For a
+  // typed card, to the first letter typed: reading the script takes a moment
+  // more, and spelling the time to switch to a Persian keyboard.
   function easySeconds(kind, nTokens) {
     const extra = Math.max(0, nTokens - 2);
-    if (kind === 'r') return 7 + extra;
     if (kind === 'b') return 4 + 1.5 * nTokens;
-    if (kind === 'k') return 6; // to the first letter typed
+    if (kind === 'k') return 6;
+    if (kind === 'r') return 7;
+    if (kind === 'z') return 8;
     return 5 + 0.7 * extra;
   }
 
   /*
    * outcome: 'right', 'nearly', 'wrong', or 'override' (a typed answer the
- * learner counted as right: Good); seconds: the time to answer (for
-   * k, to the first letter typed). A right answer picked among four the first
-   * time a card is seen is never Easy: it may be a guess. Easy is also not
-   * given during the learning steps (srs.autoGrade).
+   * learner counted as right: Good); seconds: the time to answer (for a
+   * typed card, to the first letter typed). A right answer picked among four
+   * the first time a card is seen is never Easy: it may be a guess. Easy is
+   * also not given during the learning steps (srs.autoGrade).
    */
   function grade(kind, outcome, seconds, card, nTokens) {
     if (outcome === 'wrong') return SRS.AGAIN;
     if (outcome === 'override') return SRS.GOOD;
     if (outcome === 'nearly') return SRS.HARD;
     const easy = easySeconds(kind, nTokens);
-    const slow = kind === 'k' ? Infinity : easy * 3;
+    const slow = TYPED.includes(kind) ? Infinity : easy * 3;
     if (seconds > slow) return SRS.HARD;
-    const picked = kind === 'm' || kind === 't' || kind === 'r' || kind === 'g';
+    const picked = kind === 'm' || kind === 't' || kind === 'g';
     const easyOk = card.type === 'review' || (card.type === 'new' && !picked);
     return seconds <= easy && easyOk ? SRS.EASY : SRS.GOOD;
   }
@@ -376,11 +396,13 @@
   const api = {
     KINDS,
     BASE,
+    TYPED,
     LEVELS,
     NEXT_LEVEL_AT,
-    MAX_WRITE_TOKENS,
+    MAX_TYPED_TOKENS,
     MASTERED_DAYS,
     tokenCount,
+    typedKind,
     kindsOf,
     cardId,
     splitId,

@@ -8,7 +8,7 @@ This is the plan. The first version is built and differs from it; the [README](.
 
 - **Phrases, not words.** There are no cards of single words. The deck's phrases and sentences were kept, each single word was put into a short phrase that uses it, and each verb into a sentence with the verb conjugated; the words are shown under the card once it is answered.
 - **Levels.** Every phrase has a level, A1 to B2, and new phrases come level by level, as in JęzykiMax.
-- **Kinds.** Built: meaning (`m`), translation (`t`), reading (`r`), gap (`g`, with written wrong options, the Polish shown), building (`b`) and writing (`k`, transcription only). Not yet: `e`, `v` (the verbs are practised in the gaps of their sentences), `z`, `l`, `p`, `q`, `o`, `h`.
+- **Kinds.** Built: meaning (`m`), translation (`t`), gap (`g`, with written wrong options, the Polish shown), building (`b`), and three typed kinds, of which a phrase of up to 3 words has one and a longer phrase none: writing (`k`, transcription only), reading (`r`, typed, as `e` below; the reading picked of 4 was dropped) and spelling (`z`, typed in script, not picked). Not yet: `v` (the verbs are practised in the gaps of their sentences), `l`, `p`, `q`, `o`, `h`.
 - **Content written anew** with a language model from the deck, script and transcription in one register (colloquial, formal for proverbs and news), not checked by a teacher.
 
 [Open questions](#open-questions) lists what still needs a decision.

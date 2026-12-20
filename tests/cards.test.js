@@ -21,15 +21,31 @@ const NOW = new Date(2026, 11, 6, 10, 0).getTime();
 const DAY = 86400000;
 
 test('kinds of card of a phrase', () => {
-  assert.deepEqual(C.kindsOf(P[0]), ['m', 't', 'r', 'g', 'k']);
-  assert.deepEqual(C.kindsOf(P[2]), ['m', 't', 'r', 'g', 'b', 'k']);
+  assert.deepEqual(C.kindsOf(P[0]), ['m', 't', 'r', 'g']);
+  assert.deepEqual(C.kindsOf(P[1]), ['m', 't', 'r', 'g', 'b']);
+  // four words: no typed card
+  assert.deepEqual(C.kindsOf(P[2]), ['m', 't', 'g', 'b']);
+  assert.deepEqual(C.kindsOf(P[3]), ['m', 't', 'g', 'k']);
+  assert.deepEqual(C.kindsOf(P[4]), ['m', 't', 'g', 'b', 'z']);
   const long = { ...P[2], fa: 'a b c d e', tr: 'a b c d e', gap: null };
-  assert.deepEqual(C.kindsOf(long), ['m', 't', 'r', 'b']);
+  assert.deepEqual(C.kindsOf(long), ['m', 't', 'b']);
+});
+
+test('one typed card for a phrase of up to three words, a third of each kind', () => {
+  const n = { k: 0, r: 0, z: 0 };
+  for (let i = 0; i < 3000; i++) n[C.typedKind({ id: 'w' + (1744532337110 + i * 7), fa: 'a b c' })] += 1;
+  for (const k of C.TYPED) assert.ok(n[k] > 900 && n[k] < 1100, JSON.stringify(n));
+  assert.equal(C.typedKind({ id: 'a1', fa: 'a b c d' }), null);
+  // the same on every device
+  assert.equal(C.typedKind({ id: 'a1', fa: 'a' }), 'r');
+  assert.equal(C.typedKind({ id: 'w4', fa: 'a' }), 'k');
+  assert.equal(C.typedKind({ id: 'w5', fa: 'a' }), 'z');
 });
 
 test('card numbers for the review log', () => {
   assert.equal(C.cardNumber('a1744532337110.m'), 17445323371100);
   assert.equal(C.cardNumber('w1744532337110.k'), 17445323371105);
+  assert.equal(C.cardNumber('w1744532337110.z'), 17445323371106);
 });
 
 test('new phrases come level by level, a level starting half way through the one before', () => {
@@ -47,7 +63,7 @@ test('new phrases come level by level, a level starting half way through the one
   assert.equal(without.size, 100);
 });
 
-test('a phrase starts with m; t, r and g wait for m, b and k for t', () => {
+test('a phrase starts with m; t, r and g wait for m, b, k and z for t', () => {
   let q = C.queues(P, {}, SETTINGS, DAY0, NOW);
   assert.deepEqual(q.fresh.map((c) => c.id.split('.')[1]), ['m', 'm', 'm', 'm', 'm']);
   assert.ok(q.fresh.every((c) => c.start));
@@ -64,6 +80,11 @@ test('a phrase starts with m; t, r and g wait for m, b and k for t', () => {
   const tAnswered = SRS.answer(SRS.newCard('a1.t'), SRS.GOOD, NOW, SRS.DEFAULTS);
   q = C.queues(P, { ...cards, 'a1.t': tAnswered }, SETTINGS, DAY0, NOW + 1000);
   assert.deepEqual(q.fresh.filter((c) => c.id.startsWith('a1.')).map((c) => c.id), []);
+  // m and t of w5 learned
+  const w5 = {};
+  for (const k of ['m', 't']) w5['w5.' + k] = SRS.answer(SRS.newCard('w5.' + k), SRS.EASY, NOW - 2 * DAY, SRS.DEFAULTS);
+  q = C.queues(P, w5, SETTINGS, DAY0, NOW);
+  assert.deepEqual(q.fresh.filter((c) => c.id.startsWith('w5.')).map((c) => c.id), ['w5.g', 'w5.b', 'w5.z']);
 });
 
 test('two daily limits: new phrases and new exercises', () => {
@@ -71,7 +92,7 @@ test('two daily limits: new phrases and new exercises', () => {
   for (const p of P) cards[p.id + '.m'] = SRS.answer(SRS.newCard(p.id + '.m'), SRS.EASY, NOW - DAY, SRS.DEFAULTS);
   const q = C.queues(P, cards, { ...SETTINGS, newExercises: 4 }, { items: 0, exercises: 1 }, NOW);
   assert.equal(q.fresh.length, 3);
-  assert.equal(q.waiting.exercises, 15);
+  assert.equal(q.waiting.exercises, 12);
 });
 
 test('a kind switched off: its cards do not come, and the next one waits for the base of its base', () => {
@@ -81,7 +102,7 @@ test('a kind switched off: its cards do not come, and the next one waits for the
 });
 
 test('answers to pick from: four different, one right', () => {
-  for (const kind of ['m', 't', 'r', 'g']) {
+  for (const kind of ['m', 't', 'g']) {
     for (const p of P) {
       const { options, right } = C.choices(kind, p, P);
       assert.equal(options.length, 4, kind + ' ' + p.id);
@@ -89,7 +110,6 @@ test('answers to pick from: four different, one right', () => {
       assert.equal(new Set(text).size, 4, kind + ' ' + text);
       if (kind === 'm') assert.equal(options[right].pl, p.pl);
       if (kind === 't') assert.equal(options[right].fa, p.fa);
-      if (kind === 'r') assert.equal(options[right].tr, p.tr);
     }
   }
 });
@@ -113,4 +133,10 @@ test('ratings', () => {
   assert.equal(C.grade('k', 'right', 2, fresh, 3), SRS.EASY);
   assert.equal(C.grade('m', 'right', 40, review, 3), SRS.HARD);
   assert.equal(C.grade('k', 'override', 2, review, 3), SRS.GOOD);
+  // typed: the time to the first letter, never Hard for being slow
+  assert.equal(C.grade('r', 'right', 6, fresh, 2), SRS.EASY);
+  assert.equal(C.grade('z', 'right', 7.5, review, 2), SRS.EASY);
+  assert.equal(C.grade('r', 'right', 60, review, 2), SRS.GOOD);
+  assert.equal(C.grade('z', 'nearly', 2, review, 2), SRS.HARD);
+  assert.throws(() => C.choices('r', P[0], P));
 });

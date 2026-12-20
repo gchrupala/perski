@@ -28,13 +28,31 @@
     return 'wrong';
   }
 
+  /*
+   * The same for an answer typed in Persian script (accepted: the Persian of
+   * the phrase and the answers counted as right before). Spaces, half-spaces,
+   * punctuation, vowel marks and Arabic forms of letters (ي ك) do not count.
+   *   'right'   the same after PERSIAN.normalizeScript,
+   *   'nearly'  different only in the hamze or the madda (اسان for آسان,
+   *             مسئله written مسیله): rated Hard,
+   *   'wrong'   otherwise.
+   */
+  function checkScript(typed, accepted) {
+    const t = P.normalizeScript(typed);
+    if (!t) return 'wrong';
+    if (accepted.some((a) => P.normalizeScript(a) === t)) return 'right';
+    const l = P.looseScript(typed);
+    if (accepted.some((a) => P.looseScript(a) === l)) return 'nearly';
+    return 'wrong';
+  }
+
   // Whether text typed so far may still become the answer: used to type the
   // right answer after a wrong one.
   function startsRight(typed, answer) {
     return P.fold(answer).startsWith(P.fold(typed));
   }
 
-  const api = { check, startsRight };
+  const api = { check, checkScript, startsRight };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.ANSWER = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -80,6 +80,8 @@
   .prompt .emoji { font-size: 34px; display: block; margin-top: 6px; }
   .prompt .tr { font-size: 18px; margin-top: 2px; }
   .prompt .small-pl { font-size: 17px; color: var(--muted); margin-bottom: 10px; }
+  .prompt .tr.big { font-size: 26px; font-weight: 500; color: var(--ink); }
+  .prompt .small-pl.under { margin: 8px 0 0; }
   .gap-slot { display: inline-block; min-width: 3.2em; border-bottom: 2.5px solid var(--accent); margin: 0 0.15em; color: var(--accent); }
   .gap-slot.filled { border-bottom-color: var(--good); color: var(--good); }
 
@@ -124,6 +126,8 @@
   .write input:focus { outline: none; border-color: var(--accent); }
   .write input.right { border-color: var(--good); background: var(--good-soft); }
   .write input.wrong { border-color: var(--bad); background: var(--bad-soft); }
+  .write input.script { font-family: var(--fa); font-size: 23px; padding: 6px 12px; }
+  .write input.script::placeholder { font-family: "Lexend", system-ui, sans-serif; font-size: 16px; }
   .letters { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
   .letters button { background: #fff; border: 1px solid var(--line); border-radius: 8px; min-width: 40px; padding: 4px 8px; font-size: 18px; }
   .btn {
@@ -237,24 +241,29 @@ const BY_ID = new Map(PHRASES.map((p) => [p.id, p]));
 const WORDS = new Map(PERSKI_WORDS.WORDS.map(([id, fa, tr, pl]) => [Number(id), { fa, tr, pl }]));
 
 const KIND_NAMES = {
-  m: 'Znaczenie', t: 'Tłumaczenie', r: 'Czytanie', g: 'Luka', b: 'Układanie zdań', k: 'Pisanie',
+  m: 'Znaczenie', t: 'Tłumaczenie', r: 'Czytanie', g: 'Luka', b: 'Układanie zdań', k: 'Pisanie', z: 'Pisownia',
 };
 const KIND_ASK = {
   m: 'Co to znaczy?',
   t: 'Jak to powiedzieć po persku?',
-  r: 'Jak to przeczytać?',
+  r: 'Jak to przeczytać? Wpisz transkrypcję',
   g: 'Jakiego słowa brakuje?',
   b: 'Ułóż to zdanie po persku',
   k: 'Napisz to po persku (transkrypcją)',
+  z: 'Napisz to pismem perskim',
 };
 const KIND_EXPLAIN = {
   m: 'Perski tekst, wybierasz polskie znaczenie z czterech.',
   t: 'Polski tekst, wybierasz perski z czterech.',
-  r: 'Samo pismo perskie, wybierasz transkrypcję; złe odpowiedzi to błędne odczytania tego samego zapisu (kropki, krótkie samogłoski, و i ی).',
+  r: 'Samo pismo perskie, wpisujesz transkrypcję.',
   g: 'Znaczenie i perskie zdanie z luką, wybierasz brakujące słowo z czterech.',
   b: 'Polskie zdanie, układasz perskie słowa we właściwej kolejności (wyrażenia od 3 słów).',
-  k: 'Polskie wyrażenie, wpisujesz perskie transkrypcją (wyrażenia do 4 słów).',
+  k: 'Polskie wyrażenie, wpisujesz perskie transkrypcją.',
+  z: 'Transkrypcja i znaczenie, wpisujesz perskie pismo (potrzebna perska klawiatura; spacje i półspacje się nie liczą).',
 };
+// Typing is slow: of Czytanie, Pisanie and Pisownia, a phrase of up to 3 words
+// has one, and a longer phrase none (CARDS.typedKind).
+const TYPED_EXPLAIN = 'Czytanie, Pisanie i Pisownia to karty z wpisywaniem, więc jest ich mniej: wyrażenie do 3 słów ma jedną z nich, dłuższe żadnej.';
 const THEMES = {
   basics: 'podstawy', people: 'ludzie', body: 'ciało i zdrowie', food: 'jedzenie', home: 'dom',
   clothes: 'ubrania', city: 'miasto i podróże', time: 'czas i liczby', nature: 'przyroda',
@@ -270,7 +279,8 @@ const DEFAULT_SETTINGS = {
   newPhrases: 10,
   newExercises: 20,
   levels: ['A1', 'A2', 'B1', 'B2'],
-  kinds: ['m', 't', 'r', 'g', 'b', 'k'],
+  kinds: CARDS.KINDS.slice(),
+  knownKinds: CARDS.KINDS.slice(),
   transcription: 'always', // always | after | never
   retention: 0.9,
   timeLimit: 0, // seconds, 0 = none
@@ -301,13 +311,22 @@ function load() {
   return withDefaults(s);
 }
 
+// Kinds of card added since the settings were saved come switched on.
+// knownKinds lists the kinds the app had when they were saved; settings
+// without it are from before Pisownia (z).
+const FIRST_KINDS = ['m', 't', 'r', 'g', 'b', 'k'];
+
 function withDefaults(s) {
   const base = fresh();
   if (!s || typeof s !== 'object') return base;
+  const settings = { ...base.settings, ...(s.settings || {}) };
+  const known = (s.settings && s.settings.knownKinds) || FIRST_KINDS;
+  settings.kinds = settings.kinds.concat(CARDS.KINDS.filter((k) => !known.includes(k) && !settings.kinds.includes(k)));
+  settings.knownKinds = CARDS.KINDS.slice();
   return {
     ...base,
     ...s,
-    settings: { ...base.settings, ...(s.settings || {}) },
+    settings,
     day: { ...base.day, ...(s.day || {}) },
   };
 }
@@ -418,7 +437,7 @@ function startCard(base, keep) {
     typed: '',
     isNew: !S.cards[base.id] || S.cards[base.id].type === 'new',
   };
-  if (['m', 't', 'r', 'g'].includes(cur.kind)) cur.choice = keep?.choice || CARDS.choices(cur.kind, p, PHRASES);
+  if (['m', 't', 'g'].includes(cur.kind)) cur.choice = keep?.choice || CARDS.choices(cur.kind, p, PHRASES);
   if (cur.kind === 'b') cur.tiles = keep?.tiles || CARDS.tiles(p, PHRASES);
   render();
   startLimit();
@@ -574,7 +593,7 @@ function dontKnow() {
     cur.pickedOption = null;
     cur.state = 'wrong';
     render();
-  } else if (cur.kind === 'k') {
+  } else if (CARDS.TYPED.includes(cur.kind)) {
     cur.state = 'retype';
     render();
     focusInput();
@@ -604,8 +623,13 @@ function untapTile(pos) {
   render();
 }
 
+// A typed card is answered in transcription, or in script on a spelling card.
+const inScript = () => cur.kind === 'z';
+const rightAnswer = () => (inScript() ? cur.phrase.fa : cur.phrase.tr);
+const checkTyped = (value, list) => (inScript() ? ANSWER.checkScript : ANSWER.check)(value, list);
+
 function accepted() {
-  return [cur.phrase.tr].concat(S.variants[cur.id] || []);
+  return [rightAnswer()].concat(S.variants[cur.id] || []);
 }
 
 function submitTyped() {
@@ -615,7 +639,7 @@ function submitTyped() {
   if (cur.state === 'ask') {
     if (!value) return;
     cur.typed = value;
-    const result = ANSWER.check(value, accepted());
+    const result = checkTyped(value, accepted());
     if (result === 'wrong') {
       cur.state = 'wrong';
       render();
@@ -625,7 +649,7 @@ function submitTyped() {
     commit(result, cur.firstKey ?? elapsed(), value);
     finish();
   } else if (cur.state === 'wrong' || cur.state === 'retype') {
-    if (ANSWER.check(value, [cur.phrase.tr]) === 'wrong') {
+    if (checkTyped(value, [rightAnswer()]) === 'wrong') {
       input.classList.add('wrong');
       return;
     }
@@ -693,6 +717,9 @@ function prompt() {
   if (k === 'r') {
     return `<div class="prompt">${fa(p.fa, 'big')}</div>`;
   }
+  if (k === 'z') {
+    return `<div class="prompt"><div class="tr big">${esc(p.tr)}</div><div class="small-pl under">${esc(p.pl)} ${p.emoji ? esc(p.emoji) : ''}</div></div>`;
+  }
   if (k === 'g') {
     const g = gapLine(p, done);
     return `<div class="prompt"><div class="small-pl">${esc(p.pl)}</div>
@@ -749,22 +776,25 @@ function answers() {
     }
     return html;
   }
-  if (k === 'k') {
+  if (CARDS.TYPED.includes(k)) {
     const st = cur.state;
+    const script = inScript();
+    const input = (cls, rest) =>
+      `<input id="typed" class="${script ? 'script' : ''} ${cls}"${script ? ' lang="fa" dir="auto"' : ''} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" ${rest}>`;
     let html = '';
     if (st === 'ask') {
-      html += `<div class="write"><input id="typed" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="np. salām" value="${esc(cur.typed)}"><button class="btn" id="checkBtn">Sprawdź</button></div>`;
+      html += `<div class="write">${input('', `placeholder="${script ? 'np. سلام' : 'np. salām'}" value="${esc(cur.typed)}"`)}<button class="btn" id="checkBtn">Sprawdź</button></div>`;
     } else if (st === 'wrong' || st === 'retype') {
-      html += `<div class="verdict bad">${st === 'wrong' ? `Twoja odpowiedź: ${esc(cur.typed)}` : 'Poprawna odpowiedź:'}</div>`;
+      html += `<div class="verdict bad">${st === 'wrong' ? `Twoja odpowiedź: ${script ? fa(cur.typed) : esc(cur.typed)}` : 'Poprawna odpowiedź:'}</div>`;
       html += `<div class="solution"><div>${fa(cur.phrase.fa)}</div><div class="tr" style="font-size:18px">${esc(cur.phrase.tr)}</div></div>`;
-      html += `<div class="write"><input id="typed" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Przepisz poprawną odpowiedź"><button class="btn" id="checkBtn">OK</button></div>`;
+      html += `<div class="write">${input('', 'placeholder="Przepisz poprawną odpowiedź"')}<button class="btn" id="checkBtn">OK</button></div>`;
       if (st === 'wrong') html += `<div class="buttons" style="justify-content:center;margin-top:10px"><button class="btn secondary" id="overrideBtn">Moja odpowiedź była dobra</button></div>`;
     } else {
       const v = { right: ['good', 'Dobrze!'], nearly: ['near', 'Prawie dobrze'], override: ['good', 'Uznana'], wrong: ['bad', 'Źle'] }[cur.outcome];
-      html += `<div class="write"><input id="typed" class="${cur.outcome === 'wrong' ? 'wrong' : 'right'}" value="${esc(cur.typed)}" disabled></div>`;
+      html += `<div class="write">${input(cur.outcome === 'wrong' ? 'wrong' : 'right', `value="${esc(cur.typed)}" disabled`)}</div>`;
       html += `<div class="verdict ${v[0]}">${v[1]}</div>`;
     }
-    if (st !== 'done') {
+    if (st !== 'done' && !script) {
       html += `<div class="letters">${['ā', 'š', 'ž', 'x', 'q', "'"].map((l) => `<button data-letter="${l}">${l}</button>`).join('')}</div>`;
     }
     return html;
@@ -784,8 +814,8 @@ function afterPanel() {
   // What the card itself shows already is not repeated.
   return `<div class="after">
     ${cur.kind === 'm' || cur.kind === 'r' ? '' : fa(p.fa)}
-    ${cur.kind === 'm' ? '' : `<div class="tr">${esc(p.tr)}</div>`}
-    <div class="pl">${esc(p.pl)} ${p.emoji ? esc(p.emoji) : ''}</div>
+    ${cur.kind === 'm' || cur.kind === 'z' ? '' : `<div class="tr">${esc(p.tr)}</div>`}
+    ${cur.kind === 'z' ? '' : `<div class="pl">${esc(p.pl)} ${p.emoji ? esc(p.emoji) : ''}</div>`}
     ${words ? `<div class="words">${words}</div>` : ''}
     <div class="next-info">${grades[cur.grade] || ''} · następna powtórka ${whenText(cur.after)}</div>
   </div>`;
@@ -1012,7 +1042,7 @@ function drawSettings(msg = '') {
     <div class="setting"><label>Rodzaje kart</label><div class="checks">${CARDS.KINDS.map(
       (k) => `<label title="${esc(KIND_EXPLAIN[k])}"><input type="checkbox" data-kind="${k}"${st.kinds.includes(k) ? ' checked' : ''}> ${KIND_NAMES[k]}</label>`
     ).join('')}</div>
-      <p class="explain">${CARDS.KINDS.map((k) => `<b>${KIND_NAMES[k]}</b>: ${esc(KIND_EXPLAIN[k])}`).join('<br>')}</p></div>
+      <p class="explain">${CARDS.KINDS.map((k) => `<b>${KIND_NAMES[k]}</b>: ${esc(KIND_EXPLAIN[k])}`).join('<br>')}<br>${esc(TYPED_EXPLAIN)}</p></div>
     <h3>Wyświetlanie</h3>
     <div class="setting"><label>Transkrypcja</label>${select('transcription', st.transcription, [
       ['always', 'zawsze'], ['after', 'po odpowiedzi'],

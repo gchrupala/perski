@@ -320,7 +320,7 @@ def cmd_words(anki_json, phrases_js):
 # The Anki cards of a note, by template number, and the kind of card of the
 # app they become (cards.js: KINDS).
 TEMPLATE_KIND = {0: 'm', 1: 't', 2: 'r'}
-KINDS = 'mtrgbk'
+KINDS = 'mtrgbkz'
 # Anki's review types and the review states of the FSRS optimizer.
 REVIEW_STATE = {0: 1, 1: 2, 2: 3, 3: 2}
 

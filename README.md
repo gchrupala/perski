@@ -49,23 +49,24 @@ The content has not been checked by a teacher.
 
 ## Cards
 
-Each phrase gives cards of up to six kinds:
+Each phrase gives cards of up to five kinds: four that every phrase (or every phrase long enough) has, and one typed card.
 
 | Kind | Shows | Answer | Phrases |
 | --- | --- | --- | --- |
 | Znaczenie (meaning) | the Persian, with its transcription | pick the Polish of 4 | all |
 | Tłumaczenie (translation) | the Polish, with its picture | pick the Persian of 4 | all |
-| Czytanie (reading) | the Persian script alone | pick the transcription of 4 | all |
 | Luka (gap) | the Polish, and the Persian with a gap | pick the missing word of 4 | 2+ words |
 | Układanie zdań (building) | the Polish | tap the Persian words in order | 3+ words |
-| Pisanie (writing) | the Polish | type the transcription | up to 4 words |
+| Pisanie (writing) | the Polish | type the transcription | typed, see below |
+| Czytanie (reading) | the Persian script alone | type the transcription | typed |
+| Pisownia (spelling) | the transcription and the Polish | type the Persian script | typed |
 
-- **Reading.** The wrong answers are misreadings of the same script, not other phrases, so the card tests reading and not recognising a phrase by its shape (`PERSIAN.misreadings`). Each one misreads one word, a different word in each, by a mistake the script invites: a short vowel, which the script does not write (*dast* → *dost*); a letter that differs only in its dots, when the word has that letter (ب پ ت ن, ج چ خ ح, د ذ, ر ز ژ, س ش, ف ق, ک گ); or و and ی read otherwise (*u* → *o*, *ow*; *i* → *e*, *ey*). The first letter of a word is left alone.
+- **Typed cards.** Typing is slow, so they are kept rare: a phrase of up to 3 words has one of the three typed kinds, and a longer phrase none (`CARDS.typedKind`). Which one comes from the phrase id, so it is the same on every device, and each kind has about a third of those phrases: 330 writing, 321 reading and 319 spelling cards, about one card in eight.
 - **Meaning and translation.** The wrong answers are other phrases that share words with the right one (Persian words and deck words, rare ones counting more), so that knowing one word is not enough. They have the same form where possible (a question among questions, a phrase without a capital among others like it), and are of the same theme and level and of a similar length. A phrase whose Polish is the same apart from case and punctuation is never one of them.
 - **Building.** The tiles are the words of the sentence and two that do not belong (wrong options of its gap, or a word of a similar phrase), without punctuation or capital letters, which would give away the first and last word. Tapping a placed tile takes it back. The sentence is checked once all its words are placed; only the order of the phrase counts.
-- **Writing.** See [Typed answers](#typed-answers).
+- **Writing, reading, spelling.** See [Typed answers](#typed-answers). Spelling needs a Persian keyboard on the device (on Android, add Persian in the keyboard's languages); it can be switched off in the settings.
 
-A phrase starts with its meaning card. Translation, reading and gap cards come once the meaning is learned (past its first-day steps), building and writing once the translation is. No new card of a phrase comes on a day when another card of it was answered (as Anki buries siblings). With a kind switched off, the kinds after it wait for the one before it; with meaning switched off, a phrase starts with its translation.
+A phrase starts with its meaning card. Translation, reading and gap cards come once the meaning is learned (past its first-day steps), building, writing and spelling once the translation is. No new card of a phrase comes on a day when another card of it was answered (as Anki buries siblings). With a kind switched off, the kinds after it wait for the one before it; with meaning switched off, a phrase starts with its translation.
 
 ### New cards
 
@@ -84,13 +85,13 @@ A phrase starts with its meaning card. Translation, reading and gap cards come o
 | Right | Good |
 | Right within the Easy time | Easy |
 
-The Easy time is 5 seconds for meaning, translation and gap cards (0.7 s more for each word past two), 7 seconds for reading (1 s more a word), 4 seconds plus 1.5 a word for building, and the first letter within 6 seconds for writing. A right answer picked among four the first time a card is seen is never Easy, since it may be a guess; nor is any answer during the learning steps. These times are guesses, to be checked against the review log.
+The Easy time is 5 seconds for meaning, translation and gap cards (0.7 s more for each word past two), 4 seconds plus 1.5 a word for building, and the first letter within 6 seconds for writing, 7 for reading and 8 for spelling (the time to switch keyboards). A typed answer is never Hard for being slow. A right answer picked among four the first time a card is seen is never Easy, since it may be a guess; nor is any answer during the learning steps. These times are guesses, to be checked against the review log.
 
 After a wrong pick the right answer is marked, and tapping it goes on. After a wrong sentence the right one is shown.
 
 ### Typed answers
 
-The writing card is answered in transcription. Before comparing (`ANSWER.check`), both the answer and the phrase are folded: case, punctuation, hyphens and apostrophes do not count, and letters may be typed the usual ways: *sh* for š, *ch* or *č* for c, *kh* for x, *gh* for q, *zh* for ž, *aa* for ā. Then:
+Writing and reading cards are answered in transcription. Before comparing (`ANSWER.check`), both the answer and the phrase are folded: case, punctuation, hyphens and apostrophes do not count, and letters may be typed the usual ways: *sh* for š, *ch* or *č* for c, *kh* for x, *gh* for q, *zh* for ž, *aa* for ā. Then:
 
 - the same: right;
 - different only in ā/a, a doubled consonant (*morabbi*/*morabi*), *ow*/*o* or *ey*/*e*: nearly right, rated Hard;
@@ -100,10 +101,12 @@ After a wrong answer, "Moja odpowiedź była dobra" counts it as right (Good) an
 
 The buttons under the field type ā š ž x q ', for keyboards without them.
 
+Spelling cards are answered in Persian script (`ANSWER.checkScript`). Spaces, half-spaces, punctuation, vowel marks and the Arabic forms ي ك do not count, so می‌کنم, می کنم and میکنم are all right. Different only in the hamze or the madda (اسان for آسان, مسیله for مسئله): nearly right, rated Hard. Otherwise wrong, and as above the right answer is typed out to go on, and "Moja odpowiedź była dobra" keeps an answer.
+
 ## The screen
 
 - Persian is set in Vazirmatn, right to left; the interface and the transcription in Lexend.
-- "Transkrypcja": shown with the script ("zawsze", by default), or only once a card is answered ("po odpowiedzi"). On reading cards it is the answer, so it never shows before.
+- "Transkrypcja": shown with the script ("zawsze", by default), or only once a card is answered ("po odpowiedzi"). On reading cards it is the answer, so it never shows before; on spelling cards it is the question, so it always shows.
 - Once a card is answered, the phrase is shown under it in full (script, transcription, Polish, picture), with the Anki words it uses and when the card comes back. The next card comes after 4 seconds ("Następna karta po": at once, 2, 4 or 8 seconds, or on "Dalej"); "Zatrzymaj" keeps the card on the screen.
 - "Cofnij" (or Ctrl+Z, ⌘Z) takes back the last answer and asks the card again with the same answers, through all the answers given since the app was opened that day.
 - Keys: 1 to 4 pick an answer, Enter or Space go on, Enter checks a typed answer.
@@ -133,14 +136,14 @@ pip install zstandard
 python3 tools/anki_import.py progress Perski.apkg data/phrases.js > anki-progress.json
 ```
 
-Loading `anki-progress.json` in the settings adds the Anki cards fa-pl, pl-fa and Persian->Latin of those phrases as their meaning, translation and reading cards, with their FSRS stability, difficulty, last review and due date, and their reviews in the review log. Cards already started in the app are kept. The other kinds of those phrases then come as new exercises, and the phrases written for single words start new. The file is personal: do not commit it (the repository is public).
+Loading `anki-progress.json` in the settings adds the Anki cards fa-pl, pl-fa and Persian->Latin of those phrases as their meaning, translation and reading cards (a reading card comes only for a phrase whose typed card is reading), with their FSRS stability, difficulty, last review and due date, and their reviews in the review log. Cards already started in the app are kept. The other kinds of those phrases then come as new exercises, and the phrases written for single words start new. The file is personal: do not commit it (the repository is public).
 
 ## Files
 
 - `index.html`: the page, styles and interface.
 - `cards.js`: the cards of a phrase, what each waits for, today's queues, the answers to pick from, the tiles and the ratings.
-- `persian.js`: the script and the transcription: comparing, folding, misreadings.
-- `answer.js`: whether a typed answer is right, nearly right or wrong.
+- `persian.js`: the script and the transcription: comparing and folding.
+- `answer.js`: whether a typed answer (transcription or script) is right, nearly right or wrong.
 - `srs.js`: FSRS, from MaxApki.
 - `sync.js`: the sync with GitHub and the merge of two progresses.
 - `data/phrases.js`: the phrases.
@@ -152,12 +155,12 @@ Loading `anki-progress.json` in the settings adds the Anki cards fa-pl, pl-fa an
 - `tools/make_icons.js`, `icons/icon.html`: the app icon, a pomegranate, and how the PNG files are made. Its outline follows the proportions of ["Pomegranate icon black 01"](https://commons.wikimedia.org/wiki/File:Pomegranate_icon_black_01.svg) by Mushki Brichta (CC BY-SA 4.0).
 - `manifest.webmanifest`, `sw.js`, `icons/`, `fonts/`: the installable, offline app. Lexend and Vazirmatn are under the SIL Open Font License.
 - `docs/design.md`: the plan.
-- `tests/`: FSRS against py-fsrs (from MaxApki), the script and transcription, typed answers, the cards and queues, and the content (ids, levels, themes, matching tokens, gaps, every Anki word in a phrase, four different answers on every card), and the sync (merging, the file, the calls to GitHub).
+- `tests/`: FSRS against py-fsrs (from MaxApki), the script and transcription, typed answers, the cards and queues, and the content (ids, levels, themes, matching tokens, gaps, every Anki word in a phrase, four different answers on every card, one typed card for each short phrase), and the sync (merging, the file, the calls to GitHub).
 - `perski.tsv`, `perski_fixed.tsv`, `tasks.py`: the earlier start, from before the deck was read directly.
 
 ## Limitations
 
 - Nothing is read aloud and nothing is listened to.
-- Typing is in transcription only, not in Persian script.
+- There is no on-screen Persian keyboard: spelling cards need one on the device.
 - The default FSRS parameters were fitted on Anki users in general; the Anki deck's own parameters are not used.
 - The sync merges cards and answers; today's counts of new cards add up as the larger of the two, so an answer undone on one device is still counted there for the day on the other.

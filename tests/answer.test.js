@@ -29,3 +29,20 @@ test('answers counted as right before also count', () => {
   assert.equal(A.check('dandān', ['dandun']), 'wrong');
   assert.equal(A.check('dandān', ['dandun', 'dandān']), 'right');
 });
+
+test('a typed Persian script: spaces, half-spaces and punctuation do not count', () => {
+  assert.equal(A.checkScript('سرم درد میکنه', ['سرم درد می‌کنه.']), 'right');
+  assert.equal(A.checkScript('سرم درد می کنه؟', ['سرم درد می‌کنه.']), 'right');
+  assert.equal(A.checkScript('كتاب', ['کتاب']), 'right');
+  assert.equal(A.checkScript('کِتاب', ['کتاب']), 'right');
+});
+
+test('a typed Persian script: nearly right without the hamze or madda, wrong otherwise', () => {
+  assert.equal(A.checkScript('اسان', ['آسان']), 'nearly');
+  assert.equal(A.checkScript('مسیله', ['مسئله']), 'nearly');
+  assert.equal(A.checkScript('صرد', ['سرد']), 'wrong');
+  assert.equal(A.checkScript('سرت', ['سرم']), 'wrong');
+  assert.equal(A.checkScript('', ['سلام']), 'wrong');
+  assert.equal(A.checkScript('salām', ['سلام']), 'wrong');
+  assert.equal(A.checkScript('دندان', ['دندون', 'دندان']), 'right');
+});
