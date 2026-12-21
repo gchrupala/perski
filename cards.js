@@ -25,8 +25,10 @@
  * comes on a day when another card of it was answered.
  *
  * New phrases come level by level (A1, A2, B1, B2), in a random order within
- * a level. A level starts once NEXT_LEVEL_AT of the one before has started;
- * then the two mix in proportion to their sizes, as in JęzykiMax.
+ * a level. A level starts once a part of the one before has started
+ * (settings.nextLevelAt, NEXT_LEVEL_AT by default: 0 mixes all levels from
+ * the start, 1 takes them one after another); then the two mix in proportion
+ * to their sizes, as in JęzykiMax.
  *
  * Works in the browser (window.CARDS) and in Node (require('./cards.js')).
  */
@@ -144,15 +146,16 @@
   }
 
   // The place of each phrase in the order new phrases come: a number, lower
-  // first. Levels switched off are left out.
-  function newOrder(phrases, levelsOn, seed) {
+  // first. Levels switched off are left out. A level starts once nextAt of
+  // the one before has started.
+  function newOrder(phrases, levelsOn, seed, nextAt = NEXT_LEVEL_AT) {
     const rng = seeded(seed);
     const order = new Map();
     let i = 0;
     for (const level of LEVELS) {
       if (!levelsOn.includes(level)) continue;
       const list = shuffle(phrases.filter((p) => p.level === level), rng);
-      list.forEach((p, j) => order.set(p.id, i * NEXT_LEVEL_AT + j / list.length));
+      list.forEach((p, j) => order.set(p.id, i * nextAt + j / list.length));
       i += 1;
     }
     return order;
@@ -170,14 +173,14 @@
 
   /*
    * cards: the saved cards by id; settings: { levels, kinds, newPhrases,
-   * newExercises, seed }; day: { items, exercises } answered today (new
+   * newExercises, seed, nextLevelAt }; day: { items, exercises } answered today (new
    * phrases and new exercises). Returns the queues of srs.js (learningNow,
    * learningAhead, learningLater, review, fresh) with cards of srs.js, and
    * the counts of what is left.
    */
   function queues(phrases, cards, settings, day, now, cfg = SRS.DEFAULTS) {
     const today = SRS.dayIndex(now, cfg.rolloverHour);
-    const order = newOrder(phrases, settings.levels, settings.seed);
+    const order = newOrder(phrases, settings.levels, settings.seed, settings.nextLevelAt ?? NEXT_LEVEL_AT);
     const kindsOn = settings.kinds;
     const learning = [];
     const review = [];
