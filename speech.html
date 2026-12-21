@@ -16,9 +16,11 @@
   copied as TSV, with what was expected and what was heard.
 
   Four kinds: translation (the Polish: say the Persian), reading aloud (the
-  script), gap (say the missing word, or the whole sentence) and questions
-  (written here, with the words a right answer has). Phrases come from the
-  learner's progress in the app if there are enough, otherwise from A1.
+  script), gap (a short sentence, said whole with the gap filled) and questions
+  (written here, with the words a right answer has). Each card says plainly
+  whether to read aloud or to answer; reading shows the script alone.
+  Phrases come from the learner's progress in the app if there are enough,
+  otherwise from A1.
 -->
 <style>
   :root {
@@ -42,7 +44,17 @@
   .chip { background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 14.5px; cursor: pointer; }
   .chip.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 18px; margin-top: 10px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
-  .ask { font-weight: 600; font-size: 15px; }
+  .task { display: flex; align-items: center; gap: 12px; border-radius: 12px; padding: 10px 12px; }
+  .task .icon { font-size: 30px; }
+  .task .what { font-weight: 700; font-size: 19px; }
+  .task .how { font-size: 14.5px; color: var(--muted); }
+  .task .badge { margin-left: auto; align-self: flex-start; background: #fff; }
+  .task-t { background: var(--accent-soft); }
+  .task-r { background: #e8eefa; }
+  .task-g { background: var(--gold-soft); }
+  .task-q { background: #f1e9f7; }
+  .question { display: inline-block; background: #fff; border: 1.5px solid var(--line); border-radius: 16px 16px 16px 4px; padding: 4px 18px 8px; }
+  .question .label { font-size: 12.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
   .badge { border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; font-size: 12.5px; color: var(--muted); margin-left: 6px; font-weight: 400; }
   .prompt { text-align: center; padding: 16px 4px 8px; }
   .prompt .big.fa { font-size: 32px; line-height: 1.7; }
@@ -103,27 +115,31 @@ const LANG = 'fa-IR';
 const STORE = 'perski:speechtest';
 
 // Questions with a short answer that can be checked: a right answer has one
-// of the keys in it (in script, or as digits). Not checked by a teacher.
+// of the keys in it, besides the words of the question; or, for a question
+// with options (choice), one option, of those right. Not checked by a
+// teacher.
 const QUESTIONS = [
-  { id: 'q1', fa: 'یه هفته چند روزه؟', tr: 'Ye hafte cand ruze?', pl: 'Ile dni ma tydzień?', keys: ['هفت', '7'], answer: ['هفت روز.', 'Haft ruz.'] },
-  { id: 'q2', fa: 'یه روز چند ساعته؟', tr: "Ye ruz cand sā'ate?", pl: 'Ile godzin ma doba?', keys: ['بیست و چهار', 'بیست و چار', '24'], answer: ['بیست و چهار ساعت.', "Bisto cahār sā'at."] },
-  { id: 'q3', fa: 'سال چند ماهه؟', tr: 'Sāl cand māhe?', pl: 'Ile miesięcy ma rok?', keys: ['دوازده', '12'], answer: ['دوازده ماه.', 'Davāzdah māh.'] },
-  { id: 'q4', fa: 'گربه چند تا پا داره؟', tr: 'Gorbe cand tā pā dāre?', pl: 'Ile nóg ma kot?', keys: ['چهار', 'چار', '4'], answer: ['چهار تا.', 'Cahār tā.'] },
+  { id: 'q1', fa: 'یه هفته چند روزه؟', tr: 'Ye hafte cand ruze?', pl: 'Ile dni ma tydzień?', keys: ['هفت'], answer: ['هفت روز.', 'Haft ruz.'] },
+  { id: 'q2', fa: 'یه روز چند ساعته؟', tr: "Ye ruz cand sā'ate?", pl: 'Ile godzin ma doba?', keys: ['بیست و چهار'], answer: ['بیست و چهار ساعت.', "Bisto cahār sā'at."] },
+  { id: 'q3', fa: 'سال چند ماهه؟', tr: 'Sāl cand māhe?', pl: 'Ile miesięcy ma rok?', keys: ['دوازده'], answer: ['دوازده ماه.', 'Davāzdah māh.'] },
+  { id: 'q4', fa: 'گربه چند تا پا داره؟', tr: 'Gorbe cand tā pā dāre?', pl: 'Ile nóg ma kot?', keys: ['چهار'], answer: ['چهار تا.', 'Cahār tā.'] },
   { id: 'q5', fa: 'پایتخت ایران کجاست؟', tr: 'Pāytaxte Irān kojāst?', pl: 'Co jest stolicą Iranu?', keys: ['تهران'], answer: ['تهران.', 'Tehrān.'] },
   { id: 'q6', fa: 'برف چه رنگیه؟', tr: 'Barf ce rangiye?', pl: 'Jakiego koloru jest śnieg?', keys: ['سفید'], answer: ['سفیده.', 'Sefide.'] },
   { id: 'q7', fa: 'آسمون چه رنگیه؟', tr: 'Āsemun ce rangiye?', pl: 'Jakiego koloru jest niebo?', keys: ['آبی'], answer: ['آبیه.', 'Ābiye.'] },
   { id: 'q8', fa: 'کدوم فصل از همه سردتره؟', tr: 'Kodum fasl az hame sardtare?', pl: 'Która pora roku jest najzimniejsza?', keys: ['زمستون', 'زمستان'], answer: ['زمستون.', 'Zemestun.'] },
   { id: 'q9', fa: 'بعد از شنبه چه روزیه؟', tr: "Ba'd az šanbe ce ruziye?", pl: 'Jaki dzień jest po sobocie?', keys: ['یکشنبه'], answer: ['یکشنبه.', 'Yekšanbe.'] },
-  { id: 'q10', fa: 'چای داغه یا سرده؟', tr: 'Cāy dāqe yā sarde?', pl: 'Herbata jest gorąca czy zimna?', keys: ['داغ'], answer: ['داغه.', 'Dāqe.'] },
-  { id: 'q11', fa: 'تابستون هوا گرمه یا سرده؟', tr: 'Tābestun havā garme yā sarde?', pl: 'Latem jest ciepło czy zimno?', keys: ['گرم'], answer: ['گرمه.', 'Garme.'] },
-  { id: 'q12', fa: 'صبحا چای می‌خوری یا قهوه؟', tr: 'Sobhā cāy mixori yā qahve?', pl: 'Rano pijesz herbatę czy kawę?', keys: ['چای', 'چایی', 'قهوه'], answer: ['چای می‌خورم. / قهوه می‌خورم.', 'Cāy mixoram. / Qahve mixoram.'] },
+  { id: 'q10', fa: 'چای داغه یا سرده؟', tr: 'Cāy dāqe yā sarde?', pl: 'Herbata jest gorąca czy zimna?', choice: [['داغ'], ['سرد']], right: [0], answer: ['داغه.', 'Dāqe.'] },
+  { id: 'q11', fa: 'تابستون هوا گرمه یا سرده؟', tr: 'Tābestun havā garme yā sarde?', pl: 'Latem jest ciepło czy zimno?', choice: [['گرم'], ['سرد']], right: [0], answer: ['گرمه.', 'Garme.'] },
+  { id: 'q12', fa: 'صبحا چای می‌خوری یا قهوه؟', tr: 'Sobhā cāy mixori yā qahve?', pl: 'Rano pijesz herbatę czy kawę?', choice: [['چای'], ['قهوه']], right: [0, 1], answer: ['چای می‌خورم. / قهوه می‌خورم.', 'Cāy mixoram. / Qahve mixoram.'] },
 ];
 
+// What each kind asks, so that it is plain whether to read aloud or to
+// answer: an icon, the task, how to do it, and the hint by the microphone.
 const KINDS = {
-  t: { name: 'Tłumaczenie', ask: 'Powiedz to po persku' },
-  r: { name: 'Czytanie na głos', ask: 'Przeczytaj na głos' },
-  g: { name: 'Luka', ask: 'Powiedz brakujące słowo (albo całe zdanie)' },
-  q: { name: 'Pytania', ask: 'Odpowiedz po persku' },
+  t: { name: 'Tłumaczenie', icon: '🗣️', task: 'Powiedz po persku', how: 'Powiedz całe zdanie po persku.', tap: 'Stuknij i powiedz' },
+  r: { name: 'Czytanie na głos', icon: '📖', task: 'Przeczytaj na głos', how: 'Przeczytaj perski tekst.', tap: 'Stuknij i przeczytaj' },
+  g: { name: 'Luka', icon: '🧩', task: 'Uzupełnij lukę', how: 'Powiedz całe zdanie z brakującym słowem.', tap: 'Stuknij i powiedz całe zdanie' },
+  q: { name: 'Pytania', icon: '💬', task: 'Odpowiedz na pytanie', how: 'Nie czytaj pytania: odpowiedz na nie po persku.', tap: 'Stuknij i odpowiedz' },
 };
 
 // ---------- the phrases to test ----------
@@ -151,18 +167,20 @@ const suited = (f) => (pool.some(f) ? pool : PHRASES.filter((p) => p.level === '
 const POOLS = {
   t: suited((p) => P.tokens(p.fa).length <= 6),
   r: suited((p) => P.tokens(p.fa).length <= 6),
-  g: suited((p) => p.gap && P.tokens(p.fa).length >= 2),
+  // short, so that the whole sentence is said with the gap filled
+  g: suited((p) => p.gap && P.tokens(p.fa).length >= 2 && P.tokens(p.fa).length <= 5),
   q: QUESTIONS,
 };
 const pickFrom = (list) => list[Math.floor(Math.random() * list.length)];
 
 // ---------- matching ----------
 
-// Digits of any script as 0-9, then as the app compares script: no spaces,
-// half-spaces, punctuation or vowel marks.
-const digits = (s) => String(s).replace(/[۰-۹]/g, (d) => d.charCodeAt(0) - 0x6f0).replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 0x660);
-const norm = (s) => P.normalizeScript(digits(s));
-const loose = (s) => P.looseScript(digits(s));
+// As the app compares script (no spaces, half-spaces, punctuation or vowel
+// marks), after PERSIAN.spoken: numbers in digits as words, the object
+// marker joined.
+const norm = (s) => P.normalizeScript(P.spoken(s));
+const loose = (s) => P.looseScript(P.spoken(s));
+const wordsOf = (s) => P.spoken(s).split(/\s+/).filter(Boolean);
 const RANK = { right: 2, nearly: 1, wrong: 0 };
 
 // Whether a word is in what was heard: as a word if it is short (two
@@ -172,22 +190,38 @@ function hasWord(heard, word, f = norm) {
   const w = f(word);
   if (!w) return false;
   if (w.length >= 3) return f(heard).includes(w);
-  return heard.split(/\s+/).some((h) => f(h) === w);
+  return wordsOf(heard).some((h) => f(h) === w);
+}
+
+function answerOf(kind, item, heard) {
+  if (item.choice) {
+    // One of the options, not both (as when the question is said back).
+    const said = (f) => item.choice.map((g, i) => (g.some((k) => hasWord(heard, k, f)) ? i : -1)).filter((i) => i >= 0);
+    const ok = (f) => {
+      const g = said(f);
+      return g.length === 1 && item.right.includes(g[0]);
+    };
+    return ok(norm) ? 'right' : ok(loose) ? 'nearly' : 'wrong';
+  }
+  // The words of the question said back are no answer: one in its own
+  // words is looked for in the rest (هفت, not the هفت of هفته).
+  const asked = new Set(wordsOf(item.fa).map(norm));
+  const rest = wordsOf(heard).filter((w) => !asked.has(norm(w))).join(' ');
+  return item.keys.some((k) => hasWord(rest, k)) ? 'right' : item.keys.some((k) => hasWord(rest, k, loose)) ? 'nearly' : 'wrong';
 }
 
 // How well one thing heard matches the item: right, nearly or wrong, and
 // how many words of the expected Persian it has.
 function judge(kind, item, heard) {
-  if (kind === 'q') {
-    const v = item.keys.some((k) => hasWord(heard, k)) ? 'right' : item.keys.some((k) => hasWord(heard, k, loose)) ? 'nearly' : 'wrong';
-    return { verdict: v };
-  }
+  if (kind === 'q') return { verdict: answerOf(kind, item, heard) };
   const words = P.tokens(item.fa).map(P.bareToken);
   const found = words.filter((w) => hasWord(heard, w)).length;
   let verdict = norm(heard) === norm(item.fa) ? 'right' : loose(heard) === loose(item.fa) ? 'nearly' : 'wrong';
+  // A gap is said in the whole sentence; the missing word alone, or in a
+  // sentence otherwise wrong, is nearly right.
   if (kind === 'g' && verdict === 'wrong') {
     const word = words[item.gap.i];
-    verdict = hasWord(heard, word) ? 'right' : hasWord(heard, word, loose) ? 'nearly' : 'wrong';
+    verdict = hasWord(heard, word) || hasWord(heard, word, loose) ? 'nearly' : 'wrong';
   }
   return { verdict, found, of: words.length };
 }
@@ -230,12 +264,12 @@ function gapLine(text, i) {
 function promptHtml() {
   const { kind, item } = cur;
   if (kind === 't') return `<div class="big pl">${esc(item.pl)} ${item.emoji ? esc(item.emoji) : ''}</div>`;
-  if (kind === 'r') return `<div>${fa(item.fa, 'big')}</div><div class="tr">${esc(item.tr)}</div>`;
+  if (kind === 'r') return `<div>${fa(item.fa, 'big')}</div>`;
   if (kind === 'g') {
     return `<div class="small">${esc(item.pl)}</div><div class="fa big" lang="fa" dir="rtl">${gapLine(item.fa, item.gap.i)}</div>
       <div class="tr">${gapLine(item.tr, item.gap.i)}</div>`;
   }
-  return `<div>${fa(item.fa, 'big')}</div><div class="tr">${esc(item.tr)}</div><div class="small">${esc(item.pl)}</div>`;
+  return `<div class="question"><div class="label">Pytanie</div>${fa(item.fa, 'big')}<div class="tr">${esc(item.tr)}</div><div class="small">${esc(item.pl)}</div></div>`;
 }
 
 function targetHtml() {
@@ -246,10 +280,12 @@ function targetHtml() {
 
 function draw() {
   const { kind, state } = cur;
-  let html = `<div class="ask">${KINDS[kind].ask}<span class="badge">${esc(cur.item.level || 'pytanie')}</span></div>
+  const k = KINDS[kind];
+  let html = `<div class="task task-${kind}"><span class="icon">${k.icon}</span><div><div class="what">${k.task}</div><div class="how">${k.how}</div></div>
+    ${cur.item.level ? `<span class="badge">${esc(cur.item.level)}</span>` : ''}</div>
     <div class="prompt">${promptHtml()}</div>
     <button class="mic${state === 'listening' ? ' on' : ''}" id="micBtn" ${Rec ? '' : 'disabled'} aria-label="Mów">${state === 'listening' ? '■' : '🎤'}</button>
-    <div class="status">${esc(cur.status)}</div>
+    <div class="status">${esc(cur.status || (state === 'ready' ? k.tap : ''))}</div>
     <div class="interim fa" lang="fa" dir="rtl">${esc(state === 'listening' ? cur.interim : '')}</div>`;
   if (state === 'heard' && cur.entry) {
     const e = cur.entry;

@@ -50,3 +50,26 @@ test('tokens: a word that is only "and" belongs to the word before', () => {
   assert.deepEqual(P.tokens('Dowlat va mellat'), ['Dowlat va', 'mellat']);
   assert.deepEqual(P.tokens('  سرم   درد می‌کنه. '), ['سرم', 'درد', 'می‌کنه.']);
 });
+
+test('numberWords: numbers as written in words', () => {
+  assert.equal(P.numberWords(7), 'هفت');
+  assert.equal(P.numberWords(10), 'ده');
+  assert.equal(P.numberWords(15), 'پانزده');
+  assert.equal(P.numberWords(24), 'بیست و چهار');
+  assert.equal(P.numberWords(105), 'صد و پنج');
+  assert.equal(P.numberWords(1400), 'هزار و چهارصد');
+  assert.equal(P.numberWords(2026), 'دو هزار و بیست و شش');
+});
+
+test('spoken: digits, the object marker and colloquial numbers as the phrases write them', () => {
+  const same = (heard, phrase) => assert.equal(P.normalizeScript(P.spoken(heard)), P.normalizeScript(P.spoken(phrase)), heard);
+  same('ساعت ۱۰ می‌بینمت', 'ساعت ده می‌بینمت.');
+  same('۲۴', 'بیست و چهار');
+  same('ماشین رو شستی', 'ماشینو شستی؟');
+  same('ماشین را شستی', 'ماشینو شستی؟');
+  same('دیروز علی را دیدم', 'دیروز علی‌رو دیدم.');
+  same('می‌خواد گربه رو بگیره', 'می‌خواد گربه‌رو بگیره.');
+  same('چار تا', 'چهار تا');
+  same('یه ساعت', 'یک ساعت');
+  assert.notEqual(P.normalizeScript(P.spoken('ساعت ۱۱')), P.normalizeScript(P.spoken('ساعت ده')));
+});

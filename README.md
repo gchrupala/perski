@@ -142,7 +142,7 @@ Loading `anki-progress.json` in the settings adds the Anki cards fa-pl, pl-fa an
 
 - `index.html`: the page, styles and interface.
 - `cards.js`: the cards of a phrase, what each waits for, today's queues, the answers to pick from, the tiles and the ratings.
-- `persian.js`: the script and the transcription: comparing and folding.
+- `persian.js`: the script and the transcription: comparing and folding, and Persian heard by speech recognition (`spoken`).
 - `answer.js`: whether a typed answer (transcription or script) is right, nearly right or wrong.
 - `srs.js`: FSRS, from MaxApki.
 - `sync.js`: the sync with GitHub and the merge of two progresses.
@@ -155,7 +155,7 @@ Loading `anki-progress.json` in the settings adds the Anki cards fa-pl, pl-fa an
 - `tools/make_icons.js`, `icons/icon.html`: the app icon, a pomegranate, and how the PNG files are made. Its outline follows the proportions of ["Pomegranate icon black 01"](https://commons.wikimedia.org/wiki/File:Pomegranate_icon_black_01.svg) by Mushki Brichta (CC BY-SA 4.0).
 - `manifest.webmanifest`, `sw.js`, `icons/`, `fonts/`: the installable, offline app. Lexend and Vazirmatn are under the SIL Open Font License.
 - `docs/design.md`: the plan.
-- `speech.html`: a test of speech recognition in Persian, before cards answered by voice: translation, reading aloud, gaps and questions; it shows what the browser heard and whether it matches, and the attempts can be copied as TSV.
+- `speech.html`: a test of speech recognition in Persian, before cards answered by voice: translation, reading aloud, gaps and questions; each card says plainly whether to read aloud or to answer. It shows what the browser heard and whether it matches (numbers in digits and the object marker apart or formal are matched with `PERSIAN.spoken`), and the attempts can be copied as TSV.
 - `tests/`: FSRS against py-fsrs (from MaxApki), the script and transcription, typed answers, the cards and queues, and the content (ids, levels, themes, matching tokens, gaps, every Anki word in a phrase, four different answers on every card, one typed card for each short phrase), and the sync (merging, the file, the calls to GitHub).
 - `perski.tsv`, `perski_fixed.tsv`, `tasks.py`: the earlier start, from before the deck was read directly.
 

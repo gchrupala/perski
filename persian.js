@@ -20,6 +20,11 @@
  * looseScript() also drops the hamze and the madda (أ ؤ ئ ۀ آ written ا و ی
  * ه ا).
  *
+ * spoken() makes Persian heard by speech recognition and the Persian of a
+ * phrase alike where the recognizer writes what was said otherwise: numbers
+ * in digits (۱۰ for ده), the object marker apart and formal (ماشین را for
+ * ماشینو), and the colloquial forms of some numbers and of یک.
+ *
  * Works in the browser (window.PERSIAN) and in Node (require('./persian.js')).
  */
 (function (root) {
@@ -94,7 +99,63 @@
       .replace(/[ءٕٔ]/g, '');
   }
 
-  const api = { ZWNJ, normalizeScript, looseScript, tokens, bareToken, fold, loose };
+  // ---------- spoken ----------
+
+  const ONES = ['', 'یک', 'دو', 'سه', 'چهار', 'پنج', 'شش', 'هفت', 'هشت', 'نه'];
+  const TEENS = ['ده', 'یازده', 'دوازده', 'سیزده', 'چهارده', 'پانزده', 'شانزده', 'هفده', 'هجده', 'نوزده'];
+  const TENS = ['', '', 'بیست', 'سی', 'چهل', 'پنجاه', 'شصت', 'هفتاد', 'هشتاد', 'نود'];
+  const HUNDREDS = ['', 'صد', 'دویست', 'سیصد', 'چهارصد', 'پانصد', 'ششصد', 'هفتصد', 'هشتصد', 'نهصد'];
+
+  // A number in words, as written: 24 بیست و چهار, 1400 هزار و چهارصد.
+  function numberWords(n) {
+    if (n === 0) return 'صفر';
+    if (n >= 1e6) return String(n);
+    const parts = [];
+    if (n >= 1000) {
+      const k = Math.floor(n / 1000);
+      parts.push((k > 1 ? numberWords(k) + ' ' : '') + 'هزار');
+      n %= 1000;
+    }
+    if (n >= 100) {
+      parts.push(HUNDREDS[Math.floor(n / 100)]);
+      n %= 100;
+    }
+    if (n >= 20) {
+      parts.push(TENS[Math.floor(n / 10)]);
+      n %= 10;
+    } else if (n >= 10) {
+      parts.push(TEENS[n - 10]);
+      n = 0;
+    }
+    if (n) parts.push(ONES[n]);
+    return parts.join(' و ');
+  }
+
+  // Words said in two ways, as one: colloquial numbers, یه and یک, را and رو.
+  const SAME = { 'یه': 'یک', 'چار': 'چهار', 'شیش': 'شش', 'پونزده': 'پانزده', 'شونزده': 'شانزده', 'هیفده': 'هفده', 'هیجده': 'هجده', 'را': 'رو' };
+
+  function spoken(text) {
+    const words = text
+      .replace(/[۰-۹]/g, (d) => d.charCodeAt(0) - 0x6f0)
+      .replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 0x660)
+      .replace(/\d+/g, (d) => ' ' + numberWords(Number(d)) + ' ')
+      .replace(/[.،,؟?!؛;:«»"()…]/g, ' ')
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((w) => SAME[w] || w);
+    // The object marker, apart (رو, را) or joined (-o after a consonant,
+    // ‌رو after a vowel), written one way: joined.
+    const out = [];
+    for (const w of words) {
+      const prev = out[out.length - 1];
+      if (w === 'رو' && prev && !/[اوهی]$/.test(prev)) out[out.length - 1] = prev + 'و';
+      else if (w === 'رو' && prev) out[out.length - 1] = prev + ZWNJ + 'رو';
+      else out.push(w);
+    }
+    return out.join(' ');
+  }
+
+  const api = { ZWNJ, normalizeScript, looseScript, tokens, bareToken, fold, loose, numberWords, spoken };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.PERSIAN = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
