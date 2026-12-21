@@ -115,7 +115,7 @@ test('every level has phrases of many themes', () => {
 
 test('every card with answers to pick from has four different answers', () => {
   for (const p of PHRASES) {
-    for (const kind of C.kindsOf(p).filter((k) => 'mtg'.includes(k))) {
+    for (const kind of C.kindsOf(p).filter((k) => 'mtgho'.includes(k))) {
       const { options, right } = C.choices(kind, p, PHRASES);
       const text = options.map((o) => (o.pl || o.fa || o.tr));
       assert.equal(new Set(text).size, 4, `${p.id}.${kind}: ${text}`);
@@ -192,4 +192,38 @@ test('questions: a few right answers, the question said back not one of them', (
     // an answer with a word added is not one of them
     assert.equal(A.checkSaid(right[right.length - 1] + ' نه', right), 'wrong', p.id);
   }
+});
+
+test('the wrong answers of a question heard: three, in their scripts, word for word', () => {
+  for (const p of PHRASES.filter((x) => x.question)) {
+    const { wrong, answers } = p.question;
+    assert.equal(wrong.length, 3, p.id);
+    for (const [fa, tr] of wrong) {
+      assert.ok(PERSIAN.test(fa) && !PERSIAN.test(tr) && !FOREIGN.test(tr.toLowerCase()), `${p.id}: ${fa} / ${tr}`);
+      assert.equal(P.tokens(fa).length, P.tokens(tr).length, `${p.id}: ${fa} / ${tr}`);
+      for (const t of tr.split(' ')) assert.match(t, TR_TOKEN, `${p.id}: ${t}`);
+      assert.ok((tr.match(/'/g) || []).length >= glottalLetters(fa), `${p.id}: ${fa} / ${tr}`);
+      assert.equal(A.checkSaid(fa, [p.fa].concat(answers)), 'wrong', `${p.id}: ${fa}`);
+    }
+  }
+});
+
+test('every phrase and question has a recording of its text as it is now', () => {
+  const { AUDIO } = require('../data/audio.js');
+  const other = new Map();
+  for (const line of fs.readFileSync(path.join(__dirname, '../content/audio.txt'), 'utf8').split('\n')) {
+    if (!line.trim() || line.startsWith('#')) continue;
+    const [key, model, take, text] = line.split('|').map((x) => x.trim());
+    other.set(key, [model, take, text]);
+  }
+  const want = {};
+  for (const p of PHRASES) {
+    for (const [key, fa] of [[p.id, p.fa]].concat(p.question ? [['q-' + p.id, p.question.fa]] : [])) {
+      const [model, take, text] = other.get(key) || ['v3', '1', ''];
+      // the version, as tools/make_audio.py works it out
+      want[key] = require('node:crypto').createHash('sha1').update([model, take, text || fa].join('|')).digest('hex').slice(0, 8);
+      assert.ok(fs.existsSync(path.join(__dirname, `../audio/${key}.mp3`)), key);
+    }
+  }
+  assert.deepEqual(AUDIO, want);
 });

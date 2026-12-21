@@ -50,7 +50,7 @@ The content has not been checked by a teacher.
 
 ## Cards
 
-Each phrase gives cards of up to six kinds: four that every phrase (or every phrase long enough) has, one typed card and one spoken card.
+Each phrase gives cards of up to seven kinds: four that every phrase (or every phrase long enough) has, one typed card, one spoken card and one heard card.
 
 | Kind | Shows | Answer | Phrases |
 | --- | --- | --- | --- |
@@ -65,14 +65,18 @@ Each phrase gives cards of up to six kinds: four that every phrase (or every phr
 | Mówienie (speaking) | the Polish, with its picture | say the Persian | spoken |
 | Luka na głos (gap aloud) | the Polish, and the Persian with a gap | say the missing word, or the whole sentence | spoken, 2 to 5 words with a gap |
 | Pytanie (question) | a question in Persian, its Polish and a hint | answer it aloud | the 65 phrases with a question |
+| Ze słuchu (by ear) | the recording of the phrase alone | pick the Polish of 4 | heard, see below |
+| Dyktando (dictation) | the recording alone | tap the Persian words heard, in order | heard, 3 to 8 words |
+| Pytanie ze słuchu (question heard) | the recording of a question alone | pick the sentence that answers it of 4 | the 65 phrases with a question |
 
-- **Typed cards.** Typing is slow, so they are kept rare: a phrase of up to 3 words has one of the three typed kinds, and a longer phrase none (`CARDS.typedKind`). Which one comes from the phrase id, so it is the same on every device, and each kind has about a third of those phrases: 345 writing, 343 reading and 341 spelling cards, about one card in eight.
+- **Typed cards.** Typing is slow, so they are kept rare: a phrase of up to 3 words has one of the three typed kinds, and a longer phrase none (`CARDS.typedKind`). Which one comes from the phrase id, so it is the same on every device, and each kind has about a third of those phrases: 344 writing, 343 reading and 341 spelling cards, about one card in eight.
 - **Spoken cards.** Half the phrases of up to 6 words have one, reading aloud, speaking or the gap aloud, also chosen by the phrase id (`CARDS.spokenKind`); a phrase with a question has the question instead. That makes 325 reading aloud, 332 speaking, 307 gap and 65 question cards, about one card in ten. See [Spoken answers](#spoken-answers).
+- **Heard cards.** Every phrase has one (`CARDS.listenKind`): a phrase with a question has the question, a third of the others of 3 to 8 words dictation, and the rest their meaning by ear, chosen by the phrase id. See [Recordings](#recordings).
 - **Meaning and translation.** The wrong answers are other phrases that share words with the right one (Persian words and deck words, rare ones counting more), so that knowing one word is not enough. They have the same form where possible (a question among questions, a phrase without a capital among others like it), and are of the same theme and level and of a similar length. A phrase whose Polish is the same apart from case and punctuation is never one of them.
 - **Building.** The tiles are the words of the sentence and two that do not belong (wrong options of its gap, or a word of a similar phrase), without punctuation or capital letters, which would give away the first and last word. Tapping a placed tile takes it back. The sentence is checked once all its words are placed; only the order of the phrase counts.
 - **Writing, reading, spelling.** See [Typed answers](#typed-answers). Spelling needs a Persian keyboard on the device (on Android, add Persian in the keyboard's languages); it can be switched off in the settings.
 
-A phrase starts with its meaning card. Translation, reading, gap and reading-aloud cards come once the meaning is learned (past its first-day steps), building, writing, spelling, speaking, the gap aloud and the question once the translation is. No new card of a phrase comes on a day when another card of it was answered (as Anki buries siblings). With a kind switched off, the kinds after it wait for the one before it; with meaning switched off, a phrase starts with its translation.
+A phrase starts with its meaning card. Translation, reading, gap, reading-aloud and by-ear cards come once the meaning is learned (past its first-day steps), building, writing, spelling, speaking, the gap aloud, the question (said or heard) and dictation once the translation is. No new card of a phrase comes on a day when another card of it was answered (as Anki buries siblings). With a kind switched off, the kinds after it wait for the one before it; with meaning switched off, a phrase starts with its translation.
 
 ### New cards
 
@@ -91,7 +95,7 @@ A phrase starts with its meaning card. Translation, reading, gap and reading-alo
 | Right | Good |
 | Right within the Easy time | Easy |
 
-The Easy time is 5 seconds for meaning, translation and gap cards (0.7 s more for each word past two), 4 seconds plus 1.5 a word for building, the first letter within 6 seconds for writing, 7 for reading and 8 for spelling (the time to switch keyboards), and speaking within 6 seconds of the card for reading aloud and the gap, 7 for speaking and the question. A typed or spoken answer is never Hard for being slow. A right answer picked among four the first time a card is seen is never Easy, since it may be a guess; nor is any answer during the learning steps. These times are guesses, to be checked against the review log.
+The Easy time is 5 seconds for meaning, translation and gap cards (0.7 s more for each word past two), 4 seconds plus 1.5 a word for building, the first letter within 6 seconds for writing, 7 for reading and 8 for spelling (the time to switch keyboards), and speaking within 6 seconds of the card for reading aloud and the gap, 7 for speaking and the question. The time of a heard card runs from the end of its recording, with the Easy times of meaning and building. A typed or spoken answer is never Hard for being slow. A right answer picked among four the first time a card is seen is never Easy, since it may be a guess; nor is any answer during the learning steps. These times are guesses, to be checked against the review log.
 
 After a wrong pick the right answer is marked, and tapping it goes on. After a wrong sentence the right one is shown.
 
@@ -120,6 +124,19 @@ A spoken card says what to do in a band at its top: read aloud, say it in Persia
 A wrong answer shows what was heard and the right answer; "Moja odpowiedź była dobra" counts it as Good and keeps it, as for typed answers, and "Dalej" goes on. Nothing heard: 🎤 can be tapped again. The time limit does not apply.
 
 "Nie mogę teraz mówić" puts the spoken cards away for an hour: this card goes back unanswered, and the header shows "🔇 do <time>", which brings them back when tapped. They do not come either when the browser has no speech recognition (Firefox) or the device is offline, since Chrome's recognition runs on Google's servers. The recognition needs the permission for the microphone.
+
+### Recordings
+
+Every phrase and question has a recording (`audio/`), read by an AI voice: ElevenLabs Eleven v3, voice Sarah, chosen by ear among three voices on 20 phrases. It reads Persian without vowel marks, so some words come out wrong, and a machine check finds only some of them.
+
+- After an answer the phrase plays by itself, and on a Pytanie card the question at once ("Odtwarzanie" in the settings: by itself, or only on 🔊). 🐢 plays slower. The next card waits for the recording to end. Before the answer, 🔊 is there only on meaning cards, where it gives nothing away.
+- A heard card plays by itself and shows no text until it is answered. Space or 🔊 plays it again. The time limit does not apply. "Nie mogę teraz słuchać" puts the heard cards away for an hour and stops recordings playing by themselves; "🎧 od <time>" in the header brings them back.
+- "Złe nagranie?" marks a recording as bad: it no longer plays by itself, and its heard card does not come until there is a new take. "Kopiuj listę złych nagrań" in the settings copies the marked ones, to be recorded again. The marks are synced.
+- A recording is kept on the device once played (`sound.js`); "Pobierz wszystkie" in the settings fetches them all (25 MB). Offline, only the heard cards whose recording is on the device come.
+
+`tools/make_audio.py` makes the recordings of new and changed phrases, through OpenRouter (the key in `OPEN_ROUTER_TOKEN`; $0.08 for 1000 characters, $3.33 for all of them). Without `--spend` it only says what it would cost. To record a bad one again, give it in `content/audio.txt` another take, or its text with vowel marks (گِل), or the other model.
+
+The recordings are AI-generated. Under the [terms of ElevenLabs](https://elevenlabs.io/use-policy) they may not be used to train or improve AI models (`audio/README.md`).
 
 ## The screen
 
@@ -163,23 +180,26 @@ Loading `anki-progress.json` in the settings adds the Anki cards fa-pl, pl-fa an
 - `persian.js`: the script and the transcription: comparing and folding, and Persian heard by speech recognition (`spoken`).
 - `answer.js`: whether a typed answer (transcription or script) or an answer said aloud is right, nearly right or wrong.
 - `srs.js`: FSRS, from MaxApki.
+- `sound.js`: fetching, keeping and playing the recordings.
 - `sync.js`: the sync with GitHub and the merge of two progresses.
 - `data/phrases.js`: the phrases.
 - `data/words.js`: the words of the deck and of the lessons that the phrases use; made by `tools/anki_import.py words data/anki.json data/phrases.js`.
+- `audio/`, `data/audio.js`: the recordings and the list of their versions; made by `tools/make_audio.py`.
 - `data/anki.json`: the notes of the Anki deck, cleaned up; made by `tools/anki_import.py notes Perski.apkg` (HTML and invisible marks removed, Arabic ي ك replaced, the few *č* and *ʼ* of the deck written *c* and ', duplicates merged, and 129 notes corrected: typing mistakes, compounds joined with a half-space, and the ʿeyn and hamze made to agree between script and transcription (`FIXES` in the tool).
-- `content/*.txt`: the phrases, as written, and `content/questions.txt` the questions; see [Content](#content).
+- `content/*.txt`: the phrases, as written, `content/questions.txt` the questions, `content/questions_wrong.txt` the wrong answers to them when heard, and `content/audio.txt` the recordings made in another way; see [Content](#content).
 - `tools/build_phrases.py`: makes `data/phrases.js` from `content/` and lists the notes left.
+- `tools/make_audio.py`: records the phrases; see [Recordings](#recordings).
 - `tools/anki_import.py`: reads the Anki deck (notes, words, progress).
 - `tools/make_icons.js`, `icons/icon.html`: the app icon, a pomegranate, and how the PNG files are made. Its outline follows the proportions of ["Pomegranate icon black 01"](https://commons.wikimedia.org/wiki/File:Pomegranate_icon_black_01.svg) by Mushki Brichta (CC BY-SA 4.0).
 - `manifest.webmanifest`, `sw.js`, `icons/`, `fonts/`: the installable, offline app. Lexend and Vazirmatn are under the SIL Open Font License.
 - `docs/design.md`: the plan.
 - `speech.html`: the test of speech recognition in Persian made before the spoken cards: translation, reading aloud, gaps and questions; each card says plainly whether to read aloud or to answer. It shows what the browser heard and whether it matches (numbers in digits and the object marker apart or formal are matched with `PERSIAN.spoken`), and the attempts can be copied as TSV.
-- `tests/`: FSRS against py-fsrs (from MaxApki), the script and transcription, typed answers, the cards and queues, and the content (ids, levels, themes, matching tokens, gaps, every Anki word in a phrase, four different answers on every card, one typed card for each short phrase, at most one spoken card, every question answered by its phrase and its word and not by itself said back), answers said aloud, and the sync (merging, the file, the calls to GitHub).
+- `tests/`: FSRS against py-fsrs (from MaxApki), the script and transcription, typed answers, the cards and queues, and the content (ids, levels, themes, matching tokens, gaps, every Anki word in a phrase, four different answers on every card, one typed card for each short phrase, at most one spoken card, every question answered by its phrase and its word and not by itself said back or its wrong answers, a recording of the present text of every phrase), answers said aloud, and the sync (merging, the file, the calls to GitHub).
 - `perski.tsv`, `perski_fixed.tsv`, `tasks.py`: the earlier start, from before the deck was read directly.
 
 ## Limitations
 
-- Nothing is read aloud. Listening needs Chrome (or another browser with speech recognition) and a connection.
+- The recordings have mistakes: see [Recordings](#recordings). The spoken cards need Chrome (or another browser with speech recognition) and a connection.
 - There is no on-screen Persian keyboard: spelling cards need one on the device.
 - The default FSRS parameters were fitted on Anki users in general; the Anki deck's own parameters are not used.
 - The sync merges cards and answers; today's counts of new cards add up as the larger of the two, so an answer undone on one device is still counted there for the day on the other.

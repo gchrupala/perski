@@ -1,0 +1,14 @@
+# How the recordings are made where that differs from the default: the text
+# as written, read by eleven-v3. One line a recording:
+#
+#   key | model | take | text
+#
+#   key    the phrase id, or q-<phrase id> for the question of a phrase.
+#   model  v3 or v4 (elevenlabs/eleven-v3, eleven-v4), voice Sarah.
+#   take   1, or a higher number to record the same text again.
+#   text   what is read, with vowel marks where the voice misreads the text;
+#          empty for the text as written.
+#
+# After a change: python3 tools/make_audio.py (it costs money, see there).
+w1744532379061 | v4 | 1 | پام رفت توی گِل.
+n11 | v4 | 1 | جلوشو بگیر، نَره!

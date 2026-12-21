@@ -36,7 +36,9 @@ A source line is one phrase, its fields separated by " | ":
 
 content/questions.txt holds questions answered aloud, each for a phrase that
 answers it (the format is at its top); they become the "question" of their
-phrase: { fa, tr, pl, answers, hint }.
+phrase: { fa, tr, pl, answers, hint, wrong }. content/questions_wrong.txt holds
+the wrong answers of the listening cards (wrong), and content/audio.txt is for
+tools/make_audio.py.
 
 Lines starting with # are comments.
 """
@@ -135,7 +137,7 @@ def lesson_words():
     build_phrase."""
     out = []
     for path in sorted(glob.glob(os.path.join(ROOT, 'content', '*.txt'))):
-        if os.path.basename(path) == QUESTIONS:
+        if os.path.basename(path) in NOT_PHRASES:
             continue
         with open(path, encoding='utf-8') as f:
             for line in f:
@@ -275,7 +277,7 @@ def build_phrase(pid, level, theme, gap, extra, by_id, by_fa, where):
 def read_sources(by_id, by_fa):
     phrases, errors = [], []
     for path in sorted(glob.glob(os.path.join(ROOT, 'content', '*.txt'))):
-        if os.path.basename(path) == QUESTIONS:
+        if os.path.basename(path) in NOT_PHRASES:
             continue
         with open(path, encoding='utf-8') as f:
             for k, line in enumerate(f, 1):
@@ -296,6 +298,9 @@ def read_sources(by_id, by_fa):
 
 
 QUESTIONS = 'questions.txt'
+WRONG = 'questions_wrong.txt'
+# The files of content/ that are not lines of phrases.
+NOT_PHRASES = (QUESTIONS, WRONG, 'audio.txt')
 
 
 def read_questions(phrases):
@@ -337,6 +342,39 @@ def read_questions(phrases):
     return errors
 
 
+def read_wrong(phrases):
+    """Adds the wrong answers of content/questions_wrong.txt to the questions."""
+    asked = {p['id']: p for p in phrases if 'question' in p}
+    bare = lambda t: re.sub(r'[\s\u200c.,!?؟،]', '', t)
+    errors = []
+    with open(os.path.join(ROOT, 'content', WRONG), encoding='utf-8') as f:
+        for k, line in enumerate(f, 1):
+            line = line.strip()
+            if not line or line.startswith('#'):
+                continue
+            where = f'{WRONG}:{k}'
+            pid, _, rest = line.partition(' | ')
+            p = asked.get(pid)
+            if p is None or 'wrong' in p['question']:
+                errors.append(f'{where}: no question of {pid}, or its wrong answers twice')
+                continue
+            wrong = [[x.strip() for x in w.split(' = ')] for w in rest.split(';')]
+            if len(wrong) != 3 or any(len(w) != 2 for w in wrong):
+                errors.append(f'{where}: not three wrong answers')
+                continue
+            for fa, tr in wrong:
+                if len(tokens(fa)) != len(tokens(tr)):
+                    errors.append(f'{where}: {fa} / {tr}')
+                if re.search('[يىك]', fa):
+                    errors.append(f'{where}: Arabic letters in {fa}')
+            right = {bare(a) for a in p['question']['answers'] + [p['fa']]}
+            if len({bare(w[0]) for w in wrong} - right) != 3:
+                errors.append(f'{where}: a wrong answer twice, or a right one among them')
+            p['question']['wrong'] = wrong
+    errors += [f'{WRONG}: nothing for {pid}' for pid, p in asked.items() if 'wrong' not in p['question']]
+    return errors
+
+
 def covered(phrases):
     return {p['anki'] for p in phrases if 'anki' in p} | {w for p in phrases for w in p['words']}
 
@@ -363,6 +401,7 @@ def main():
             print(f"{x['id']} {x['kind'][0]} {x['fa']} | {x['tr']} | {x['pl']} | {x['img']}")
         return
     errors += read_questions(phrases)
+    errors += read_wrong(phrases)
     if errors:
         sys.exit('\n'.join(errors))
     write_js(phrases)

@@ -4,11 +4,13 @@
  * App files are fetched from the network first, so updates show up as soon
  * as the device is online; the stored copy is used when the network is down
  * or slow (4 seconds). It removes only its own old copies (those named
- * CACHE_PREFIX...). Change CACHE when the list of app files changes.
+ * CACHE_PREFIX...). The recordings (audio/) are not its business: the page
+ * keeps them itself, in the copy named AUDIO_CACHE. Change CACHE when the list of app files changes.
  * Taken from MaxApki.
  */
-const CACHE = 'perski-v3';
+const CACHE = 'perski-v4';
 const CACHE_PREFIX = 'perski-';
+const AUDIO_CACHE = 'perski-audio';
 const APP_FILES = [
   './',
   './index.html',
@@ -17,8 +19,10 @@ const APP_FILES = [
   './answer.js',
   './cards.js',
   './sync.js',
+  './sound.js',
   './data/phrases.js',
   './data/words.js',
+  './data/audio.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -40,7 +44,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE && k !== AUDIO_CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -49,6 +53,7 @@ self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
+  if (url.pathname.includes('/audio/')) return;
   if (url.origin === self.location.origin) event.respondWith(networkFirst(request));
 });
 

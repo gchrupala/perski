@@ -136,6 +136,16 @@
   .task-s { background: var(--accent-soft); }
   .task-u { background: #fbf1d9; }
   .task-q { background: #f1e9f7; }
+  .task-h, .task-d, .task-o { background: #e6f2ea; }
+  .play-big { display: flex; align-items: center; justify-content: center; gap: 14px; }
+  .play-big button { border: none; border-radius: 50%; background: var(--accent); color: #fff; width: 80px; height: 80px; font-size: 34px; }
+  .play-big .slow { width: 54px; height: 54px; font-size: 24px; background: var(--accent-soft); }
+  .sound { display: inline-flex; gap: 6px; vertical-align: middle; margin: 4px 0; }
+  .sound button { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 2px 10px; font-size: 17px; }
+  .sound button:hover { border-color: var(--accent); }
+  .sound .flag { font-size: 13.5px; color: var(--muted); }
+  .sound .flag.on { color: var(--bad); border-color: var(--bad); background: var(--bad-soft); }
+  .sound-status { text-align: center; color: var(--bad); font-size: 14.5px; min-height: 1.4em; }
   .question { display: inline-block; background: #fff; border: 1.5px solid var(--line); border-radius: 16px 16px 16px 4px; padding: 4px 18px 8px; }
   .question .label { font-size: 12.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
   .hint-pl { margin-top: 10px; font-size: 16px; color: var(--accent); }
@@ -274,6 +284,8 @@
 <script src="answer.js"></script>
 <script src="data/phrases.js"></script>
 <script src="data/words.js"></script>
+<script src="data/audio.js"></script>
+<script src="sound.js"></script>
 <script src="cards.js"></script>
 <script src="sync.js"></script>
 <script>
@@ -288,6 +300,7 @@ const WORDS = new Map(PERSKI_WORDS.WORDS.map(([id, fa, tr, pl]) => [Number(id), 
 const KIND_NAMES = {
   m: 'Znaczenie', t: 'Tłumaczenie', r: 'Czytanie', g: 'Luka', b: 'Układanie zdań', k: 'Pisanie', z: 'Pisownia',
   a: 'Czytanie na głos', s: 'Mówienie', u: 'Luka na głos', q: 'Pytanie',
+  h: 'Ze słuchu', d: 'Dyktando', o: 'Pytanie ze słuchu',
 };
 const KIND_ASK = {
   m: 'Co to znaczy?',
@@ -301,6 +314,9 @@ const KIND_ASK = {
   s: 'Powiedz po persku',
   u: 'Uzupełnij lukę',
   q: 'Odpowiedz na pytanie',
+  h: 'Co słyszysz?',
+  d: 'Ułóż to, co słyszysz',
+  o: 'Posłuchaj pytania',
 };
 const KIND_EXPLAIN = {
   m: 'Perski tekst, wybierasz polskie znaczenie z czterech.',
@@ -314,15 +330,22 @@ const KIND_EXPLAIN = {
   s: 'Polskie zdanie, mówisz je po persku.',
   u: 'Krótkie zdanie z luką, mówisz brakujące słowo albo całe zdanie.',
   q: 'Pytanie po persku z kilkoma możliwymi odpowiedziami (opcja z pytania, tak/nie albo to, co mówi podpowiedź), odpowiadasz na głos krótko albo całym zdaniem.',
+  h: 'Samo nagranie, wybierasz polskie znaczenie z czterech.',
+  d: 'Samo nagranie, układasz usłyszane słowa we właściwej kolejności.',
+  o: 'Nagranie pytania, wybierasz zdanie, które na nie odpowiada.',
 };
-// A spoken card says plainly what to do: read aloud or answer. [icon, how,
+// A spoken or heard card says plainly what to do: read aloud, answer, listen. [icon, how,
 // the hint by the microphone]
 const TASK = {
   a: ['📖', 'Przeczytaj perski tekst.', 'Stuknij i przeczytaj'],
   s: ['🗣️', 'Powiedz całe zdanie po persku.', 'Stuknij i powiedz'],
   u: ['🧩', 'Powiedz brakujące słowo albo całe zdanie.', 'Stuknij i powiedz'],
   q: ['💬', 'Odpowiedz po persku, krótko albo całym zdaniem.', 'Stuknij i odpowiedz'],
+  h: ['🎧', 'Posłuchaj i wybierz znaczenie.'],
+  d: ['🎧', 'Posłuchaj i ułóż słowa po kolei.'],
+  o: ['🎧', 'Wybierz zdanie, które na nie odpowiada.'],
 };
+const HEARD_EXPLAIN = 'Każde wyrażenie ma jedną kartę ze słuchu: wyrażenie z pytaniem Pytanie ze słuchu, co trzecie z pozostałych od 3 do 8 słów Dyktando, reszta Ze słuchu. „Nie mogę teraz słuchać” odkłada je na godzinę.';
 const SPOKEN_EXPLAIN = 'Czytanie na głos, Mówienie, Luka na głos i Pytanie to karty mówione: co drugie wyrażenie do 6 słów ma jedną z nich, a wyrażenie z pytaniem ma Pytanie. Rozpoznawanie mowy działa w Chrome i przez internet. „Nie mogę teraz mówić” odkłada je na godzinę.';
 // Typing is slow: of Czytanie, Pisanie and Pisownia, a phrase of up to 3 words
 // has one, and a longer phrase none (CARDS.typedKind).
@@ -347,6 +370,7 @@ const DEFAULT_SETTINGS = {
   knownKinds: CARDS.KINDS.slice(),
   transcription: 'always', // always | after | never
   retention: 0.9,
+  autoplay: 1, // recordings play by themselves (after an answer; questions at once), 0 = only when tapped
   timeLimit: 0, // seconds, 0 = none
   nextAfter: 4, // seconds, 0 = at once, -1 = wait for "Dalej"
 };
@@ -359,6 +383,7 @@ function fresh() {
     settings: { ...DEFAULT_SETTINGS, seed: Math.floor(Math.random() * 2 ** 31) },
     day: { index: -1, items: 0, exercises: 0, extraPhrases: 0, extraExercises: 0 },
     variants: {},
+    flags: {},
     undone: [],
     settingsAt: 0,
     offset: 0,
@@ -464,9 +489,10 @@ function speechOff() {
 }
 
 // The kinds that come now: those switched on, without the spoken ones when
-// speech is off.
+// speech is off, and the heard ones while put off.
 function kindsNow() {
-  return speechOff() ? S.settings.kinds.filter((k) => !CARDS.SPOKEN.includes(k)) : S.settings.kinds;
+  const off = (speechOff() ? CARDS.SPOKEN : []).concat(deaf() ? CARDS.HEARD : []);
+  return S.settings.kinds.filter((k) => !off.includes(k));
 }
 
 const SPEECH_ERRORS = {
@@ -477,6 +503,98 @@ const SPEECH_ERRORS = {
   network: 'Brak połączenia: rozpoznawanie mowy działa przez internet.',
   'language-not-supported': 'Ta przeglądarka nie rozpoznaje perskiego.',
 };
+
+// ---------- recordings ----------
+
+// Heard cards are put off for an hour with "Nie mogę teraz słuchać", on this
+// device only; nothing then plays by itself.
+const DEAF_KEY = 'perski:deaf';
+const deafUntil = () => Number(localStorage.getItem(DEAF_KEY)) || 0;
+const deaf = () => Date.now() < deafUntil();
+
+const isHeard = (kind) => CARDS.HEARD.includes(kind);
+// The recording that a card asks with.
+const askClip = (p, kind) => (kind === 'q' || kind === 'o' ? 'q-' : '') + p.id;
+
+// A recording marked as bad stays so until there is a new take of it.
+function isBad(key) {
+  const f = (S.flags || {})[key];
+  return !!f && f[2] && f[0] === SOUND.version(key);
+}
+
+function toggleBad(key) {
+  S.flags = { ...S.flags, [key]: [SOUND.version(key), now(), !isBad(key)] };
+  save();
+}
+
+// Heard cards that cannot come now: their recording is missing, marked as
+// bad, or not on the device while offline.
+function hideCard(p, kind) {
+  if (!isHeard(kind)) return false;
+  const key = askClip(p, kind);
+  return !SOUND.available(key) || isBad(key);
+}
+
+// Plays a recording on the card on the screen. The clock of a heard card
+// starts when it has been heard to the end, and the next card waits for it.
+function say(key, slow = false) {
+  const card = cur;
+  const status = (text) => {
+    const el = $('#soundStatus');
+    if (el && cur === card) el.textContent = text;
+  };
+  if (card.listening) {
+    stopListening();
+    render();
+  }
+  status('');
+  const ended = () => {
+    if (cur !== card || card.state !== 'ask' || !isHeard(card.kind) || card.heard1) return;
+    card.heard1 = true;
+    card.shownAt = performance.now();
+    card.paused = 0;
+  };
+  SOUND.play(key, { slow, ended }).then(
+    (secs) => {
+      if (secs != null && cur === card && card.state === 'done') stretchNext((secs + 0.7) * 1000);
+    },
+    (e) => {
+      // before the first tap a browser may not let a page play by itself
+      if (e && e.name === 'NotAllowedError') return;
+      status('Nie udało się odtworzyć nagrania. Sprawdź połączenie i stuknij 🔊.');
+    }
+  );
+}
+
+// Nothing plays by itself behind an open panel or while the app is hidden.
+const quiet = () => document.hidden || !!document.querySelector('dialog[open]');
+const autoplay = () => !!S.settings.autoplay && !deaf() && !quiet();
+
+function sayAlone(key) {
+  if (autoplay() && SOUND.available(key) && !isBad(key)) say(key);
+}
+
+// 🔊 and 🐢 (slower), and with flag a button that marks the recording as bad.
+function soundHtml(key, flag = false) {
+  if (!SOUND.has(key)) return '';
+  return `<span class="sound"><button data-play="${esc(key)}" aria-label="Odtwórz">🔊</button><button data-slow="${esc(key)}" aria-label="Odtwórz wolniej" title="Wolniej">🐢</button>${flag ? flagHtml(key) : ''}</span>`;
+}
+
+function flagHtml(key) {
+  const bad = isBad(key);
+  return `<button class="flag${bad ? ' on' : ''}" data-flag="${esc(key)}" aria-pressed="${bad}" title="Nagranie źle przeczytane: nie będzie odtwarzane samo ani na kartach ze słuchu, a lista jest w ustawieniach">${bad ? '⚑ Złe nagranie' : '⚐ Złe nagranie?'}</button>`;
+}
+
+function postponeHearing() {
+  localStorage.setItem(DEAF_KEY, String(Date.now() + MUTE_MS));
+  nextCard();
+}
+
+function resumeHearing() {
+  localStorage.removeItem(DEAF_KEY);
+  if (!cur || cur.state === 'done') nextCard();
+  else showCounts(getQueues());
+}
 
 // ---------- the card ----------
 
@@ -493,6 +611,7 @@ function settingsForQueues() {
   return {
     ...S.settings,
     kinds: kindsNow(),
+    hide: hideCard,
     newPhrases: S.settings.newPhrases + d.extraPhrases,
     newExercises: S.settings.newExercises + d.extraExercises,
   };
@@ -514,12 +633,16 @@ function showCounts(q) {
     `<span class="chip" title="Powtórki i karty w nauce: ${old}, nowe karty: ${q.fresh.length}">Zostało na dziś <b>${left}</b></span>` +
     (speechOff() === 'muted'
       ? `<button class="chip" id="unmuteBtn" title="Karty mówione odłożone; stuknij, żeby je wznowić">🔇 do ${new Date(mutedUntil()).toLocaleTimeString('pl', { hour: '2-digit', minute: '2-digit' })}</button>`
+      : '') +
+    (deaf()
+      ? `<button class="chip" id="undeafBtn" title="Karty ze słuchu odłożone; stuknij, żeby je wznowić">🎧 od ${new Date(deafUntil()).toLocaleTimeString('pl', { hour: '2-digit', minute: '2-digit' })}</button>`
       : '');
 }
 
 function nextCard() {
   clearTimers();
   stopListening();
+  SOUND.stop();
   const q = getQueues();
   showCounts(q);
   const c = CARDS.pickNext(q, lastPhrase);
@@ -530,6 +653,7 @@ function nextCard() {
 
 function startCard(base, keep) {
   stopListening();
+  SOUND.stop();
   const p = base.phrase;
   cur = {
     ...base,
@@ -542,13 +666,19 @@ function startCard(base, keep) {
     typed: '',
     isNew: !S.cards[base.id] || S.cards[base.id].type === 'new',
   };
-  if (['m', 't', 'g'].includes(cur.kind)) cur.choice = keep?.choice || CARDS.choices(cur.kind, p, PHRASES);
-  if (cur.kind === 'b') cur.tiles = keep?.tiles || CARDS.tiles(p, PHRASES);
+  if (['m', 't', 'g', 'h', 'o'].includes(cur.kind)) cur.choice = keep?.choice || CARDS.choices(cur.kind, p, PHRASES);
+  if (cur.kind === 'b' || cur.kind === 'd') cur.tiles = keep?.tiles || CARDS.tiles(p, PHRASES);
   render();
   startLimit();
+  // the recording played after the answer, fetched meanwhile
+  if (SOUND.available(p.id)) SOUND.load(p.id).catch(() => {});
+  if (isHeard(cur.kind)) {
+    if (!quiet()) say(askClip(p, cur.kind));
+  } else if (cur.kind === 'q') sayAlone(askClip(p, 'q'));
 }
 
 function elapsed() {
+  if (isHeard(cur.kind) && !cur.heard1) return 0;
   return (performance.now() - cur.shownAt - cur.paused) / 1000;
 }
 
@@ -561,7 +691,7 @@ function clearTimers() {
 function startLimit() {
   clearTimeout(limitTimer);
   const lim = S.settings.timeLimit;
-  if (!lim || !cur || cur.state !== 'ask' || CARDS.SPOKEN.includes(cur.kind)) return;
+  if (!lim || !cur || cur.state !== 'ask' || CARDS.SPOKEN.includes(cur.kind) || isHeard(cur.kind)) return;
   const left = lim - elapsed();
   limitTimer = setTimeout(() => dontKnow(), Math.max(0, left) * 1000);
   const bar = $('.timer div', cardEl);
@@ -577,6 +707,7 @@ function startLimit() {
 function pause() {
   if (pausedAt != null || !cur) return;
   pausedAt = performance.now();
+  SOUND.stop();
   clearTimeout(limitTimer);
   const bar = $('.timer div', cardEl);
   if (bar) bar.style.animationPlayState = 'paused';
@@ -586,6 +717,7 @@ function resume() {
   cur.paused += performance.now() - pausedAt;
   pausedAt = null;
   if (cur.state === 'ask') startLimit();
+  if (cur.state === 'ask' && isHeard(cur.kind) && !cur.heard1 && !settingsChanged && !quiet()) say(askClip(cur.phrase, cur.kind));
 }
 
 function tokenCount(p) {
@@ -644,19 +776,35 @@ function undo() {
   lastPhrase = u.lastPhrase;
   save();
   showCounts(getQueues());
+  // its recording was marked as bad after the answer
+  if (hideCard(u.card.phrase, u.card.kind)) return nextCard();
   startCard(u.card, u.keep);
 }
 
 function finish() {
   cur.state = 'done';
   render();
+  sayAlone(cur.phrase.id);
   const wait = S.settings.nextAfter;
   if (wait < 0) return;
   const extra = cur.outcome === 'wrong' ? 2 : 0;
-  const ms = Math.max(0.6, wait + extra) * 1000;
+  scheduleNext(Math.max(0.6, wait + extra) * 1000);
+}
+
+function scheduleNext(ms) {
+  clearTimeout(nextTimer);
   nextTimer = setTimeout(nextCard, ms);
+  cur.nextAt = performance.now() + ms;
   const bar = $('.foot .bar', cardEl);
-  if (bar) bar.style.animation = `shrink ${ms / 1000}s linear forwards`;
+  if (!bar) return;
+  bar.style.animation = 'none';
+  void bar.offsetWidth;
+  bar.style.animation = `shrink ${ms / 1000}s linear forwards`;
+}
+
+// Puts the next card off if it would come sooner than in ms.
+function stretchNext(ms) {
+  if (nextTimer && cur.nextAt - performance.now() < ms) scheduleNext(ms);
 }
 
 function hold() {
@@ -803,6 +951,7 @@ function listen() {
     if (rec) rec.stop();
     return;
   }
+  SOUND.stop();
   const card = cur;
   const r = new REC();
   r.lang = 'fa-IR';
@@ -908,7 +1057,7 @@ function head() {
   const p = cur.phrase;
   const isNew = cur.isNew;
   return `<div class="card-head">
-    ${CARDS.SPOKEN.includes(cur.kind) ? '' : `<span class="kind">${KIND_ASK[cur.kind]}</span>`}
+    ${TASK[cur.kind] ? '' : `<span class="kind">${KIND_ASK[cur.kind]}</span>`}
     <span class="badge level">${p.level}</span>
     <span class="badge">${esc(THEMES[p.theme] || p.theme)}</span>
     ${isNew ? '<span class="badge new">nowa</span>' : ''}
@@ -948,8 +1097,9 @@ function prompt() {
   const k = cur.kind;
   const done = cur.state !== 'ask';
   if (CARDS.SPOKEN.includes(k)) return taskBand(k) + spokenPrompt(p, k, done);
+  if (isHeard(k)) return taskBand(k) + heardPrompt(p, k);
   if (k === 'm') {
-    return `<div class="prompt">${fa(p.fa, 'big')}${showTr(k) ? `<div class="tr">${esc(p.tr)}</div>` : ''}</div>`;
+    return `<div class="prompt">${fa(p.fa, 'big')}${showTr(k) ? `<div class="tr">${esc(p.tr)}</div>` : ''}${done ? '' : soundHtml(p.id)}</div>`;
   }
   if (k === 'r') {
     return `<div class="prompt">${fa(p.fa, 'big')}</div>`;
@@ -966,6 +1116,24 @@ function prompt() {
   return `<div class="prompt"><div class="pl big">${esc(p.pl)}</div>${emoji(p)}</div>`;
 }
 
+// A heard card shows only 🔊 until it is answered, then what was said.
+function heardPrompt(p, k) {
+  const key = askClip(p, k);
+  if (cur.state === 'ask') {
+    return `<div class="prompt"><div class="play-big"><button data-play="${esc(key)}" aria-label="Odtwórz jeszcze raz">🔊</button><button class="slow" data-slow="${esc(key)}" aria-label="Odtwórz wolniej" title="Wolniej">🐢</button></div>
+      <div class="sound-status" id="soundStatus" role="status"></div></div>`;
+  }
+  if (k === 'o') return `<div class="prompt">${questionHtml(p.question, key, true, true)}</div>`;
+  // when done, the phrase is in the panel under the answers
+  if (cur.state === 'done') return '<div style="height:14px"></div>';
+  return `<div class="prompt">${fa(p.fa, 'big')}<div class="tr">${esc(p.tr)}</div>${soundHtml(p.id, true)}</div>`;
+}
+
+function questionHtml(q, key, tr, flag) {
+  return `<div class="question"><div class="label">Pytanie</div>${fa(q.fa, 'big')}
+    ${tr ? `<div class="tr">${esc(q.tr)}</div>` : ''}<div class="small-pl under">${esc(q.pl)}</div>${soundHtml(key, flag)}</div>`;
+}
+
 function spokenPrompt(p, k, done) {
   if (k === 'a') return `<div class="prompt">${fa(p.fa, 'big')}</div>`;
   if (k === 's') return `<div class="prompt"><div class="pl big">${esc(p.pl)}</div>${emoji(p)}</div>`;
@@ -976,8 +1144,7 @@ function spokenPrompt(p, k, done) {
       ${showTr(k) ? `<div class="tr">${g.tr}</div>` : ''}</div>`;
   }
   const q = p.question;
-  return `<div class="prompt"><div class="question"><div class="label">Pytanie</div>${fa(q.fa, 'big')}
-    ${showTr(k) ? `<div class="tr">${esc(q.tr)}</div>` : ''}<div class="small-pl under">${esc(q.pl)}</div></div>
+  return `<div class="prompt">${questionHtml(q, askClip(p, k), showTr(k), done)}
     ${q.hint ? `<div class="hint-pl">Podpowiedź: ${esc(q.hint)}</div>` : ''}</div>`;
 }
 
@@ -1007,7 +1174,7 @@ function answers() {
     if (cur.state === 'wrong') html += '<div class="hint">Stuknij poprawną odpowiedź, żeby przejść dalej.</div>';
     return html;
   }
-  if (k === 'b') {
+  if (cur.tiles) {
     const t = cur.tiles;
     const showT = showTr(k);
     const tile = (j, extra = '') =>
@@ -1039,7 +1206,7 @@ function answers() {
       html += `<div class="write">${input('', `placeholder="${script ? 'np. سلام' : 'np. salām'}" value="${esc(cur.typed)}"`)}<button class="btn" id="checkBtn">Sprawdź</button></div>`;
     } else if (st === 'wrong' || st === 'retype') {
       html += `<div class="verdict bad">${st === 'wrong' ? `Twoja odpowiedź: ${script ? fa(cur.typed) : esc(cur.typed)}` : 'Poprawna odpowiedź:'}</div>`;
-      html += `<div class="solution"><div>${fa(cur.phrase.fa)}</div><div class="tr" style="font-size:18px">${esc(cur.phrase.tr)}</div></div>`;
+      html += `<div class="solution"><div>${fa(cur.phrase.fa)}</div><div class="tr" style="font-size:18px">${esc(cur.phrase.tr)}</div>${soundHtml(cur.phrase.id)}</div>`;
       html += `<div class="write">${input('', 'placeholder="Przepisz poprawną odpowiedź"')}<button class="btn" id="checkBtn">OK</button></div>`;
       if (st === 'wrong') html += `<div class="buttons" style="justify-content:center;margin-top:10px"><button class="btn secondary" id="overrideBtn">Moja odpowiedź była dobra</button></div>`;
     } else {
@@ -1065,7 +1232,7 @@ function spokenAnswer() {
   }
   if (st === 'wrong') {
     return `<div class="verdict bad">Usłyszane: ${fa(cur.heard)}</div>
-      <div class="solution"><div>${fa(cur.phrase.fa)}</div><div class="tr" style="font-size:18px">${esc(cur.phrase.tr)}</div>${
+      <div class="solution"><div>${fa(cur.phrase.fa)}</div><div class="tr" style="font-size:18px">${esc(cur.phrase.tr)}</div>${soundHtml(cur.phrase.id)}${
         cur.kind === 'q' && cur.phrase.question.answers.length
           ? `<div class="small-pl">albo: ${cur.phrase.question.answers.map((x) => fa(x)).join(' · ')}</div>`
           : ''
@@ -1091,6 +1258,8 @@ function afterPanel() {
     ${['m', 'r', 'a'].includes(cur.kind) ? '' : fa(p.fa)}
     ${cur.kind === 'm' || cur.kind === 'z' ? '' : `<div class="tr">${esc(p.tr)}</div>`}
     ${cur.kind === 'z' ? '' : `<div class="pl">${esc(p.pl)} ${p.emoji ? esc(p.emoji) : ''}</div>`}
+    ${soundHtml(p.id, true)}
+    ${isHeard(cur.kind) ? '' : '<div class="sound-status" id="soundStatus" role="status"></div>'}
     ${words ? `<div class="words">${words}</div>` : ''}
     <div class="next-info">${grades[cur.grade] || ''} · następna powtórka ${whenText(cur.after)}</div>
   </div>`;
@@ -1098,7 +1267,8 @@ function afterPanel() {
 
 function foot() {
   if (cur.state === 'ask') {
-    const mute = CARDS.SPOKEN.includes(cur.kind) ? '<button class="btn secondary" id="muteBtn">Nie mogę teraz mówić</button>' : '';
+    const mute = CARDS.SPOKEN.includes(cur.kind) ? '<button class="btn secondary" id="muteBtn">Nie mogę teraz mówić</button>'
+      : isHeard(cur.kind) ? '<button class="btn secondary" id="deafBtn">Nie mogę teraz słuchać</button>' : '';
     return `<div class="foot"><button class="btn secondary" id="dontKnowBtn">Nie wiem</button>${mute}</div>` +
       (S.settings.timeLimit && !mute ? '<div class="timer"><div></div></div>' : '');
   }
@@ -1156,6 +1326,13 @@ cardEl.addEventListener('click', (e) => {
     if (cur.firstKey == null) cur.firstKey = elapsed();
     return;
   }
+  if (t.dataset.play || t.dataset.slow) return say(t.dataset.play || t.dataset.slow, !!t.dataset.slow);
+  if (t.dataset.flag) {
+    toggleBad(t.dataset.flag);
+    t.outerHTML = flagHtml(t.dataset.flag);
+    return;
+  }
+  if (t.id === 'deafBtn') return postponeHearing();
   if (t.id === 'dontKnowBtn') return dontKnow();
   if (t.id === 'checkBtn') return submitTyped();
   if (t.id === 'overrideBtn') return override();
@@ -1194,6 +1371,10 @@ document.addEventListener('keydown', (e) => {
     e.preventDefault();
     return listen();
   }
+  if (e.key === ' ' && cur.state === 'ask' && isHeard(cur.kind)) {
+    e.preventDefault();
+    return say(askClip(cur.phrase, cur.kind));
+  }
   if ((e.key === 'Enter' || e.key === ' ') && cur.state === 'done') {
     e.preventDefault();
     return nextTimer ? nextCard() : hold();
@@ -1225,6 +1406,7 @@ for (const d of document.querySelectorAll('dialog')) {
 
 $('#counts').addEventListener('click', (e) => {
   if (e.target.closest('#unmuteBtn')) resumeSpeech();
+  if (e.target.closest('#undeafBtn')) resumeHearing();
 });
 
 $('#progressBtn').addEventListener('click', () => {
@@ -1411,11 +1593,12 @@ function select(name, value, options) {
     .join('')}</select>`;
 }
 
-// The kinds of card in the settings, in three rows: tapped, typed, spoken.
+// The kinds of card in the settings, in four rows: tapped, typed, spoken, heard.
 const KIND_GROUPS = [
-  ['stukane', CARDS.KINDS.filter((k) => !CARDS.TYPED.includes(k) && !CARDS.SPOKEN.includes(k)), ''],
+  ['stukane', CARDS.KINDS.filter((k) => !CARDS.TYPED.includes(k) && !CARDS.SPOKEN.includes(k) && !isHeard(k)), ''],
   ['wpisywane', CARDS.TYPED, TYPED_EXPLAIN],
   ['mówione', CARDS.SPOKEN, SPOKEN_EXPLAIN],
+  ['słuchane', CARDS.HEARD, HEARD_EXPLAIN],
 ];
 
 function drawSettings(msg = '') {
@@ -1448,6 +1631,11 @@ function drawSettings(msg = '') {
     <div class="setting"><label>Limit czasu na odpowiedź</label>${select('timeLimit', st.timeLimit, [
       [0, 'bez limitu'], [30, '30 s'], [60, '60 s'], [90, '90 s'],
     ])}</div>
+    <h3>Nagrania</h3>
+    <div class="setting" title="Po odpowiedzi całe wyrażenie, a na karcie Pytanie od razu pytanie. Karty ze słuchu odtwarzają się zawsze."><label>Odtwarzanie</label>${select('autoplay', st.autoplay, [
+      [1, 'samo po odpowiedzi'], [0, 'po stuknięciu 🔊'],
+    ])}</div>
+    <div id="soundBox">${soundBoxHtml()}</div>
     <h3>Postępy</h3>
     <div class="buttons">
       <button class="btn secondary" id="saveFile">Zapisz do pliku</button>
@@ -1460,6 +1648,57 @@ function drawSettings(msg = '') {
     <div class="msg">${esc(msg)}</div>
     <div id="syncBox">${syncHtml()}</div>
     <p class="explain">${PHRASES.length} wyrażeń na podstawie talii Anki; treści nie sprawdził nauczyciel.</p>`;
+}
+
+// The recordings kept on the device and those marked as bad.
+let keeping = null; // while they are being fetched: [done, all]
+let soundMsg = '';
+const badKeys = () => Object.keys(S.flags || {}).filter((k) => SOUND.has(k) && isBad(k));
+
+function soundBoxHtml() {
+  const { kept, all } = SOUND.count();
+  const bad = badKeys();
+  return `<p class="explain">Nagrania czyta głos wygenerowany przez AI (ElevenLabs); zdarzają się błędy. Odtworzone zostają na urządzeniu: ${kept} z ${all}.</p>
+    <div class="buttons">
+      ${keeping ? `<button class="btn secondary" disabled>Pobieram… ${keeping[0]} z ${keeping[1]}</button>` : kept < all ? '<button class="btn secondary" id="keepSound" title="Żeby działały bez internetu">Pobierz wszystkie (ok. 25 MB)</button>' : ''}
+      ${bad.length ? `<button class="btn secondary" id="copyBad">Kopiuj listę złych nagrań (${bad.length})</button>` : ''}
+    </div>
+    <div class="msg" role="status">${esc(soundMsg)}</div>`;
+}
+
+function showSoundBox(msg = '') {
+  soundMsg = msg;
+  const box = $('#soundBox');
+  if (box) box.innerHTML = soundBoxHtml();
+}
+
+function keepSound() {
+  if (keeping) return;
+  const { kept, all } = SOUND.count();
+  keeping = [kept, all];
+  showSoundBox();
+  SOUND.keepAll((done, n) => {
+    keeping = [done, n];
+    if (done % 20 === 0) showSoundBox();
+  }).then(
+    (failed) => (failed ? `Nie pobrano ${failed}. Sprawdź połączenie i miejsce na urządzeniu.` : 'Wszystkie nagrania są na urządzeniu.'),
+    () => 'Ta przeglądarka nie pozwala przechowywać nagrań.'
+  ).then((msg) => {
+    keeping = null;
+    showSoundBox(msg);
+  });
+}
+
+function copyBad() {
+  const rows = badKeys().map((key) => {
+    const p = BY_ID.get(key.replace(/^q-/, ''));
+    const x = key.startsWith('q-') ? p.question : p;
+    return `${key} | ${x.fa} | ${x.tr}`;
+  });
+  navigator.clipboard.writeText(rows.join('\n')).then(
+    () => showSoundBox('Skopiowano.'),
+    () => showSoundBox('Nie udało się skopiować.')
+  );
 }
 
 $('#settingsBody').addEventListener('change', (e) => {
@@ -1489,6 +1728,8 @@ $('#settingsBody').addEventListener('click', (e) => {
   if (t.id === 'syncOff') return syncOff(t);
   if (t.id === 'saveFile') return saveFile();
   if (t.id === 'copyLog') return copyLog();
+  if (t.id === 'keepSound') return keepSound();
+  if (t.id === 'copyBad') return copyBad();
   if (t.id === 'applyFile') return applyFile();
   if (t.id === 'cancelFile') { loadedFile = null; return drawSettings(); }
   if (t.id === 'clockBtn') {

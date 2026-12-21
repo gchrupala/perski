@@ -247,7 +247,7 @@ Card ids are `<note id>.<kind>` (`1743928677056.r`). The review log needs a numb
 
 1. **The deck.** The import and the clean-up; kinds `m`, `t`, `r`, `k`, `e`, `b`, `v`, `z`; scheduling, the two daily limits, Back; the progress view and settings; progress from Anki; progress to a file; the offline app.
 2. **Written content.** Themes and clear pictures; `p`, `g` (from the deck, then written), `q`, `o`, `h`, `l`; the backup on GitHub.
-3. **Sound.** Reading aloud, dictation. Answers by voice are built (`a`, `s`, `u`, `q`). Few devices have a Persian voice for `speechSynthesis`, so this probably needs recorded or generated audio stored with the app; Chrome's speech recognition does know Persian (`fa-IR`).
+3. **Sound.** Built: answers by voice (`a`, `s`, `u`, `q`), recordings of every phrase, and heard cards (`h` meaning by ear, `d` dictation with tiles, `o` a question heard). Few devices have a Persian voice for `speechSynthesis`, so the audio is generated and stored with the app; Chrome's speech recognition does know Persian (`fa-IR`).
 
 ## Open questions
 

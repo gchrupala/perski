@@ -2,7 +2,7 @@
  * The cards made from the phrases, what each waits for, the answers to pick
  * from, today's queues and the ratings.
  *
- * Each phrase (data/phrases.js) gives cards of up to five kinds:
+ * Each phrase (data/phrases.js) gives cards of up to seven kinds:
  *   m  meaning: the Persian; pick the Polish of 4          (every phrase)
  *   t  translation: the Polish; pick the Persian of 4      (every phrase)
  *   g  gap: the Polish and the Persian with a gap; pick the missing word
@@ -20,8 +20,14 @@
  *   q  question: a question the phrase answers (content/questions.txt)
  * A phrase with a question has q; of the others, half of those of up to
  * MAX_SPOKEN_TOKENS words have one of a, s and u.
- * A phrase starts with m. t, r, g and a wait until m is learned (past its
- * first-day steps), b, k, z, s, u and q until t is. No new card of a phrase
+ * and one card heard (listenKind), its text hidden until it is answered:
+ *   h  by ear: the recording of the phrase; pick the Polish of 4
+ *   d  dictation: the recording; put the words heard in order
+ *   o  answer: the recording of a question; pick what answers it of 4
+ * A phrase with a question has o; of the others of 3 to MAX_DICTATION_TOKENS
+ * words, a third have d; the rest have h.
+ * A phrase starts with m. t, r, g, a and h wait until m is learned (past its
+ * first-day steps), b, k, z, s, u, q, d and o until t is. No new card of a phrase
  * comes on a day when another card of it was answered.
  *
  * New phrases come level by level (A1, A2, B1, B2), in a random order within
@@ -41,15 +47,17 @@
 
   // The letters stay those of the saved progress: r was a reading card with
   // four answers to pick from, and its progress goes on with the typed one.
-  const KINDS = ['m', 't', 'r', 'g', 'b', 'k', 'z', 'a', 's', 'u', 'q'];
-  const BASE = { m: null, t: 'm', r: 'm', g: 'm', b: 't', k: 't', z: 't', a: 'm', s: 't', u: 't', q: 't' };
+  const KINDS = ['m', 't', 'r', 'g', 'b', 'k', 'z', 'a', 's', 'u', 'q', 'h', 'd', 'o'];
+  const BASE = { m: null, t: 'm', r: 'm', g: 'm', b: 't', k: 't', z: 't', a: 'm', s: 't', u: 't', q: 't', h: 'm', d: 't', o: 't' };
   const TYPED = ['k', 'r', 'z'];
   const SPOKEN = ['a', 's', 'u', 'q'];
+  const HEARD = ['h', 'd', 'o'];
   const LEVELS = ['A1', 'A2', 'B1', 'B2'];
   const NEXT_LEVEL_AT = 0.5;
   const MAX_TYPED_TOKENS = 3;
   const MAX_SPOKEN_TOKENS = 6;
   const MAX_SPOKEN_GAP_TOKENS = 5;
+  const MAX_DICTATION_TOKENS = 8;
   const MASTERED_DAYS = 21;
 
   function tokenCount(phrase) {
@@ -85,6 +93,13 @@
     return kinds[Math.floor(h / 2) % kinds.length];
   }
 
+  // The one heard kind of a phrase, from the phrase id like typedKind.
+  function listenKind(phrase) {
+    if (phrase.question) return 'o';
+    const n = tokenCount(phrase);
+    return n >= 3 && n <= MAX_DICTATION_TOKENS && hash('heard ' + phrase.id) % 3 === 0 ? 'd' : 'h';
+  }
+
   // The kinds of a phrase, worked out once per phrase (queues asks for them
   // for every phrase, at every card).
   const kindsCache = new WeakMap();
@@ -94,11 +109,13 @@
     const n = tokenCount(phrase);
     const typed = typedKind(phrase);
     const spoken = spokenKind(phrase);
+    const heard = listenKind(phrase);
     kinds = KINDS.filter((k) => {
       if (k === 'g') return !!phrase.gap;
       if (k === 'b') return n >= 3;
       if (TYPED.includes(k)) return k === typed;
       if (SPOKEN.includes(k)) return k === spoken;
+      if (HEARD.includes(k)) return k === heard;
       return true;
     });
     kindsCache.set(phrase, kinds);
@@ -173,7 +190,8 @@
 
   /*
    * cards: the saved cards by id; settings: { levels, kinds, newPhrases,
-   * newExercises, seed, nextLevelAt }; day: { items, exercises } answered today (new
+   * newExercises, seed, nextLevelAt, hide }, hide(phrase, kind) being whether
+   * a card is kept back now (optional); day: { items, exercises } answered today (new
    * phrases and new exercises). Returns the queues of srs.js (learningNow,
    * learningAhead, learningLater, review, fresh) with cards of srs.js, and
    * the counts of what is left.
@@ -195,6 +213,7 @@
         const c = own[i];
         // A level or kind switched off hides its cards, started or not.
         if (!kindsOn.includes(k) || !order.has(p.id)) return;
+        if (settings.hide && settings.hide(p, k)) return;
         if (c && c.type !== 'new') {
           if (SRS.isLearning(c)) learning.push(c);
           else if (SRS.dayIndex(c.due, cfg.rolloverHour) <= today) review.push(c);
@@ -338,12 +357,12 @@
 
   /*
    * The answers of a card with answers to pick from: { options, right }.
-   * An option is { pl } for m, { fa, tr } for t and g.
+   * An option is { pl } for m and h, { fa, tr } for t, g and o.
    */
   function choices(kind, phrase, phrases, rng = Math.random) {
     let right;
     let wrong;
-    if (kind === 'm') {
+    if (kind === 'm' || kind === 'h') {
       right = { pl: phrase.pl };
       wrong = similarPhrases(phrase, phrases, 'pl', 3, rng).map((x) => ({ pl: x.pl }));
     } else if (kind === 't') {
@@ -354,6 +373,9 @@
       const trs = P.tokens(phrase.tr);
       right = { fa: toks[phrase.gap.i], tr: trs[phrase.gap.i] };
       wrong = phrase.gap.wrong.map(([fa, tr]) => ({ fa, tr }));
+    } else if (kind === 'o') {
+      right = { fa: phrase.fa, tr: phrase.tr };
+      wrong = phrase.question.wrong.map(([fa, tr]) => ({ fa, tr }));
     } else {
       throw new Error('no choices for ' + kind);
     }
@@ -400,10 +422,11 @@
   // Seconds within which a right answer is Easy, by kind and length. For a
   // typed card, to the first letter typed: reading the script takes a moment
   // more, and spelling the time to switch to a Persian keyboard. For a
-  // spoken card, to the start of speaking.
+  // spoken card, to the start of speaking. For a heard card the time runs from
+  // the end of the recording.
   function easySeconds(kind, nTokens) {
     const extra = Math.max(0, nTokens - 2);
-    if (kind === 'b') return 4 + 1.5 * nTokens;
+    if (kind === 'b' || kind === 'd') return 4 + 1.5 * nTokens;
     if (kind === 'k') return 6;
     if (kind === 'r') return 7;
     if (kind === 'z') return 8;
@@ -427,7 +450,7 @@
     const easy = easySeconds(kind, nTokens);
     const slow = TYPED.includes(kind) || SPOKEN.includes(kind) ? Infinity : easy * 3;
     if (seconds > slow) return SRS.HARD;
-    const picked = kind === 'm' || kind === 't' || kind === 'g';
+    const picked = ['m', 't', 'g', 'h', 'o'].includes(kind);
     const easyOk = card.type === 'review' || (card.type === 'new' && !picked);
     return seconds <= easy && easyOk ? SRS.EASY : SRS.GOOD;
   }
@@ -437,15 +460,18 @@
     BASE,
     TYPED,
     SPOKEN,
+    HEARD,
     LEVELS,
     NEXT_LEVEL_AT,
     MAX_TYPED_TOKENS,
     MAX_SPOKEN_TOKENS,
     MAX_SPOKEN_GAP_TOKENS,
+    MAX_DICTATION_TOKENS,
     MASTERED_DAYS,
     tokenCount,
     typedKind,
     spokenKind,
+    listenKind,
     kindsOf,
     cardId,
     splitId,

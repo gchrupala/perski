@@ -152,6 +152,7 @@
   //   cards: { id: card }, card.last the time of its last answer;
   //   log: rows [number, time, rating, state, ms, card id, answer];
   //   variants: { card id: [answers that count] };
+  //   flags: { recording: [version, time, on] }, recordings marked as bad;
   //   settings, with settingsAt, when they were last changed;
   //   day: today's counts of new cards;
   //   undone: ["<card id>@<time>"], answers taken back with "Cofnij";
@@ -211,6 +212,10 @@
       }
     }
 
+    // The mark of a recording changed last wins.
+    const flags = { ...(lose.flags || {}) };
+    for (const [key, f] of Object.entries(win.flags || {})) if (!flags[key] || f[1] >= flags[key][1]) flags[key] = f;
+
     const newerSettings = (there.settingsAt || 0) > (here.settingsAt || 0) ? there : here;
     const a = here.day || {};
     const b = there.day || {};
@@ -228,6 +233,7 @@
       cards,
       log,
       variants,
+      flags,
       settings: { ...newerSettings.settings },
       settingsAt: newerSettings.settingsAt || 0,
       day,

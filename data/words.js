@@ -83,7 +83,7 @@
     ["980", "سخت‌افزار", "saxtafzār", "sprzęt komputerowy"],
     ["990", "برنامه‌نویسی", "barnāmenevisi", "programowanie"],
     ["1000", "روزنامه‌نگار", "ruznāmenegār", "dziennikarz"],
-    ["1010", "کارشناسی‌ارشد", "kāršenāsiaršad", "studia magisterskie"],
+    ["1010", "کارشناسی ارشد", "kāršenāsiye aršad", "studia magisterskie"],
     ["1011", "زبان‌شناسی", "zabānšenāsi", "językoznawstwo"],
     ["1020", "جامعه‌شناسی", "jāme'ešenāsi", "socjologia"],
     ["1030", "طرح پژوهشی", "tarhe pažuheši", "projekt badawczy"],

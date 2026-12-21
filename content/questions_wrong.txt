@@ -1,0 +1,73 @@
+# The wrong answers to pick from when a question is heard (cards.js: o):
+# three for each question of questions.txt. They are about the same thing as
+# the question but do not answer it, so catching one word is not enough.
+#
+#   phrase id | wrong = transcription; wrong = transcription; ...
+#
+# Not checked by a teacher.
+
+a1744532378391 | چراغ سفیده. = Cerāq sefide.; فردا میام. = Fardā miyām.; این مال منه. = In māle mane.
+w1744532378397 | دکتر مهربونه. = Doktor mehrabune.; دو روزه. = Do ruze.; قرص خوردم. = Qors xordam.
+w1744532378409 | موهاش سیاهه. = Muhāš siyāhe.; چشماش قهوه‌ایه. = Cešmāš qahve'iye.; خواهرش قدبلنده. = Xāhareš qadbolande.
+w1744532378415 | دکتر اینجا نیست. = Doktor injā nist.; دیشب شروع شد. = Dišab šoru' šod.; دارو ندارم. = Dāru nadāram.
+w1744532378424 | دامنم کوتاهه. = Dāmanam kutāhe.; دامنم گرون بود. = Dāmanam gerun bud.; از بازار خریدم. = Az bāzār xaridam.
+w1744532378450 | چای داغه. = Cāy dāqe.; چای روی میزه. = Cāy ruye mize.; من چای نمی‌خورم. = Man cāy nemixoram.
+w1744532378452 | گوشت گرون شده. = Gušt gerun šode.; گوشت توی یخچاله. = Gušt tuye yaxcāle.; دیروز گوشت خریدیم. = Diruz gušt xaridim.
+w1744532378453 | دیروز خریدم. = Diruz xaridam.; ارزون بود. = Arzun bud.; از بازار خریدم. = Az bāzār xaridam.
+w1744532378455 | قهوه خیلی داغه. = Qahve xeyli dāqe.; صبحا قهوه می‌خورم. = Sobhā qahve mixoram.; قهوه تموم شده. = Qahve tamum šode.
+w1744532378459 | ساعت هشت شام می‌خوریم. = Sā'ate hašt šām mixorim.; شام حاضره. = Šām hāzere.; مامان شام می‌پزه. = Māmān šām mipaze.
+w1744532378470 | خیلی خسته‌م. = Xeyli xastam.; فردا میام. = Fardā miyām.; آره، می‌خوام. = Āre, mixām.
+w1744532378472 | مامان خسته‌ست. = Māmān xastas.; مامان غذا می‌پزه. = Māmān qazā mipaze.; مامان فردا میاد. = Māmān fardā miyād.
+w1744532378485 | موز شیرینه. = Mowz širine.; موز دوست دارم. = Mowz dust dāram.; سه تا موز داریم. = Se tā mowz dārim.
+v1744532378501 | خوب خوابیدم. = Xub xābidam.; صبح قهوه خوردم. = Sob qahve xordam.; هنوز خسته‌م. = Hanuz xastam.
+v1744532378503 | برادرم مهندسه. = Barādaram mohandese.; برادرم از هفت تا سه کار می‌کنه. = Barādaram az haft tā se kār mikone.; کارشو دوست داره. = Kārešo dust dāre.
+v1744532378505 | شماره‌تو ندارم. = Šomārato nadāram.; گوشیم خرابه. = Gušim xarābe.; دیروز بهت زنگ زدم. = Diruz behet zang zadam.
+v1744532378507 | امشب پلو داریم. = Emšab polow dārim.; ساعت هشت شام می‌خوریم. = Sā'ate hašt šām mixorim.; غذا خوشمزه بود. = Qazā xošmaze bud.
+v1744532378509 | آب سرده. = Āb sarde.; دوش خرابه. = Duš xarābe.; حموم اونجاست. = Hamum unjās.
+v1744532378518 | تو خونه یاد می‌گیرم. = Tu xune yād migiram.; دو ساله یاد می‌گیرم. = Do sāle yād migiram.; معلمم ایرانیه. = Mo'allemam irāniye.
+v1744532378526 | بچه‌ها توپ دارن. = Baccehā tup dāran.; بچه‌ها بعد از ناهار بازی می‌کنن. = Baccehā ba'd az nāhār bāzi mikonan.; بچه‌ها سه نفرن. = Baccehā se nafaran.
+v1744532378527 | امروز دوشنبه‌ست. = Emruz došanbas.; فردا کار دارم. = Fardā kār dāram.; امروز هوا سرده. = Emruz havā sarde.
+v1744532378556 | آره، می‌ترسم. = Āre, mitarsam.; دیشب خیلی ترسیدم. = Dišab xeyli tarsidam.; نترس، بیا. = Natars, biyā.
+v1744532378562 | با خواهرم رفتم. = Bā xāharam raftam.; با اتوبوس رفتم. = Bā otobus raftam.; ساعت پنج رفتم. = Sā'ate panj raftam.
+v1744532378564 | تو خیابون دیدمش. = Tu xiyābun didameš.; دیروز فیلم دیدم. = Diruz film didam.; آره، دیدمش. = Āre, didameš.
+v1744532378593 | خواهرم بیست سالشه. = Xāharam bist sāleše.; خواهرم معلمه. = Xāharam mo'alleme.; خواهرم تو تهرانه. = Xāharam tu Tehrāne.
+v1744532378599 | دیروز مریض بودم. = Diruz mariz budam.; با دوستم بودم. = Bā dustam budam.; دیروز جمعه بود. = Diruz jom'e bud.
+v1744532378612 | یه هفته می‌مونم. = Ye hafte mimunam.; با دوستام می‌مونم. = Bā dustām mimunam.; دیروز رسیدم. = Diruz residam.
+w1744532378615 | الان ساعت پنجه. = Alān sā'at panje.; الان گشنمه. = Alān gošname.; الان میام. = Alān miyām.
+w1744532378633 | این سؤال مهمه. = In so'āl moheme.; این سؤال طولانیه. = In so'āl tulāniye.; جوابشو نمی‌دونم. = Javābešo nemidunam.
+w1744532378634 | فارسی یاد می‌گیرم. = Fārsi yād migiram.; معلمم از ایرانه. = Mo'allemam az Irāne.; کتاب فارسی دارم. = Ketābe fārsi dāram.
+w1744532378862 | خونه‌مون بزرگه. = Xunamun bozorge.; خونه‌مون سه تا اتاق داره. = Xunamun se tā otāq dāre.; خونه‌مون جدیده. = Xunamun jadide.
+w1744532378639 | سی سالمه. = Si sālame.; اسمم علیه. = Esmam Aliye.; دو تا بچه دارم. = Do tā bacce dāram.
+w1744532378646 | بهار سه ماهه. = Bahār se māhe.; بهارو دوست دارم. = Bahāro dust dāram.; بهار می‌رم ایران. = Bahār miram Irān.
+w1744532378649 | برف سفیده. = Barf sefide.; برف دوست دارم. = Barf dust dāram.; بچه‌ها با برف بازی می‌کنن. = Baccehā bā barf bāzi mikonan.
+w1744532378651 | اینجا میوه نداریم. = Injā mive nadārim.; میوه‌ها خوشمزه بودن. = Mivehā xošmaze budan.; میوه خیلی دوست دارم. = Mive xeyli dust dāram.
+w1744532378671 | خیلی خوشمزه بود. = Xeyli xošmaze bud.; ما سه نفریم. = Mā se nafarim.; میزتون کنار پنجره‌ست. = Mizetun kenāre panjaras.
+w1744532378683 | امروز سه‌شنبه‌ست. = Emruz sešanbas.; امروز کار دارم. = Emruz kār dāram.; دیروز بارون اومد. = Diruz bārun umad.
+w1744532378732 | گربه‌مون سیاهه. = Gorbamun siyāhe.; گربه‌مون شیر می‌خوره. = Gorbamun šir mixore.; گربه‌مون خوابه. = Gorbamun xābe.
+w1744532378737 | بابام معلمه. = Bābām mo'alleme.; بابام پنجاه سالشه. = Bābām panjāh sāleše.; بابام خونه نیست. = Bābām xune nist.
+w1744532378743 | این لباس آبیه. = In lebās ābiye.; این لباس مال خواهرمه. = In lebās māle xāharame.; این لباس گرون بود. = In lebās gerun bud.
+w1744532378744 | پدربزرگم تو تهران زندگی می‌کنه. = Pedarbozorgam tu Tehrān zendegi mikone.; پدربزرگم مهربونه. = Pedarbozorgam mehrabune.; پدربزرگم چای دوست داره. = Pedarbozorgam cāy dust dāre.
+w1744532378749 | یخچال جدیده. = Yaxcāl jadide.; یخچال خرابه. = Yaxcāl xarābe.; یخچال تو آشپزخونه‌ست. = Yaxcāl tu āšpazxunas.
+w1744532378764 | گربه گشنشه. = Gorbe gošnaše.; گربه سفیده. = Gorbe sefide.; گربه شیر می‌خوره. = Gorbe šir mixore.
+w1744532378771 | بستنی خیلی سرده. = Bastani xeyli sarde.; دو تا بستنی خریدم. = Do tā bastani xaridam.; بستنی دوست ندارم. = Bastani dust nadāram.
+w1744532378781 | امشب مهمون داریم. = Emšab mehmun dārim.; امشب می‌ریم سینما. = Emšab mirim sinamā.; امشب ماه قشنگه. = Emšab māh qašange.
+w1744532378787 | ساعت پنجه. = Sā'at panje.; یه ساعت دیگه میام. = Ye sā'ate dige miyām.; ساعت ندارم. = Sā'at nadāram.
+w1744532378791 | با قطار میام. = Bā qatār miyām.; دیروز رسیدم. = Diruz residam.; خیلی دوره. = Xeyli dure.
+w1744532378792 | جلوی سینما می‌بینمت. = Jeloye sinamā mibinamet.; دیروز دیدمت. = Diruz didamet.; ساعتم خرابه. = Sā'atam xarābe.
+w1744532378795 | غذا خوشمزه‌ست. = Qazā xošmazas.; ناهار ساعت یکه. = Nāhār sā'ate yeke.; غذا رو میزه. = Qazā ru mize.
+w1744532378818 | ایران خیلی دوره. = Irān xeyli dure.; پارسال رفتم ایران. = Pārsāl raftam Irān.; تهران پایتخت ایرانه. = Tehrān pāytaxte Irāne.
+a1744532378824 | با اتوبوس اومدم. = Bā otobus umadam.; ببخشید، خواب بودم. = Bebaxšid, xāb budam.; خیلی دوره. = Xeyli dure.
+a1744532378831 | دیشب بد خوابیدم. = Dišab bad xābidam.; روی مبل می‌خوابم. = Ruye mobl mixābam.; خیلی خسته‌م. = Xeyli xastam.
+w1744532378849 | مدرسه نزدیکه. = Madrese nazdike.; پسرم معلمشو دوست داره. = Pesaram mo'allemešo dust dāre.; با اتوبوس می‌ره. = Bā otobus mire.
+a1744532378874 | ساعت پنجه. = Sā'at panje.; خوبم، مرسی. = Xubam, mersi.; امروز یکشنبه‌ست. = Emruz yekšanbas.
+w1744532378880 | گوشیم گم شده. = Gušim gom šode.; شماره‌تو دارم. = Šomārato dāram.; دیشب بهت زنگ زدم. = Dišab behet zang zadam.
+w1744532378919 | مامانم خونه‌ست. = Māmānam xunas.; مامانم پنجاه سالشه. = Māmānam panjāh sāleše.; مامانم خوبه، مرسی. = Māmānam xube, mersi.
+w1744532378931 | صداش بلنده. = Sedāš bolande.; صداتو نمی‌شنوم. = Sedāto nemišnavam.; این کتاب منه. = In ketābe mane.
+w1744532378953 | چای خیلی داغه. = Cāy xeyli dāqe.; شکر روی میزه. = Šekar ruye mize.; چای تموم شده. = Cāy tamum šode.
+w1744532379084 | دو روزه مریضم. = Do ruze marizam.; دیروز رفتم دکتر. = Diruz raftam doktor.; داروخونه بسته‌ست. = Dāruxune bastas.
+w1744532379160 | مادربزرگم هشتاد سالشه. = Mādarbozorgam haštād sāleše.; مادربزرگم تو روستا زندگی می‌کنه. = Mādarbozorgam tu rustā zendegi mikone.; مادربزرگم فردا میاد. = Mādarbozorgam fardā miyād.
+w1744532379260 | از بازار خریدم. = Az bāzār xaridam.; دیروز خریدم. = Diruz xaridam.; خیلی گرون بود. = Xeyli gerun bud.
+w1744532379270 | این خیابون درازه. = In xiyābun derāze.; خونه‌مون تو این خیابونه. = Xunamun tu in xiyābune.; پیاده می‌رم. = Piyāde miram.
+w1744532379319 | امروز کار می‌کنم. = Emruz kār mikonam.; مغازه بسته‌ست. = Maqāze bastas.; روز خوبی بود. = Ruze xubi bud.
+w1744532379400 | صبحونه ساعت هشته. = Sobhune sā'ate hašte.; صبحونه حاضره. = Sobhune hāzere.; صبحونه نخوردم. = Sobhune naxordam.
+w1744532379405 | صندلی چوبیه. = Sandali cubiye.; صندلی کنار میزه. = Sandali kenāre mize.; چهار تا صندلی داریم. = Cahār tā sandali dārim.
