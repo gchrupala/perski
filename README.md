@@ -127,7 +127,7 @@ A wrong answer shows what was heard and the right answer; "Moja odpowiedź była
 
 ### Recordings
 
-Every phrase and question has a recording (`audio/`), read by an AI voice: ElevenLabs Eleven v3, voice Sarah, chosen by ear among three voices on 20 phrases. It reads Persian without vowel marks, so some words come out wrong, and a machine check finds only some of them.
+Every phrase and question has a recording (`audio/`), read by an AI voice: ElevenLabs Eleven v3, voice Sarah, chosen by ear among three voices on 20 phrases. It reads Persian without vowel marks, so some words came out wrong. All were checked by a model that writes down what it hears, and about 90 were recorded again with vowel marks (`content/audio.txt`); such a check finds only some of the mistakes.
 
 - After an answer the phrase plays by itself, and on a Pytanie card the question at once ("Odtwarzanie" in the settings: by itself, or only on 🔊). 🐢 plays slower. The next card waits for the recording to end. Before the answer, 🔊 is there only on meaning cards, where it gives nothing away.
 - A heard card plays by itself and shows no text until it is answered. Space or 🔊 plays it again. The time limit does not apply. "Nie mogę teraz słuchać" puts the heard cards away for an hour and stops recordings playing by themselves; "🎧 od <time>" in the header brings them back.
