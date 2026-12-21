@@ -76,7 +76,7 @@ A phrase starts with its meaning card. Translation, reading, gap and reading-alo
 ### New cards
 
 - Two daily limits: **new phrases** (10 by default), started with their meaning card, and **new exercises** (20), the later kinds of phrases already started. When both are used up, "+5 nowych wyrażeń" and "+10 nowych ćwiczeń" add more for the day.
-- New phrases come level by level, at random within a level. A level starts once half of the one before has started; the two then mix in proportion to their sizes (`NEXT_LEVEL_AT` in `cards.js`, as in JęzykiMax). Levels can be switched off in the settings; started cards of a level switched off do not come either.
+- New phrases come level by level, at random within a level. A level starts once half of the one before has started; the two then mix in proportion to their sizes (as in JęzykiMax). The settings move that point ("Mieszanie poziomów"): at once (all levels mix from the start), after a quarter, half or three quarters of the level before, or never (one level after another). Levels can be switched off in the settings; started cards of a level switched off do not come either.
 - Cards due in their learning steps come first; otherwise the next card is drawn at random from today's reviews and new cards, never one of the phrase answered just before unless nothing else is left.
 
 ### Scheduling and ratings
@@ -138,7 +138,7 @@ The settings save the progress to a file (`Perski-<date>.json`) and load it agai
 
 ### Sync
 
-The progress can be synced with `<person>/perski.json` in a private GitHub repository, such as `gchrupala/app-data`, next to the data of Przepisy, Doczytania and Myo. In the settings, under "Synchronizacja", enter the repository, a name and a fine-grained personal access token with "Contents: Read and write" for that repository only, then tap "Połącz". If Przepisy, Doczytania or Myo is already connected in the same browser (they are on the same site), its connection is filled in.
+The progress can be synced with `<person>/perski.json` in a private GitHub repository, such as `gchrupala/app-data`, next to the data of Przepisy, Doczytania and Myo. In the settings, under "Synchronizacja przez GitHub", enter the repository, a name and a fine-grained personal access token with "Contents: Read and write" for that repository only, then tap "Połącz". If Przepisy, Doczytania or Myo is already connected in the same browser (they are on the same site), its connection is filled in.
 
 A sync pulls the file, merges it with the progress of the device, and pushes the result when it differs (`sync.js`). It runs a minute after an answer or a change of settings, when the app is opened, left or brought back, and when the device gets back online; "Synchronizuj teraz" runs it at once. The merge keeps, for each card, the copy answered last, and every answer of both logs, so several devices add up. An answer taken back with "Cofnij" is remembered for 90 days, so its copy on another device does not come back. Erasing the progress or loading it from a file starts it anew, and other devices then keep only what they answered after that. The newer settings win; the clock moved for testing stays on its device. Each push is a commit, so the history of the file keeps every earlier version. The file has the format of a saved progress file, one card and one answer a line.
 

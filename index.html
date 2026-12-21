@@ -186,9 +186,14 @@
   .dlg-head { display: flex; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--card); z-index: 1; }
   .dlg-head h2 { margin: 0; font-size: 19px; flex: 1; }
   .dlg-body { padding: 8px 18px 20px; }
-  .dlg-body h3 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin: 18px 0 8px; }
-  .setting { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid #efe9dc; flex-wrap: wrap; }
-  .setting label { flex: 1; min-width: 180px; }
+  .dlg-body h3 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin: 14px 0 4px; }
+  .setting { display: flex; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 5px 0; border-bottom: 1px solid #efe9dc; flex-wrap: wrap; }
+  .setting.kinds { display: block; }
+  .kgroup { display: flex; gap: 4px 10px; margin-top: 4px; align-items: baseline; }
+  .kgroup > .muted { width: 5.5em; flex: none; font-size: 14px; }
+  .muted { color: var(--muted); }
+  details summary { cursor: pointer; color: var(--accent); margin-top: 12px; }
+  .setting label { flex: 1 1 8em; min-width: 0; }
   .setting select, .setting input[type=number] { padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
   .setting input[type=number] { width: 80px; }
   .checks { display: flex; flex-wrap: wrap; gap: 6px 14px; }
@@ -314,6 +319,7 @@ const DEFAULT_SETTINGS = {
   newPhrases: 10,
   newExercises: 20,
   levels: ['A1', 'A2', 'B1', 'B2'],
+  nextLevelAt: CARDS.NEXT_LEVEL_AT, // the part of a level started before the next one comes
   kinds: CARDS.KINDS.slice(),
   knownKinds: CARDS.KINDS.slice(),
   transcription: 'always', // always | after | never
@@ -1289,56 +1295,55 @@ function select(name, value, options) {
     .join('')}</select>`;
 }
 
+// The kinds of card in the settings, in three rows: tapped, typed, spoken.
+const KIND_GROUPS = [
+  ['stukane', CARDS.KINDS.filter((k) => !CARDS.TYPED.includes(k) && !CARDS.SPOKEN.includes(k)), ''],
+  ['wpisywane', CARDS.TYPED, TYPED_EXPLAIN],
+  ['mówione', CARDS.SPOKEN, SPOKEN_EXPLAIN],
+];
+
 function drawSettings(msg = '') {
   const st = S.settings;
   const counts = Object.fromEntries(CARDS.LEVELS.map((l) => [l, PHRASES.filter((p) => p.level === l).length]));
+  const kindBox = (k) => `<label title="${esc(KIND_EXPLAIN[k])}"><input type="checkbox" data-kind="${k}"${st.kinds.includes(k) ? ' checked' : ''}> ${KIND_NAMES[k]}</label>`;
   $('#settingsBody').innerHTML = `
     <h3>Nauka</h3>
-    <div class="setting"><label for="np">Nowe wyrażenia dziennie</label><input id="np" type="number" min="0" max="100" data-set="newPhrases" value="${st.newPhrases}">
-      <p class="explain">Wyrażenie zaczyna się od karty „Znaczenie”.</p></div>
-    <div class="setting"><label for="ne">Nowe ćwiczenia dziennie</label><input id="ne" type="number" min="0" max="200" data-set="newExercises" value="${st.newExercises}">
-      <p class="explain">Kolejne rodzaje kart wyrażeń już zaczętych: tłumaczenie, czytanie, luka i czytanie na głos, gdy znaczenie jest nauczone; pozostałe, gdy tłumaczenie jest nauczone. Nowa karta wyrażenia nie przychodzi w dniu, w którym była już inna jego karta.</p></div>
+    <div class="setting"><label for="np">Nowe wyrażenia dziennie</label><input id="np" type="number" min="0" max="100" data-set="newPhrases" value="${st.newPhrases}"></div>
+    <div class="setting" title="Kolejne rodzaje kart wyrażeń już zaczętych"><label for="ne">Nowe ćwiczenia dziennie</label><input id="ne" type="number" min="0" max="200" data-set="newExercises" value="${st.newExercises}"></div>
     <div class="setting"><label>Poziomy</label><div class="checks">${CARDS.LEVELS.map(
-      (l) => `<label><input type="checkbox" data-level="${l}"${st.levels.includes(l) ? ' checked' : ''}> ${l} (${counts[l]})</label>`
-    ).join('')}</div>
-      <p class="explain">Nowe wyrażenia przychodzą poziomami. Następny poziom zaczyna się, gdy połowa poprzedniego jest zaczęta; potem oba się mieszają.</p></div>
-    <div class="setting"><label>Rodzaje kart</label><div class="checks">${CARDS.KINDS.map(
-      (k) => `<label title="${esc(KIND_EXPLAIN[k])}"><input type="checkbox" data-kind="${k}"${st.kinds.includes(k) ? ' checked' : ''}> ${KIND_NAMES[k]}</label>`
-    ).join('')}</div>
-      <p class="explain">${CARDS.KINDS.map((k) => `<b>${KIND_NAMES[k]}</b>: ${esc(KIND_EXPLAIN[k])}`).join('<br>')}<br>${esc(TYPED_EXPLAIN)}<br>${esc(SPOKEN_EXPLAIN)}${
-        REC ? '' : '<br><b>Ta przeglądarka nie rozpoznaje mowy, więc karty mówione się tu nie pojawiają.</b>'
-      }</p></div>
-    <h3>Wyświetlanie</h3>
+      (l) => `<label><input type="checkbox" data-level="${l}"${st.levels.includes(l) ? ' checked' : ''}> ${l} <span class="muted">${counts[l]}</span></label>`
+    ).join('')}</div></div>
+    <div class="setting" title="Ile poziomu musi być zaczęte, zanim wyrażenia następnego zaczną przychodzić razem z nim"><label>Mieszanie poziomów</label>${select('nextLevelAt', st.nextLevelAt, [
+      [0, 'od razu'], [0.25, 'po ¼ poziomu'], [0.5, 'po ½ poziomu'], [0.75, 'po ¾ poziomu'], [1, 'bez mieszania'],
+    ])}</div>
+    <div class="setting kinds"><label>Rodzaje kart</label>${KIND_GROUPS.map(
+      ([name, kinds, title]) => `<div class="kgroup"${title ? ` title="${esc(title)}"` : ''}><span class="muted">${name}</span><div class="checks">${kinds.map(kindBox).join('')}</div></div>`
+    ).join('')}${REC ? '' : '<p class="explain">Ta przeglądarka nie rozpoznaje mowy: karty mówione się nie pojawią.</p>'}</div>
+    <div class="setting" title="Karta wraca, gdy szansa, że ją pamiętasz, spada do tej wartości (FSRS)"><label>Docelowe zapamiętanie</label>${select('retention', st.retention, [
+      [0.8, '80% (rzadziej)'], [0.85, '85%'], [0.9, '90%'], [0.95, '95% (częściej)'],
+    ])}</div>
+    <h3>Karty</h3>
     <div class="setting"><label>Transkrypcja</label>${select('transcription', st.transcription, [
       ['always', 'zawsze'], ['after', 'po odpowiedzi'],
-    ])}<p class="explain">Na kartach czytania transkrypcja jest zawsze odpowiedzią, więc pokazuje się dopiero po niej.</p></div>
-    <div class="setting"><label>Następna karta po</label>${select('nextAfter', st.nextAfter, [
-      [0, 'natychmiast'], [2, '2 s'], [4, '4 s'], [8, '8 s'], [-1, 'stuknięciu „Dalej”'],
+    ])}</div>
+    <div class="setting"><label>Następna karta</label>${select('nextAfter', st.nextAfter, [
+      [0, 'od razu'], [2, 'po 2 s'], [4, 'po 4 s'], [8, 'po 8 s'], [-1, 'po „Dalej”'],
     ])}</div>
     <div class="setting"><label>Limit czasu na odpowiedź</label>${select('timeLimit', st.timeLimit, [
       [0, 'bez limitu'], [30, '30 s'], [60, '60 s'], [90, '90 s'],
     ])}</div>
-    <h3>Powtórki</h3>
-    <div class="setting"><label>Docelowe zapamiętanie</label>${select('retention', st.retention, [
-      [0.8, '80%'], [0.85, '85%'], [0.9, '90%'], [0.95, '95%'],
-    ])}<p class="explain">Karta wraca, gdy szansa, że ją pamiętasz, spada do tej wartości (FSRS). Wyżej: częstsze powtórki.</p></div>
     <h3>Postępy</h3>
     <div class="buttons">
-      <button class="btn secondary" id="saveFile">Zapisz postępy do pliku</button>
-      <label class="btn secondary" style="display:inline-block">Wczytaj z pliku<input type="file" id="loadFile" accept=".json,application/json" hidden></label>
+      <button class="btn secondary" id="saveFile">Zapisz do pliku</button>
+      <label class="btn secondary" style="display:inline-block" title="Także plik z Anki (tools/anki_import.py progress)">Wczytaj z pliku<input type="file" id="loadFile" accept=".json,application/json" hidden></label>
       <button class="btn secondary" id="copyLog">Kopiuj dziennik (CSV)</button>
-    </div>
-    <p class="explain">Plik z postępami z Anki (tools/anki_import.py progress) wczytuje się tak samo: dodaje karty znaczenia, tłumaczenia i czytania wyrażeń wziętych z Anki, z ich historią.</p>
-    ${loadedFile ? `<div class="detail">${loadedFile.text} <div class="buttons"><button class="btn" id="applyFile">${loadedFile.anki ? 'Dodaj' : 'Zastąp postępy'}</button><button class="btn secondary" id="cancelFile">Anuluj</button></div></div>` : ''}
-    <h3>Synchronizacja</h3>
-    <div id="syncBox">${syncHtml()}</div>
-    <h3>Inne</h3>
-    <div class="buttons">
-      <button class="btn secondary" id="clockBtn">Przesuń zegar o dzień${S.offset ? ` (teraz +${Math.round(S.offset / 86400000)})` : ''}</button>
+      <button class="btn secondary" id="clockBtn">Zegar +1 dzień${S.offset ? ` (teraz +${Math.round(S.offset / 86400000)})` : ''}</button>
       <button class="btn secondary" id="eraseBtn" style="color:var(--bad)">${eraseArmed ? 'Na pewno? Stuknij jeszcze raz' : 'Usuń postępy'}</button>
     </div>
+    ${loadedFile ? `<div class="detail">${loadedFile.text} <div class="buttons"><button class="btn" id="applyFile">${loadedFile.anki ? 'Dodaj' : 'Zastąp postępy'}</button><button class="btn secondary" id="cancelFile">Anuluj</button></div></div>` : ''}
     <div class="msg">${esc(msg)}</div>
-    <p class="explain">Wyrażenia: ${PHRASES.length}. Treść napisana dla tej aplikacji na podstawie talii Anki; nie sprawdził jej nauczyciel.</p>`;
+    <div id="syncBox">${syncHtml()}</div>
+    <p class="explain">${PHRASES.length} wyrażeń na podstawie talii Anki; treści nie sprawdził nauczyciel.</p>`;
 }
 
 $('#settingsBody').addEventListener('change', (e) => {
@@ -1582,19 +1587,21 @@ function syncStatus() {
   return c.at ? `Ostatnia synchronizacja: ${new Date(c.at).toLocaleString('pl')}.` : 'Jeszcze nie zsynchronizowano.';
 }
 
+let syncOpen = false; // the sync form, folded until opened
 function syncHtml() {
   const c = syncConfig;
   if (c) {
-    return `<p>Postępy są synchronizowane z plikiem <b>${esc(SYNC.pathFor(c.person))}</b> w repozytorium <b>${esc(c.repo)}</b>.</p>
+    return `<h3>Synchronizacja</h3>
+      <p class="explain" title="Synchronizacja odbywa się minutę po odpowiedzi lub zmianie ustawień, przy otwarciu i opuszczeniu aplikacji oraz po odzyskaniu internetu. Usunięcie postępów albo wczytanie ich z pliku zastępuje je też na innych urządzeniach. „Odłącz” usuwa token z tego urządzenia; postępy i plik zostają.">${esc(c.repo)}/${esc(SYNC.pathFor(c.person))}</p>
       <div class="buttons">
         <button class="btn secondary" id="syncNow"${syncState.busy ? ' disabled' : ''}>Synchronizuj teraz</button>
         <button class="btn secondary" id="syncOff">Odłącz</button>
       </div>
-      <div class="msg" id="syncStatus" role="status">${esc(syncStatus())}</div>
-      <p class="explain">Synchronizacja odbywa się minutę po odpowiedzi lub zmianie ustawień, przy otwarciu i opuszczeniu aplikacji oraz po odzyskaniu internetu. Odpowiedzi z kilku urządzeń się sumują. Usunięcie postępów albo wczytanie ich z pliku zastępuje je też na innych urządzeniach. „Odłącz” usuwa token z tego urządzenia; postępy i plik zostają.</p>`;
+      <div class="msg" id="syncStatus" role="status">${esc(syncStatus())}</div>`;
   }
   offerOtherConnection();
-  return `<p class="explain">Postępy mogą być w prywatnym repozytorium na GitHubie, w pliku <i>imię</i>/perski.json, jak dane Przepisów i Doczytań. Wtedy są na każdym połączonym urządzeniu.</p>
+  return `<details id="syncDetails"${syncOpen || syncForm.from ? ' open' : ''}><summary>Synchronizacja przez GitHub</summary>
+    <p class="explain">Postępy w prywatnym repozytorium, w pliku <i>imię</i>/perski.json, na każdym połączonym urządzeniu.</p>
     ${syncForm.from ? `<p class="explain">Połączenie wzięte z ${esc(syncForm.from)} na tym urządzeniu: wystarczy stuknąć „Połącz”.</p>` : `<ol class="steps">
       <li>Prywatne repozytorium, np. app-data: <a href="https://github.com/new?name=app-data&amp;visibility=private" target="_blank" rel="noopener">github.com/new</a></li>
       <li>Token z uprawnieniem „Contents: Read and write” tylko do tego repozytorium: <a href="https://github.com/settings/personal-access-tokens/new?name=Perski&amp;description=Perski+sync&amp;expires_in=366&amp;contents=write" target="_blank" rel="noopener">github.com/settings/personal-access-tokens</a></li>
@@ -1608,7 +1615,7 @@ function syncHtml() {
       <input id="syncToken" data-sync="token" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(syncForm.token)}" placeholder="github_pat_…">
       <div class="buttons"><button class="btn" id="syncConnect" type="submit">Połącz</button></div>
     </form>
-    <div class="msg" id="syncStatus" role="status">${esc(syncStatus())}</div>`;
+    <div class="msg" id="syncStatus" role="status">${esc(syncStatus())}</div></details>`;
 }
 
 // Shows the state of the sync in the settings, if open, and a warning in the
@@ -1624,6 +1631,10 @@ function showSync() {
     box.innerHTML = syncHtml();
   }
 }
+
+$('#settingsBody').addEventListener('toggle', (e) => {
+  if (e.target.id === 'syncDetails') syncOpen = e.target.open;
+}, true);
 
 $('#settingsBody').addEventListener('input', (e) => {
   const k = e.target.dataset.sync;
