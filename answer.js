@@ -12,7 +12,7 @@
  *             or ey/e (PERSIAN.loose): rated Hard,
  *   'wrong'   otherwise.
  *
- * checkSaid, checkGapSaid and checkAnswerSaid do the same for Persian said
+ * checkSaid and checkGapSaid do the same for Persian said
  * aloud, as speech recognition wrote it (see "said aloud" below).
  *
  * Works in the browser (window.ANSWER) and in Node (require('./answer.js')).
@@ -62,8 +62,6 @@
   const said = (s) => P.normalizeScript(P.spoken(s));
   const saidLoose = (s) => P.looseScript(P.spoken(s));
   const saidWords = (s) => P.spoken(s).split(/\s+/).filter(Boolean);
-  const RANK = { right: 2, nearly: 1, wrong: 0 };
-  const better = (a, b) => (RANK[a] >= RANK[b] ? a : b);
 
   // Whether a word was said: as a word if it is short (two letters are in
   // many words), anywhere if longer (the recognizer may join or split at
@@ -76,7 +74,8 @@
   }
 
   // The whole phrase said: right, nearly (only the hamze or madda differ)
-  // or wrong. accepted: the phrase and the answers counted as right before.
+  // or wrong. accepted: the phrase and the answers counted as right before;
+  // for a question, also its answers (each one whole: nothing else counts).
   function checkSaid(heard, accepted) {
     const h = said(heard);
     if (!h) return 'wrong';
@@ -98,35 +97,7 @@
     return whole;
   }
 
-  /*
-   * A question answered aloud. words: what a right answer has in it, one of
-   * them (ways to say one word written a/b); answers: whole answers that are
-   * right (the phrase the question is for). The words of the question said
-   * back are no answer. A question with options (it has یا, "or") needs one
-   * option only, and a right one; a wrong option starts with !.
-   */
-  function checkAnswerSaid(heard, question, words, answers = []) {
-    const whole = answers.length ? checkSaid(heard, answers) : 'wrong';
-    if (whole === 'right') return 'right';
-    const options = words.map((w) => ({ right: !w.startsWith('!'), ways: w.replace(/^!/, '').split('/') }));
-    let ok;
-    if (saidWords(question).includes('یا')) {
-      ok = (f) => {
-        const heardOptions = options.filter((o) => o.ways.some((w) => hasWord(heard, w, f)));
-        return heardOptions.length === 1 && heardOptions[0].right;
-      };
-    } else {
-      const asked = new Set(saidWords(question).map(said));
-      const rest = saidWords(heard)
-        .filter((w) => !asked.has(said(w)))
-        .join(' ');
-      ok = (f) => options.some((o) => o.right && o.ways.some((w) => hasWord(rest, w, f)));
-    }
-    if (ok(said)) return 'right';
-    return better(ok(saidLoose) ? 'nearly' : 'wrong', whole);
-  }
-
-  const api = { check, checkScript, startsRight, checkSaid, checkGapSaid, checkAnswerSaid };
+  const api = { check, checkScript, startsRight, checkSaid, checkGapSaid };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.ANSWER = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

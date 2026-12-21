@@ -285,7 +285,7 @@ const KIND_EXPLAIN = {
   a: 'Samo pismo perskie, czytasz na głos.',
   s: 'Polskie zdanie, mówisz je po persku.',
   u: 'Krótkie zdanie z luką, mówisz brakujące słowo albo całe zdanie.',
-  q: 'Pytanie po persku, odpowiadasz na głos (pytania są tylko przy części wyrażeń).',
+  q: 'Pytanie po persku z kilkoma możliwymi odpowiedziami (opcja z pytania, tak/nie albo to, co mówi podpowiedź), odpowiadasz na głos krótko albo całym zdaniem.',
 };
 // A spoken card says plainly what to do: read aloud or answer. [icon, how,
 // the hint by the microphone]
@@ -293,7 +293,7 @@ const TASK = {
   a: ['📖', 'Przeczytaj perski tekst.', 'Stuknij i przeczytaj'],
   s: ['🗣️', 'Powiedz całe zdanie po persku.', 'Stuknij i powiedz'],
   u: ['🧩', 'Powiedz brakujące słowo albo całe zdanie.', 'Stuknij i powiedz'],
-  q: ['💬', 'Nie czytaj pytania: odpowiedz na nie po persku.', 'Stuknij i odpowiedz'],
+  q: ['💬', 'Odpowiedz po persku, krótko albo całym zdaniem.', 'Stuknij i odpowiedz'],
 };
 const SPOKEN_EXPLAIN = 'Czytanie na głos, Mówienie, Luka na głos i Pytanie to karty mówione: co drugie wyrażenie do 6 słów ma jedną z nich, a wyrażenie z pytaniem ma Pytanie. Rozpoznawanie mowy działa w Chrome i przez internet. „Nie mogę teraz mówić” odkłada je na godzinę.';
 // Typing is slow: of Czytanie, Pisanie and Pisownia, a phrase of up to 3 words
@@ -824,7 +824,7 @@ function listen() {
 function spokenOutcome(heard) {
   const p = cur.phrase;
   const before = S.variants[cur.id] || [];
-  if (cur.kind === 'q') return ANSWER.checkAnswerSaid(heard, p.question.fa, p.question.words, [p.fa].concat(before));
+  if (cur.kind === 'q') return ANSWER.checkSaid(heard, [p.fa].concat(p.question.answers, before));
   if (cur.kind === 'u') {
     if (ANSWER.checkSaid(heard, before) === 'right') return 'right';
     return ANSWER.checkGapSaid(heard, p.fa, PERSIAN.bareToken(PERSIAN.tokens(p.fa)[p.gap.i]));
@@ -1036,7 +1036,11 @@ function spokenAnswer() {
   }
   if (st === 'wrong') {
     return `<div class="verdict bad">Usłyszane: ${fa(cur.heard)}</div>
-      <div class="solution"><div>${fa(cur.phrase.fa)}</div><div class="tr" style="font-size:18px">${esc(cur.phrase.tr)}</div></div>
+      <div class="solution"><div>${fa(cur.phrase.fa)}</div><div class="tr" style="font-size:18px">${esc(cur.phrase.tr)}</div>${
+        cur.kind === 'q' && cur.phrase.question.answers.length
+          ? `<div class="small-pl">albo: ${cur.phrase.question.answers.map((x) => fa(x)).join(' · ')}</div>`
+          : ''
+      }</div>
       <div class="buttons" style="justify-content:center;margin-top:10px"><button class="btn secondary" id="overrideBtn">Moja odpowiedź była dobra</button><button class="btn" id="wrongNextBtn">Dalej</button></div>`;
   }
   if (!cur.heard) return '';

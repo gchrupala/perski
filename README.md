@@ -43,7 +43,7 @@ python3 tools/build_phrases.py          # write data/phrases.js
 python3 tools/build_phrases.py todo 20  # the next 20 notes no phrase keeps or uses
 ```
 
-A line gives the id, level, theme and gap of a phrase, and its Persian, transcription, Polish and picture where they differ from the note (the format is at the top of the tool). `content/questions.txt` gives 65 A1 statements a question they answer (کجات درد می‌کنه؟ for سرم درد می‌کنه.), with the word a right answer has in it, ways to say it (زمستون/زمستان), and for a question with options (… یا …) the wrong option (`!سرد`); the format is at the top of the file. The tool finds the Anki words of a phrase by their Persian, except forms with more than one meaning (`NO_AUTO`), which a line names with `w:`. It also puts the half-space the deck often leaves out after the verb prefix می or نمی (میکنم → می‌کنم), but not in words such as میز or میوه (`NOT_PREFIX`, `NOT_VERB`).
+A line gives the id, level, theme and gap of a phrase, and its Persian, transcription, Polish and picture where they differ from the note (the format is at the top of the tool). `content/questions.txt` gives 65 A1 statements a question they answer. Each question has only a few right answers, all listed: an option of the question (… یا …), yes or no, a fact (موز چه رنگیه؟), or what a Polish hint names (کجات درد می‌کنه؟ – głowa: سرم); the format is at the top of the file. The tool finds the Anki words of a phrase by their Persian, except forms with more than one meaning (`NO_AUTO`), which a line names with `w:`. It also puts the half-space the deck often leaves out after the verb prefix می or نمی (میکنم → می‌کنم), but not in words such as میز or میوه (`NOT_PREFIX`, `NOT_VERB`).
 
 The content has not been checked by a teacher.
 
@@ -110,11 +110,11 @@ Spelling cards are answered in Persian script (`ANSWER.checkScript`). Spaces, ha
 
 ### Spoken answers
 
-A spoken card says what to do in a band at its top: read aloud, say it in Persian, fill the gap, answer the question. 🎤 (or Space) starts listening; the browser's speech recognition (`fa-IR`) stops by itself when the speaking stops, and what it heard is checked (`ANSWER.checkSaid`, `checkGapSaid`, `checkAnswerSaid`). Numbers it writes in digits are read as words, and the object marker it writes apart or formal (کتاب را, کتاب رو) counts as joined (کتابو), as do a few spellings of the same word (یه, یک); spaces, half-spaces and punctuation do not count. Of the recognizer's guesses, the best counts.
+A spoken card says what to do in a band at its top: read aloud, say it in Persian, fill the gap, answer the question. 🎤 (or Space) starts listening; the browser's speech recognition (`fa-IR`) stops by itself when the speaking stops, and what it heard is checked (`ANSWER.checkSaid`, `checkGapSaid`). Numbers it writes in digits are read as words, and the object marker it writes apart or formal (کتاب را, کتاب رو) counts as joined (کتابو), as do a few spellings of the same word (یه, یک); spaces, half-spaces and punctuation do not count. Of the recognizer's guesses, the best counts.
 
 - Reading aloud and speaking: the whole phrase. Different only in the hamze or the madda: nearly right.
 - The gap: the whole sentence, the missing word alone, or the word with words of the sentence around it (ساعت ده) are right; the word in another sentence is nearly right.
-- The question: the whole phrase, or an answer with the right word in it (سرم for کجات درد می‌کنه؟). The words of the question said back do not count. A question with options needs one option, the right one.
+- The question: the phrase, or one of the answers listed for it (سرم or سرم درد می‌کنه for کجات درد می‌کنه؟ – głowa), whole; nothing else counts. A wrong answer shows them.
 
 A wrong answer shows what was heard and the right answer; "Moja odpowiedź była dobra" counts it as Good and keeps it, as for typed answers, and "Dalej" goes on. Nothing heard: 🎤 can be tapped again. The time limit does not apply.
 

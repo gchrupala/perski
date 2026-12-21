@@ -180,15 +180,16 @@ test('a gap filled aloud: the sentence and the missing word are right, a wrong o
   }
 });
 
-test('questions: the phrase and its key word answer them, the question said back does not', () => {
+test('questions: a few right answers, the question said back not one of them', () => {
   const asked = PHRASES.filter((p) => p.question);
   assert.ok(asked.length >= 60, String(asked.length));
   for (const p of asked) {
     const q = p.question;
-    assert.ok(q.fa && q.tr && q.pl && q.words.length, p.id);
-    assert.equal(A.checkAnswerSaid(p.fa, q.fa, q.words, [p.fa]), 'right', p.id);
-    const key = q.words.find((w) => !w.startsWith('!')).split('/')[0];
-    assert.equal(A.checkAnswerSaid(key, q.fa, q.words, [p.fa]), 'right', p.id);
-    assert.equal(A.checkAnswerSaid(q.fa, q.fa, q.words, [p.fa]), 'wrong', p.id);
+    assert.ok(q.fa && q.tr && q.pl && Array.isArray(q.answers) && q.answers.length <= 5, p.id);
+    const right = [p.fa].concat(q.answers);
+    for (const a of right) assert.equal(A.checkSaid(a, right), 'right', p.id + ' ' + a);
+    assert.equal(A.checkSaid(q.fa, right), 'wrong', p.id);
+    // an answer with a word added is not one of them
+    assert.equal(A.checkSaid(right[right.length - 1] + ' نه', right), 'wrong', p.id);
   }
 });

@@ -68,17 +68,15 @@ test('a gap filled aloud: the whole sentence, the word, or the word with some of
   assert.equal(A.checkGapSaid('فردا ساعت ده میام', s, 'ده'), 'nearly');
 });
 
-test('a question answered aloud', () => {
-  const q = 'کجات درد می‌کنه؟';
-  assert.equal(A.checkAnswerSaid('سرم', q, ['سرم'], ['سرم درد می‌کنه.']), 'right');
-  assert.equal(A.checkAnswerSaid('سرم درد می‌کنه', q, ['سرم'], ['سرم درد می‌کنه.']), 'right');
-  assert.equal(A.checkAnswerSaid('کجات درد میکنه', q, ['سرم'], ['سرم درد می‌کنه.']), 'wrong');
-  assert.equal(A.checkAnswerSaid('دستم', q, ['سرم'], ['سرم درد می‌کنه.']), 'wrong');
-  // ways to say a word
-  assert.equal(A.checkAnswerSaid('زمستان', 'کی برف میاد؟', ['زمستون/زمستان']), 'right');
-  // a question with options: one option, and the right one
-  const o = 'چایی داغه یا سرده؟';
-  assert.equal(A.checkAnswerSaid('داغه', o, ['داغ', '!سرد']), 'right');
-  assert.equal(A.checkAnswerSaid('سرده', o, ['داغ', '!سرد']), 'wrong');
-  assert.equal(A.checkAnswerSaid('چایی داغه یا سرده', o, ['داغ', '!سرد']), 'wrong');
+test('a question answered aloud: one of its answers, whole', () => {
+  const right = ['سرم درد می‌کنه.', 'سرم'];
+  assert.equal(A.checkSaid('سرم', right), 'right');
+  assert.equal(A.checkSaid('سرم درد میکنه', right), 'right');
+  // the answer word in another sentence does not count
+  assert.equal(A.checkSaid('سرم درد نمی‌کنه', right), 'wrong');
+  assert.equal(A.checkSaid('سرم و دستم', right), 'wrong');
+  assert.equal(A.checkSaid('کجات درد میکنه', right), 'wrong');
+  const tea = ['چای بدون شکر لطفاً.', 'نه', 'بدون شکر', 'نه بدون شکر'];
+  assert.equal(A.checkSaid('نه، بدون شکر', tea), 'right');
+  assert.equal(A.checkSaid('آره', tea), 'wrong');
 });

@@ -30,7 +30,7 @@ A source line is one phrase, its fields separated by " | ":
 
 content/questions.txt holds questions answered aloud, each for a phrase that
 answers it (the format is at its top); they become the "question" of their
-phrase: { fa, tr, pl, words, hint }.
+phrase: { fa, tr, pl, answers, hint }.
 
 Lines starting with # are comments.
 """
@@ -275,7 +275,7 @@ def read_questions(phrases):
             if len(fields) not in (5, 6):
                 errors.append(f'{where}: {len(fields)} fields')
                 continue
-            pid, fa, tr, pl, words = fields[:5]
+            pid, fa, tr, pl, answers = fields[:5]
             p = by_pid.get(pid)
             if p is None:
                 errors.append(f'{where}: no phrase {pid}')
@@ -287,13 +287,13 @@ def read_questions(phrases):
                 errors.append(f'{where}: not a question')
             if len(tokens(fa)) != len(tokens(tr)):
                 errors.append(f'{where}: {len(tokens(fa))} Persian and {len(tokens(tr))} transcription words')
-            ws = [w.strip() for w in words.split(',') if w.strip()]
-            options = 'یا' in fa.split()
-            if not any(not w.startswith('!') for w in ws):
-                errors.append(f'{where}: no right answer')
-            if any(w.startswith('!') for w in ws) and not options:
-                errors.append(f'{where}: a wrong option in a question without options')
-            q = {'fa': fa, 'tr': tr, 'pl': pl, 'words': ws}
+            ans = [re.sub('[يى]', 'ی', w.strip()).replace('ك', 'ک') for w in answers.split(',') if w.strip()]
+            bare = lambda t: re.sub(r'[\s\u200c.,!?؟،]', '', t)
+            if len({bare(w) for w in ans + [p['fa']]}) != len(ans) + 1:
+                errors.append(f'{where}: an answer twice, or the phrase among the answers')
+            if bare(fa) in {bare(w) for w in ans}:
+                errors.append(f'{where}: the question among its answers')
+            q = {'fa': fa, 'tr': tr, 'pl': pl, 'answers': ans}
             if len(fields) == 6 and fields[5]:
                 q['hint'] = fields[5]
             p['question'] = q
