@@ -22,13 +22,31 @@ const DAY = 86400000;
 
 test('kinds of card of a phrase', () => {
   assert.deepEqual(C.kindsOf(P[0]), ['m', 't', 'r', 'g']);
-  assert.deepEqual(C.kindsOf(P[1]), ['m', 't', 'r', 'g', 'b']);
+  assert.deepEqual(C.kindsOf(P[1]), ['m', 't', 'r', 'g', 'b', 's']);
   // four words: no typed card
   assert.deepEqual(C.kindsOf(P[2]), ['m', 't', 'g', 'b']);
-  assert.deepEqual(C.kindsOf(P[3]), ['m', 't', 'g', 'k']);
+  assert.deepEqual(C.kindsOf(P[3]), ['m', 't', 'g', 'k', 's']);
   assert.deepEqual(C.kindsOf(P[4]), ['m', 't', 'g', 'b', 'z']);
   const long = { ...P[2], fa: 'a b c d e', tr: 'a b c d e', gap: null };
   assert.deepEqual(C.kindsOf(long), ['m', 't', 'b']);
+  // a phrase with a question: answering it aloud, instead of the other
+  // spoken cards
+  const asked = { ...P[3], id: 'w9', question: { fa: 'چی می‌خوری؟', words: ['نون'] } };
+  assert.deepEqual(C.kindsOf(asked).filter((k) => C.SPOKEN.includes(k)), ['q']);
+});
+
+test('a spoken card for about half the phrases of up to six words', () => {
+  const n = { a: 0, s: 0, u: 0, none: 0 };
+  const gap = { i: 1 };
+  for (let i = 0; i < 3000; i++) n[C.spokenKind({ id: 'w' + (1744532337110 + i * 7), fa: 'a b c', gap }) || 'none'] += 1;
+  assert.ok(n.none > 1400 && n.none < 1600, JSON.stringify(n));
+  for (const k of ['a', 's', 'u']) assert.ok(n[k] > 400 && n[k] < 600, JSON.stringify(n));
+  // no gap card aloud for a sentence longer than five words
+  for (let i = 0; i < 300; i++) assert.notEqual(C.spokenKind({ id: 'x' + i, fa: 'a b c d e f', gap }), 'u');
+  for (let i = 0; i < 300; i++) assert.equal(C.spokenKind({ id: 'x' + i, fa: 'a b c d e f g', gap }), null);
+  // the same on every device
+  assert.equal(C.spokenKind(P[1]), 's');
+  assert.equal(C.spokenKind({ ...P[1], gap: null }), 'a');
 });
 
 test('one typed card for a phrase of up to three words, a third of each kind', () => {
@@ -43,9 +61,10 @@ test('one typed card for a phrase of up to three words, a third of each kind', (
 });
 
 test('card numbers for the review log', () => {
-  assert.equal(C.cardNumber('a1744532337110.m'), 17445323371100);
-  assert.equal(C.cardNumber('w1744532337110.k'), 17445323371105);
-  assert.equal(C.cardNumber('w1744532337110.z'), 17445323371106);
+  assert.equal(C.cardNumber('a1744532337110.m'), 174453233711000);
+  assert.equal(C.cardNumber('w1744532337110.k'), 174453233711005);
+  assert.equal(C.cardNumber('w1744532337110.z'), 174453233711006);
+  assert.equal(C.cardNumber('w1744532337110.q'), 174453233711010);
 });
 
 test('new phrases come level by level, a level starting half way through the one before', () => {
@@ -138,5 +157,10 @@ test('ratings', () => {
   assert.equal(C.grade('z', 'right', 7.5, review, 2), SRS.EASY);
   assert.equal(C.grade('r', 'right', 60, review, 2), SRS.GOOD);
   assert.equal(C.grade('z', 'nearly', 2, review, 2), SRS.HARD);
+  // spoken: the time until speaking starts, never Hard for being slow
+  assert.equal(C.grade('s', 'right', 5, fresh, 3), SRS.EASY);
+  assert.equal(C.grade('q', 'right', 30, review, 3), SRS.GOOD);
+  assert.equal(C.grade('u', 'nearly', 2, review, 3), SRS.HARD);
+  assert.equal(C.grade('a', 'override', 2, review, 3), SRS.GOOD);
   assert.throws(() => C.choices('r', P[0], P));
 });

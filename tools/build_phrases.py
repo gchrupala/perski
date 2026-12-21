@@ -28,6 +28,10 @@ A source line is one phrase, its fields separated by " | ":
           their Persian or note id. The note of a w or v phrase is one of its
           words; so is every word of the deck that is a word of the phrase.
 
+content/questions.txt holds questions answered aloud, each for a phrase that
+answers it (the format is at its top); they become the "question" of their
+phrase: { fa, tr, pl, words, hint }.
+
 Lines starting with # are comments.
 """
 import glob
@@ -234,6 +238,8 @@ def build_phrase(pid, level, theme, gap, extra, by_id, by_fa, where):
 def read_sources(by_id, by_fa):
     phrases, errors = [], []
     for path in sorted(glob.glob(os.path.join(ROOT, 'content', '*.txt'))):
+        if os.path.basename(path) == QUESTIONS:
+            continue
         with open(path, encoding='utf-8') as f:
             for k, line in enumerate(f, 1):
                 line = line.strip()
@@ -250,6 +256,48 @@ def read_sources(by_id, by_fa):
             errors.append('twice: ' + p['id'])
         seen.add(p['id'])
     return phrases, errors
+
+
+QUESTIONS = 'questions.txt'
+
+
+def read_questions(phrases):
+    """Adds the questions of content/questions.txt to their phrases."""
+    by_pid = {p['id']: p for p in phrases}
+    errors = []
+    with open(os.path.join(ROOT, 'content', QUESTIONS), encoding='utf-8') as f:
+        for k, line in enumerate(f, 1):
+            line = line.strip()
+            if not line or line.startswith('#'):
+                continue
+            where = f'{QUESTIONS}:{k}'
+            fields = [x.strip() for x in line.split(' | ')]
+            if len(fields) not in (5, 6):
+                errors.append(f'{where}: {len(fields)} fields')
+                continue
+            pid, fa, tr, pl, words = fields[:5]
+            p = by_pid.get(pid)
+            if p is None:
+                errors.append(f'{where}: no phrase {pid}')
+                continue
+            if 'question' in p:
+                errors.append(f'{where}: a second question for {pid}')
+            fa = re.sub('[يى]', 'ی', fa).replace('ك', 'ک')
+            if not fa.endswith('؟') or not tr.endswith('?') or not pl.endswith('?'):
+                errors.append(f'{where}: not a question')
+            if len(tokens(fa)) != len(tokens(tr)):
+                errors.append(f'{where}: {len(tokens(fa))} Persian and {len(tokens(tr))} transcription words')
+            ws = [w.strip() for w in words.split(',') if w.strip()]
+            options = 'یا' in fa.split()
+            if not any(not w.startswith('!') for w in ws):
+                errors.append(f'{where}: no right answer')
+            if any(w.startswith('!') for w in ws) and not options:
+                errors.append(f'{where}: a wrong option in a question without options')
+            q = {'fa': fa, 'tr': tr, 'pl': pl, 'words': ws}
+            if len(fields) == 6 and fields[5]:
+                q['hint'] = fields[5]
+            p['question'] = q
+    return errors
 
 
 def covered(phrases):
@@ -277,11 +325,13 @@ def main():
         for x in left[:n]:
             print(f"{x['id']} {x['kind'][0]} {x['fa']} | {x['tr']} | {x['pl']} | {x['img']}")
         return
+    errors += read_questions(phrases)
     if errors:
         sys.exit('\n'.join(errors))
     write_js(phrases)
     by_level = {l: sum(p['level'] == l for p in phrases) for l in LEVELS}
-    print(f'{len(phrases)} phrases {by_level}; {len(notes) - len(done & set(by_id))} notes left')
+    questions = sum('question' in p for p in phrases)
+    print(f'{len(phrases)} phrases {by_level}, {questions} with a question; {len(notes) - len(done & set(by_id))} notes left')
 
 
 if __name__ == '__main__':

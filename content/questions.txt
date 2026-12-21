@@ -1,0 +1,79 @@
+# Questions answered aloud (cards.js: q), each for a phrase that answers it.
+#
+#   phrase id | question | its transcription | its Polish | words | hint
+#
+# words   what a right answer has in it, comma separated: one of them,
+#         besides the words of the question. In a question with options
+#         (it has یا, "or"), the options: one only, and a right one; a
+#         wrong option starts with !. Ways to say one word are written
+#         with / (زمستون/زمستان). Saying the whole phrase is right too.
+# hint    Polish, shown under the question, when the question alone does
+#         not tell what to answer (optional).
+#
+# Not checked by a teacher.
+
+w1744532378397 | کجات درد می‌کنه؟ | Kojāt dard mikone? | Co cię boli? | سرم | głowa
+w1744532378415 | کجات درد می‌کنه؟ | Kojāt dard mikone? | Co cię boli? | شکمم | brzuch
+w1744532379084 | کجات درد می‌کنه؟ | Kojāt dard mikone? | Co cię boli? | گلوم | gardło
+w1744532378452 | گوشت می‌خوری؟ | Gušt mixori? | Jesz mięso? | نمی‌خورم, نه | nie
+w1744532378453 | چی خریدی؟ | Ci xaridi? | Co kupiłeś? | نون | świeży chleb
+w1744532378459 | امشب شام چی داریم؟ | Emšab šām ci dārim? | Co mamy dziś na kolację? | مرغ | kurczak
+w1744532378470 | چی می‌خوری؟ | Ci mixori? | Czego się napijesz? | پرتقال | sok pomarańczowy
+w1744532378485 | موز چه رنگیه؟ | Mowz ce rangiye? | Jakiego koloru jest banan? | زرد
+w1744532378424 | دامنت چه رنگیه؟ | Dāmanet ce rangiye? | Jakiego koloru jest twoja spódnica? | قرمز | czerwona
+w1744532378450 | چای چطوره؟ | Cāy cetore? | Jaka jest herbata? | شیرین | bardzo słodka
+w1744532378455 | قهوه‌رو تلخ دوست داری یا شیرین؟ | Qahvaro talx dust dāri yā širin? | Lubisz kawę gorzką czy słodką? | تلخ, !شیرین | gorzką
+w1744532378953 | چای با شکر می‌خوری؟ | Cāy bā šekar mixori? | Pijesz herbatę z cukrem? | بدون, نه | nie, bez cukru
+w1744532378671 | چی می‌خواین؟ | Ci mixāyn? | Co podać? | قهوه | filiżankę kawy
+w1744532378771 | بستنی چی می‌خوای؟ | Bastaniye ci mixāy? | Jakie lody chcesz? | شکلاتی | czekoladowe
+w1744532379400 | صبحونه چی دوست داری؟ | Sobhune ci dust dāri? | Co lubisz na śniadanie? | کره | chleb z masłem
+w1744532378749 | تو یخچال چی داریم؟ | Tu yaxcāl ci dārim? | Co mamy w lodówce? | خالی, هیچی | nic, jest pusta
+w1744532378795 | گشنته؟ | Gošnate? | Jesteś głodny? | گشنمه, آره | tak, bardzo
+w1744532378472 | مامان کجاست؟ | Māmān kojāst? | Gdzie jest mama? | آشپزخونه | w kuchni
+w1744532378764 | گربه کجاست؟ | Gorbe kojāst? | Gdzie jest kot? | زیر میز | pod stołem
+w1744532378615 | الان کجایی؟ | Alān kojāyi? | Gdzie teraz jesteś? | سرکار | w pracy
+w1744532378639 | اهل کجایی؟ | Ahle kojāyi? | Skąd jesteś? | لهستان
+v1744532378503 | برادرت کجا کار می‌کنه؟ | Barādaret kojā kār mikone? | Gdzie pracuje twój brat? | بیمارستان | w szpitalu
+w1744532378919 | مامانت چیکاره‌ست؟ | Māmānet cikāras? | Kim jest z zawodu twoja mama? | پرستار | pielęgniarka
+v1744532378526 | بچه‌ها کجا بازی می‌کنن؟ | Baccehā kojā bāzi mikonan? | Gdzie bawią się dzieci? | حیاط | na podwórku
+v1744532378562 | دیروز کجا رفتی؟ | Diruz kojā rafti? | Dokąd poszedłeś wczoraj? | بازار | na bazar
+v1744532378599 | دیروز کجا بودی؟ | Diruz kojā budi? | Gdzie byłeś wczoraj? | خونه | w domu
+v1744532378612 | امشب کجا می‌مونی؟ | Emšab kojā mimuni? | Gdzie zostajesz dziś wieczorem? | خونه | w domu
+v1744532378564 | دیروز کیو دیدی؟ | Diruz kio didi? | Kogo widziałeś wczoraj? | علی | Alego
+v1744532378507 | امشب کی آشپزی می‌کنه؟ | Emšab ki āšpazi mikone? | Kto dziś gotuje? | من | ja
+v1744532378593 | چند تا خواهر داری؟ | Cand tā xāhar dāri? | Ile masz sióstr? | دو | dwie
+v1744532378518 | چه زبونی یاد می‌گیری؟ | Ce zabuni yād migiri? | Jakiego języka się uczysz? | فارسی
+v1744532378556 | از چی می‌ترسی؟ | Az ci mitarsi? | Czego się boisz? | سگ | psów
+v1744532378501 | صبح ساعت چند بیدار شدی؟ | Sob sā'ate cand bidār šodi? | O której wstałeś rano? | هفت | o siódmej
+v1744532378509 | کی دوش می‌گیری؟ | Key duš migiri? | Kiedy bierzesz prysznic? | صبح | rano
+v1744532378505 | کی بهم زنگ می‌زنی؟ | Key behem zang mizani? | Kiedy do mnie zadzwonisz? | فردا | jutro
+w1744532378880 | کی بهم زنگ می‌زنی؟ | Key behem zang mizani? | Kiedy do mnie zadzwonisz? | بعداً | później
+w1744532378791 | کی می‌رسی؟ | Key miresi? | Kiedy będziesz? | بیست | za dwadzieścia minut
+w1744532378792 | ساعت چند همدیگه‌رو می‌بینیم؟ | Sā'ate cand hamdigaro mibinim? | O której się widzimy? | ده | o dziesiątej
+a1744532378824 | چقدر دیر اومدی؟ | Ceqadr dir umadi? | Ile się spóźniłeś? | نیم ساعت | pół godziny
+w1744532378849 | پسرت کی می‌ره مدرسه؟ | Pesaret key mire madrese? | Kiedy twój syn idzie do szkoły? | امسال | w tym roku
+a1744532378831 | امشب کی می‌خوای بخوابی؟ | Emšab key mixāy bexābi? | Kiedy chcesz dziś iść spać? | زود | wcześnie
+v1744532378527 | امروز چیکار کردی؟ | Emruz cikār kardi? | Co dziś robiłeś? | تمیز | posprzątałem mieszkanie
+w1744532378787 | یه ساعت چند دقیقه‌ست؟ | Ye sā'at cand daqiqas? | Ile minut ma godzina? | شصت
+w1744532379319 | کدوم روز تعطیله؟ | Kodum ruz ta'tile? | Który dzień jest wolny? | جمعه
+w1744532378649 | کی خیلی برف میاد؟ | Key xeyli barf miyād? | Kiedy pada dużo śniegu? | زمستون/زمستان
+w1744532378683 | امروز هوا چطوره؟ | Emruz havā cetore? | Jaka jest dziś pogoda? | آفتابی | słonecznie
+w1744532378646 | بهار هوا چطوره؟ | Bahār havā cetore? | Jaka jest pogoda wiosną? | خوب | bardzo dobra
+a1744532378874 | هوا چطوره؟ | Havā cetore? | Jaka jest pogoda? | برف | pada śnieg
+w1744532378781 | امشب هوا گرمه یا خنک؟ | Emšab havā garme yā xonak? | Dziś wieczorem jest ciepło czy chłodno? | خنک, !گرم | chłodno
+a1744532378391 | چی شد؟ | Ci šod? | Co się stało? | خاموش | zgasło światło
+w1744532378931 | این صدای چیه؟ | In sedāye ciye? | Co to za dźwięk? | در | ktoś puka do drzwi
+w1744532379260 | برام چی خریدی؟ | Barām ci xaridi? | Co mi kupiłeś? | کادو | prezent
+w1744532378737 | بابات ریش داره؟ | Bābāt riš dāre? | Czy twój tata ma brodę? | آره, بله | tak
+w1744532379405 | صندلی راحته؟ | Sandali rāhate? | Czy krzesło jest wygodne? | آره, بله, خیلی | tak, bardzo
+w1744532378634 | فارسی سخته؟ | Fārsi saxte? | Czy perski jest trudny? | نیست, نه | nie
+w1744532378633 | این سؤال سخته یا آسون؟ | In so'āl saxte yā āsun? | To pytanie jest trudne czy łatwe? | آسون/آسان, !سخت | łatwe
+w1744532378409 | موهاش بلنده یا کوتاه؟ | Muhāš bolande yā kutāh? | Ma długie czy krótkie włosy? | بلند, !کوتاه | długie
+w1744532378744 | پدربزرگت پیره یا جوون؟ | Pedarbozorgat pire yā javun? | Twój dziadek jest stary czy młody? | پیر, !جوون/جوان | stary
+w1744532378732 | گربه‌تون چاقه یا لاغر؟ | Gorbatun cāqe yā lāqar? | Wasz kot jest gruby czy chudy? | چاق, !لاغر | gruby
+w1744532378862 | خونه‌تون دوره یا نزدیکه؟ | Xunatun dure yā nazdike? | Wasz dom jest daleko czy blisko? | دور, !نزدیک | daleko
+w1744532378818 | ایران کشور بزرگیه یا کوچیک؟ | Irān kešvare bozorgiye yā kucik? | Iran to duży czy mały kraj? | بزرگ, !کوچیک/کوچک
+w1744532379270 | خیابونا خلوته یا شلوغ؟ | Xiyābunā xalvate yā šuluq? | Na ulicach jest pusto czy tłoczno? | شلوغ, !خلوت | tłoczno
+w1744532378651 | اینجا میوه گرونه یا ارزون؟ | Injā mive gerune yā arzun? | Owoce są tu drogie czy tanie? | ارزون/ارزان, !گرون/گران | tanie
+w1744532378743 | این لباس قشنگه یا زشت؟ | In lebās qašange yā zešt? | Ta sukienka jest ładna czy brzydka? | زشت, !قشنگ | brzydka
+w1744532379160 | مادربزرگت چطور آدمیه؟ | Mādarbozorgat cetor ādamiye? | Jaka jest twoja babcia? | مهربون/مهربان | bardzo dobra

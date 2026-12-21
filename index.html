@@ -128,6 +128,23 @@
   .write input.wrong { border-color: var(--bad); background: var(--bad-soft); }
   .write input.script { font-family: var(--fa); font-size: 23px; padding: 6px 12px; }
   .write input.script::placeholder { font-family: "Lexend", system-ui, sans-serif; font-size: 16px; }
+  .task { display: flex; align-items: center; gap: 12px; border-radius: 12px; padding: 10px 12px; margin-top: 10px; }
+  .task .icon { font-size: 30px; }
+  .task .what { font-weight: 700; font-size: 19px; }
+  .task .how { font-size: 14.5px; color: var(--muted); }
+  .task-a { background: #e8eefa; }
+  .task-s { background: var(--accent-soft); }
+  .task-u { background: #fbf1d9; }
+  .task-q { background: #f1e9f7; }
+  .question { display: inline-block; background: #fff; border: 1.5px solid var(--line); border-radius: 16px 16px 16px 4px; padding: 4px 18px 8px; }
+  .question .label { font-size: 12.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  .hint-pl { margin-top: 10px; font-size: 16px; color: var(--accent); }
+  .mic { display: block; margin: 4px auto; width: 80px; height: 80px; border-radius: 50%; border: none; background: var(--accent); color: #fff; font-size: 32px; }
+  .mic.on { background: var(--bad); animation: pulse 1.2s infinite; }
+  @keyframes pulse { 50% { transform: scale(1.06); } }
+  .mic-status { text-align: center; color: var(--muted); font-size: 14.5px; min-height: 1.4em; }
+  .interim { text-align: center; font-size: 22px; min-height: 1.5em; color: var(--muted); }
+  .heard { text-align: center; font-size: 24px; }
   .letters { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
   .letters button { background: #fff; border: 1px solid var(--line); border-radius: 8px; min-width: 40px; padding: 4px 8px; font-size: 18px; }
   .btn {
@@ -242,6 +259,7 @@ const WORDS = new Map(PERSKI_WORDS.WORDS.map(([id, fa, tr, pl]) => [Number(id), 
 
 const KIND_NAMES = {
   m: 'Znaczenie', t: 'Tłumaczenie', r: 'Czytanie', g: 'Luka', b: 'Układanie zdań', k: 'Pisanie', z: 'Pisownia',
+  a: 'Czytanie na głos', s: 'Mówienie', u: 'Luka na głos', q: 'Pytanie',
 };
 const KIND_ASK = {
   m: 'Co to znaczy?',
@@ -251,6 +269,10 @@ const KIND_ASK = {
   b: 'Ułóż to zdanie po persku',
   k: 'Napisz to po persku (transkrypcją)',
   z: 'Napisz to pismem perskim',
+  a: 'Przeczytaj na głos',
+  s: 'Powiedz po persku',
+  u: 'Uzupełnij lukę',
+  q: 'Odpowiedz na pytanie',
 };
 const KIND_EXPLAIN = {
   m: 'Perski tekst, wybierasz polskie znaczenie z czterech.',
@@ -260,7 +282,20 @@ const KIND_EXPLAIN = {
   b: 'Polskie zdanie, układasz perskie słowa we właściwej kolejności (wyrażenia od 3 słów).',
   k: 'Polskie wyrażenie, wpisujesz perskie transkrypcją.',
   z: 'Transkrypcja i znaczenie, wpisujesz perskie pismo (potrzebna perska klawiatura; spacje i półspacje się nie liczą).',
+  a: 'Samo pismo perskie, czytasz na głos.',
+  s: 'Polskie zdanie, mówisz je po persku.',
+  u: 'Krótkie zdanie z luką, mówisz brakujące słowo albo całe zdanie.',
+  q: 'Pytanie po persku, odpowiadasz na głos (pytania są tylko przy części wyrażeń).',
 };
+// A spoken card says plainly what to do: read aloud or answer. [icon, how,
+// the hint by the microphone]
+const TASK = {
+  a: ['📖', 'Przeczytaj perski tekst.', 'Stuknij i przeczytaj'],
+  s: ['🗣️', 'Powiedz całe zdanie po persku.', 'Stuknij i powiedz'],
+  u: ['🧩', 'Powiedz brakujące słowo albo całe zdanie.', 'Stuknij i powiedz'],
+  q: ['💬', 'Nie czytaj pytania: odpowiedz na nie po persku.', 'Stuknij i odpowiedz'],
+};
+const SPOKEN_EXPLAIN = 'Czytanie na głos, Mówienie, Luka na głos i Pytanie to karty mówione: co drugie wyrażenie do 6 słów ma jedną z nich, a wyrażenie z pytaniem ma Pytanie. Rozpoznawanie mowy działa w Chrome i przez internet. „Nie mogę teraz mówić” odkłada je na godzinę.';
 // Typing is slow: of Czytanie, Pisanie and Pisownia, a phrase of up to 3 words
 // has one, and a longer phrase none (CARDS.typedKind).
 const TYPED_EXPLAIN = 'Czytanie, Pisanie i Pisownia to karty z wpisywaniem, więc jest ich mniej: wyrażenie do 3 słów ma jedną z nich, dłuższe żadnej.';
@@ -368,7 +403,7 @@ function day() {
 const $ = (sel, el = document) => el.querySelector(sel);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const fa = (s, cls = '') => `<span class="fa ${cls}" lang="fa" dir="rtl">${esc(s)}</span>`;
-const showTr = (kind) => S.settings.transcription === 'always' && !['r'].includes(kind);
+const showTr = (kind) => S.settings.transcription === 'always' && !['r', 'a'].includes(kind);
 const rel = new Intl.RelativeTimeFormat('pl', { numeric: 'auto' });
 
 function whenText(card) {
@@ -380,6 +415,39 @@ function whenText(card) {
   const mins = Math.max(1, Math.round((card.due - now()) / 60000));
   return mins < 60 ? rel.format(mins, 'minute') : rel.format(Math.round(mins / 60), 'hour');
 }
+
+// ---------- speech ----------
+
+// Spoken cards come only where the browser recognises speech (Chrome), when
+// online, and not while put off with "Nie mogę teraz mówić" (an hour, on
+// this device only).
+const REC = window.SpeechRecognition || window.webkitSpeechRecognition;
+const MUTE_KEY = 'perski:mute';
+const MUTE_MS = 60 * 60000;
+const mutedUntil = () => Number(localStorage.getItem(MUTE_KEY)) || 0;
+
+// Why spoken cards do not come now: 'browser', 'offline', 'muted', or ''.
+function speechOff() {
+  if (!REC) return 'browser';
+  if (!navigator.onLine) return 'offline';
+  if (Date.now() < mutedUntil()) return 'muted';
+  return '';
+}
+
+// The kinds that come now: those switched on, without the spoken ones when
+// speech is off.
+function kindsNow() {
+  return speechOff() ? S.settings.kinds.filter((k) => !CARDS.SPOKEN.includes(k)) : S.settings.kinds;
+}
+
+const SPEECH_ERRORS = {
+  'not-allowed': 'Brak zgody na mikrofon: zezwól na niego tej stronie w ustawieniach przeglądarki.',
+  'service-not-allowed': 'Przeglądarka nie pozwala tu na rozpoznawanie mowy.',
+  'no-speech': 'Nic nie słychać. Stuknij 🎤 i mów od razu.',
+  'audio-capture': 'Brak mikrofonu.',
+  network: 'Brak połączenia: rozpoznawanie mowy działa przez internet.',
+  'language-not-supported': 'Ta przeglądarka nie rozpoznaje perskiego.',
+};
 
 // ---------- the card ----------
 
@@ -395,6 +463,7 @@ function settingsForQueues() {
   const d = day();
   return {
     ...S.settings,
+    kinds: kindsNow(),
     newPhrases: S.settings.newPhrases + d.extraPhrases,
     newExercises: S.settings.newExercises + d.extraExercises,
   };
@@ -411,11 +480,15 @@ function showCounts(q) {
   $('#counts').innerHTML =
     `<span class="chip" title="Karty do powtórki teraz">Powtórki <b>${due}</b></span>` +
     `<span class="chip" title="Nowe wyrażenia dziś">Nowe <b>${d.items}/${st.newPhrases}</b></span>` +
-    `<span class="chip" title="Nowe ćwiczenia (kolejne rodzaje kart) dziś">Ćwiczenia <b>${d.exercises}/${st.newExercises}</b></span>`;
+    `<span class="chip" title="Nowe ćwiczenia (kolejne rodzaje kart) dziś">Ćwiczenia <b>${d.exercises}/${st.newExercises}</b></span>` +
+    (speechOff() === 'muted'
+      ? `<button class="chip" id="unmuteBtn" title="Karty mówione odłożone; stuknij, żeby je wznowić">🔇 do ${new Date(mutedUntil()).toLocaleTimeString('pl', { hour: '2-digit', minute: '2-digit' })}</button>`
+      : '');
 }
 
 function nextCard() {
   clearTimers();
+  stopListening();
   const q = getQueues();
   showCounts(q);
   const c = CARDS.pickNext(q, lastPhrase);
@@ -425,6 +498,7 @@ function nextCard() {
 }
 
 function startCard(base, keep) {
+  stopListening();
   const p = base.phrase;
   cur = {
     ...base,
@@ -456,7 +530,7 @@ function clearTimers() {
 function startLimit() {
   clearTimeout(limitTimer);
   const lim = S.settings.timeLimit;
-  if (!lim || !cur || cur.state !== 'ask') return;
+  if (!lim || !cur || cur.state !== 'ask' || CARDS.SPOKEN.includes(cur.kind)) return;
   const left = lim - elapsed();
   limitTimer = setTimeout(() => dontKnow(), Math.max(0, left) * 1000);
   const bar = $('.timer div', cardEl);
@@ -597,6 +671,9 @@ function dontKnow() {
     cur.state = 'retype';
     render();
     focusInput();
+  } else if (CARDS.SPOKEN.includes(cur.kind)) {
+    stopListening();
+    finish();
   } else {
     cur.wrongPicked = [];
     finish();
@@ -671,13 +748,136 @@ function focusInput() {
   if (input) setTimeout(() => input.focus(), 0);
 }
 
+// ---------- speaking ----------
+
+let rec = null; // the speech recognition listening now
+
+function stopListening() {
+  if (!rec) return;
+  const r = rec;
+  rec = null;
+  r.onresult = r.onerror = r.onend = r.onspeechstart = null;
+  try {
+    r.abort();
+  } catch (e) {
+    // already stopped
+  }
+  if (cur) cur.listening = false;
+}
+
+// Starts listening for the answer, or stops (and checks what was heard).
+function listen() {
+  if (!cur || cur.state !== 'ask' || !REC) return;
+  if (cur.listening) {
+    if (rec) rec.stop();
+    return;
+  }
+  const card = cur;
+  const r = new REC();
+  r.lang = 'fa-IR';
+  r.interimResults = true;
+  r.maxAlternatives = 3;
+  r.continuous = false;
+  let got = null;
+  r.onspeechstart = () => {
+    if (card.firstKey == null) card.firstKey = elapsed();
+  };
+  r.onresult = (ev) => {
+    const res = ev.results[ev.results.length - 1];
+    if (res.isFinal) got = Array.from(res, (a) => a.transcript.trim()).filter(Boolean);
+    else {
+      card.interim = Array.from(ev.results, (x) => x[0].transcript).join(' ');
+      const el = $('#interim');
+      if (el) el.textContent = card.interim;
+    }
+  };
+  r.onerror = (ev) => {
+    if (ev.error !== 'aborted') card.speechError = SPEECH_ERRORS[ev.error] || 'Błąd rozpoznawania mowy: ' + ev.error;
+  };
+  r.onend = () => {
+    if (rec !== r || cur !== card) return;
+    rec = null;
+    card.listening = false;
+    if (got && got.length) return heardSpeech(got);
+    if (!card.speechError) card.speechError = SPEECH_ERRORS['no-speech'];
+    render();
+  };
+  rec = r;
+  card.listening = true;
+  card.speechError = '';
+  card.interim = '';
+  if (card.micAt == null) card.micAt = elapsed();
+  render();
+  try {
+    r.start();
+  } catch (e) {
+    rec = null;
+    card.listening = false;
+    card.speechError = 'Błąd rozpoznawania mowy: ' + e.message;
+    render();
+  }
+}
+
+// How one thing heard answers the card: right, nearly or wrong.
+function spokenOutcome(heard) {
+  const p = cur.phrase;
+  const before = S.variants[cur.id] || [];
+  if (cur.kind === 'q') return ANSWER.checkAnswerSaid(heard, p.question.fa, p.question.words, [p.fa].concat(before));
+  if (cur.kind === 'u') {
+    if (ANSWER.checkSaid(heard, before) === 'right') return 'right';
+    return ANSWER.checkGapSaid(heard, p.fa, PERSIAN.bareToken(PERSIAN.tokens(p.fa)[p.gap.i]));
+  }
+  return ANSWER.checkSaid(heard, [p.fa].concat(before));
+}
+
+const RANK = { right: 2, nearly: 1, wrong: 0 };
+
+// What the recognizer heard (its guesses, best first): the best of them
+// counts. A wrong answer waits, with the right one shown, for "Moja
+// odpowiedź była dobra" or "Dalej".
+function heardSpeech(guesses) {
+  let best = null;
+  for (const h of guesses) {
+    const o = spokenOutcome(h);
+    if (!best || RANK[o] > RANK[best.o]) best = { h, o };
+  }
+  cur.heard = best.h;
+  cur.typed = best.h;
+  if (best.o === 'wrong') {
+    cur.state = 'wrong';
+    clearTimeout(limitTimer);
+    render();
+    return;
+  }
+  commit(best.o, cur.firstKey ?? cur.micAt ?? elapsed(), best.h);
+  finish();
+}
+
+function wrongSpokenNext() {
+  if (cur.state !== 'wrong') return;
+  commit('wrong', cur.firstKey ?? cur.micAt ?? elapsed(), cur.heard);
+  finish();
+}
+
+// "Nie mogę teraz mówić": spoken cards wait an hour, this card unanswered.
+function postponeSpeech() {
+  localStorage.setItem(MUTE_KEY, String(Date.now() + MUTE_MS));
+  nextCard();
+}
+
+function resumeSpeech() {
+  localStorage.removeItem(MUTE_KEY);
+  if (!cur || cur.state === 'done') nextCard();
+  else showCounts(getQueues());
+}
+
 // ---------- drawing ----------
 
 function head() {
   const p = cur.phrase;
   const isNew = cur.isNew;
   return `<div class="card-head">
-    <span class="kind">${KIND_ASK[cur.kind]}</span>
+    ${CARDS.SPOKEN.includes(cur.kind) ? '' : `<span class="kind">${KIND_ASK[cur.kind]}</span>`}
     <span class="badge level">${p.level}</span>
     <span class="badge">${esc(THEMES[p.theme] || p.theme)}</span>
     ${isNew ? '<span class="badge new">nowa</span>' : ''}
@@ -707,10 +907,16 @@ function gapLine(p, filled) {
   return { fa: faParts.join(' '), tr: trParts.join(' ') };
 }
 
+function taskBand(k) {
+  const [icon, how] = TASK[k];
+  return `<div class="task task-${k}"><span class="icon">${icon}</span><div><div class="what">${KIND_ASK[k]}</div><div class="how">${how}</div></div></div>`;
+}
+
 function prompt() {
   const p = cur.phrase;
   const k = cur.kind;
   const done = cur.state !== 'ask';
+  if (CARDS.SPOKEN.includes(k)) return taskBand(k) + spokenPrompt(p, k, done);
   if (k === 'm') {
     return `<div class="prompt">${fa(p.fa, 'big')}${showTr(k) ? `<div class="tr">${esc(p.tr)}</div>` : ''}</div>`;
   }
@@ -727,6 +933,21 @@ function prompt() {
       ${showTr(k) ? `<div class="tr">${g.tr}</div>` : ''}</div>`;
   }
   return `<div class="prompt"><div class="pl big">${esc(p.pl)}</div>${emoji(p)}</div>`;
+}
+
+function spokenPrompt(p, k, done) {
+  if (k === 'a') return `<div class="prompt">${fa(p.fa, 'big')}</div>`;
+  if (k === 's') return `<div class="prompt"><div class="pl big">${esc(p.pl)}</div>${emoji(p)}</div>`;
+  if (k === 'u') {
+    const g = gapLine(p, done);
+    return `<div class="prompt"><div class="small-pl">${esc(p.pl)}</div>
+      <div class="fa big" lang="fa" dir="rtl">${g.fa}</div>
+      ${showTr(k) ? `<div class="tr">${g.tr}</div>` : ''}</div>`;
+  }
+  const q = p.question;
+  return `<div class="prompt"><div class="question"><div class="label">Pytanie</div>${fa(q.fa, 'big')}
+    ${showTr(k) ? `<div class="tr">${esc(q.tr)}</div>` : ''}<div class="small-pl under">${esc(q.pl)}</div></div>
+    ${q.hint ? `<div class="hint-pl">Podpowiedź: ${esc(q.hint)}</div>` : ''}</div>`;
 }
 
 function optionHtml(o, i) {
@@ -776,6 +997,7 @@ function answers() {
     }
     return html;
   }
+  if (CARDS.SPOKEN.includes(k)) return spokenAnswer();
   if (CARDS.TYPED.includes(k)) {
     const st = cur.state;
     const script = inScript();
@@ -802,6 +1024,24 @@ function answers() {
   return '';
 }
 
+function spokenAnswer() {
+  const st = cur.state;
+  if (st === 'ask') {
+    const status = cur.speechError || (cur.listening ? 'Słucham…' : TASK[cur.kind][2]);
+    return `<button class="mic${cur.listening ? ' on' : ''}" id="micBtn" aria-label="Mów">${cur.listening ? '■' : '🎤'}</button>
+      <div class="mic-status">${esc(status)}</div>
+      <div class="interim fa" id="interim" lang="fa" dir="rtl">${esc(cur.listening ? cur.interim || '' : '')}</div>`;
+  }
+  if (st === 'wrong') {
+    return `<div class="verdict bad">Usłyszane: ${fa(cur.heard)}</div>
+      <div class="solution"><div>${fa(cur.phrase.fa)}</div><div class="tr" style="font-size:18px">${esc(cur.phrase.tr)}</div></div>
+      <div class="buttons" style="justify-content:center;margin-top:10px"><button class="btn secondary" id="overrideBtn">Moja odpowiedź była dobra</button><button class="btn" id="wrongNextBtn">Dalej</button></div>`;
+  }
+  if (!cur.heard) return '';
+  const v = { right: ['good', 'Dobrze!'], nearly: ['near', 'Prawie dobrze'], override: ['good', 'Uznana'], wrong: ['bad', 'Źle'] }[cur.outcome];
+  return `<div class="heard">${fa(cur.heard)}</div><div class="verdict ${v[0]}">${v[1]}</div>`;
+}
+
 function afterPanel() {
   if (cur.state !== 'done') return '';
   const p = cur.phrase;
@@ -813,7 +1053,7 @@ function afterPanel() {
   const grades = { 1: 'Źle', 2: 'Trudne', 3: 'Dobrze', 4: 'Łatwe' };
   // What the card itself shows already is not repeated.
   return `<div class="after">
-    ${cur.kind === 'm' || cur.kind === 'r' ? '' : fa(p.fa)}
+    ${['m', 'r', 'a'].includes(cur.kind) ? '' : fa(p.fa)}
     ${cur.kind === 'm' || cur.kind === 'z' ? '' : `<div class="tr">${esc(p.tr)}</div>`}
     ${cur.kind === 'z' ? '' : `<div class="pl">${esc(p.pl)} ${p.emoji ? esc(p.emoji) : ''}</div>`}
     ${words ? `<div class="words">${words}</div>` : ''}
@@ -823,8 +1063,9 @@ function afterPanel() {
 
 function foot() {
   if (cur.state === 'ask') {
-    return `<div class="foot"><button class="btn secondary" id="dontKnowBtn">Nie wiem</button></div>` +
-      (S.settings.timeLimit ? '<div class="timer"><div></div></div>' : '');
+    const mute = CARDS.SPOKEN.includes(cur.kind) ? '<button class="btn secondary" id="muteBtn">Nie mogę teraz mówić</button>' : '';
+    return `<div class="foot"><button class="btn secondary" id="dontKnowBtn">Nie wiem</button>${mute}</div>` +
+      (S.settings.timeLimit && !mute ? '<div class="timer"><div></div></div>' : '');
   }
   if (cur.state === 'done') {
     const auto = S.settings.nextAfter >= 0;
@@ -883,6 +1124,9 @@ cardEl.addEventListener('click', (e) => {
   if (t.id === 'dontKnowBtn') return dontKnow();
   if (t.id === 'checkBtn') return submitTyped();
   if (t.id === 'overrideBtn') return override();
+  if (t.id === 'micBtn') return listen();
+  if (t.id === 'muteBtn') return postponeSpeech();
+  if (t.id === 'wrongNextBtn') return wrongSpokenNext();
   if (t.id === 'nextBtn') return hold();
 });
 
@@ -907,6 +1151,14 @@ document.addEventListener('keydown', (e) => {
     return;
   }
   if (cur.choice && /^[1-4]$/.test(e.key)) return pick(Number(e.key) - 1);
+  if (e.key === 'Enter' && cur.state === 'wrong' && CARDS.SPOKEN.includes(cur.kind)) {
+    e.preventDefault();
+    return wrongSpokenNext();
+  }
+  if (e.key === ' ' && cur.state === 'ask' && CARDS.SPOKEN.includes(cur.kind)) {
+    e.preventDefault();
+    return listen();
+  }
   if ((e.key === 'Enter' || e.key === ' ') && cur.state === 'done') {
     e.preventDefault();
     return nextTimer ? nextCard() : hold();
@@ -936,6 +1188,10 @@ for (const d of document.querySelectorAll('dialog')) {
   });
 }
 
+$('#counts').addEventListener('click', (e) => {
+  if (e.target.closest('#unmuteBtn')) resumeSpeech();
+});
+
 $('#progressBtn').addEventListener('click', () => {
   pause();
   drawProgress();
@@ -950,7 +1206,8 @@ $('#settingsBtn').addEventListener('click', () => {
 // ---------- progress ----------
 
 function phraseStage(p) {
-  const cards = CARDS.kindsOf(p).filter((k) => S.settings.kinds.includes(k)).map((k) => S.cards[CARDS.cardId(p.id, k)]);
+  const kinds = kindsNow();
+  const cards = CARDS.kindsOf(p).filter((k) => kinds.includes(k)).map((k) => S.cards[CARDS.cardId(p.id, k)]);
   const started = cards.filter((c) => c && c.type !== 'new');
   if (!started.length) return 0;
   if (cards.every((c) => CARDS.mastered(c))) return 4;
@@ -1034,7 +1291,7 @@ function drawSettings(msg = '') {
     <div class="setting"><label for="np">Nowe wyrażenia dziennie</label><input id="np" type="number" min="0" max="100" data-set="newPhrases" value="${st.newPhrases}">
       <p class="explain">Wyrażenie zaczyna się od karty „Znaczenie”.</p></div>
     <div class="setting"><label for="ne">Nowe ćwiczenia dziennie</label><input id="ne" type="number" min="0" max="200" data-set="newExercises" value="${st.newExercises}">
-      <p class="explain">Kolejne rodzaje kart wyrażeń już zaczętych: tłumaczenie, czytanie i luka, gdy znaczenie jest nauczone; układanie i pisanie, gdy tłumaczenie jest nauczone. Nowa karta wyrażenia nie przychodzi w dniu, w którym była już inna jego karta.</p></div>
+      <p class="explain">Kolejne rodzaje kart wyrażeń już zaczętych: tłumaczenie, czytanie, luka i czytanie na głos, gdy znaczenie jest nauczone; pozostałe, gdy tłumaczenie jest nauczone. Nowa karta wyrażenia nie przychodzi w dniu, w którym była już inna jego karta.</p></div>
     <div class="setting"><label>Poziomy</label><div class="checks">${CARDS.LEVELS.map(
       (l) => `<label><input type="checkbox" data-level="${l}"${st.levels.includes(l) ? ' checked' : ''}> ${l} (${counts[l]})</label>`
     ).join('')}</div>
@@ -1042,7 +1299,9 @@ function drawSettings(msg = '') {
     <div class="setting"><label>Rodzaje kart</label><div class="checks">${CARDS.KINDS.map(
       (k) => `<label title="${esc(KIND_EXPLAIN[k])}"><input type="checkbox" data-kind="${k}"${st.kinds.includes(k) ? ' checked' : ''}> ${KIND_NAMES[k]}</label>`
     ).join('')}</div>
-      <p class="explain">${CARDS.KINDS.map((k) => `<b>${KIND_NAMES[k]}</b>: ${esc(KIND_EXPLAIN[k])}`).join('<br>')}<br>${esc(TYPED_EXPLAIN)}</p></div>
+      <p class="explain">${CARDS.KINDS.map((k) => `<b>${KIND_NAMES[k]}</b>: ${esc(KIND_EXPLAIN[k])}`).join('<br>')}<br>${esc(TYPED_EXPLAIN)}<br>${esc(SPOKEN_EXPLAIN)}${
+        REC ? '' : '<br><b>Ta przeglądarka nie rozpoznaje mowy, więc karty mówione się tu nie pojawiają.</b>'
+      }</p></div>
     <h3>Wyświetlanie</h3>
     <div class="setting"><label>Transkrypcja</label>${select('transcription', st.transcription, [
       ['always', 'zawsze'], ['after', 'po odpowiedzi'],
@@ -1138,7 +1397,7 @@ function saveFile() {
 
 function copyLog() {
   const rows = [['card_id', 'review_time', 'review_rating', 'review_state', 'review_duration', 'card', 'answer']]
-    .concat(S.log)
+    .concat(S.log.map((r) => [CARDS.cardNumber(r[5])].concat(r.slice(1))))
     .map((r) => r.map((x) => (/[",\n]/.test(String(x)) ? `"${String(x).replace(/"/g, '""')}"` : x)).join(','));
   navigator.clipboard.writeText(rows.join('\n')).then(
     () => drawSettings(`Skopiowano ${S.log.length} wierszy.`),

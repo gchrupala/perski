@@ -145,3 +145,50 @@ test('spelling cards: the Persian of the phrase is right typed as it is, and wit
     assert.equal(A.checkScript(p.fa.replace(/\u200c/g, ' '), [p.fa]), 'right', p.id);
   }
 });
+
+test('spoken cards: at most one for a phrase, a question always, about one card in ten', () => {
+  const n = { a: 0, s: 0, u: 0, q: 0 };
+  let cards = 0;
+  for (const p of PHRASES) {
+    const kinds = C.kindsOf(p);
+    cards += kinds.length;
+    const spoken = kinds.filter((k) => C.SPOKEN.includes(k));
+    assert.ok(spoken.length <= 1, p.id);
+    if (p.question) assert.deepEqual(spoken, ['q'], p.id);
+    else if (C.tokenCount(p) > C.MAX_SPOKEN_TOKENS) assert.deepEqual(spoken, [], p.id);
+    if (spoken[0] === 'u') assert.ok(p.gap && C.tokenCount(p) <= C.MAX_SPOKEN_GAP_TOKENS, p.id);
+    for (const k of spoken) n[k] += 1;
+  }
+  for (const k of ['a', 's', 'u']) assert.ok(n[k] > 200, JSON.stringify(n));
+  assert.ok((n.a + n.s + n.u + n.q) / cards < 1 / 8, JSON.stringify(n) + ' of ' + cards);
+});
+
+test('a phrase said aloud is right, with or without its punctuation and half-spaces', () => {
+  for (const p of PHRASES.filter((x) => C.kindsOf(x).some((k) => k === 'a' || k === 's'))) {
+    assert.equal(A.checkSaid(p.fa.replace(/[.!?؟،]/g, ''), [p.fa]), 'right', p.id);
+    assert.equal(A.checkSaid(p.fa.replace(/\u200c/g, ' '), [p.fa]), 'right', p.id);
+  }
+});
+
+test('a gap filled aloud: the sentence and the missing word are right, a wrong option is not', () => {
+  for (const p of PHRASES.filter((x) => C.kindsOf(x).includes('u'))) {
+    const word = P.bareToken(P.tokens(p.fa)[p.gap.i]);
+    assert.equal(A.checkGapSaid(p.fa, p.fa, word), 'right', p.id);
+    assert.equal(A.checkGapSaid(word, p.fa, word), 'right', p.id);
+    const wrong = P.tokens(p.fa).map((t, i) => (i === p.gap.i ? p.gap.wrong[0][0] : t)).join(' ');
+    assert.notEqual(A.checkGapSaid(wrong, p.fa, word), 'right', p.id);
+  }
+});
+
+test('questions: the phrase and its key word answer them, the question said back does not', () => {
+  const asked = PHRASES.filter((p) => p.question);
+  assert.ok(asked.length >= 60, String(asked.length));
+  for (const p of asked) {
+    const q = p.question;
+    assert.ok(q.fa && q.tr && q.pl && q.words.length, p.id);
+    assert.equal(A.checkAnswerSaid(p.fa, q.fa, q.words, [p.fa]), 'right', p.id);
+    const key = q.words.find((w) => !w.startsWith('!')).split('/')[0];
+    assert.equal(A.checkAnswerSaid(key, q.fa, q.words, [p.fa]), 'right', p.id);
+    assert.equal(A.checkAnswerSaid(q.fa, q.fa, q.words, [p.fa]), 'wrong', p.id);
+  }
+});

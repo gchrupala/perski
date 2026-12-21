@@ -8,7 +8,7 @@ This is the plan. The first version is built and differs from it; the [README](.
 
 - **Phrases, not words.** There are no cards of single words. The deck's phrases and sentences were kept, each single word was put into a short phrase that uses it, and each verb into a sentence with the verb conjugated; the words are shown under the card once it is answered.
 - **Levels.** Every phrase has a level, A1 to B2, and new phrases come level by level, as in JęzykiMax.
-- **Kinds.** Built: meaning (`m`), translation (`t`), gap (`g`, with written wrong options, the Polish shown), building (`b`), and three typed kinds, of which a phrase of up to 3 words has one and a longer phrase none: writing (`k`, transcription only), reading (`r`, typed, as `e` below; the reading picked of 4 was dropped) and spelling (`z`, typed in script, not picked). Not yet: `v` (the verbs are practised in the gaps of their sentences), `l`, `p`, `q`, `o`, `h`.
+- **Kinds.** Built: meaning (`m`), translation (`t`), gap (`g`, with written wrong options, the Polish shown), building (`b`), and three typed kinds, of which a phrase of up to 3 words has one and a longer phrase none: writing (`k`, transcription only), reading (`r`, typed, as `e` below; the reading picked of 4 was dropped) and spelling (`z`, typed in script, not picked). Answered aloud (Chrome's speech recognition, `fa-IR`), of which half the phrases of up to 6 words have one: reading aloud (`a`), speaking (`s`, from the Polish), the gap aloud (`u`, sentences of up to 5 words) and the question (`q`, the 65 phrases given a question in `content/questions.txt`; replaces the others). Not yet: `v` (the verbs are practised in the gaps of their sentences), `l`, `p`, `o`, `h`, and `q` picked of 4 as planned below (the question is answered aloud instead).
 - **Content written anew** with a language model from the deck, script and transcription in one register (colloquial, formal for proverbs and news), not checked by a teacher.
 
 [Open questions](#open-questions) lists what still needs a decision.
@@ -247,7 +247,7 @@ Card ids are `<note id>.<kind>` (`1743928677056.r`). The review log needs a numb
 
 1. **The deck.** The import and the clean-up; kinds `m`, `t`, `r`, `k`, `e`, `b`, `v`, `z`; scheduling, the two daily limits, Back; the progress view and settings; progress from Anki; progress to a file; the offline app.
 2. **Written content.** Themes and clear pictures; `p`, `g` (from the deck, then written), `q`, `o`, `h`, `l`; the backup on GitHub.
-3. **Sound.** Reading aloud, dictation, answers by voice. Few devices have a Persian voice for `speechSynthesis`, so this probably needs recorded or generated audio stored with the app; Chrome's speech recognition does know Persian (`fa-IR`).
+3. **Sound.** Reading aloud, dictation. Answers by voice are built (`a`, `s`, `u`, `q`). Few devices have a Persian voice for `speechSynthesis`, so this probably needs recorded or generated audio stored with the app; Chrome's speech recognition does know Persian (`fa-IR`).
 
 ## Open questions
 
