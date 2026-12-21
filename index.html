@@ -473,14 +473,16 @@ function getQueues() {
   return CARDS.queues(PHRASES, S.cards, settingsForQueues(), day(), now(), cfg());
 }
 
+// How many cards are still to be answered today: reviews, cards in their
+// learning steps that come back today, and the new cards today's limits leave.
+// A card in learning steps is counted once, though it comes back until learned.
 function showCounts(q) {
-  const d = day();
-  const st = settingsForQueues();
-  const due = q.review.length + q.learningNow.length + q.learningAhead.length;
+  const learning = [...q.learningNow, ...q.learningAhead, ...q.learningLater]
+    .filter((c) => SRS.dayIndex(c.due, SRS.DEFAULTS.rolloverHour) <= today()).length;
+  const old = q.review.length + learning;
+  const left = old + q.fresh.length;
   $('#counts').innerHTML =
-    `<span class="chip" title="Karty do powtórki teraz">Powtórki <b>${due}</b></span>` +
-    `<span class="chip" title="Nowe wyrażenia dziś">Nowe <b>${d.items}/${st.newPhrases}</b></span>` +
-    `<span class="chip" title="Nowe ćwiczenia (kolejne rodzaje kart) dziś">Ćwiczenia <b>${d.exercises}/${st.newExercises}</b></span>` +
+    `<span class="chip" title="Powtórki i karty w nauce: ${old}, nowe karty: ${q.fresh.length}">Zostało na dziś <b>${left}</b></span>` +
     (speechOff() === 'muted'
       ? `<button class="chip" id="unmuteBtn" title="Karty mówione odłożone; stuknij, żeby je wznowić">🔇 do ${new Date(mutedUntil()).toLocaleTimeString('pl', { hour: '2-digit', minute: '2-digit' })}</button>`
       : '');
