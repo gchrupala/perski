@@ -1,0 +1,91 @@
+# From the notes of the Persian lessons, ids n92 to n174: work and study,
+# money, time and everyday turns of speech, feelings, leisure, society,
+# nature, proverbs. See 017.txt.
+n92 | B1 | work | ارائه: امتحان=emtehān; سفر=safar; مهمون=mehmun | fa: فردا یه ارائه دارم. | tr: Fardā ye erā'e dāram. | pl: Mam jutro prezentację. | em: 📊 | new: ارائه=erā'e=prezentacja
+n93 | B1 | work | تمرکز: شروع=šoru'; کار=kār; استراحت=esterāhat | fa: با این سروصدا نمی‌تونم تمرکز کنم. | tr: Bā in sarosedā nemitunam tamarkoz konam. | pl: Nie mogę się skupić w tym hałasie. | new: تمرکز کردن=tamarkoz kardan=skupić się
+n94 | A2 | work | نمره‌ی: کتاب=ketābe; دوست=duste; جای=jāye | fa: توی امتحان نمره‌ی خوبی گرفتم. | tr: Tuye emtehān nomreye xubi gereftam. | pl: Dostałem dobry stopień z egzaminu. | em: 💯 | new: نمره=nomre=stopień, ocena
+n95 | B2 | work | چاپ: گم=gom; پیدا=peydā; باز=bāz | fa: مقاله‌م بالاخره چاپ شد. | tr: Maqālam bel'axare cāp šod. | pl: Mój artykuł w końcu się ukazał. | new: چاپ شدن=cāp šodan=zostać wydanym, wydrukowanym
+n96 | B1 | work | هماهنگ: خراب=xarāb; شروع=šoru'; فراموش=farāmuš | fa: باید با همکارام هماهنگ کنم. | tr: Bāyad bā hamkārām hamāhang konam. | pl: Muszę to uzgodnić ze współpracownikami. | new: هماهنگ کردن=hamāhang kardan=uzgodnić, koordynować
+n97 | B2 | work | نرم‌افزارو: ماشینو=māšino; کتابو=ketābo; درو=daro | fa: این نرم‌افزارو نصب کن. | tr: In narmafzāro nasb kon. | pl: Zainstaluj to oprogramowanie. | em: 💻 | new: نرم‌افزار=narmafzār=oprogramowanie
+n98 | B2 | work | سخت‌افزاره: نرم‌افزاره=narmafzāre; اینترنته=internete; برقه=barqe | fa: مشکل از سخت‌افزاره. | tr: Moškel az saxtafzāre. | pl: To problem ze sprzętem. | new: سخت‌افزار=saxtafzār=sprzęt komputerowy
+n99 | B1 | work | برنامه‌نویسی: آشپزی=āšpazi; رانندگی=rānandegi; نقاشی=naqqāši | fa: دارم برنامه‌نویسی یاد می‌گیرم. | tr: Dāram barnāmenevisi yād migiram. | pl: Uczę się programowania. | em: 👩‍💻 | new: برنامه‌نویسی=barnāmenevisi=programowanie
+n100 | B1 | work | روزنامه‌نگاره: معلمه=mo'alleme; مهندسه=mohandese; پرستاره=parastāre | fa: خواهرش روزنامه‌نگاره. | tr: Xāhareš ruznāmenegāre. | pl: Jej siostra jest dziennikarką. | em: 📰 | new: روزنامه‌نگار=ruznāmenegār=dziennikarz
+n101 | B2 | work | کارشناسی‌ارشد: دبیرستان=dabirestāne; دکترای=doktorāye; کارشناسی=kāršenāsiye | fa: کارشناسی‌ارشد زبان‌شناسی خونده. | tr: Kāršenāsiaršade zabānšenāsi xunde. | pl: Skończyła studia magisterskie z językoznawstwa. | em: 🎓 | new: کارشناسی‌ارشد=kāršenāsiaršad=studia magisterskie; زبان‌شناسی=zabānšenāsi=językoznawstwo
+n102 | B2 | work | جامعه‌شناسی: مهندسی=mohandesi; پزشکی=pezeški; ریاضی=riyāzi | fa: برادرم جامعه‌شناسی می‌خونه. | tr: Barādaram jāme'ešenāsi mixune. | pl: Mój brat studiuje socjologię. | new: جامعه‌شناسی=jāme'ešenāsi=socjologia
+n103 | B2 | work | پژوهشیمونو: سیاسیمونو=siyāsimuno; خانگیمونو=xānegimuno; ورزشیمونو=varzešimuno | fa: طرح پژوهشیمونو قبول کردن. | tr: Tarhe pažuhešimuno qabul kardan. | pl: Przyjęli nasz projekt badawczy. | new: طرح پژوهشی=tarhe pažuheši=projekt badawczy
+n104 | B2 | work | تحقیقاتی: خرید=xaride; ورزشی=varzeši; درمانی=darmāni | fa: توی یه مرکز تحقیقاتی کار می‌کنم. | tr: Tuye ye markaze tahqiqāti kār mikonam. | pl: Pracuję w ośrodku badawczym. | em: 🔬 | new: مرکز تحقیقاتی=markaze tahqiqāti=ośrodek badawczy
+n105 | A2 | leisure | مطالعه: خرید=xarid; آشپزی=āšpazi; ورزش=varzeš | fa: شبا قبل از خواب مطالعه می‌کنم. | tr: Šabā qabl az xāb motāle'e mikonam. | pl: Wieczorem przed snem czytam. | new: مطالعه کردن=motāle'e kardan=czytać, studiować
+n106 | A2 | work | روان: کم=kam; آروم=ārum; بد=bad | fa: فارسی‌رو روان حرف می‌زنه. | tr: Fārsiro ravān harf mizane. | pl: Mówi płynnie po persku. | new: روان=ravān=płynnie
+n107 | A2 | work | عوض: شروع=šoru'; تموم=tamum; فراموش=farāmuš | fa: باید وقت کلاسو عوض می‌کردم. | tr: Bāyad vaqte kelāso avaz mikardam. | pl: Musiałem zmienić godzinę lekcji.
+n108 | B1 | work | کنسل: شروع=šoru'; برگزار=bargozār; تموم=tamum | fa: مجبور شدن کنسرتو کنسل کنن. | tr: Majbur šodan konserto kansel konan. | pl: Musieli odwołać koncert.
+n109 | B1 | work | یادداشت: گوش=guš; پاک=pāk; ترجمه=tarjome | fa: بذار یادداشت کنم. | tr: Bezār yāddāšt konam. | pl: Poczekaj, zanotuję to. | em: 📝 | new: یادداشت کردن=yāddāšt kardan=notować
+# Money
+n110 | B1 | shopping | واریز: گم=gom; خرج=xarj; پیدا=peydā | fa: پولو به حسابت واریز کردم. | tr: Pulo be hesābet vāriz kardam. | pl: Wpłaciłem pieniądze na twoje konto. | new: واریز کردن=vāriz kardan=wpłacić (na konto)
+n111 | B1 | shopping | شعبه‌ی: رئیس=ra'ise; کارت=kārte; پول=pule | fa: نزدیک‌ترین شعبه‌ی بانک کجاست؟ | tr: Nazdiktarin šo'beye bānk kojāst? | pl: Gdzie jest najbliższy oddział banku? | em: 🏦 | new: شعبه=šo'be=oddział, filia
+n112 | B1 | shopping | خرج: پیدا=peydā; واریز=vāriz; قبول=qabul | fa: همه‌ی پولشو خرج کرد. | tr: Hameye pulešo xarj kard. | pl: Wydał wszystkie swoje pieniądze. | em: 💸 | new: خرج کردن=xarj kardan=wydawać (pieniądze)
+n113 | B2 | shopping | ولخرجی: عجله=ajale; شوخی=šuxi; گریه=gerye | fa: اینقدر ولخرجی نکن! | tr: Inqadr velxarji nakon! | pl: Nie szastaj tak pieniędzmi! | new: ولخرجی=velxarji=rozrzutność
+n114 | B1 | shopping | بودجه‌مون: خونه‌مون=xunamun; ماشینمون=māšinemun; وقتمون=vaqtemun | fa: بودجه‌مون کمه. | tr: Budjamun kame. | pl: Mamy mały budżet. | new: بودجه=budje=budżet
+n115 | A2 | shopping | مشورت: دعوا=da'vā; شوخی=šuxi; بازی=bāzi | fa: باید با شوهرم مشورت کنم. | tr: Bāyad bā šowharam mašverat konam. | pl: Muszę się poradzić męża. | new: مشورت کردن=mašverat kardan=radzić się
+n116 | B1 | shopping | قلکم: کیفم=kifam; جیبم=jibam; کمدم=komodam | fa: همه‌ی سکه‌هامو توی قلکم می‌ندازم. | tr: Hameye sekkehāmo tuye qollakam mindāzam. | pl: Wszystkie monety wrzucam do skarbonki. | em: 🐖 | new: قلک=qollak=skarbonka
+# Time and turns of speech
+n117 | A2 | time | کل: نصف=Nesfe; اول=Avvale; آخر=Āxare | fa: کل روز خونه بودم. | tr: Kolle ruz xune budam. | pl: Cały dzień byłem w domu. | new: کل=koll=cały
+n118 | A2 | time | همیشه: فردا=fardā; امشب=emšab; امروز=emruz | fa: می‌خوام برای همیشه اینجا بمونم. | tr: Mixām barāye hamiše injā bemunam. | pl: Chcę tu zostać na zawsze.
+n119 | B1 | time | حال: آینده=āyande; گذشته=gozašte; اول=avval | fa: در حال حاضر کار نمی‌کنم. | tr: Dar hāle hāzer kār nemikonam. | pl: Obecnie nie pracuję. | new: در حال حاضر=dar hāle hāzer=obecnie
+n120 | A2 | time | پریروز: فردا=fardā; امشب=emšab; پس‌فردا=pasfardā | fa: پریروز رفتیم سینما. | tr: Pariruz raftim sinemā. | pl: Przedwczoraj poszliśmy do kina. | new: پریروز=pariruz=przedwczoraj
+n121 | A2 | time | بعدش: قبلش=Qableš; دیروز=Diruz; هنوز=Hanuz | fa: بعدش می‌ریم کافه. | tr: Ba'deš mirim kāfe. | pl: Potem idziemy do kawiarni. | em: ☕ | new: بعدش=ba'deš=potem
+n122 | B1 | time | زمان‌بره: آسونه=āsune; رایگانه=rāyegāne; خطرناکه=xatarnāke | fa: این کار خیلی زمان‌بره. | tr: In kār xeyli zamānbare. | pl: Ta praca jest bardzo czasochłonna. | new: زمان‌بر=zamānbar=czasochłonny
+n123 | B1 | basics | هیچ: این=in; هر=har; یک=yek | fa: به هیچ وجه قبول نمی‌کنم. | tr: Be hic vajh qabul nemikonam. | pl: W żadnym wypadku się nie zgodzę. | new: به هیچ وجه=be hic vajh=w żadnym wypadku
+n124 | B2 | basics | حرفشم: دستشم=Dastešam; اسمشم=Esmešam; پولشم=Pulešam | fa: حرفشم نزن! | tr: Harfešam nazan! | pl: Nawet o tym nie mów!
+n125 | B1 | basics | یادت: دستت=dastet; خونه‌ت=xunat; کیفت=kifet | fa: نباید اسمش از یادت بره. | tr: Nabāyad esmeš az yādet bere. | pl: Nie wolno ci zapomnieć jego imienia.
+n126 | B2 | basics | زبونمه: انگشتمه=angoštame; دماغمه=damāqame; کفشمه=kafšame | fa: نوک زبونمه. | tr: Noke zabuname. | pl: Mam to na końcu języka. | em: 👅
+n127 | A2 | basics | باورم: یادم=Yādam; خوابم=Xābam; خوشم=Xošam | fa: باورم نمی‌شه! | tr: Bāvaram nemiše! | pl: Nie mogę uwierzyć! | em: 😲
+n128 | A2 | basics | شک: عجله=Ajale; گریه=Gerye; صبر=Sabr | fa: شک نکن! | tr: Šak nakon! | pl: Nie miej wątpliwości!
+n129 | B1 | basics | قرار: وقت=Vaqt; لازم=Lāzem; ممکن=Momken | fa: قرار بود ساعت پنج بیای. | tr: Qarār bud sā'ate panj biyāy. | pl: Miałeś przyjść o piątej. | new: قرار بودن=qarār budan=mieć (coś zrobić)
+n130 | B1 | basics | انگار: کاش=Kāš; اگه=Age; چون=Con | fa: انگار کسی خونه نیست. | tr: Engār kasi xune nist. | pl: Wygląda na to, że nikogo nie ma w domu. | new: انگار=engār=jakby, wygląda na to, że
+n131 | A2 | basics | راستی: شاید=Šāyad; هنوز=Hanuz; مثلا=Masalan | fa: راستی، فردا چیکاره‌ای؟ | tr: Rāsti, fardā cikāreyi? | pl: A właśnie, co robisz jutro? | new: راستی=rāsti=a propos, a właśnie
+n132 | B1 | basics | پیش: پایین=pāyin; عقب=aqab; بیرون=birun | fa: ممکنه یه مشکلی پیش بیاد. | tr: Momkene ye moškeli piš biyād. | pl: Może się pojawić jakiś problem. | new: پیش اومدن=piš umadan=zdarzyć się, pojawić się
+n133 | A2 | basics | برعکس: دوباره=dobāre; آروم=ārum; امروز=emruz | fa: تی‌شرتتو برعکس پوشیدی. | tr: Tišerteto bar'aks pušidi. | pl: Włożyłeś koszulkę na odwrót. | em: 👕 | new: برعکس=bar'aks=na odwrót, przeciwnie
+n134 | B1 | basics | خاطر: جای=jāye; اسم=esme; رنگ=range | fa: به خاطر تو اومدم. | tr: Be xātere to umadam. | pl: Przyszedłem ze względu na ciebie. | new: به خاطر=be xātere=z powodu, ze względu na
+n135 | B2 | basics | بنابراین: مثلا=masalan; هنوز=hanuz; وگرنه=vagarna | fa: بیمار بود، بنابراین نیامد. | tr: Bimār bud, banābarin nayāmad. | pl: Był chory, dlatego nie przyszedł. | new: بنابراین=banābarin=dlatego, zatem
+n136 | B1 | basics | غیر: بعد=ba'd; قبل=qabl; دور=dur | fa: همه اومدن، به غیر از سارا. | tr: Hame umadan, be qeyr az Sārā. | pl: Wszyscy przyszli oprócz Sary. | new: به غیر از=be qeyr az=oprócz
+n137 | B1 | basics | ماهه: ساله=sāle; روزه=ruze; ساعته=sā'ate | fa: فقط چند ماهه اینجارو باز کردیم. | tr: Faqat cand māhe injāro bāz kardim. | pl: Otworzyliśmy to miejsce dopiero kilka miesięcy temu.
+n138 | B2 | basics | کوتاه: پایین=pāyin; زود=zud; بیرون=birun | fa: هیچ‌کدوم کوتاه نمیان. | tr: Hickodum kutāh nemiyān. | pl: Żadne z nich nie chce ustąpić. | new: کوتاه اومدن=kutāh umadan=ustąpić
+n139 | B2 | basics | جلوگیری: استفاده=estefāde; صحبت=sohbat; دفاع=defā' | fa: باید از این اتفاق جلوگیری کنیم. | tr: Bāyad az in ettefāq jelogiri konim. | pl: Musimy temu zapobiec. | new: جلوگیری کردن=jelogiri kardan=zapobiegać
+n140 | B1 | basics | یواشکی: زودتر=zudtar; دیشب=dišab; اینجا=injā | fa: بچه‌ها یواشکی شکلات خوردن. | tr: Baccehā yavāšaki šokolāt xordan. | pl: Dzieci po kryjomu jadły czekoladę. | em: 🍫 | new: یواشکی=yavāšaki=po kryjomu
+n141 | B1 | basics | کدومشون: چندتاشون=candtāšun; هیچ‌کدومشون=hickodumešun; همه‌شون=hamašun | fa: کدومشون مال توئه؟ | tr: Kodumešun māle to'e? | pl: Który z nich jest twój?
+n142 | A2 | people | ساکت: زود=Zud; مهربون=Mehrabun; بیدار=Bidār | fa: ساکت باش، بچه خوابه. | tr: Sāket bāš, bacce xābe. | pl: Bądź cicho, dziecko śpi. | em: 🤫
+# Feelings and leisure
+n143 | B1 | feelings | حوصله‌ی: وقت=vaqte; پول=pule; جای=jāye | fa: امروز حوصله‌ی مهمونی ندارم. | tr: Emruz howseleye mehmuni nadāram. | pl: Nie mam dziś ochoty na przyjęcie. | new: حوصله=howsele=cierpliwość, chęć
+n144 | A2 | feelings | خانواده‌م: غذا=qazā; خونه=xune; شهرم=šahram | fa: دلم برای خانواده‌م تنگ شده. | tr: Delam barāye xānevādam tang šode. | pl: Tęsknię za rodziną.
+n145 | B1 | feelings | پشیمونم: خوشحالم=xošhālam; خسته‌م=xastam; مطمئنم=motma'ennam | fa: از کارم پشیمونم. | tr: Az kāram pašimunam. | pl: Żałuję tego, co zrobiłem. | new: پشیمون=pašimun=żałujący
+n146 | B1 | feelings | هیجان‌زده: خسته=xaste; ناراحت=nārāhat; ساکت=sāket | fa: بچه‌ها خیلی هیجان‌زده بودن. | tr: Baccehā xeyli hayajānzade budan. | pl: Dzieci były bardzo podekscytowane. | new: هیجان‌زده=hayajānzade=podekscytowany
+n147 | B1 | leisure | هیجان‌انگیزی: خسته‌کننده‌ای=xastekonandeyi; طولانی‌ای=tulāniyi; کوتاهی=kutāhi | fa: مسابقه‌ی هیجان‌انگیزی بود. | tr: Mosābeqeye hayajānangizi bud. | pl: To był emocjonujący mecz. | new: هیجان‌انگیز=hayajānangiz=emocjonujący
+n148 | A2 | feelings | ناراحت: خوشحال=xošhāl; بیدار=bidār; پیدا=peydā | fa: خودتو ناراحت نکن. | tr: Xodeto nārāhat nakon. | pl: Nie martw się tym.
+n149 | B2 | feelings | دل: دست=dast; سر=sar; چشم=cešm | fa: به دل نگیر، شوخی کرد. | tr: Be del nagir, šuxi kard. | pl: Nie bierz tego do siebie, żartował. | new: به دل گرفتن=be del gereftan=brać do siebie
+n150 | B2 | feelings | کینه: پول=pul; کتاب=ketāb; عکس=aks | fa: از کسی کینه به دل ندارم. | tr: Az kasi kine be del nadāram. | pl: Do nikogo nie żywię urazy. | new: کینه=kine=uraza
+n151 | B2 | feelings | بی‌تفاوت: خوش‌بین=xošbin; مهربون=mehrabun; آماده=āmāde | fa: نمی‌تونم بی‌تفاوت باشم. | tr: Nemitunam bitafāvot bāšam. | pl: Nie potrafię być obojętny. | new: بی‌تفاوت=bitafāvot=obojętny
+n152 | B2 | feelings | انگیزه‌ای: پولی=puli; برادری=barādari; کتابی=ketābi | fa: دیگه انگیزه‌ای ندارم. | tr: Dige angizeyi nadāram. | pl: Nie mam już motywacji. | new: انگیزه=angize=motywacja
+n153 | B2 | feelings | بیچاره: خوش‌شانس=xoššāns; باهوش=bāhuš; خوشحال=xošhāl | fa: بیچاره همه‌چیزشو از دست داد. | tr: Bicāre hamecizešo az dast dād. | pl: Biedak stracił wszystko. | new: بیچاره=bicāre=biedny, nieszczęsny; از دست دادن=az dast dādan=stracić
+n154 | A2 | leisure | شمشیربازی: شنا=šenā; نقاشی=naqqāši; تنیس=tenis | fa: پسرم شمشیربازی می‌کنه. | tr: Pesaram šamširbāzi mikone. | pl: Mój syn trenuje szermierkę. | em: 🤺 | new: شمشیربازی=šamširbāzi=szermierka
+n155 | B1 | leisure | جدول: روزنامه=ruznāme; نامه=nāme; شعر=še'r | fa: بابام هر روز جدول حل می‌کنه. | tr: Bābām har ruz jadval hal mikone. | pl: Tata codziennie rozwiązuje krzyżówkę. | new: جدول=jadval=krzyżówka, tabela
+n156 | B1 | leisure | بازیگر: خواننده=xānande; نویسنده=nevisande; نقاش=naqqāš | fa: بازیگر این فیلم جایزه گرفت. | tr: Bāzigare in film jāyeze gereft. | pl: Aktor z tego filmu dostał nagrodę. | em: 🎭
+n157 | B1 | leisure | آب‌تنی: خرید=xarid; آشپزی=āšpazi; مطالعه=motāle'e | fa: توی دریاچه آب‌تنی کردیم. | tr: Tuye daryāce ābtani kardim. | pl: Kąpaliśmy się w jeziorze. | new: آب‌تنی کردن=ābtani kardan=kąpać się (dla przyjemności)
+n158 | B1 | leisure | خستگی: پول=pul; لباس=lebās; صدا=sedā | fa: بشین یه کم خستگی در کن. | tr: Bešin ye kam xastegi dar kon. | pl: Usiądź i trochę odpocznij. | new: خستگی در کردن=xastegi dar kardan=odpocząć
+# Society and nature
+n159 | B2 | society | خصوصی: دولتی=dowlati; قدیمی=qadimi; مجانی=majjāni | fa: بچه‌شون مدرسه‌ی خصوصی می‌ره. | tr: Baccašun madreseye xosusi mire. | pl: Ich dziecko chodzi do szkoły prywatnej. | new: خصوصی=xosusi=prywatny
+n160 | B2 | society | دولتی: خصوصی=xosusi; کوچیک=kucik; خارجی=xāreji | fa: توی یه بیمارستان دولتی کار می‌کنه. | tr: Tuye ye bimārestāne dowlati kār mikone. | pl: Pracuje w państwowym szpitalu. | new: دولتی=dowlati=państwowy
+n161 | B2 | society | اجباریه: ممنوعه=mamnu'e; رایگانه=rāyegāne; خطرناکه=xatarnāke | fa: توی ایران سربازی اجباریه. | tr: Tuye Irān sarbāzi ejbāriye. | pl: W Iranie służba wojskowa jest obowiązkowa. | new: اجباری=ejbāri=obowiązkowy
+n162 | B1 | society | سرپوشیده: بزرگ=bozorg; تاریخی=tārixi; خلوت=xalvat | fa: سیگار کشیدن در مکان‌های سرپوشیده ممنوع است. | tr: Sigār kešidan dar makānhāye sarpušide mamnu' ast. | pl: Palenie w pomieszczeniach zamkniętych jest zabronione. | em: 🚭 | new: سرپوشیده=sarpušide=zadaszony, kryty
+n163 | B2 | society | مهاجرت: دعوت=da'vat; صحبت=sohbat; تلفن=telefon | fa: خیلی از جوون‌ها مهاجرت می‌کنن. | tr: Xeyli az javunhā mohājerat mikonan. | pl: Wielu młodych ludzi emigruje. | new: مهاجرت=mohājerat=emigracja, migracja
+n164 | B2 | society | چهارشنبه‌سوری: نوروز=nowruz; یلدا=yaldā; تابستون=tābestun | fa: شب چهارشنبه‌سوری از روی آتیش می‌پریم. | tr: Šabe cahāršanbesuri az ruye ātiš miparim. | pl: W wieczór Czaharszanbe Suri skaczemy przez ogień. | em: 🔥 | new: چهارشنبه‌سوری=cahāršanbesuri=święto ognia przed Nouruzem
+n165 | B1 | society | سنت: لباس=lebāse; کتاب=ketābe; غذای=qazāye | fa: خونه‌تکونی یه سنت قدیمیه. | tr: Xunetekuni ye sonnate qadimiye. | pl: Wielkie wiosenne porządki to stara tradycja. | new: خونه‌تکونی=xunetekuni=wielkie porządki przed Nouruzem
+n166 | B1 | society | عیدی: نامه=nāme; عکس=aks; کتاب=ketāb | fa: پدربزرگم بهمون عیدی داد. | tr: Pedarbozorgam behemun eydi dād. | pl: Dziadek dał nam pieniądze z okazji Nouruzu. | em: 🧧 | new: عیدی=eydi=prezent (pieniądze) na Nouruz
+n167 | B2 | society | افتتاح: خراب=xarāb; پیدا=peydā; تعمیر=ta'mir | fa: موزه‌ی جدید دیروز افتتاح شد. | tr: Muzeye jadid diruz eftetāh šod. | pl: Wczoraj otwarto nowe muzeum. | new: افتتاح=eftetāh=(uroczyste) otwarcie
+n168 | B2 | society | رفاه: برق=barqe; آب=ābe; هوای=havāye | fa: دولت مسئول رفاه مردم است. | tr: Dowlat mas'ule refāhe mardom ast. | pl: Rząd odpowiada za dobrobyt ludzi. | new: رفاه=refāh=dobrobyt
+n169 | B1 | nature | رنگین‌کمون: ماه=māhe; ابر=abre; ستاره=setāreye | fa: بعد از بارون رنگین‌کمون دیدیم. | tr: Ba'd az bārun ranginkamun didim. | pl: Po deszczu zobaczyliśmy tęczę. | em: 🌈 | new: رنگین‌کمون=ranginkamun=tęcza
+n170 | B2 | nature | تلماسه‌های: درخت‌های=deraxthāye; خیابون‌های=xiyābunhāye; رودخونه‌های=rudxunehāye | fa: از تلماسه‌های کویر عکس گرفتیم. | tr: Az telmāsehāye kavir aks gereftim. | pl: Robiliśmy zdjęcia pustynnych wydm. | em: 🏜️ | new: تلماسه=telmāse=wydma
+n171 | B1 | nature | خفاش: پرنده=parande; گربه=gorbe; موش=muš | fa: توی غار پر از خفاش بود. | tr: Tuye qār por az xoffāš bud. | pl: W jaskini było pełno nietoperzy. | em: 🦇
+n172 | B2 | nature | شیب: رنگ=range; هوای=havāye; اسم=esme | fa: شیب این کوه خیلی تنده. | tr: Šibe in kuh xeyli tonde. | pl: Zbocze tej góry jest bardzo strome. | em: ⛰️ | new: شیب=šib=nachylenie, stok
+# Proverbs
+n173 | B2 | proverbs | کهنه: تازه=tāze; آشپز=āšpaz; میوه=mive | fa: نو که آمد به بازار، کهنه شود دل‌آزار. | tr: Now ke āmad be bāzār, kohne šavad delāzār. | pl: Gdy pojawia się nowe, stare idzie w kąt.
+n174 | B2 | proverbs | شتر: گربه=Gorbe; دزد=Dozd; ماه=Māh | fa: شتر دیدی، ندیدی. | tr: Šotor didi, nadidi. | pl: Nic nie widziałeś, nic nie słyszałeś. | em: 🐫

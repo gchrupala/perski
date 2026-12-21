@@ -25,7 +25,7 @@ const words = new Map(WORDS.map((w) => [Number(w[0]), w]));
 test('every phrase has an id, a level, a theme and its texts', () => {
   const ids = new Set();
   for (const p of PHRASES) {
-    assert.match(p.id, /^[awv]\d+$/, p.id);
+    assert.match(p.id, /^[awvn]\d+$/, p.id);
     assert.ok(!ids.has(p.id), 'twice: ' + p.id);
     ids.add(p.id);
     assert.ok(C.LEVELS.includes(p.level), p.id);

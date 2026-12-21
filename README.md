@@ -18,18 +18,19 @@ To install it on a tablet or phone, the files need an https address, such as Git
 
 ## Content
 
-`data/phrases.js` holds 1902 phrases, written for this app from the Anki deck "Perski":
+`data/phrases.js` holds 2076 phrases, written for this app from the Anki deck "Perski" (1902) and from the notes of Persian lessons (174):
 
 | Level | Phrases |
 | --- | --- |
-| A1 | 284 |
-| A2 | 721 |
-| B1 | 658 |
-| B2 | 239 |
+| A1 | 291 |
+| A2 | 772 |
+| B1 | 732 |
+| B2 | 281 |
 
 - The phrases and sentences of the deck were kept, corrected where needed (ids `a<Anki note id>`).
 - Each single word of the deck was put into a short phrase or sentence where it is used as people use it (*Saram dard mikone.* for سر, head), with the id `w<note id>`. Several words may share one phrase.
 - Each verb of the deck ("infinitive / present") was put into a sentence with the verb conjugated, in various persons and tenses (`v<note id>`).
+- The most useful words and turns of speech of the lesson notes that the deck lacked were put into phrases in the same way (`n<number>`, in `content/017.txt` and `018.txt`), with the spelling, transcription and translations of the notes corrected. The words they bring (135) are written with them (`new:`) and count as words of the deck.
 - Each phrase has a level (A1 to B2, judged by its words, grammar and topic), a theme (food, city, feelings and so on), the Anki words it uses (shown under the card once it is answered, from `data/words.js`), and a gap: the token left out on gap cards, with three wrong options.
 - Script and transcription are in the same register: colloquial (اون – *un*, می‌رم – *miram*, خونه – *xune*), except proverbs and the language of news at B2, which are formal in both.
 - The transcription is that of the Anki deck. It writes ā a e o i u, ow, ey, b p t s j c h x d z r ž š q f k g l m n v y, with *c* for چ (*Cerāq*, *cešm*). It writes ' for ʿeyn and hamze inside a word or at its end (*ba'd*, *sā'at*, *šoru'*), and nothing at its start (*asal*, *aks*). The ezafe is joined to its word (*ketābe man*, *xuneye mā*), and so is "and" (*garmo narm*, *mano to*, *šasto panj*).
@@ -65,8 +66,8 @@ Each phrase gives cards of up to six kinds: four that every phrase (or every phr
 | Luka na głos (gap aloud) | the Polish, and the Persian with a gap | say the missing word, or the whole sentence | spoken, 2 to 5 words with a gap |
 | Pytanie (question) | a question in Persian, its Polish and a hint | answer it aloud | the 65 phrases with a question |
 
-- **Typed cards.** Typing is slow, so they are kept rare: a phrase of up to 3 words has one of the three typed kinds, and a longer phrase none (`CARDS.typedKind`). Which one comes from the phrase id, so it is the same on every device, and each kind has about a third of those phrases: 330 writing, 321 reading and 319 spelling cards, about one card in eight.
-- **Spoken cards.** Half the phrases of up to 6 words have one, reading aloud, speaking or the gap aloud, also chosen by the phrase id (`CARDS.spokenKind`); a phrase with a question has the question instead. That makes 302 reading aloud, 301 speaking, 279 gap and 65 question cards, about one card in ten. See [Spoken answers](#spoken-answers).
+- **Typed cards.** Typing is slow, so they are kept rare: a phrase of up to 3 words has one of the three typed kinds, and a longer phrase none (`CARDS.typedKind`). Which one comes from the phrase id, so it is the same on every device, and each kind has about a third of those phrases: 345 writing, 343 reading and 341 spelling cards, about one card in eight.
+- **Spoken cards.** Half the phrases of up to 6 words have one, reading aloud, speaking or the gap aloud, also chosen by the phrase id (`CARDS.spokenKind`); a phrase with a question has the question instead. That makes 325 reading aloud, 332 speaking, 307 gap and 65 question cards, about one card in ten. See [Spoken answers](#spoken-answers).
 - **Meaning and translation.** The wrong answers are other phrases that share words with the right one (Persian words and deck words, rare ones counting more), so that knowing one word is not enough. They have the same form where possible (a question among questions, a phrase without a capital among others like it), and are of the same theme and level and of a similar length. A phrase whose Polish is the same apart from case and punctuation is never one of them.
 - **Building.** The tiles are the words of the sentence and two that do not belong (wrong options of its gap, or a word of a similar phrase), without punctuation or capital letters, which would give away the first and last word. Tapping a placed tile takes it back. The sentence is checked once all its words are placed; only the order of the phrase counts.
 - **Writing, reading, spelling.** See [Typed answers](#typed-answers). Spelling needs a Persian keyboard on the device (on Android, add Persian in the keyboard's languages); it can be switched off in the settings.
@@ -164,7 +165,7 @@ Loading `anki-progress.json` in the settings adds the Anki cards fa-pl, pl-fa an
 - `srs.js`: FSRS, from MaxApki.
 - `sync.js`: the sync with GitHub and the merge of two progresses.
 - `data/phrases.js`: the phrases.
-- `data/words.js`: the Anki words the phrases use; made by `tools/anki_import.py words data/anki.json data/phrases.js`.
+- `data/words.js`: the words of the deck and of the lessons that the phrases use; made by `tools/anki_import.py words data/anki.json data/phrases.js`.
 - `data/anki.json`: the notes of the Anki deck, cleaned up; made by `tools/anki_import.py notes Perski.apkg` (HTML and invisible marks removed, Arabic ي ك replaced, the few *č* and *ʼ* of the deck written *c* and ', duplicates merged, and 129 notes corrected: typing mistakes, compounds joined with a half-space, and the ʿeyn and hamze made to agree between script and transcription (`FIXES` in the tool).
 - `content/*.txt`: the phrases, as written, and `content/questions.txt` the questions; see [Content](#content).
 - `tools/build_phrases.py`: makes `data/phrases.js` from `content/` and lists the notes left.

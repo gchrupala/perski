@@ -15,6 +15,8 @@ A source line is one phrase, its fields separated by " | ":
           Polish and picture are taken from data/anki.json unless given.
           w<note id> or v<note id>: a phrase written for a word or a verb of
           the deck; fa, tr and pl must be given.
+          n<number>: a phrase from the notes of the Persian lessons, not from
+          the deck; fa, tr and pl must be given.
   level   A1, A2, B1 or B2.
   theme   one of the themes of tests/phrases.test.js.
   gap     the word left out on gap cards and three wrong options:
@@ -27,6 +29,10 @@ A source line is one phrase, its fields separated by " | ":
   w:      more words of the deck that the phrase uses, comma separated, as
           their Persian or note id. The note of a w or v phrase is one of its
           words; so is every word of the deck that is a word of the phrase.
+  new:    for an n phrase, the words it brings that the deck lacks, as
+          "Persian=transcription=Polish", separated by "; ". The k-th word
+          (from 0) of phrase n<number> has the word id number * 10 + k. They
+          count as words of the deck for the other phrases.
 
 content/questions.txt holds questions answered aloud, each for a phrase that
 answers it (the format is at its top); they become the "question" of their
@@ -52,7 +58,7 @@ NO_AUTO = {'سر', 'تیر', 'شیر', 'سیر', 'شور', 'کت', 'شال', 'م
            'حرف', 'بسته', 'دور', 'گوش', 'هم', 'درو', 'هل', 'در', 'پر', 'خاله', 'لب',
            'کره', 'راهنما', 'دسته', 'کنه', 'برق', 'گاز',
            'خوابم', 'چرت', 'جو', 'ماده', 'پیش', 'روشن',
-           'مرد', 'شش', 'شرکت', 'برگ', 'پیچ', 'گرد', 'بین', 'شکر', 'دم', 'مرغ', 'گرم'}
+           'مرد', 'شش', 'شرکت', 'برگ', 'پیچ', 'گرد', 'بین', 'شکر', 'دم', 'مرغ', 'گرم', 'راستی'}
 # Words that start with می but are not verbs with the prefix می.
 NOT_PREFIX = ('میگرن', 'مینا', 'میلادی', 'میوه')
 # Whole words that start with می but are not verbs, where a prefix would
@@ -97,6 +103,7 @@ class Error(Exception):
 def load_notes():
     with open(os.path.join(ROOT, 'data/anki.json'), encoding='utf-8') as f:
         notes = json.load(f)
+    notes += lesson_words()
     by_id = {n['id']: n for n in notes}
     # Words of the deck by their Persian, for "w:" and for finding the words
     # of a phrase. A Persian form of more than one note is left out of the
@@ -108,6 +115,34 @@ def load_notes():
         for v in variants(n['fa']):
             by_fa.setdefault(norm_fa(v), []).append(n['id'])
     return notes, by_id, by_fa
+
+
+def new_words(pid, text, where):
+    """The words of a "new:" field, as notes."""
+    if pid[0] != 'n':
+        raise Error(f'{where}: new: is for n phrases')
+    out = []
+    for k, w in enumerate(text.split('; ')):
+        parts = [x.strip() for x in w.split('=')]
+        if len(parts) != 3 or not all(parts) or k > 9:
+            raise Error(f'{where}: new word {w!r}')
+        out.append({'id': int(pid[1:]) * 10 + k, 'fa': parts[0], 'tr': parts[1], 'pl': parts[2], 'kind': 'word'})
+    return out
+
+
+def lesson_words():
+    """The words that the n phrases bring, as notes. Errors are left to
+    build_phrase."""
+    out = []
+    for path in sorted(glob.glob(os.path.join(ROOT, 'content', '*.txt'))):
+        if os.path.basename(path) == QUESTIONS:
+            continue
+        with open(path, encoding='utf-8') as f:
+            for line in f:
+                m = re.match(r'(n\d+) \| .* \| new: *([^|]+)', line)
+                if m:
+                    out += new_words(m.group(1), m.group(2).strip(), os.path.basename(path))
+    return out
 
 
 def fix_zwnj(fa, tr, by_fa, by_id):
@@ -136,7 +171,7 @@ def parse_line(line, where):
     pid, level, theme, gap = fields[:4]
     extra = {}
     for f in fields[4:]:
-        m = re.match(r'(fa|tr|pl|em|w):\s*(.*)$', f, re.S)
+        m = re.match(r'(fa|tr|pl|em|w|new):\s*(.*)$', f, re.S)
         if not m:
             raise Error(f'{where}: field {f!r}')
         extra[m.group(1)] = m.group(2).strip()
@@ -144,10 +179,10 @@ def parse_line(line, where):
 
 
 def build_phrase(pid, level, theme, gap, extra, by_id, by_fa, where):
-    if not re.match(r'^[awv]\d+$', pid):
+    if not re.match(r'^[awvn]\d+$', pid):
         raise Error(f'{where}: id {pid}')
     nid = int(pid[1:])
-    note = by_id.get(nid)
+    note = {} if pid[0] == 'n' else by_id.get(nid)
     if note is None:
         raise Error(f'{where}: no note {nid}')
     if level not in LEVELS:
@@ -174,7 +209,9 @@ def build_phrase(pid, level, theme, gap, extra, by_id, by_fa, where):
     p = {'id': pid, 'level': level, 'theme': theme, 'fa': fa, 'tr': tr, 'pl': pl}
     if em:
         p['emoji'] = em
-    words = [] if pid[0] == 'a' else [nid]
+    words = [nid] if pid[0] in 'wv' else []
+    if 'new' in extra:
+        words += [n['id'] for n in new_words(pid, extra['new'], where)]
     for w in filter(None, (x.strip() for x in extra.get('w', '').split(','))):
         if w.isdigit():
             if int(w) not in by_id:

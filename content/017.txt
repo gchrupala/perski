@@ -1,0 +1,98 @@
+# From the notes of the Persian lessons (June 2024 to December 2026), ids n1
+# to n91: people and manners, body and health, home and food, city and travel.
+# The notes' spelling, transcription and translations were corrected; the
+# sentences are written for the app unless the notes had a usable one.
+n1 | A1 | people | تهرونم: شیرازم=Širāzam; تبریزم=Tabrizam; لهستانم=Lahestānam | fa: من اهل تهرونم. | tr: Man ahle Tehrunam. | pl: Jestem z Teheranu. | new: اهل=ahl=pochodzący z, amator (czegoś)
+n2 | A2 | leisure | کوهنوردی‌ام: موسیقی‌ام=musiqiam; نقاشی‌ام=naqqāšiam; ماهیگیری‌ام=māhigiriam | fa: من بیشتر اهل کوهنوردی‌ام. | tr: Man bištar ahle kuhnavardiam. | pl: Ja wolę chodzić po górach.
+n3 | A1 | basics | توئه: منه=mane; اونه=une; شماست=šomāst | fa: این واسه توئه. | tr: In vāse to'e. | pl: To dla ciebie. | em: 🎁 | new: واسه=vāse=dla (potocznie)
+n4 | A1 | basics | چی: کی=key; کجا=kojā; چند=cand | fa: برا چی می‌خوای؟ | tr: Barā ci mixāy? | pl: Po co ci to?
+n5 | A1 | home | شبا: صبحا=Sobhā; ظهرا=Zohrā; امروز=Emruz | fa: شبا اینجا می‌خوابی؟ | tr: Šabā injā mixābi? | pl: Śpisz tutaj w nocy?
+n6 | A1 | people | پیش: بدون=bedune; مثل=mesle; درباره‌ی=darbāreye | fa: چرا نمیای پیش ما؟ | tr: Cerā nemiyāy piše mā? | pl: Dlaczego do nas nie przyjdziesz?
+n7 | A2 | people | ندیدیمتون: نشنیدیمتون=našenidimetun; نشناختیمتون=našnāxtimetun; نپرسیدیمتون=naporsidimetun | fa: خیلی وقته ندیدیمتون. | tr: Xeyli vaqte nadidimetun. | pl: Dawno państwa nie widzieliśmy.
+n8 | B1 | people | آشنات: تنهات=tanhāt; خوشحالت=xošhālet; ناراحتت=nārāhatet | fa: می‌خوام با یه نفر آشنات کنم. | tr: Mixām bā ye nafar āšnāt konam. | pl: Chcę cię z kimś poznać.
+n9 | A2 | people | آشنا: عاشق=āšeq; خسته=xaste; پیدا=peydā | fa: توی دانشگاه با هم آشنا شدیم. | tr: Tuye dānešgāh bā ham āšnā šodim. | pl: Poznaliśmy się na uniwersytecie.
+n10 | A2 | basics | بازش: بلندش=Bolandeš; تمیزش=Tamizeš; روشنش=Rowšaneš | fa: بازش کن ببین چیه. | tr: Bāzeš kon bebin ciye. | pl: Otwórz i zobacz, co to jest.
+n11 | A2 | basics | جلوشو: دستشو=Dastešo; کیفشو=Kifešo; زیرشو=Zirešo | fa: جلوشو بگیر، نره! | tr: Jelošo begir, nare! | pl: Zatrzymaj go, żeby nie uciekł!
+n12 | A2 | basics | خبر: پول=pul; درس=dars; قول=qowl | fa: می‌تونم بهش زنگ بزنم خبر بدم؟ | tr: Mitunam beheš zang bezanam xabar bedam? | pl: Mogę do niego zadzwonić i dać mu znać?
+n13 | A2 | people | امیر: دکتر=doktor; مامانت=māmānet; مدیر=modir | fa: می‌خواستم با امیر صحبت کنم. | tr: Mixāstam bā Amir sohbat konam. | pl: Chciałbym rozmawiać z Amirem. | em: 📞
+n14 | A2 | feelings | باریکلا: ببخشید=Bebaxšid; متأسفم=Mote'assefam; خداحافظ=Xodāhāfez | fa: باریکلا، خیلی خوب بود! | tr: Bārikallā, xeyli xub bud! | pl: Brawo, świetnie ci poszło! | em: 👏 | new: باریکلا=bārikallā=brawo
+n15 | B1 | feelings | بهونه: گریه=gerye; عجله=ajale; شوخی=šuxi | fa: اینقدر بهونه نیار. | tr: Inqadr bahune nayār. | pl: Nie szukaj ciągle wymówek. | new: بهونه=bahune=wymówka
+n16 | A2 | people | منتظر: عاشق=āšeqe; شبیه=šabihe; نگران=negarāne | fa: منتظر کی هستی؟ | tr: Montazere ki hasti? | pl: Na kogo czekasz? | em: ⏳
+n17 | A2 | people | برسونین: بگیرین=begirin; بخرین=bexarin; بیارین=biyārin | fa: به خانواده سلام برسونین. | tr: Be xānevāde salām beresunin. | pl: Proszę pozdrowić rodzinę.
+n18 | B2 | people | بزرگیتونو: وسایلتونو=Vasāyeletuno; کتابتونو=Ketābetuno; ماشینتونو=Māšinetuno | fa: بزرگیتونو می‌رسونم. | tr: Bozorgituno miresunam. | pl: Dziękuję, przekażę pozdrowienia. | new: بزرگیتونو می‌رسونم=bozorgituno miresunam=(odpowiedź na „proszę pozdrowić”)
+n19 | B1 | people | اجازه‌تون: ماشینتون=māšinetun; کمکتون=komaketun; دوستتون=dustetun | fa: با اجازه‌تون من دیگه می‌رم. | tr: Bā ejāzatun man dige miram. | pl: Za pozwoleniem, będę już szedł. | new: با اجازه‌تون=bā ejāzatun=za pozwoleniem
+n20 | B2 | people | اختیار: عجله=Ajale; وقت=Vaqt; خبر=Xabar | fa: اختیار دارین! | tr: Extiyār dārin! | pl: Ależ skąd! (uprzejmie) | new: اختیار دارین=extiyār dārin=ależ skąd, ależ proszę
+n21 | B1 | people | میل: وقت=vaqt; پول=pul; کار=kār | fa: با کمال میل | tr: bā kamāle meyl | pl: z największą przyjemnością | new: با کمال میل=bā kamāle meyl=z przyjemnością
+n22 | A2 | people | خوشوقتم: خسته‌م=xastam; ناراحتم=nārāhatam; نگرانم=negarānam | fa: از آشناییتون خوشوقتم. | tr: Az āšnāyitun xošvaqtam. | pl: Miło mi pana poznać. | em: 🤝 | new: خوشوقتم=xošvaqtam=miło mi
+n23 | B1 | people | تشریف: تلفن=telefon; خبر=xabar; پول=pul | fa: بفرمایین، تشریف بیارین تو. | tr: Befarmāyin, tašrif biyārin tu. | pl: Proszę, niech państwo wejdą. | em: 🚪 | new: تشریف آوردن=tašrif āvordan=przyjść (uprzejmie)
+n24 | B1 | people | می‌برین: می‌پزین=mipazin; می‌خرین=mixarin; می‌شورین=mišurin | fa: به این زودی تشریف می‌برین؟ | tr: Be in zudi tašrif mibarin? | pl: Tak wcześnie państwo wychodzą? | new: تشریف بردن=tašrif bordan=wyjść, pójść (uprzejmie)
+n25 | A2 | people | معرفی: پیدا=peydā; دعوت=da'vat; بیدار=bidār | fa: بذارین خودمو معرفی کنم. | tr: Bezārin xodamo mo'arrefi konam. | pl: Pozwolą państwo, że się przedstawię.
+n26 | A2 | people | ایشون: اینجا=Injā; اونا=Unā; امروز=Emruz | fa: ایشون همکار من هستن. | tr: Išun hamkāre man hastan. | pl: To jest mój współpracownik. (uprzejmie) | new: ایشون=išun=on, ona (uprzejmie)
+n27 | B2 | feelings | بیامرزدش: ببیندش=bebinadeš; بخوادش=bexādeš; بشناسدش=bešnāsadeš | fa: خدا بیامرزدش. | tr: Xodā biyāmorzadeš. | pl: Niech spoczywa w pokoju. | new: خدا بیامرزدش=xodā biyāmorzadeš=niech spoczywa w pokoju
+n28 | A2 | feelings | مراقب: عاشق=Āšeqe; منتظر=Montazere; شبیه=Šabihe | fa: مراقب خودت باش. | tr: Morāqebe xodet bāš. | pl: Dbaj o siebie. | new: مراقب=morāqeb=uważający, dbający
+n29 | B1 | people | سفر: خواب=Xāb; کار=Kār; روز=Ruz | fa: سفر بی‌خطر! | tr: Safar bixatar! | pl: Bezpiecznej podróży! | em: 🧳 | new: بی‌خطر=bixatar=bezpieczny
+n30 | A2 | people | خوش‌اخلاقه: بداخلاقه=badaxlāqe; خسته‌ست=xastas; جوونه=javune | fa: معلممون خیلی خوش‌اخلاقه. | tr: Mo'allememun xeyli xošaxlāqe. | pl: Nasz nauczyciel jest bardzo pogodny. | new: خوش‌اخلاق=xošaxlāq=miły, pogodny
+n31 | B1 | people | بداخلاقه: مهربونه=mehrabune; خوشحاله=xošhāle; بیداره=bidāre | fa: صبح‌ها همیشه بداخلاقه. | tr: Sobhhā hamiše badaxlāqe. | pl: Rano zawsze jest w złym humorze. | new: بداخلاق=badaxlāq=opryskliwy, w złym humorze
+n32 | B1 | people | حسوده: مهربونه=mehrabune; خسیسه=xasise; تنبله=tanbale | fa: برادرش خیلی حسوده. | tr: Barādareš xeyli hasude. | pl: Jego brat jest bardzo zazdrosny. | new: حسود=hasud=zazdrosny
+n33 | B1 | people | احساساتی‌ایه: مذهبی‌ایه=mazhabiye; ورزشی‌ایه=varzešiye; خجالتی‌ایه=xejālatiye | fa: آدم احساساتی‌ایه. | tr: Ādame ehsāsātiye. | pl: To uczuciowy człowiek. | new: احساساتی=ehsāsāti=uczuciowy
+n34 | B1 | people | وفاداره: باهوشه=bāhuše; کوچیکه=kucike; تنهاست=tanhāst | fa: سگم خیلی وفاداره. | tr: Sagam xeyli vafādāre. | pl: Mój pies jest bardzo wierny. | em: 🐕 | new: وفادار=vafādār=wierny
+n35 | B2 | people | مسئولیت‌پذیر: احساساتی=ehsāsāti; خوش‌شانس=xoššāns; بی‌تفاوت=bitafāvot | fa: دنبال یه آدم مسئولیت‌پذیر می‌گردیم. | tr: Donbāle ye ādame mas'uliyatpazir migardim. | pl: Szukamy odpowiedzialnej osoby. | new: مسئولیت‌پذیر=mas'uliyatpazir=odpowiedzialny
+n36 | A2 | feelings | خوش‌شانسی: مهربونی=mehrabuni; خسته‌ای=xasteyi; جوونی=javuni | fa: تو خیلی خوش‌شانسی! | tr: To xeyli xoššānsi! | pl: Ale z ciebie szczęściarz! | em: 🍀 | new: خوش‌شانس=xoššāns=mający szczęście
+n37 | B1 | people | پرانرژیه: خجالتیه=xejālatiye; ساکته=sākete; پیره=pire | fa: مربیمون خیلی پرانرژیه. | tr: Morabbimun xeyli poreneržiye. | pl: Nasz trener jest pełen energii. | new: پرانرژی=porenerži=pełen energii
+n38 | B2 | people | پشتکارش: لباسش=lebāseš; صداش=sedāš; حافظه‌ش=hāfezaš | fa: با پشتکارش موفق شد. | tr: Bā poštkāreš movaffaq šod. | pl: Odniósł sukces dzięki wytrwałości. | new: پشتکار=poštkār=wytrwałość
+n39 | B1 | people | خوش‌سلیقه‌ست: خوش‌شانسه=xoššānse; بداخلاقه=badaxlāqe; خوش‌بینه=xošbine | fa: زنش خیلی خوش‌سلیقه‌ست. | tr: Zaneš xeyli xošsaliqas. | pl: Jego żona ma bardzo dobry gust. | new: خوش‌سلیقه=xošsaliqe=mający dobry gust
+# Body and health
+n40 | A2 | body | دندون‌درد: سردرد=sardard; دل‌درد=deldard; کمردرد=kamardard | fa: دیشب دندون‌درد داشتم. | tr: Dišab dandundard dāštam. | pl: Wczoraj wieczorem bolał mnie ząb. | em: 🦷 | new: دندون‌درد=dandundard=ból zęba
+n41 | A2 | body | دل‌درد: سردرد=sardard; گلودرد=galudard; پادرد=pādard | fa: بچه دل‌درد داره. | tr: Bacce deldard dāre. | pl: Dziecko boli brzuch. | new: دل‌درد=deldard=ból brzucha
+n42 | A2 | body | کمردرد: دندون‌درد=dandundard; سردرد=sardard; گلودرد=galudard | fa: از کمردرد نمی‌تونم بخوابم. | tr: Az kamardard nemitunam bexābam. | pl: Nie mogę spać z bólu krzyża. | new: کمردرد=kamardard=ból krzyża
+n43 | A2 | body | راه: حرف=harf; درس=dars; غذا=qazā | fa: پام درد می‌کنه چون خیلی راه رفتم. | tr: Pām dard mikone con xeyli rāh raftam. | pl: Boli mnie noga, bo dużo chodziłem.
+n44 | A2 | body | ناخنامو: موهامو=muhāmo; دندونامو=dandunāmo; دستامو=dastāmo | fa: باید ناخنامو کوتاه کنم. | tr: Bāyad nāxonāmo kutāh konam. | pl: Muszę obciąć paznokcie. | em: 💅 | new: ناخن=nāxon=paznokieć
+n45 | B1 | body | بیمه: عینک=eynak; مسکن=mosakken; نسخه=nosxe | fa: بیمه دارین؟ | tr: Bime dārin? | pl: Ma pan ubezpieczenie? | new: بیمه=bime=ubezpieczenie
+n46 | B1 | body | گیج: درد=dard; خواب=xāb; گرم=garm | fa: یه کم سرم گیج می‌ره. | tr: Ye kam saram gij mire. | pl: Trochę kręci mi się w głowie. | em: 😵‍💫 | new: سرگیجه=sargije=zawroty głowy
+n47 | B1 | body | تهوع: عجیبی=ajibi; خوبی=xubi; بهتری=behtari | fa: از صبح حالت تهوع دارم. | tr: Az sobh hālate tahavvo' dāram. | pl: Od rana mam mdłości. | em: 🤢 | new: حالت تهوع=hālate tahavvo'=mdłości
+n48 | B1 | body | عمل: گم=gom; پیدا=peydā; خسته=xaste | fa: مادربزرگم هفته‌ی پیش عمل شد. | tr: Mādarbozorgam hafteye piš amal šod. | pl: Moja babcia miała w zeszłym tygodniu operację. | new: عمل شدن=amal šodan=być operowanym
+n49 | B1 | body | گچ: عکس=aks; یاد=yād; درد=dard | fa: دستشو گچ گرفتن. | tr: Dastešo gac gereftan. | pl: Włożyli mu rękę w gips. | new: گچ گرفتن=gac gereftan=wkładać w gips
+n50 | B1 | body | بخیه: قرص=qors; آمپول=āmpul; ساعت=sā'at | fa: زخمش پنج تا بخیه خورد. | tr: Zaxmeš panj tā baxiye xord. | pl: Założono mu pięć szwów. | new: بخیه=baxiye=szew (chirurgiczny)
+n51 | B1 | body | پانسمان: عمل=amal; پیدا=peydā; فراموش=farāmuš | fa: پرستار زخممو پانسمان کرد. | tr: Parastār zaxmamo pānsemān kard. | pl: Pielęgniarka opatrzyła mi ranę. | em: 🩹 | new: پانسمان=pānsemān=opatrunek
+n52 | B1 | body | بستری: مرخص=moraxxas; عمل=amal; خسته=xaste | fa: شش هفته توی بیمارستان بستری بود. | tr: Šiš hafte tuye bimārestān bastari bud. | pl: Leżał w szpitalu sześć tygodni. | em: 🏥 | new: بستری=bastari=hospitalizowany
+n53 | B1 | body | مرخص: بستری=bastari; عمل=amal; مریض=mariz | fa: فردا از بیمارستان مرخص می‌شم. | tr: Fardā az bimārestān moraxxas mišam. | pl: Jutro wychodzę ze szpitala. | new: مرخص شدن=moraxxas šodan=zostać wypisanym
+n54 | B2 | body | نظر: درمان=darmāne; عمل=amale; بیمه=bimeye | fa: باید امشب تحت نظر باشه. | tr: Bāyad emšab tahte nazar bāše. | pl: Dziś w nocy musi zostać na obserwacji. | new: تحت نظر=tahte nazar=pod obserwacją
+n55 | B1 | body | علائمت: داروهات=dāruhāt; دندونات=dandunāt; ناخنات=nāxonāt | fa: علائمت از کی شروع شد؟ | tr: Alā'emet az key šoru' šod? | pl: Od kiedy masz objawy? | new: علائم=alā'em=objawy
+n56 | B1 | body | تجویز: قبول=qabul; تعمیر=ta'mir; دعوت=da'vat | fa: دکتر برام یه قرص تجویز کرد. | tr: Doktor barām ye qors tajviz kard. | pl: Lekarz przepisał mi tabletki. | em: 💊 | new: تجویز کردن=tajviz kardan=przepisać (lek)
+n57 | B2 | body | لثه‌م: پام=pām; زانوم=zānum; انگشتم=angoštam | fa: لثه‌م خون میاد. | tr: Lasam xun miyād. | pl: Krwawi mi dziąsło. | new: لثه=lase=dziąsło
+n58 | B2 | body | پوکی: درد=darde; سرطان=saratāne; شکستگی=šekastegiye | fa: مادربزرگم پوکی استخون داره. | tr: Mādarbozorgam pukiye ostoxun dāre. | pl: Moja babcia ma osteoporozę. | new: پوکی استخوان=pukiye ostoxān=osteoporoza
+n59 | A2 | body | اشتها: وقت=vaqt; پول=pul; کار=kār | fa: امروز اصلاً اشتها ندارم. | tr: Emruz aslan eštehā nadāram. | pl: Nie mam dziś w ogóle apetytu. | new: اشتها=eštehā=apetyt
+n60 | B2 | body | نابیناست: ناشنواست=nāšenavāst; تنهاست=tanhāst; بیماره=bimāre | fa: اون از بچگی نابیناست. | tr: Un az baccegi nābināst. | pl: On jest niewidomy od dzieciństwa. | new: نابینا=nābinā=niewidomy
+n61 | B1 | body | سمیه: خوشمزه‌ست=xošmazas; تازه‌ست=tāzas; گرونه=gerune | fa: دست نزن، این قارچ سمیه! | tr: Dast nazan, in qārc sammiye! | pl: Nie dotykaj, ten grzyb jest trujący! | em: 🍄 | new: سمی=sammi=trujący
+# Home and food
+n62 | A2 | home | پنکه‌رو: چراغو=cerāqo; درو=daro; تلویزیونو=televiziyono | fa: گرمه، پنکه‌رو روشن کن. | tr: Garme, pankaro rowšan kon. | pl: Gorąco, włącz wentylator. | new: پنکه=panke=wentylator
+n63 | A2 | home | بچین: بشور=bešur; بفروش=befruš; ببر=bebar | fa: لطفاً میزو بچین. | tr: Lotfan mizo becin. | pl: Nakryj do stołu, proszę. | em: 🍽️ | new: چیدن=cidan=układać, nakrywać (stół)
+n64 | B1 | home | سفره‌رو: پتورو=paturo; لباسو=lebāso; فرشو=faršo | fa: سفره‌رو پهن کردم، بیاین شام. | tr: Sofraro pahn kardam, biyāyn šām. | pl: Rozłożyłem obrus, chodźcie na kolację.
+n65 | B1 | home | زیرزمینه: آشپزخونه‌ست=āšpazxunas; حیاطه=hayāte; حمومه=hamume | fa: دوچرخه‌ها توی زیرزمینه. | tr: Docarxehā tuye zirzamine. | pl: Rowery są w piwnicy. | new: زیرزمین=zirzamin=piwnica
+n66 | B1 | home | اجاره‌ی: قیمت=Qeymate; رنگ=Range; آدرس=Ādrese | fa: اجاره‌ی اینجا ماهی چنده؟ | tr: Ejāreye injā māhi cande? | pl: Ile wynosi tu miesięczny czynsz?
+n67 | B2 | home | پیش: خرد=xord; نقد=naqd; زیاد=ziyād | fa: پول پیش چقدره؟ | tr: Pule piš ceqadre? | pl: Ile wynosi kaucja? | new: پول پیش=pule piš=kaucja (za mieszkanie)
+n68 | B1 | home | یک‌خوابه: قدیمی=qadimi; بزرگ=bozorg; ارزون=arzun | fa: دنبال یه آپارتمان یک‌خوابه می‌گردم. | tr: Donbāle ye āpārtemāne yekxābe migardam. | pl: Szukam mieszkania z jedną sypialnią. | new: یک‌خوابه=yekxābe=z jedną sypialnią
+n69 | B1 | home | امکاناتی: مبلی=mobli; همسایه‌ای=hamsāyeyi; اجاره‌ای=ejāreyi | fa: این ساختمون چه امکاناتی داره؟ | tr: In sāxtemun ce emkānāti dāre? | pl: Jakie udogodnienia ma ten budynek? | new: امکانات=emkānāt=udogodnienia
+n70 | A2 | home | دونفره: چوبی=cubi; کوچیک=kucik; قدیمی=qadimi | fa: یه اتاق با تخت دونفره می‌خواستم. | tr: Ye otāq bā taxte donafare mixāstam. | pl: Poproszę pokój z łóżkiem dwuosobowym. | em: 🛏️ | new: دونفره=donafare=dwuosobowy
+n71 | B1 | home | مستقل: کوچیک=kucik; قدیمی=qadimi; ارزون=arzun | fa: توی یه خونه‌ی مستقل زندگی می‌کنن. | tr: Tuye ye xuneye mostaqel zendegi mikonan. | pl: Mieszkają w domu wolnostojącym. | new: مستقل=mostaqel=niezależny, osobny
+n72 | A2 | food | دمنوش: سوپ=sup; شیر=šir; شربت=šarbat | fa: شبا دمنوش می‌خورم. | tr: Šabā damnuš mixoram. | pl: Wieczorami piję herbatę ziołową. | em: 🍵 | new: دمنوش=damnuš=herbata ziołowa
+n73 | B1 | food | قهوه‌جوش: قوری=quri; لیوان=livān; ماهیتابه=māhitābe | fa: با قهوه‌جوش قهوه درست می‌کنم. | tr: Bā qahvejuš qahve dorost mikonam. | pl: Robię kawę w tygielku. | new: قهوه‌جوش=qahvejuš=tygielek do kawy
+n74 | A2 | food | هویج: شکلاتی=šokolāti; سیب=sib; موز=mowz | fa: کیک هویج دارین؟ | tr: Keyke havij dārin? | pl: Czy jest ciasto marchewkowe? | em: 🥕
+# City and travel
+n75 | A2 | city | تمدید: گم=gom; پیدا=peydā; تموم=tamum | fa: باید پاسپورتمو تمدید کنم. | tr: Bāyad pāsportamo tamdid konam. | pl: Muszę przedłużyć paszport. | new: تمدید کردن=tamdid kardan=przedłużyć
+n76 | B1 | city | اعلام: لغو=laqv; شروع=šoru'; پیدا=peydā | fa: پروازمونو اعلام کردن. | tr: Parvāzemuno e'lām kardan. | pl: Zapowiedzieli nasz lot. | em: 📢 | new: اعلام کردن=e'lām kardan=ogłosić
+n77 | A2 | city | ردیف: ماشین=māšine; اتاق=otāqe; کوچه=kuceye | fa: ما ردیف وسط نشستیم. | tr: Mā radife vasat nešastim. | pl: Siedzieliśmy w środkowym rzędzie. | new: ردیف=radif=rząd
+n78 | B1 | city | کوپه: صندلی=sandali; ردیف=radif; خونه=xune | fa: توی کوپه فقط ما دو نفر بودیم. | tr: Tuye kupe faqat mā do nafar budim. | pl: W przedziale byliśmy tylko my dwoje. | new: کوپه=kupe=przedział (w pociągu)
+n79 | B2 | city | دربست: اتوبوس=otobus; مترو=metro; بلیت=belit | fa: دیر شده بود، دربست گرفتم. | tr: Dir šode bud, darbast gereftam. | pl: Było już późno, więc wziąłem taksówkę na wyłączność. | em: 🚕 | new: دربست=darbast=(taksówka) na wyłączność
+n80 | B1 | city | اتوبان: کوچه=kuce; میدون=meydun; خیابون=xiyābun | fa: از اتوبان بریم زودتر می‌رسیم. | tr: Az otobān berim zudtar miresim. | pl: Autostradą dojedziemy szybciej. | em: 🛣️ | new: اتوبان=otobān=autostrada
+n81 | B1 | city | عابر: مسافر=mosāfere; راننده=rānandeye; پلیس=polise | fa: مواظب عابر پیاده باش. | tr: Movāzebe ābere piyāde bāš. | pl: Uważaj na pieszego. | em: 🚶 | new: عابر پیاده=ābere piyāde=pieszy
+n82 | B1 | city | گواهینامه‌ی: کارت=kārte; ماشین=māšine; اجازه‌ی=ejāzeye | fa: پارسال گواهینامه‌ی رانندگی گرفتم. | tr: Pārsāl govāhināmeye rānandegi gereftam. | pl: W zeszłym roku zrobiłem prawo jazdy. | new: گواهینامه=govāhināme=prawo jazdy
+n83 | A2 | city | تاریخیه: گرونه=gerune; خلوته=xalvate; تازه‌ست=tāzas | fa: بازار تهران خیلی تاریخیه. | tr: Bāzāre Tehrān xeyli tārixiye. | pl: Bazar w Teheranie jest bardzo zabytkowy.
+n84 | B2 | society | باستانیه: جدیده=jadide; کوچیکه=kucike; شلوغه=šoluqe | fa: تخت جمشید یه شهر باستانیه. | tr: Taxte Jamšid ye šahre bāstāniye. | pl: Persepolis to starożytne miasto. | em: 🏛️ | new: باستانی=bāstāni=starożytny
+n85 | B2 | city | آرامگاه: کتاب=ketābe; خیابون=xiyābune; باغ=bāqe | fa: توی شیراز رفتیم آرامگاه حافظ. | tr: Tuye Širāz raftim ārāmgāhe Hāfez. | pl: W Szirazie poszliśmy do grobowca Hafeza. | new: آرامگاه=ārāmgāh=grobowiec, mauzoleum
+n86 | A2 | city | خاورمیانه: آمریکا=Āmrikā; آفریقا=Āfriqā; اروپا=Orupā | fa: تا حالا به خاورمیانه سفر کردی؟ | tr: Tā hālā be Xāvaremiyāne safar kardi? | pl: Byłeś już kiedyś na Bliskim Wschodzie?
+n87 | A2 | basics | خودتون: دوستتون=dustetun; پدرتون=pedaretun; من=man | fa: با ماشین خودتون می‌رین یا با قطار؟ | tr: Bā māšine xodetun mirin yā bā qatār? | pl: Jedziecie własnym samochodem czy pociągiem?
+n88 | A2 | home | سر: ته=tahe; پشت=pošte; وسط=vasate | fa: نونوایی سر کوچه‌ست. | tr: Nunvāyi sare kucas. | pl: Piekarnia jest na rogu.
+n89 | A2 | city | ته: سر=sare; روی=ruye; زیر=zire | fa: خونه‌ی مادربزرگم ته کوچه بود. | tr: Xuneye mādarbozorgam tahe kuce bud. | pl: Dom mojej babci był na końcu uliczki. | new: ته=tah=koniec, dno
+n90 | A1 | city | بین: روی=ruye; زیر=zire; توی=tuye | fa: هتلمون بین دو تا خیابونه. | tr: Hotelemun beyne do tā xiyābune. | pl: Nasz hotel jest między dwiema ulicami. | em: 🏨
+n91 | A1 | city | کنار: زیر=Zire; روی=Ruye; توی=Tuye | fa: کنار خونه‌مون یه پارک بزرگ هست. | tr: Kenāre xunamun ye pārke bozorg hast. | pl: Obok naszego domu jest duży park. | em: 🌳

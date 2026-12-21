@@ -296,7 +296,8 @@ def cmd_notes(apkg):
 
 
 def cmd_words(anki_json, phrases_js):
-    notes = {n['id']: n for n in json.load(open(anki_json, encoding='utf-8'))}
+    from build_phrases import lesson_words
+    notes = {n['id']: n for n in json.load(open(anki_json, encoding='utf-8')) + lesson_words()}
     phrases = load_js_array(phrases_js, 'PHRASES')
     used = sorted({w for p in phrases for w in p.get('words', [])})
     rows = []
@@ -305,9 +306,10 @@ def cmd_words(anki_json, phrases_js):
         if n is None:
             continue
         rows.append([str(nid), n['fa'], n['tr'], n['pl']])
-    print('/*\n * The words of the Anki deck that the phrases use (data/phrases.js), shown\n'
-          ' * under a card once it is answered: Anki note id, Persian, transcription,\n'
-          ' * Polish. Made by tools/anki_import.py words; do not edit by hand.\n */')
+    print('/*\n * The words of the Anki deck and of the lesson notes that the phrases use\n'
+          ' * (data/phrases.js), shown under a card once it is answered: id (that of the\n'
+          ' * Anki note, or a small number for a word of the lessons), Persian,\n'
+          ' * transcription, Polish. Made by tools/anki_import.py words; do not edit by hand.\n */')
     print('(function (root) {\n  \'use strict\';\n  const WORDS = [')
     for r in rows:
         print('    ' + json.dumps(r, ensure_ascii=False) + ',')
