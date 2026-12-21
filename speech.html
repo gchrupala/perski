@@ -230,7 +230,7 @@ function gapLine(text, i) {
 function promptHtml() {
   const { kind, item } = cur;
   if (kind === 't') return `<div class="big pl">${esc(item.pl)} ${item.emoji ? esc(item.emoji) : ''}</div>`;
-  if (kind === 'r') return `<div>${fa(item.fa, 'big')}</div>`;
+  if (kind === 'r') return `<div>${fa(item.fa, 'big')}</div><div class="tr">${esc(item.tr)}</div>`;
   if (kind === 'g') {
     return `<div class="small">${esc(item.pl)}</div><div class="fa big" lang="fa" dir="rtl">${gapLine(item.fa, item.gap.i)}</div>
       <div class="tr">${gapLine(item.tr, item.gap.i)}</div>`;
