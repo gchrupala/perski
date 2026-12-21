@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perski: test mowy</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<!--
+  A test of speech recognition in Persian, before cards answered by voice are
+  built: which browsers recognise Persian, what they hear (colloquial or
+  formal spelling, digits or words), and how often a right answer is heard as
+  wrong. The learner says the answer, the page shows what the browser heard
+  and whether it matches, and the learner marks whether the answer really was
+  right. The attempts are kept on the device (perski:speechtest) and copied
+  as TSV.
+
+  Four kinds: translation (the Polish: say the Persian), reading aloud (the
+  script), gap (say the missing word, or the whole sentence) and questions
+  (written here, with the words a right answer has). Phrases come from the
+  learner's progress in the app if there are enough, otherwise from A1.
+-->
+<style>
+  :root {
+    --bg: #f4f1ea; --card: #fffdf8; --ink: #1d2a33; --muted: #6b7680; --line: #e2dccd;
+    --accent: #0f6e7a; --accent-soft: #e3f0f1; --good: #2e7d4f; --good-soft: #e6f3ea;
+    --bad: #b8392b; --bad-soft: #f8e5e2; --gold: #b8860b; --gold-soft: #fbf1d9;
+    --fa: "Vazirmatn", "Tahoma", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Lexend", system-ui, sans-serif; font-size: 16px; line-height: 1.45; }
+  main { max-width: 640px; margin: 0 auto; padding: 14px 12px 40px; }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  h1 { font-size: 22px; margin: 4px 0 8px; }
+  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin: 22px 0 8px; }
+  a { color: var(--accent); }
+  .explain { color: var(--muted); font-size: 14.5px; margin: 6px 0; }
+  .fa { font-family: var(--fa); direction: rtl; unicode-bidi: isolate; }
+  .tr { color: var(--muted); }
+  .warn { background: var(--bad-soft); color: var(--bad); border-radius: 10px; padding: 8px 12px; margin: 8px 0; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+  .chip { background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 14.5px; cursor: pointer; }
+  .chip.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 18px; margin-top: 10px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+  .ask { font-weight: 600; font-size: 15px; }
+  .badge { border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; font-size: 12.5px; color: var(--muted); margin-left: 6px; font-weight: 400; }
+  .prompt { text-align: center; padding: 16px 4px 8px; }
+  .prompt .big.fa { font-size: 32px; line-height: 1.7; }
+  .prompt .big.pl { font-size: 23px; font-weight: 500; }
+  .prompt .small { font-size: 16px; color: var(--muted); margin-top: 4px; }
+  .gap { display: inline-block; min-width: 2.6em; border-bottom: 2.5px solid var(--accent); }
+  .mic { display: block; margin: 12px auto 4px; width: 84px; height: 84px; border-radius: 50%; border: none; background: var(--accent); color: #fff; font-size: 34px; cursor: pointer; }
+  .mic.on { background: var(--bad); animation: pulse 1.2s infinite; }
+  .mic:disabled { opacity: 0.4; cursor: default; }
+  @keyframes pulse { 50% { transform: scale(1.06); } }
+  .status { text-align: center; color: var(--muted); min-height: 1.5em; font-size: 14.5px; }
+  .interim { text-align: center; font-size: 22px; min-height: 1.6em; color: var(--muted); }
+  .alts { list-style: none; padding: 0; margin: 10px 0; }
+  .alts li { display: flex; align-items: center; gap: 10px; border: 1.5px solid var(--line); border-radius: 10px; padding: 6px 10px; margin: 6px 0; background: #fff; }
+  .alts li.right { border-color: var(--good); background: var(--good-soft); }
+  .alts li.nearly { border-color: var(--gold); background: var(--gold-soft); }
+  .alts li .fa { font-size: 21px; flex: 1; text-align: right; }
+  .alts li .meta { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+  .verdict { text-align: center; font-weight: 600; margin: 6px 0; }
+  .verdict.right { color: var(--good); } .verdict.nearly { color: var(--gold); } .verdict.wrong { color: var(--bad); }
+  .target { text-align: center; border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; }
+  .target .fa { font-size: 24px; }
+  .btn { background: var(--accent); color: #fff; border: none; border-radius: 10px; padding: 9px 14px; font: inherit; font-weight: 600; cursor: pointer; }
+  .btn.secondary { background: #fff; color: var(--ink); border: 1.5px solid var(--line); font-weight: 500; }
+  .btn.picked { outline: 3px solid var(--accent); }
+  .center { justify-content: center; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 5px 6px; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--muted); font-weight: 500; }
+  label { font-size: 14.5px; }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Test rozpoznawania mowy</h1><a href="./">← Perski</a></header>
+  <p class="explain">Sprawdza, czy przeglądarka dobrze rozpoznaje perski, zanim w aplikacji będą karty z mówieniem. Stuknij 🎤 i powiedz odpowiedź po persku. Zobaczysz, co przeglądarka usłyszała i czy to pasuje; potem zaznacz, czy Twoja odpowiedź naprawdę była dobra. Tak widać, jak często rozpoznawanie się myli.</p>
+  <p class="explain">Chrome wysyła nagranie do Google i potrzebuje internetu. Wyniki zostają na tym urządzeniu; „Kopiuj wyniki” kopiuje je do wklejenia.</p>
+  <div id="support"></div>
+  <div class="row" id="kinds"></div>
+  <section class="card" id="card"></section>
+  <h2>Wyniki</h2>
+  <div id="stats"></div>
+  <div class="row">
+    <button class="btn secondary" id="copyBtn">Kopiuj wyniki</button>
+    <button class="btn secondary" id="clearBtn">Wyczyść wyniki</button>
+    <span class="explain" id="copyMsg"></span>
+  </div>
+</main>
+<script src="persian.js"></script>
+<script src="data/phrases.js"></script>
+<script>
+'use strict';
+
+const P = PERSIAN;
+const PHRASES = PERSKI_PHRASES.PHRASES;
+const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+const LANG = 'fa-IR';
+const STORE = 'perski:speechtest';
+
+// Questions with a short answer that can be checked: a right answer has one
+// of the keys in it (in script, or as digits). Not checked by a teacher.
+const QUESTIONS = [
+  { id: 'q1', fa: 'یه هفته چند روزه؟', tr: 'Ye hafte cand ruze?', pl: 'Ile dni ma tydzień?', keys: ['هفت', '7'], answer: ['هفت روز.', 'Haft ruz.'] },
+  { id: 'q2', fa: 'یه روز چند ساعته؟', tr: "Ye ruz cand sā'ate?", pl: 'Ile godzin ma doba?', keys: ['بیست و چهار', 'بیست و چار', '24'], answer: ['بیست و چهار ساعت.', "Bisto cahār sā'at."] },
+  { id: 'q3', fa: 'سال چند ماهه؟', tr: 'Sāl cand māhe?', pl: 'Ile miesięcy ma rok?', keys: ['دوازده', '12'], answer: ['دوازده ماه.', 'Davāzdah māh.'] },
+  { id: 'q4', fa: 'گربه چند تا پا داره؟', tr: 'Gorbe cand tā pā dāre?', pl: 'Ile nóg ma kot?', keys: ['چهار', 'چار', '4'], answer: ['چهار تا.', 'Cahār tā.'] },
+  { id: 'q5', fa: 'پایتخت ایران کجاست؟', tr: 'Pāytaxte Irān kojāst?', pl: 'Co jest stolicą Iranu?', keys: ['تهران'], answer: ['تهران.', 'Tehrān.'] },
+  { id: 'q6', fa: 'برف چه رنگیه؟', tr: 'Barf ce rangiye?', pl: 'Jakiego koloru jest śnieg?', keys: ['سفید'], answer: ['سفیده.', 'Sefide.'] },
+  { id: 'q7', fa: 'آسمون چه رنگیه؟', tr: 'Āsemun ce rangiye?', pl: 'Jakiego koloru jest niebo?', keys: ['آبی'], answer: ['آبیه.', 'Ābiye.'] },
+  { id: 'q8', fa: 'کدوم فصل از همه سردتره؟', tr: 'Kodum fasl az hame sardtare?', pl: 'Która pora roku jest najzimniejsza?', keys: ['زمستون', 'زمستان'], answer: ['زمستون.', 'Zemestun.'] },
+  { id: 'q9', fa: 'بعد از شنبه چه روزیه؟', tr: "Ba'd az šanbe ce ruziye?", pl: 'Jaki dzień jest po sobocie?', keys: ['یکشنبه'], answer: ['یکشنبه.', 'Yekšanbe.'] },
+  { id: 'q10', fa: 'چای داغه یا سرده؟', tr: 'Cāy dāqe yā sarde?', pl: 'Herbata jest gorąca czy zimna?', keys: ['داغ'], answer: ['داغه.', 'Dāqe.'] },
+  { id: 'q11', fa: 'تابستون هوا گرمه یا سرده؟', tr: 'Tābestun havā garme yā sarde?', pl: 'Latem jest ciepło czy zimno?', keys: ['گرم'], answer: ['گرمه.', 'Garme.'] },
+  { id: 'q12', fa: 'صبحا چای می‌خوری یا قهوه؟', tr: 'Sobhā cāy mixori yā qahve?', pl: 'Rano pijesz herbatę czy kawę?', keys: ['چای', 'چایی', 'قهوه'], answer: ['چای می‌خورم. / قهوه می‌خورم.', 'Cāy mixoram. / Qahve mixoram.'] },
+];
+
+const KINDS = {
+  t: { name: 'Tłumaczenie', ask: 'Powiedz to po persku' },
+  r: { name: 'Czytanie na głos', ask: 'Przeczytaj na głos' },
+  g: { name: 'Luka', ask: 'Powiedz brakujące słowo (albo całe zdanie)' },
+  q: { name: 'Pytania', ask: 'Odpowiedz po persku' },
+};
+
+// ---------- the phrases to test ----------
+
+// Phrases started in the app (same site, same storage), or A1 if fewer
+// than 20 are started.
+function startedPhrases() {
+  try {
+    const s = JSON.parse(localStorage.getItem('perski'));
+    const ids = new Set(
+      Object.entries((s && s.cards) || {})
+        .filter(([, c]) => c && c.type !== 'new')
+        .map(([id]) => id.slice(0, id.lastIndexOf('.')))
+    );
+    return PHRASES.filter((p) => ids.has(p.id));
+  } catch (e) {
+    return [];
+  }
+}
+let pool = startedPhrases();
+const fromProgress = pool.length >= 20;
+if (!fromProgress) pool = PHRASES.filter((p) => p.level === 'A1');
+// For each kind, the phrases that suit it (A1 if none of those started).
+const suited = (f) => (pool.some(f) ? pool : PHRASES.filter((p) => p.level === 'A1')).filter(f);
+const POOLS = {
+  t: suited((p) => P.tokens(p.fa).length <= 6),
+  r: suited((p) => P.tokens(p.fa).length <= 6),
+  g: suited((p) => p.gap && P.tokens(p.fa).length >= 2),
+  q: QUESTIONS,
+};
+const pickFrom = (list) => list[Math.floor(Math.random() * list.length)];
+
+// ---------- matching ----------
+
+// Digits of any script as 0-9, then as the app compares script: no spaces,
+// half-spaces, punctuation or vowel marks.
+const digits = (s) => String(s).replace(/[۰-۹]/g, (d) => d.charCodeAt(0) - 0x6f0).replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 0x660);
+const norm = (s) => P.normalizeScript(digits(s));
+const loose = (s) => P.looseScript(digits(s));
+const RANK = { right: 2, nearly: 1, wrong: 0 };
+
+// Whether a word is in what was heard: as a word if it is short (two
+// letters are in many words), anywhere if longer (the recognizer may join
+// or split at half-spaces).
+function hasWord(heard, word, f = norm) {
+  const w = f(word);
+  if (!w) return false;
+  if (w.length >= 3) return f(heard).includes(w);
+  return heard.split(/\s+/).some((h) => f(h) === w);
+}
+
+// How well one thing heard matches the item: right, nearly or wrong, and
+// how many words of the expected Persian it has.
+function judge(kind, item, heard) {
+  if (kind === 'q') {
+    const v = item.keys.some((k) => hasWord(heard, k)) ? 'right' : item.keys.some((k) => hasWord(heard, k, loose)) ? 'nearly' : 'wrong';
+    return { verdict: v };
+  }
+  const words = P.tokens(item.fa).map(P.bareToken);
+  const found = words.filter((w) => hasWord(heard, w)).length;
+  let verdict = norm(heard) === norm(item.fa) ? 'right' : loose(heard) === loose(item.fa) ? 'nearly' : 'wrong';
+  if (kind === 'g' && verdict === 'wrong') {
+    const word = words[item.gap.i];
+    verdict = hasWord(heard, word) ? 'right' : hasWord(heard, word, loose) ? 'nearly' : 'wrong';
+  }
+  return { verdict, found, of: words.length };
+}
+
+// ---------- the attempts ----------
+
+let log = [];
+try {
+  log = JSON.parse(localStorage.getItem(STORE)) || [];
+} catch (e) {
+  log = [];
+}
+const saveLog = () => localStorage.setItem(STORE, JSON.stringify(log));
+
+// ---------- the card ----------
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const fa = (s, cls = '') => `<span class="fa ${cls}" lang="fa" dir="rtl">${esc(s)}</span>`;
+
+let mode = 'all';
+let cur = null; // { kind, item, state: ready | listening | heard, alts, interim, entry, shown }
+let rec = null;
+let localOk = false;
+let useLocal = false;
+
+function next() {
+  const kinds = mode === 'all' ? ['t', 'r', 'g', 'q'] : [mode];
+  const kind = pickFrom(kinds);
+  cur = { kind, item: pickFrom(POOLS[kind]), state: 'ready', alts: [], interim: '', entry: null, shown: false, status: '' };
+  draw();
+}
+
+function gapLine(text, i) {
+  return P.tokens(text)
+    .map((t, k) => (k === i ? '<span class="gap">&nbsp;</span>' + esc(t.slice(P.bareToken(t).length)) : esc(t)))
+    .join(' ');
+}
+
+function promptHtml() {
+  const { kind, item } = cur;
+  if (kind === 't') return `<div class="big pl">${esc(item.pl)} ${item.emoji ? esc(item.emoji) : ''}</div>`;
+  if (kind === 'r') return `<div>${fa(item.fa, 'big')}</div>`;
+  if (kind === 'g') {
+    return `<div class="small">${esc(item.pl)}</div><div class="fa big" lang="fa" dir="rtl">${gapLine(item.fa, item.gap.i)}</div>
+      <div class="tr">${gapLine(item.tr, item.gap.i)}</div>`;
+  }
+  return `<div>${fa(item.fa, 'big')}</div><div class="tr">${esc(item.tr)}</div><div class="small">${esc(item.pl)}</div>`;
+}
+
+function targetHtml() {
+  const { kind, item } = cur;
+  if (kind === 'q') return `<div class="target">${fa(item.answer[0])}<div class="tr">${esc(item.answer[1])}</div></div>`;
+  return `<div class="target">${fa(item.fa)}<div class="tr">${esc(item.tr)}</div>${kind === 't' ? '' : `<div>${esc(item.pl)}</div>`}</div>`;
+}
+
+function draw() {
+  const { kind, state } = cur;
+  let html = `<div class="ask">${KINDS[kind].ask}<span class="badge">${esc(cur.item.level || 'pytanie')}</span></div>
+    <div class="prompt">${promptHtml()}</div>
+    <button class="mic${state === 'listening' ? ' on' : ''}" id="micBtn" ${Rec ? '' : 'disabled'} aria-label="Mów">${state === 'listening' ? '■' : '🎤'}</button>
+    <div class="status">${esc(cur.status)}</div>
+    <div class="interim fa" lang="fa" dir="rtl">${esc(state === 'listening' ? cur.interim : '')}</div>`;
+  if (state === 'heard' && cur.entry) {
+    const e = cur.entry;
+    html += `<ul class="alts">${cur.alts
+      .map((a, i) => `<li class="${a.verdict}"><span class="meta">${i + 1}. ${a.conf ? Math.round(a.conf * 100) + '%' : ''}${a.of ? ` · ${a.found}/${a.of} słów` : ''}</span>${fa(a.text)}</li>`)
+      .join('')}</ul>`;
+    const words = { right: 'Pasuje', nearly: 'Prawie pasuje', wrong: 'Nie pasuje' };
+    html += `<div class="verdict ${e.auto}">${words[e.auto]}${e.auto !== 'wrong' && e.match > 0 ? ` (wersja ${e.match + 1})` : ''}</div>`;
+    html += targetHtml();
+    html += `<div class="row center"><span>Moja odpowiedź była:</span>
+      <button class="btn secondary${e.user === 'good' ? ' picked' : ''}" data-user="good">dobra</button>
+      <button class="btn secondary${e.user === 'bad' ? ' picked' : ''}" data-user="bad">zła</button></div>`;
+  } else if (cur.shown) {
+    html += targetHtml();
+  }
+  html += `<div class="row center">
+    ${state === 'heard' ? '<button class="btn secondary" id="againBtn">Jeszcze raz</button>' : ''}
+    ${state !== 'heard' && !cur.shown ? '<button class="btn secondary" id="showBtn">Pokaż odpowiedź</button>' : ''}
+    <button class="btn" id="nextBtn">Następne</button></div>`;
+  $('#card').innerHTML = html;
+}
+
+// ---------- listening ----------
+
+const ERRORS = {
+  'not-allowed': 'Brak zgody na mikrofon. Zezwól na mikrofon dla tej strony w ustawieniach przeglądarki.',
+  'service-not-allowed': 'Przeglądarka nie pozwala tu na rozpoznawanie mowy.',
+  'no-speech': 'Nic nie słychać. Stuknij 🎤 i mów od razu.',
+  'audio-capture': 'Brak mikrofonu.',
+  network: 'Brak połączenia: rozpoznawanie mowy działa przez internet.',
+  'language-not-supported': 'Ta przeglądarka nie rozpoznaje perskiego.',
+};
+
+function listen() {
+  if (cur.state === 'listening') {
+    rec && rec.stop();
+    return;
+  }
+  rec = new Rec();
+  rec.lang = LANG;
+  rec.interimResults = true;
+  rec.maxAlternatives = 5;
+  rec.continuous = false;
+  if (useLocal) rec.processLocally = true;
+  let got = null;
+  rec.onresult = (ev) => {
+    const res = ev.results[ev.results.length - 1];
+    if (res.isFinal) got = Array.from(res, (a) => ({ text: a.transcript.trim(), conf: a.confidence }));
+    else {
+      cur.interim = Array.from(ev.results, (r) => r[0].transcript).join(' ');
+      const el = $('.interim');
+      if (el) el.textContent = cur.interim;
+    }
+  };
+  rec.onerror = (ev) => {
+    if (ev.error !== 'aborted') cur.status = ERRORS[ev.error] || 'Błąd: ' + ev.error;
+  };
+  rec.onend = () => {
+    rec = null;
+    if (got && got.length) heard(got);
+    else {
+      cur.state = 'ready';
+      if (!cur.status) cur.status = ERRORS['no-speech'];
+      draw();
+    }
+  };
+  cur.state = 'listening';
+  cur.status = 'Słucham…';
+  cur.interim = '';
+  draw();
+  try {
+    rec.start();
+  } catch (e) {
+    cur.state = 'ready';
+    cur.status = 'Błąd: ' + e.message;
+    draw();
+  }
+}
+
+function heard(alts) {
+  cur.alts = alts.map((a) => ({ ...a, ...judge(cur.kind, cur.item, a.text) }));
+  let match = -1;
+  cur.alts.forEach((a, i) => {
+    if (match < 0 || RANK[a.verdict] > RANK[cur.alts[match].verdict]) match = i;
+  });
+  const best = cur.alts[match];
+  cur.entry = {
+    at: Date.now(),
+    kind: cur.kind,
+    id: cur.item.id,
+    target: cur.item.fa,
+    tr: cur.item.tr,
+    heard: cur.alts.map((a) => [a.text, Math.round((a.conf || 0) * 100)]),
+    auto: best.verdict,
+    match: best.verdict === 'wrong' ? -1 : match,
+    words: cur.kind === 'q' ? '' : `${cur.alts[0].found}/${cur.alts[0].of}`,
+    shown: cur.shown,
+    local: useLocal,
+    user: null,
+  };
+  log.push(cur.entry);
+  saveLog();
+  cur.state = 'heard';
+  cur.status = '';
+  draw();
+  drawStats();
+}
+
+// ---------- results ----------
+
+function drawStats() {
+  const rows = Object.keys(KINDS).map((k) => {
+    const es = log.filter((e) => e.kind === k);
+    const n = (f) => es.filter(f).length;
+    return `<tr><td>${KINDS[k].name}</td><td>${es.length}</td><td>${n((e) => e.auto !== 'wrong')}</td>
+      <td>${n((e) => e.user === 'good')}</td><td>${n((e) => e.user === 'good' && e.auto === 'wrong')}</td>
+      <td>${n((e) => e.user === 'bad' && e.auto !== 'wrong')}</td></tr>`;
+  });
+  $('#stats').innerHTML = `<table><tr><th></th><th>Próby</th><th>Pasuje</th><th>Dobre wg Ciebie</th><th>Dobre, a nie pasuje</th><th>Złe, a pasuje</th></tr>${rows.join('')}</table>
+    <p class="explain">„Dobre, a nie pasuje”: rozpoznawanie odrzuciło dobrą odpowiedź. „Złe, a pasuje”: przyjęło złą. Liczą się próby, przy których zaznaczysz „dobra” albo „zła”.</p>`;
+}
+
+function tsv() {
+  const head = ['czas', 'rodzaj', 'id', 'oczekiwane', 'transkrypcja', 'wynik', 'wersja', 'słowa', 'pokazana', 'lokalnie', 'ocena', 'usłyszane'];
+  const clean = (s) => String(s == null ? '' : s).replace(/[\t\n]/g, ' ');
+  const lines = log.map((e) =>
+    [new Date(e.at).toISOString(), e.kind, e.id, e.target, e.tr, e.auto, e.match >= 0 ? e.match + 1 : '', e.words, e.shown ? 1 : 0, e.local ? 1 : 0, e.user || '',
+      e.heard.map(([t, c]) => `${t} (${c})`).join(' | ')].map(clean).join('\t')
+  );
+  return [navigator.userAgent, head.join('\t')].concat(lines).join('\n');
+}
+
+async function copy() {
+  const text = tsv();
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+  }
+  $('#copyMsg').textContent = `Skopiowano ${log.length} prób.`;
+}
+
+// ---------- support ----------
+
+function checkSupport() {
+  const notes = [];
+  if (!Rec) {
+    notes.push('<div class="warn">Ta przeglądarka nie ma rozpoznawania mowy. Otwórz tę stronę w Chrome.</div>');
+  }
+  notes.push(`<p class="explain">${fromProgress ? `Wyrażenia: ${pool.length} zaczętych w aplikacji.` : 'Wyrażenia: poziom A1 (w aplikacji jest mniej niż 20 zaczętych).'}</p>`);
+  // Recognition on the device, without internet: newer Chrome only, and not
+  // for every language. Asked only on a tap: where the browser has no
+  // engine on the device, asking can crash the tab (seen in Chromium on
+  // Linux).
+  if (Rec && typeof Rec.available === 'function') {
+    notes.push(`<div class="row" id="local"><button class="btn secondary" id="localBtn">Sprawdź perski bez internetu</button></div>`);
+  }
+  $('#support').innerHTML = notes.join('');
+}
+
+async function checkLocal() {
+  const el = $('#local');
+  el.innerHTML = '<span class="explain">Sprawdzam…</span>';
+  let state;
+  try {
+    state = await Rec.available({ langs: [LANG], processLocally: true });
+  } catch (e) {
+    state = 'błąd: ' + e.message;
+  }
+  localOk = state === 'available';
+  const words = { available: 'dostępny', downloadable: 'do pobrania', downloading: 'pobiera się', unavailable: 'niedostępny' };
+  el.innerHTML = `<span class="explain">Perski bez internetu: ${esc(words[state] || state)}</span>
+    ${state === 'downloadable' ? '<button class="btn secondary" id="installBtn">Pobierz</button>' : ''}
+    ${localOk ? `<label><input type="checkbox" id="localBox"${useLocal ? ' checked' : ''}> rozpoznawaj na urządzeniu</label>` : ''}`;
+}
+
+// ---------- events ----------
+
+function drawKinds() {
+  const all = [['all', 'Wszystkie']].concat(Object.entries(KINDS).map(([k, v]) => [k, v.name]));
+  $('#kinds').innerHTML = all.map(([k, name]) => `<button class="chip${mode === k ? ' on' : ''}" data-mode="${k}">${name}</button>`).join('');
+}
+
+$('#kinds').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-mode]');
+  if (!b || (cur && cur.state === 'listening')) return;
+  mode = b.dataset.mode;
+  drawKinds();
+  next();
+});
+
+$('#card').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.id === 'micBtn') return listen();
+  if (b.id === 'nextBtn') {
+    if (rec) rec.abort();
+    return next();
+  }
+  if (b.id === 'againBtn') {
+    cur.state = 'ready';
+    cur.entry = null;
+    return draw();
+  }
+  if (b.id === 'showBtn') {
+    cur.shown = true;
+    return draw();
+  }
+  if (b.dataset.user && cur.entry) {
+    cur.entry.user = b.dataset.user;
+    saveLog();
+    draw();
+    drawStats();
+  }
+});
+
+$('#support').addEventListener('click', async (e) => {
+  if (e.target.id === 'localBtn') return checkLocal();
+  if (e.target.id === 'installBtn') {
+    e.target.disabled = true;
+    try {
+      await Rec.install({ langs: [LANG], processLocally: true });
+    } catch (err) {
+      // the check below shows the state
+    }
+    checkLocal();
+  }
+});
+$('#support').addEventListener('change', (e) => {
+  if (e.target.id === 'localBox') useLocal = e.target.checked;
+});
+
+$('#copyBtn').addEventListener('click', copy);
+$('#clearBtn').addEventListener('click', () => {
+  if (!log.length || !confirm('Usunąć wszystkie wyniki testu?')) return;
+  log = [];
+  saveLog();
+  drawStats();
+});
+
+drawKinds();
+checkSupport();
+drawStats();
+next();
+</script>
+</body>
+</html>
