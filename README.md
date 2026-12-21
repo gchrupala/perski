@@ -132,7 +132,7 @@ A wrong answer shows what was heard and the right answer; "Moja odpowiedź była
 
 ## Progress
 
-"Postępy" shows, by level, how many phrases are started, learned (all their cards past the first-day steps) and mastered (all their cards with an interval of 21 days or more); by kind, how many cards are in their steps, learned and mastered; and a square for each phrase, coloured by how far it is, which shows the phrase and the state of its cards when tapped.
+"Postępy" shows the answers of the day (and the share right), the phrases started and learned; for each level, a bar of its phrases by stage (in their steps, some cards learned, learned: all their cards past the first-day steps, mastered: all their cards with an interval of 21 days or more, not started), which opens a square for each phrase, coloured by the same stages, that shows the phrase and the state of its cards when tapped; and two column charts, the answers of each day of the last 14 to 30 days and the cards due in each of the next 14 days. The stages are one teal ramp, darker as a phrase is known better.
 
 The settings save the progress to a file (`Perski-<date>.json`) and load it again, on this or another device; loading replaces the progress (the app warns when this device has newer answers). They also copy the review log as CSV, whose first five columns are the input of the [FSRS optimizer](https://github.com/open-spaced-repetition/fsrs-optimizer) (a card's number is the digits of its phrase id × 100 plus the place of its kind in `CARDS.KINDS`); move the clock a day ahead, to see reviews come back; and erase the progress (two taps; the settings stay).
 

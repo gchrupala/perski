@@ -202,18 +202,41 @@
   .buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
   .msg { font-size: 14px; color: var(--accent); margin-top: 6px; min-height: 1em; }
 
-  table.stats { border-collapse: collapse; width: 100%; font-size: 14.5px; margin-top: 6px; }
-  table.stats th, table.stats td { padding: 5px 6px; border-bottom: 1px solid #efe9dc; text-align: right; }
-  table.stats th:first-child, table.stats td:first-child { text-align: left; }
-  table.stats th { color: var(--muted); font-weight: 500; }
-  .grid { display: flex; flex-wrap: wrap; gap: 3px; margin: 6px 0 4px; }
-  .sq { width: 13px; height: 13px; border-radius: 3px; background: #e7e2d6; border: none; padding: 0; }
-  .sq.s1 { background: #b9dde0; }
-  .sq.s2 { background: #5fa9b1; }
-  .sq.s3 { background: var(--accent); }
-  .sq.s4 { background: var(--gold); }
-  .legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 6px; }
+  /* progress: one teal ramp for the stages of a phrase, light to dark */
+  :root { --st0: #e7e2d6; --st1: #7dbcc3; --st2: #3f949e; --st3: #0f6e7a; --st4: #08434b; }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 4px; }
+  .kpi { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; text-align: left; }
+  .kpi .tl { font-size: 13px; color: var(--muted); }
+  .kpi .tv { font-size: 26px; font-weight: 600; line-height: 1.2; }
+  .kpi .ts { font-size: 12.5px; color: var(--muted); }
+  .legend { display: flex; gap: 4px 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin: 2px 0 6px; }
   .legend span { display: flex; align-items: center; gap: 4px; }
+  .legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .lvl { border-bottom: 1px solid #efe9dc; }
+  .lvl summary { display: grid; grid-template-columns: 4.2em 1fr auto; align-items: center; gap: 10px; padding: 7px 0; cursor: pointer; list-style: none; }
+  .lvl summary::-webkit-details-marker { display: none; }
+  .lvl summary .ln { font-weight: 600; }
+  .lvl summary .ln::before { content: '▸ '; color: var(--muted); font-weight: 400; }
+  .lvl[open] summary .ln::before { content: '▾ '; }
+  .lvl summary .lf { font-size: 14px; color: var(--muted); min-width: 5.5em; text-align: right; }
+  .lvl.off summary { opacity: 0.55; }
+  .sbar { display: flex; gap: 2px; height: 10px; border-radius: 5px; overflow: hidden; }
+  .sbar > i { min-width: 6px; }
+  .st0 { background: var(--st0); } .st1 { background: var(--st1); } .st2 { background: var(--st2); }
+  .st3 { background: var(--st3); } .st4 { background: var(--st4); }
+  .grid { display: flex; flex-wrap: wrap; gap: 3px; margin: 2px 0 10px; }
+  .sq { width: 13px; height: 13px; border-radius: 3px; border: none; padding: 0; }
+  .sq.sel { outline: 2px solid var(--gold); outline-offset: 1px; }
+  .cols { position: relative; display: flex; align-items: flex-end; gap: 2px; height: 96px; padding-top: 18px; border-bottom: 1px solid var(--line); }
+  .cols .c { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; position: relative; max-width: 24px; }
+  .cols .c i { display: block; background: var(--st1); border-radius: 4px 4px 0 0; }
+  .cols .c.now i { background: var(--st3); }
+  .cols .c b { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font-size: 12.5px; font-weight: 600; white-space: nowrap; padding-bottom: 2px; }
+  .cols .c:last-child b { left: auto; right: 0; transform: none; }
+  .cols .c:first-child b { left: 0; transform: none; }
+  .xlab { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+  .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; }
+  @media (max-width: 600px) { .charts { grid-template-columns: 1fr; } }
   .detail { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 8px; font-size: 14.5px; }
   .detail .fa { font-size: 21px; }
   .sync-form { display: flex; flex-direction: column; gap: 4px; max-width: 24rem; margin-top: 6px; }
@@ -1206,7 +1229,7 @@ $('#counts').addEventListener('click', (e) => {
 
 $('#progressBtn').addEventListener('click', () => {
   pause();
-  drawProgress();
+  drawProgress(null);
   $('#progress').showModal();
 });
 $('#settingsBtn').addEventListener('click', () => {
@@ -1228,55 +1251,148 @@ function phraseStage(p) {
   return 1;
 }
 
-function drawProgress(selected) {
-  const levels = CARDS.LEVELS;
-  const rows = levels.map((l) => {
-    const ps = PHRASES.filter((p) => p.level === l);
-    const st = ps.map(phraseStage);
-    return `<tr><td>${l}${S.settings.levels.includes(l) ? '' : ' (wył.)'}</td><td>${ps.length}</td>
-      <td>${st.filter((s) => s > 0).length}</td><td>${st.filter((s) => s >= 3).length}</td><td>${st.filter((s) => s === 4).length}</td></tr>`;
-  });
-  const kindRows = CARDS.KINDS.map((k) => {
-    const ids = PHRASES.filter((p) => S.settings.levels.includes(p.level) && CARDS.kindsOf(p).includes(k)).map((p) => CARDS.cardId(p.id, k));
-    const cs = ids.map((id) => S.cards[id]);
-    const n = (f) => cs.filter(f).length;
-    return `<tr><td>${KIND_NAMES[k]}${S.settings.kinds.includes(k) ? '' : ' (wył.)'}</td><td>${ids.length}</td>
-      <td>${n((c) => c && SRS.isLearning(c))}</td><td>${n((c) => CARDS.learned(c))}</td><td>${n((c) => CARDS.mastered(c))}</td></tr>`;
-  });
-  const reviewsToday = S.log.filter((r) => SRS.dayIndex(r[1], 4) === today()).length;
-  const grids = levels
-    .map((l) => {
-      const ps = PHRASES.filter((p) => p.level === l);
-      return `<div><b>${l}</b><div class="grid">${ps
-        .map((p) => `<button class="sq s${phraseStage(p)}" data-phrase="${esc(p.id)}" title="${esc(p.pl)}"></button>`)
-        .join('')}</div></div>`;
+// The stages of a phrase (phraseStage), as the progress page names them.
+const STAGES = [
+  ['niezaczęte', 'Jeszcze nie zaczęte'],
+  ['w nauce', 'Zaczęte, żadna karta jeszcze nie nauczona'],
+  ['część kart', 'Część kart nauczona'],
+  ['nauczone', 'Wszystkie karty nauczone (poza krokami pierwszego dnia)'],
+  ['opanowane', 'Wszystkie karty wracają co 21 dni lub rzadziej'],
+];
+const openLevels = new Set(); // the levels whose phrases are shown
+let progressOpened = false;
+let progressSel = null; // the phrase shown under its level
+
+const dayLabel = (index) => new Date(SRS.dayStart(index, SRS.DEFAULTS.rolloverHour)).toLocaleDateString('pl', { day: 'numeric', month: 'short' });
+
+// A column chart of one count per day: values [{ day, n, title }], the day
+// `now` drawn darker; the value of today and of the highest day written
+// above them.
+function columns(values, now) {
+  const max = Math.max(1, ...values.map((v) => v.n));
+  const top = values.reduce((a, v) => (v.n > a.n ? v : a), values[0]);
+  const cols = values
+    .map((v) => {
+      const label = v.n && (v.day === now || v === top) ? `<b>${v.n}</b>` : '';
+      return `<div class="c${v.day === now ? ' now' : ''}" title="${esc(v.title)}">${label}<i style="height:${(v.n / max) * 100}%"></i></div>`;
     })
     .join('');
-  let detail = '';
-  if (selected) {
-    const p = BY_ID.get(selected);
-    const ks = CARDS.kindsOf(p)
-      .map((k) => {
-        const c = S.cards[CARDS.cardId(p.id, k)];
-        const st = !c || c.type === 'new' ? 'nowa' : SRS.isLearning(c) ? 'w nauce' : `powtórka ${whenText(c)}`;
-        return `${KIND_NAMES[k]}: ${st}`;
-      })
-      .join(' · ');
-    detail = `<div class="detail">${fa(p.fa)}<div class="tr">${esc(p.tr)}</div><div>${esc(p.pl)}</div>
-      <div class="tr" style="margin-top:6px">${p.level} · ${esc(THEMES[p.theme] || p.theme)} · ${ks}</div></div>`;
-  }
-  $('#progressBody').innerHTML = `
-    <p>Dziś odpowiedzi: ${reviewsToday}. Wszystkich odpowiedzi: ${S.log.length}.</p>
-    <h3>Wyrażenia według poziomów</h3>
-    <table class="stats"><tr><th>Poziom</th><th>Wszystkie</th><th>Zaczęte</th><th>Nauczone</th><th>Opanowane</th></tr>${rows.join('')}</table>
-    <h3>Karty według rodzaju</h3>
-    <table class="stats"><tr><th>Rodzaj</th><th>Wszystkie</th><th>W nauce</th><th>Nauczone</th><th>Opanowane</th></tr>${kindRows.join('')}</table>
-    <p class="explain">Nauczona karta jest już poza krokami pierwszego dnia; opanowana wraca co 21 dni lub rzadziej. Wyrażenie jest nauczone, gdy wszystkie jego karty są nauczone.</p>
-    <h3>Każde wyrażenie</h3>
-    ${detail}
-    ${grids}
-    <div class="legend"><span><i class="sq"></i> niezaczęte</span><span><i class="sq s1"></i> w nauce</span><span><i class="sq s2"></i> część kart nauczona</span><span><i class="sq s3"></i> nauczone</span><span><i class="sq s4"></i> opanowane</span></div>`;
+  const name = (d) => (d === now ? 'dziś' : d === now + 1 ? 'jutro' : dayLabel(d));
+  return `<div class="cols" role="img" aria-label="${esc(values.map((v) => v.title).join('; '))}">${cols}</div>
+    <div class="xlab"><span>${name(values[0].day)}</span><span>${name(values[values.length - 1].day)}</span></div>`;
 }
+
+function drawProgress(selected = progressSel) {
+  progressSel = selected;
+  const t = today();
+  const roll = SRS.DEFAULTS.rolloverHour;
+  const stages = new Map(PHRASES.map((p) => [p.id, phraseStage(p)]));
+  const levelsOn = S.settings.levels;
+  if (!progressOpened) {
+    // at first, the levels being learned are open
+    progressOpened = true;
+    for (const l of CARDS.LEVELS) if (PHRASES.some((p) => p.level === l && stages.get(p.id) > 0)) openLevels.add(l);
+    if (!openLevels.size && levelsOn.length) openLevels.add(levelsOn[0]);
+  }
+
+  // the numbers
+  const todayLog = S.log.filter((r) => SRS.dayIndex(r[1], roll) === t);
+  const right = todayLog.filter((r) => r[2] > SRS.AGAIN).length;
+  const startedN = [...stages.values()].filter((x) => x > 0).length;
+  const learnedN = [...stages.values()].filter((x) => x >= 3).length;
+  const tiles = `<div class="kpis">
+    <div class="kpi"><div class="tl">Dziś</div><div class="tv">${todayLog.length}</div><div class="ts">odpowiedzi${todayLog.length ? `<br>${Math.round((right / todayLog.length) * 100)}% dobrych` : ''}</div></div>
+    <div class="kpi"><div class="tl">Zaczęte</div><div class="tv">${startedN}</div><div class="ts">z ${PHRASES.length} wyrażeń</div></div>
+    <div class="kpi"><div class="tl">Nauczone</div><div class="tv">${learnedN}</div><div class="ts">z ${startedN} zaczętych</div></div>
+  </div>`;
+
+  // the levels: a bar of the stages of their phrases, and each phrase
+  const legend = `<div class="legend">${[1, 2, 3, 4, 0].map((i) => `<span title="${esc(STAGES[i][1])}"><i class="st${i}"></i>${STAGES[i][0]}</span>`).join('')}</div>`;
+  const levels = CARDS.LEVELS.map((l) => {
+    const ps = PHRASES.filter((p) => p.level === l);
+    const n = [0, 0, 0, 0, 0];
+    for (const p of ps) n[stages.get(p.id)] += 1;
+    const started = ps.length - n[0];
+    const bar = [4, 3, 2, 1, 0]
+      .filter((i) => n[i])
+      .map((i) => `<i class="st${i}" style="flex:${n[i]}" title="${STAGES[i][0]}: ${n[i]}"></i>`)
+      .join('');
+    const sel = selected && BY_ID.get(selected).level === l ? selected : null;
+    const grid = openLevels.has(l)
+      ? `<div class="grid">${ps.map((p) => `<button class="sq st${stages.get(p.id)}${p.id === sel ? ' sel' : ''}" data-phrase="${esc(p.id)}" title="${esc(p.pl)}"></button>`).join('')}</div>${sel ? phraseDetail(sel) : ''}`
+      : '';
+    const off = levelsOn.includes(l) ? '' : ' (wył.)';
+    return `<details class="lvl${off ? ' off' : ''}" data-level="${l}"${openLevels.has(l) ? ' open' : ''}>
+      <summary aria-label="${l}${off}: zaczęte ${started} z ${ps.length}, nauczone ${n[3] + n[4]}, opanowane ${n[4]}"><span class="ln">${l}${off}</span><span class="sbar">${bar}</span><span class="lf">${started} z ${ps.length}</span></summary>
+      ${grid}</details>`;
+  }).join('');
+
+  // answers by day, up to 30 days back
+  const byDay = new Map();
+  for (const r of S.log) {
+    const d = SRS.dayIndex(r[1], roll);
+    const x = byDay.get(d) || { n: 0, right: 0 };
+    x.n += 1;
+    if (r[2] > SRS.AGAIN) x.right += 1;
+    byDay.set(d, x);
+  }
+  const first = Math.min(t, ...byDay.keys());
+  const span = Math.min(30, Math.max(14, t - first + 1));
+  const history = [];
+  for (let d = t - span + 1; d <= t; d++) {
+    const x = byDay.get(d) || { n: 0, right: 0 };
+    history.push({ day: d, n: x.n, title: `${dayLabel(d)}: ${x.n} odpowiedzi${x.n ? `, ${x.right} dobrych` : ''}` });
+  }
+
+  // cards due in the next 14 days (today with the overdue ones)
+  const kinds = kindsNow();
+  const due = new Map();
+  for (const c of Object.values(S.cards)) {
+    if (!c || c.type === 'new') continue;
+    const { phrase, kind } = CARDS.splitId(c.id);
+    const p = BY_ID.get(phrase);
+    if (!p || !kinds.includes(kind) || !levelsOn.includes(p.level)) continue;
+    const d = Math.max(t, SRS.dayIndex(c.due, roll));
+    due.set(d, (due.get(d) || 0) + 1);
+  }
+  const ahead = [];
+  for (let d = t; d < t + 14; d++) {
+    const n = due.get(d) || 0;
+    ahead.push({ day: d, n, title: `${d === t ? 'dziś' : dayLabel(d)}: ${n} kart do powtórki` });
+  }
+
+  $('#progressBody').innerHTML = `${tiles}
+    <h3>Poziomy</h3>
+    ${legend}
+    ${levels}
+    <div class="charts">
+      <div><h3>Odpowiedzi dziennie</h3>${columns(history, t)}</div>
+      <div><h3>Powtórki w najbliższych dniach</h3>${columns(ahead, t)}</div>
+    </div>`;
+}
+
+function phraseDetail(id) {
+  const p = BY_ID.get(id);
+  const ks = CARDS.kindsOf(p)
+    .map((k) => {
+      const c = S.cards[CARDS.cardId(p.id, k)];
+      const st = !c || c.type === 'new' ? 'nowa' : SRS.isLearning(c) ? 'w nauce' : `powtórka ${whenText(c)}`;
+      return `${KIND_NAMES[k]}: ${st}`;
+    })
+    .join(' · ');
+  return `<div class="detail">${fa(p.fa)}<div class="tr">${esc(p.tr)}</div><div>${esc(p.pl)}</div>
+    <div class="tr" style="margin-top:6px">${p.level} · ${esc(THEMES[p.theme] || p.theme)} · ${ks}</div></div>`;
+}
+
+$('#progressBody').addEventListener('toggle', (e) => {
+  const l = e.target.dataset && e.target.dataset.level;
+  if (!l) return;
+  const was = openLevels.has(l);
+  if (e.target.open) openLevels.add(l);
+  else openLevels.delete(l);
+  // the phrases of a level are drawn only once it is opened
+  if (e.target.open && !was) drawProgress();
+}, true);
 
 $('#progressBody').addEventListener('click', (e) => {
   const sq = e.target.closest('[data-phrase]');
