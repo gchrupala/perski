@@ -110,7 +110,7 @@ Spelling cards are answered in Persian script (`ANSWER.checkScript`). Spaces, ha
 - Once a card is answered, the phrase is shown under it in full (script, transcription, Polish, picture), with the Anki words it uses and when the card comes back. The next card comes after 4 seconds ("Następna karta po": at once, 2, 4 or 8 seconds, or on "Dalej"); "Zatrzymaj" keeps the card on the screen.
 - "Cofnij" (or Ctrl+Z, ⌘Z) takes back the last answer and asks the card again with the same answers, through all the answers given since the app was opened that day.
 - Keys: 1 to 4 pick an answer, Enter or Space go on, Enter checks a typed answer.
-- The header counts the cards due now, and the new phrases and exercises of the day against their limits.
+- The header counts the cards still to be answered today: reviews, cards in their learning steps that come back today, and the new cards the daily limits leave (each card once, though a card in its learning steps comes back until learned).
 - A time limit for an answer can be set (30, 60 or 90 seconds; none by default). It pauses while a panel is open or the app is hidden.
 
 ## Progress
