@@ -16,7 +16,7 @@
   copied as TSV, with what was expected and what was heard.
 
   Four kinds: translation (the Polish: say the Persian), reading aloud (the
-  script), gap (a short sentence, said whole with the gap filled) and questions
+  script), gap (a short sentence: say the missing word, or the whole) and questions
   (written here, with the words a right answer has). Each card says plainly
   whether to read aloud or to answer; reading shows the script alone.
   Phrases come from the learner's progress in the app if there are enough,
@@ -138,7 +138,7 @@ const QUESTIONS = [
 const KINDS = {
   t: { name: 'Tłumaczenie', icon: '🗣️', task: 'Powiedz po persku', how: 'Powiedz całe zdanie po persku.', tap: 'Stuknij i powiedz' },
   r: { name: 'Czytanie na głos', icon: '📖', task: 'Przeczytaj na głos', how: 'Przeczytaj perski tekst.', tap: 'Stuknij i przeczytaj' },
-  g: { name: 'Luka', icon: '🧩', task: 'Uzupełnij lukę', how: 'Powiedz całe zdanie z brakującym słowem.', tap: 'Stuknij i powiedz całe zdanie' },
+  g: { name: 'Luka', icon: '🧩', task: 'Uzupełnij lukę', how: 'Powiedz brakujące słowo albo całe zdanie.', tap: 'Stuknij i powiedz' },
   q: { name: 'Pytania', icon: '💬', task: 'Odpowiedz na pytanie', how: 'Nie czytaj pytania: odpowiedz na nie po persku.', tap: 'Stuknij i odpowiedz' },
 };
 
@@ -167,7 +167,7 @@ const suited = (f) => (pool.some(f) ? pool : PHRASES.filter((p) => p.level === '
 const POOLS = {
   t: suited((p) => P.tokens(p.fa).length <= 6),
   r: suited((p) => P.tokens(p.fa).length <= 6),
-  // short, so that the whole sentence is said with the gap filled
+  // short, so that the whole sentence can be said with the gap filled
   g: suited((p) => p.gap && P.tokens(p.fa).length >= 2 && P.tokens(p.fa).length <= 5),
   q: QUESTIONS,
 };
@@ -217,11 +217,13 @@ function judge(kind, item, heard) {
   const words = P.tokens(item.fa).map(P.bareToken);
   const found = words.filter((w) => hasWord(heard, w)).length;
   let verdict = norm(heard) === norm(item.fa) ? 'right' : loose(heard) === loose(item.fa) ? 'nearly' : 'wrong';
-  // A gap is said in the whole sentence; the missing word alone, or in a
-  // sentence otherwise wrong, is nearly right.
+  // A gap is right said in the whole sentence, or as the missing word alone
+  // or with words of the sentence around it (ساعت ده); the word in a
+  // sentence otherwise wrong is nearly right.
   if (kind === 'g' && verdict === 'wrong') {
     const word = words[item.gap.i];
-    verdict = hasWord(heard, word) || hasWord(heard, word, loose) ? 'nearly' : 'wrong';
+    const part = (f) => f(item.fa).includes(f(heard)) && hasWord(heard, word, f);
+    verdict = part(norm) ? 'right' : part(loose) || hasWord(heard, word) || hasWord(heard, word, loose) ? 'nearly' : 'wrong';
   }
   return { verdict, found, of: words.length };
 }
