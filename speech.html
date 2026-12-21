@@ -9,10 +9,11 @@
   A test of speech recognition in Persian, before cards answered by voice are
   built: which browsers recognise Persian, what they hear (colloquial or
   formal spelling, digits or words), and how often a right answer is heard as
-  wrong. The learner says the answer, the page shows what the browser heard
-  and whether it matches, and the learner marks whether the answer really was
-  right. The attempts are kept on the device (perski:speechtest) and copied
-  as TSV.
+  wrong. The learner says the answer and the page shows what the browser
+  heard and whether it matches. Reading aloud is the baseline: the learner
+  reads the right answer, so a mismatch there is the recognizer's or the
+  comparison's. The attempts are kept on the device (perski:speechtest) and
+  copied as TSV, with what was expected and what was heard.
 
   Four kinds: translation (the Polish: say the Persian), reading aloud (the
   script), gap (say the missing word, or the whole sentence) and questions
@@ -66,7 +67,6 @@
   .target .fa { font-size: 24px; }
   .btn { background: var(--accent); color: #fff; border: none; border-radius: 10px; padding: 9px 14px; font: inherit; font-weight: 600; cursor: pointer; }
   .btn.secondary { background: #fff; color: var(--ink); border: 1.5px solid var(--line); font-weight: 500; }
-  .btn.picked { outline: 3px solid var(--accent); }
   .center { justify-content: center; }
   table { border-collapse: collapse; width: 100%; font-size: 14px; }
   th, td { border-bottom: 1px solid var(--line); padding: 5px 6px; text-align: right; }
@@ -78,7 +78,7 @@
 <body>
 <main>
   <header><h1>Test rozpoznawania mowy</h1><a href="./">← Perski</a></header>
-  <p class="explain">Sprawdza, czy przeglądarka dobrze rozpoznaje perski, zanim w aplikacji będą karty z mówieniem. Stuknij 🎤 i powiedz odpowiedź po persku. Zobaczysz, co przeglądarka usłyszała i czy to pasuje; potem zaznacz, czy Twoja odpowiedź naprawdę była dobra. Tak widać, jak często rozpoznawanie się myli.</p>
+  <p class="explain">Sprawdza, czy przeglądarka dobrze rozpoznaje perski, zanim w aplikacji będą karty z mówieniem. Stuknij 🎤 i powiedz odpowiedź po persku. Zobaczysz, co przeglądarka usłyszała i czy to pasuje. Z wyników („Kopiuj wyniki”) widać, gdzie rozpoznawanie albo porównywanie się myli.</p>
   <p class="explain">Chrome wysyła nagranie do Google i potrzebuje internetu. Wyniki zostają na tym urządzeniu; „Kopiuj wyniki” kopiuje je do wklejenia.</p>
   <div id="support"></div>
   <div class="row" id="kinds"></div>
@@ -259,9 +259,6 @@ function draw() {
     const words = { right: 'Pasuje', nearly: 'Prawie pasuje', wrong: 'Nie pasuje' };
     html += `<div class="verdict ${e.auto}">${words[e.auto]}${e.auto !== 'wrong' && e.match > 0 ? ` (wersja ${e.match + 1})` : ''}</div>`;
     html += targetHtml();
-    html += `<div class="row center"><span>Moja odpowiedź była:</span>
-      <button class="btn secondary${e.user === 'good' ? ' picked' : ''}" data-user="good">dobra</button>
-      <button class="btn secondary${e.user === 'bad' ? ' picked' : ''}" data-user="bad">zła</button></div>`;
   } else if (cur.shown) {
     html += targetHtml();
   }
@@ -348,7 +345,6 @@ function heard(alts) {
     words: cur.kind === 'q' ? '' : `${cur.alts[0].found}/${cur.alts[0].of}`,
     shown: cur.shown,
     local: useLocal,
-    user: null,
   };
   log.push(cur.entry);
   saveLog();
@@ -364,19 +360,17 @@ function drawStats() {
   const rows = Object.keys(KINDS).map((k) => {
     const es = log.filter((e) => e.kind === k);
     const n = (f) => es.filter(f).length;
-    return `<tr><td>${KINDS[k].name}</td><td>${es.length}</td><td>${n((e) => e.auto !== 'wrong')}</td>
-      <td>${n((e) => e.user === 'good')}</td><td>${n((e) => e.user === 'good' && e.auto === 'wrong')}</td>
-      <td>${n((e) => e.user === 'bad' && e.auto !== 'wrong')}</td></tr>`;
+    return `<tr><td>${KINDS[k].name}</td><td>${es.length}</td><td>${n((e) => e.auto === 'right')}</td>
+      <td>${n((e) => e.auto === 'nearly')}</td><td>${n((e) => e.auto === 'wrong')}</td></tr>`;
   });
-  $('#stats').innerHTML = `<table><tr><th></th><th>Próby</th><th>Pasuje</th><th>Dobre wg Ciebie</th><th>Dobre, a nie pasuje</th><th>Złe, a pasuje</th></tr>${rows.join('')}</table>
-    <p class="explain">„Dobre, a nie pasuje”: rozpoznawanie odrzuciło dobrą odpowiedź. „Złe, a pasuje”: przyjęło złą. Liczą się próby, przy których zaznaczysz „dobra” albo „zła”.</p>`;
+  $('#stats').innerHTML = `<table><tr><th></th><th>Próby</th><th>Pasuje</th><th>Prawie</th><th>Nie pasuje</th></tr>${rows.join('')}</table>`;
 }
 
 function tsv() {
-  const head = ['czas', 'rodzaj', 'id', 'oczekiwane', 'transkrypcja', 'wynik', 'wersja', 'słowa', 'pokazana', 'lokalnie', 'ocena', 'usłyszane'];
+  const head = ['czas', 'rodzaj', 'id', 'oczekiwane', 'transkrypcja', 'wynik', 'wersja', 'słowa', 'pokazana', 'lokalnie', 'usłyszane'];
   const clean = (s) => String(s == null ? '' : s).replace(/[\t\n]/g, ' ');
   const lines = log.map((e) =>
-    [new Date(e.at).toISOString(), e.kind, e.id, e.target, e.tr, e.auto, e.match >= 0 ? e.match + 1 : '', e.words, e.shown ? 1 : 0, e.local ? 1 : 0, e.user || '',
+    [new Date(e.at).toISOString(), e.kind, e.id, e.target, e.tr, e.auto, e.match >= 0 ? e.match + 1 : '', e.words, e.shown ? 1 : 0, e.local ? 1 : 0,
       e.heard.map(([t, c]) => `${t} (${c})`).join(' | ')].map(clean).join('\t')
   );
   return [navigator.userAgent, head.join('\t')].concat(lines).join('\n');
@@ -462,12 +456,6 @@ $('#card').addEventListener('click', (e) => {
   if (b.id === 'showBtn') {
     cur.shown = true;
     return draw();
-  }
-  if (b.dataset.user && cur.entry) {
-    cur.entry.user = b.dataset.user;
-    saveLog();
-    draw();
-    drawStats();
   }
 });
 

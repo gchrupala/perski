@@ -155,7 +155,7 @@ Loading `anki-progress.json` in the settings adds the Anki cards fa-pl, pl-fa an
 - `tools/make_icons.js`, `icons/icon.html`: the app icon, a pomegranate, and how the PNG files are made. Its outline follows the proportions of ["Pomegranate icon black 01"](https://commons.wikimedia.org/wiki/File:Pomegranate_icon_black_01.svg) by Mushki Brichta (CC BY-SA 4.0).
 - `manifest.webmanifest`, `sw.js`, `icons/`, `fonts/`: the installable, offline app. Lexend and Vazirmatn are under the SIL Open Font License.
 - `docs/design.md`: the plan.
-- `speech.html`: a test of speech recognition in Persian, before cards answered by voice: translation, reading aloud, gaps and questions; it shows what the browser heard, whether it matches, and counts the right answers heard as wrong and the reverse. The attempts can be copied as TSV.
+- `speech.html`: a test of speech recognition in Persian, before cards answered by voice: translation, reading aloud, gaps and questions; it shows what the browser heard and whether it matches, and the attempts can be copied as TSV.
 - `tests/`: FSRS against py-fsrs (from MaxApki), the script and transcription, typed answers, the cards and queues, and the content (ids, levels, themes, matching tokens, gaps, every Anki word in a phrase, four different answers on every card, one typed card for each short phrase), and the sync (merging, the file, the calls to GitHub).
 - `perski.tsv`, `perski_fixed.tsv`, `tasks.py`: the earlier start, from before the deck was read directly.
 
