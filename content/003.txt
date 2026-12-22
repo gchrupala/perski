@@ -77,7 +77,7 @@ w1744532378693 | B1 | nature | شرجیه: سرده=sarde; خشکه=xoške; آف
 v1744532378694 | A2 | feelings | لبخند: حرف=harf; داد=dād; زنگ=zang | fa: همیشه لبخند می‌زنه. | tr: Hamiše labxand mizane. | pl: Zawsze się uśmiecha. | em: 😊
 w1744532378695 | B1 | people | خوشرو: بداخلاق=badaxlāq; خسته=xaste; پیر=pir | fa: فروشنده خیلی خوشرو بود. | tr: Forušande xeyli xošru bud. | pl: Sprzedawca był bardzo uśmiechnięty.
 a1744532378696 | B1 | basics | روشن: تیره=tire; سوخته=suxte; سیر=sir | fa: قهوه‌ای روشن
-w1744532378697 | A2 | people | بوره: چاقه=cāqe; پیره=pire; لاغره=lāqare | fa: دوست‌دخترش بوره. | tr: Dustdoxtaraš bure. | pl: Jego dziewczyna jest blondynką.
+w1744532378697 | A2 | people | بوره: چاقه=cāqe; پیره=pire; لاغره=lāqare | fa: دوست‌دخترش بوره. | tr: Dustdoxtareš bure. | pl: Jego dziewczyna jest blondynką.
 w1744532378699 | A1 | home | تاریکه: سرده=sarde; کثیفه=kasife; شلوغه=šuluqe | fa: اتاق تاریکه، چراغو روشن کن. | tr: Otāq tārike, cerāqo rowšan kon. | pl: W pokoju jest ciemno, zapal światło. | em: 💡
 w1744532378701 | A2 | nature | فصلو: رنگو=rango; ماهو=māho; روزو=ruzo | fa: کدوم فصلو دوست داری؟ | tr: Kodum faslo dust dāri? | pl: Którą porę roku lubisz?
 w1744532378702 | A2 | home | دود: آب=āb; صدا=sedā; بو=bu | fa: از آشپزخونه دود میاد! | tr: Az āšpazxune dud miyād! | pl: Z kuchni leci dym! | em: 💨

@@ -110,7 +110,7 @@ w1744532379864 | B1 | nature | نخل: کاج=kāj; برف=barf; جنگل=jangal
 v1744532379865 | B1 | people | خروپف: کار=kār; گریه=gerye; ورزش=varzeš | fa: شوهرم شبا خروپف می‌کنه. | tr: Šowharam šabā xoropof mikone. | pl: Mój mąż chrapie w nocy.
 w1744532379866 | B2 | society | اژدها: دیو=div; سرباز=sarbāz; ببر=babr | fa: رستم با اژدها جنگید. | tr: Rostam bā eždahā jangid. | pl: Rostam walczył ze smokiem.
 a1744532379867 | B2 | food | پروتئین: شکر=šekar; چربی=carbi; نمک=namak | em: 🥚
-a1744532379868 | A2 | city | پهن: باریک=bārik; شلوغ=šuluq; تاریک=tārik | fa: خیابون پهن
+a1744532379868 | A2 | city | پهن: باریک=bārik; شلوغ=šuluq; تاریک=tārik | fa: خیابون پهن | tr: xiyābune pahn
 a1744532379869 | A2 | city | باریک: پهن=pahn; خلوت=xalvat; تاریک=tārik
 a1744532379870 | A2 | time | سال: روز=ruz; ماه=māh; هفته=hafte
 a1744532379871 | A2 | body | سرما: غذا=qazā; چای=cāy; زمین=zamin
