@@ -38,7 +38,7 @@ function simulate(days, wrongEvery) {
       }
       n += 1;
       const outcome = wrongEvery && n % wrongEvery === 0 ? 'wrong' : 'right';
-      cards[c.id] = SRS.answer(before, C.grade(kind, outcome, 4, before, C.tokenCount(p)), now, SRS.DEFAULTS, rng);
+      cards[c.id] = C.answer(before, C.grade(kind, outcome, 4, before, C.tokenCount(p)), now, SRS.DEFAULTS, rng);
       seen.add(kind);
       last = phrase;
       answered += 1;
@@ -52,7 +52,7 @@ function simulate(days, wrongEvery) {
 
 test('thirty days, every answer right', () => {
   const { seen, perDay, cards } = simulate(30, 0);
-  assert.deepEqual([...seen].sort(), [...C.KINDS].sort());
+  assert.deepEqual([...seen].sort(), C.KINDS.filter((k) => !C.RETIRED.includes(k)).sort());
   assert.ok(perDay.every((x) => x < 400), String(perDay));
   // 10 new phrases a day: about 300 started
   const started = new Set(Object.keys(cards).map((id) => C.splitId(id).phrase));
@@ -61,5 +61,5 @@ test('thirty days, every answer right', () => {
 
 test('thirty days, one answer in five wrong', () => {
   const { seen } = simulate(30, 5);
-  assert.deepEqual([...seen].sort(), [...C.KINDS].sort());
+  assert.deepEqual([...seen].sort(), C.KINDS.filter((k) => !C.RETIRED.includes(k)).sort());
 });

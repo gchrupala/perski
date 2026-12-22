@@ -146,25 +146,23 @@ test('spelling cards: the Persian of the phrase is right typed as it is, and wit
   }
 });
 
-test('spoken cards: at most one for a phrase, a question always, about one card in ten', () => {
-  const n = { a: 0, s: 0, u: 0, q: 0 };
-  let cards = 0;
+test('spoken cards: at most one for a phrase, a question always, every phrase short enough', () => {
+  const n = { a: 0, u: 0, q: 0 };
   for (const p of PHRASES) {
     const kinds = C.kindsOf(p);
-    cards += kinds.length;
     const spoken = kinds.filter((k) => C.SPOKEN.includes(k));
     assert.ok(spoken.length <= 1, p.id);
     if (p.question) assert.deepEqual(spoken, ['q'], p.id);
     else if (C.tokenCount(p) > C.MAX_SPOKEN_TOKENS) assert.deepEqual(spoken, [], p.id);
+    else assert.equal(spoken.length, 1, p.id);
     if (spoken[0] === 'u') assert.ok(p.gap && C.tokenCount(p) <= C.MAX_SPOKEN_GAP_TOKENS, p.id);
     for (const k of spoken) n[k] += 1;
   }
-  for (const k of ['a', 's', 'u']) assert.ok(n[k] > 200, JSON.stringify(n));
-  assert.ok((n.a + n.s + n.u + n.q) / cards < 1 / 8, JSON.stringify(n) + ' of ' + cards);
+  for (const k of ['a', 'u']) assert.ok(n[k] > 700, JSON.stringify(n));
 });
 
 test('a phrase said aloud is right, with or without its punctuation and half-spaces', () => {
-  for (const p of PHRASES.filter((x) => C.kindsOf(x).some((k) => k === 'a' || k === 's'))) {
+  for (const p of PHRASES.filter((x) => C.kindsOf(x).includes('a'))) {
     assert.equal(A.checkSaid(p.fa.replace(/[.!?؟،]/g, ''), [p.fa]), 'right', p.id);
     assert.equal(A.checkSaid(p.fa.replace(/\u200c/g, ' '), [p.fa]), 'right', p.id);
   }

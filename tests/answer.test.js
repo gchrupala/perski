@@ -80,3 +80,28 @@ test('a question answered aloud: one of its answers, whole', () => {
   assert.equal(A.checkSaid('نه، بدون شکر', tea), 'right');
   assert.equal(A.checkSaid('آره', tea), 'wrong');
 });
+
+test('spaces do not count in a transcription', () => {
+  assert.equal(A.check('befarmāyid nušejān', ['Befarmāyid, nuše jān!']), 'right');
+  assert.equal(A.check('befarmayid nušejān', ['Befarmāyid, nuše jān!']), 'nearly');
+  assert.equal(A.check('nušjān', ['nuše jān']), 'wrong');
+});
+
+test('a phrase heard twice over counts once', () => {
+  assert.equal(A.checkGapSaid('شوخی می‌کنی شوخی می‌کنی', 'شوخی می‌کنی؟', 'شوخی'), 'right');
+  assert.equal(A.checkSaid('لطف کردی لطف کردی', ['لطف کردی.']), 'right');
+  assert.equal(A.checkSaid('لطف کردم لطف کردم', ['لطف کردی.']), 'wrong');
+  // a phrase that repeats a word itself
+  assert.equal(A.checkSaid('یواش یواش', ['یواش یواش!']), 'right');
+  assert.equal(A.checkSaid('یواش', ['یواش یواش!']), 'wrong');
+});
+
+test('a phrase recalled: typed in script or in transcription', () => {
+  const r = (x, v) => A.checkRecall(x, 'بیا با هم بریم.', 'Biyā bā ham berim.', v);
+  assert.equal(r('بیا باهم بریم'), 'right');
+  assert.equal(r('biyaa baa ham berim'), 'right');
+  assert.equal(r('biya ba ham berim'), 'nearly');
+  assert.equal(r('بیا بریم'), 'wrong');
+  assert.equal(r('بیا بریم', ['بیا بریم']), 'right');
+  assert.equal(r('biyā berim', ['بیا بریم']), 'wrong');
+});

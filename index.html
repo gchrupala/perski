@@ -305,7 +305,7 @@ const KIND_NAMES = {
 };
 const KIND_ASK = {
   m: 'Co to znaczy?',
-  t: 'Jak to powiedzieć po persku?',
+  t: 'Powiedz albo napisz po persku',
   r: 'Jak to przeczytać? Wpisz transkrypcję',
   g: 'Jakiego słowa brakuje?',
   b: 'Ułóż to zdanie po persku',
@@ -321,7 +321,7 @@ const KIND_ASK = {
 };
 const KIND_EXPLAIN = {
   m: 'Perski tekst, wybierasz polskie znaczenie z czterech.',
-  t: 'Polski tekst, wybierasz perski z czterech.',
+  t: 'Polski tekst, mówisz albo wpisujesz go po persku (pismem lub transkrypcją). „Podpowiedź” pokazuje cztery odpowiedzi do wyboru; dobra liczy się wtedy jako trudna.',
   r: 'Samo pismo perskie, wpisujesz transkrypcję.',
   g: 'Znaczenie i perskie zdanie z luką, wybierasz brakujące słowo z czterech.',
   b: 'Polskie zdanie, układasz perskie słowa we właściwej kolejności (wyrażenia od 3 słów).',
@@ -347,10 +347,10 @@ const TASK = {
   o: ['🎧', 'Wybierz zdanie, które na nie odpowiada.'],
 };
 const HEARD_EXPLAIN = 'Każde wyrażenie ma jedną kartę ze słuchu: wyrażenie z pytaniem Pytanie ze słuchu, co trzecie z pozostałych od 3 do 8 słów Dyktando, reszta Ze słuchu. „Nie mogę teraz słuchać” odkłada je na godzinę.';
-const SPOKEN_EXPLAIN = 'Czytanie na głos, Mówienie, Luka na głos i Pytanie to karty mówione: co drugie wyrażenie do 6 słów ma jedną z nich, a wyrażenie z pytaniem ma Pytanie. Rozpoznawanie mowy działa w Chrome i przez internet. „Nie mogę teraz mówić” odkłada je na godzinę.';
-// Typing is slow: of Czytanie, Pisanie and Pisownia, a phrase of up to 3 words
+const SPOKEN_EXPLAIN = 'Czytanie na głos, Luka na głos i Pytanie to karty mówione: wyrażenie do 6 słów ma jedną z nich, a wyrażenie z pytaniem ma Pytanie. Rozpoznawanie mowy działa w Chrome i przez internet. „Nie mogę teraz mówić” odkłada je na godzinę.';
+// Typing is slow: of Czytanie and Pisownia, a phrase of up to 3 words
 // has one, and a longer phrase none (CARDS.typedKind).
-const TYPED_EXPLAIN = 'Czytanie, Pisanie i Pisownia to karty z wpisywaniem, więc jest ich mniej: wyrażenie do 3 słów ma jedną z nich, dłuższe żadnej.';
+const TYPED_EXPLAIN = 'Czytanie i Pisownia to karty z wpisywaniem: wyrażenie do 3 słów ma jedną z nich, dłuższe żadnej.';
 const THEMES = {
   basics: 'podstawy', people: 'ludzie', body: 'ciało i zdrowie', food: 'jedzenie', home: 'dom',
   clothes: 'ubrania', city: 'miasto i podróże', time: 'czas i liczby', nature: 'przyroda',
@@ -700,7 +700,10 @@ function startCard(base, keep) {
     typed: '',
     isNew: !S.cards[base.id] || S.cards[base.id].type === 'new',
   };
-  if (['m', 't', 'g', 'h', 'o'].includes(cur.kind)) cur.choice = keep?.choice || CARDS.choices(cur.kind, p, PHRASES);
+  if (['m', 'g', 'h', 'o'].includes(cur.kind)) cur.choice = keep?.choice || CARDS.choices(cur.kind, p, PHRASES);
+  // A translation is recalled; its four answers are a hint, shown on demand.
+  cur.recall = cur.kind === 't';
+  cur.hintChoice = keep?.choice;
   if (cur.kind === 'b' || cur.kind === 'd') cur.tiles = keep?.tiles || CARDS.tiles(p, PHRASES);
   render();
   startLimit();
@@ -723,7 +726,7 @@ function clearTimers() {
 function startLimit() {
   clearTimeout(limitTimer);
   const lim = S.settings.timeLimit;
-  if (!lim || !cur || cur.state !== 'ask' || CARDS.SPOKEN.includes(cur.kind) || isHeard(cur.kind)) return;
+  if (!lim || !cur || cur.state !== 'ask' || CARDS.SPOKEN.includes(cur.kind) || cur.kind === 't' || isHeard(cur.kind)) return;
   const left = lim - elapsed();
   limitTimer = setTimeout(() => dontKnow(), Math.max(0, left) * 1000);
   const bar = $('.timer div', cardEl);
@@ -768,7 +771,7 @@ function commit(outcome, seconds, answerText) {
   const before = S.cards[cur.id] || SRS.newCard(cur.id);
   const grade = CARDS.grade(cur.kind, outcome, seconds, before, tokenCount(cur.phrase));
   const t = now();
-  const after = SRS.answer(before, grade, t, cfg());
+  const after = CARDS.answer(before, grade, t, cfg());
   const d = day();
   undoStack.push({
     id: cur.id,
@@ -866,7 +869,7 @@ function pick(i) {
   if (cur.state === 'ask') {
     const secs = elapsed();
     cur.pickedOption = i;
-    commit(i === right ? 'right' : 'wrong', secs, optionText(cur.choice.options[i]));
+    commit(i !== right ? 'wrong' : cur.kind === 't' ? 'hint' : 'right', secs, optionText(cur.choice.options[i]));
     if (i === right) finish();
     else {
       cur.state = 'wrong';
@@ -889,13 +892,22 @@ function dontKnow() {
     cur.state = 'retype';
     render();
     focusInput();
-  } else if (CARDS.SPOKEN.includes(cur.kind)) {
+  } else if (CARDS.SPOKEN.includes(cur.kind) || cur.recall) {
     stopListening();
     finish();
   } else {
     cur.wrongPicked = [];
     finish();
   }
+}
+
+// Shows the four answers of a translation card, which lowers its rating.
+function showHint() {
+  if (!cur || !cur.recall || cur.state !== 'ask') return;
+  stopListening();
+  cur.recall = false;
+  cur.choice = cur.hintChoice || CARDS.choices('t', cur.phrase, PHRASES);
+  render();
 }
 
 function tapTile(k) {
@@ -934,6 +946,17 @@ function submitTyped() {
   if (cur.state === 'ask') {
     if (!value) return;
     cur.typed = value;
+    if (cur.recall) {
+      stopListening();
+      cur.heard = value;
+      const o = ANSWER.checkRecall(value, cur.phrase.fa, cur.phrase.tr, S.variants[cur.id]);
+      if (o === 'wrong') {
+        cur.state = 'wrong';
+        return render();
+      }
+      commit(o, cur.firstKey ?? elapsed(), value);
+      return finish();
+    }
     const result = checkTyped(value, accepted());
     if (result === 'wrong') {
       cur.state = 'wrong';
@@ -1234,7 +1257,8 @@ function answers() {
     }
     return html;
   }
-  if (CARDS.SPOKEN.includes(k)) return spokenAnswer();
+  if (CARDS.SPOKEN.includes(k) || (cur.recall && cur.state !== 'ask')) return spokenAnswer();
+  if (cur.recall) return recallAnswer();
   if (CARDS.TYPED.includes(k)) {
     const st = cur.state;
     const script = inScript();
@@ -1253,13 +1277,27 @@ function answers() {
       html += `<div class="write">${input(cur.outcome === 'wrong' ? 'wrong' : 'right', `value="${esc(cur.typed)}" disabled`)}</div>`;
       html += `<div class="verdict ${v[0]}">${v[1]}</div>`;
     }
-    if (st !== 'done' && !script) {
-      html += `<div class="letters">${['ā', 'š', 'ž', 'x', 'q', "'"].map((l) => `<button data-letter="${l}">${l}</button>`).join('')}</div>`;
-    }
+    if (st !== 'done' && !script) html += lettersHtml();
     return html;
   }
   return '';
 }
+
+const lettersHtml = () =>
+  `<div class="letters">${['ā', 'š', 'ž', 'x', 'q', "'"].map((l) => `<button data-letter="${l}">${l}</button>`).join('')}</div>`;
+
+// A translation: said, where speech is recognised, or typed.
+function recallAnswer() {
+  const mic = speechOff()
+    ? ''
+    : `<button class="mic${cur.listening ? ' on' : ''}" id="micBtn" aria-label="Mów">${cur.listening ? '■' : '🎤'}</button>
+      <div class="mic-status">${esc(cur.speechError || (cur.listening ? 'Słucham…' : 'Stuknij i powiedz albo wpisz niżej'))}</div>
+      <div class="interim fa" id="interim" lang="fa" dir="rtl">${esc(cur.listening ? cur.interim || '' : '')}</div>`;
+  return `${mic}<div class="write"><input id="typed" dir="auto" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Odpowiedź po persku" placeholder="salām albo سلام" value="${esc(cur.typed)}"><button class="btn" id="checkBtn">Sprawdź</button></div>${lettersHtml()}`;
+}
+
+// An answer given in script or in transcription.
+const answerHtml = (x) => (/[\u0600-\u06ff]/.test(x) ? fa(x) : esc(x));
 
 function spokenAnswer() {
   const st = cur.state;
@@ -1270,7 +1308,7 @@ function spokenAnswer() {
       <div class="interim fa" id="interim" lang="fa" dir="rtl">${esc(cur.listening ? cur.interim || '' : '')}</div>`;
   }
   if (st === 'wrong') {
-    return `<div class="verdict bad">Usłyszane: ${fa(cur.heard)}</div>
+    return `<div class="verdict bad">${cur.recall ? 'Twoja odpowiedź' : 'Usłyszane'}: ${answerHtml(cur.heard)}</div>
       <div class="solution"><div>${fa(cur.phrase.fa)}</div><div class="tr" style="font-size:18px">${esc(cur.phrase.tr)}</div>${soundHtml(cur.phrase.id)}${
         cur.kind === 'q' && cur.phrase.question.answers.length
           ? `<div class="small-pl">albo: ${cur.phrase.question.answers.map((x) => fa(x)).join(' · ')}</div>`
@@ -1280,7 +1318,7 @@ function spokenAnswer() {
   }
   if (!cur.heard) return '';
   const v = { right: ['good', 'Dobrze!'], nearly: ['near', 'Prawie dobrze'], override: ['good', 'Uznana'], wrong: ['bad', 'Źle'] }[cur.outcome];
-  return `<div class="heard">${fa(cur.heard)}</div><div class="verdict ${v[0]}">${v[1]}</div>`;
+  return `<div class="heard">${answerHtml(cur.heard)}</div><div class="verdict ${v[0]}">${v[1]}</div>`;
 }
 
 function afterPanel() {
@@ -1306,14 +1344,15 @@ function afterPanel() {
 
 function foot() {
   if (cur.state === 'ask') {
+    const hint = cur.recall ? '<button class="btn secondary" id="hintBtn">Podpowiedź</button>' : '';
     const mute = CARDS.SPOKEN.includes(cur.kind) ? '<button class="btn secondary" id="muteBtn">Nie mogę teraz mówić</button>'
       : isHeard(cur.kind) ? '<button class="btn secondary" id="deafBtn">Nie mogę teraz słuchać</button>' : '';
     // Asked again after "Cofnij": the phrase was heard after the answer, so its
     // recording can be marked. (The cards m, h and d have the mark above.)
     const mark = cur.again && !['m', 'h', 'd'].includes(cur.kind) && SOUND.has(cur.phrase.id)
       ? `<div class="hint">Nagranie po odpowiedzi: <span class="sound">${flagHtml(cur.phrase.id)}</span></div>` : '';
-    return `<div class="foot"><button class="btn secondary" id="dontKnowBtn">Nie wiem</button>${mute}</div>${mark}` +
-      (S.settings.timeLimit && !mute ? '<div class="timer"><div></div></div>' : '');
+    return `<div class="foot"><button class="btn secondary" id="dontKnowBtn">Nie wiem</button>${hint}${mute}</div>${mark}` +
+      (S.settings.timeLimit && !mute && cur.kind !== 't' ? '<div class="timer"><div></div></div>' : '');
   }
   if (cur.state === 'done') {
     const auto = S.settings.nextAfter >= 0;
@@ -1328,7 +1367,11 @@ function render() {
 
 function showDone(q) {
   cur = null;
-  const tomorrow = Object.values(S.cards).filter((c) => c.type === 'review' && SRS.dayIndex(c.due, 4) === today() + 1).length;
+  const tomorrow = Object.values(S.cards).filter((c) => {
+    const { phrase, kind } = CARDS.splitId(c.id);
+    const p = BY_ID.get(phrase);
+    return c.type === 'review' && SRS.dayIndex(c.due, 4) === today() + 1 && p && CARDS.kindsOf(p).includes(kind);
+  }).length;
   let soon = '';
   if (q.learningLater.length) {
     const at = new Date(q.learningLater[0].due - S.offset);
@@ -1379,6 +1422,7 @@ cardEl.addEventListener('click', (e) => {
   }
   if (t.id === 'deafBtn') return postponeHearing();
   if (t.id === 'dontKnowBtn') return dontKnow();
+  if (t.id === 'hintBtn') return showHint();
   if (t.id === 'checkBtn') return submitTyped();
   if (t.id === 'overrideBtn') return override();
   if (t.id === 'micBtn') return listen();
@@ -1389,6 +1433,7 @@ cardEl.addEventListener('click', (e) => {
 
 cardEl.addEventListener('input', (e) => {
   if (e.target.id === 'typed' && cur && cur.firstKey == null && cur.state === 'ask') cur.firstKey = elapsed();
+  if (e.target.id === 'typed' && cur && cur.recall) cur.typed = e.target.value;
   if (e.target.id === 'typed') e.target.classList.remove('wrong');
 });
 
@@ -1408,11 +1453,11 @@ document.addEventListener('keydown', (e) => {
     return;
   }
   if (cur.choice && /^[1-4]$/.test(e.key)) return pick(Number(e.key) - 1);
-  if (e.key === 'Enter' && cur.state === 'wrong' && CARDS.SPOKEN.includes(cur.kind)) {
+  if (e.key === 'Enter' && cur.state === 'wrong' && (cur.recall || CARDS.SPOKEN.includes(cur.kind))) {
     e.preventDefault();
     return wrongSpokenNext();
   }
-  if (e.key === ' ' && cur.state === 'ask' && CARDS.SPOKEN.includes(cur.kind)) {
+  if (e.key === ' ' && cur.state === 'ask' && ((cur.recall && !speechOff()) || CARDS.SPOKEN.includes(cur.kind))) {
     e.preventDefault();
     return listen();
   }
@@ -1431,6 +1476,8 @@ document.addEventListener('visibilitychange', () => (document.hidden ? pause() :
 // After a render the input of a writing card gets the focus.
 new MutationObserver(() => {
   const input = $('#typed', cardEl);
+  // on a phone the keyboard would hide the 🎤 of a translation card
+  if (cur && cur.recall && !speechOff() && !matchMedia('(pointer: fine)').matches) return;
   if (input && !input.disabled && document.activeElement !== input && !document.querySelector('dialog[open]')) input.focus();
 }).observe(cardEl, { childList: true });
 
@@ -1579,7 +1626,7 @@ function drawProgress(selected = progressSel) {
     if (!c || c.type === 'new') continue;
     const { phrase, kind } = CARDS.splitId(c.id);
     const p = BY_ID.get(phrase);
-    if (!p || !kinds.includes(kind) || !levelsOn.includes(p.level)) continue;
+    if (!p || !CARDS.kindsOf(p).includes(kind) || !kinds.includes(kind) || !levelsOn.includes(p.level)) continue;
     const d = Math.max(t, SRS.dayIndex(c.due, roll));
     due.set(d, (due.get(d) || 0) + 1);
   }
@@ -1639,9 +1686,10 @@ function select(name, value, options) {
     .join('')}</select>`;
 }
 
-// The kinds of card in the settings, in four rows: tapped, typed, spoken, heard.
+// The kinds of card in the settings, in five rows: recalled, tapped, typed, spoken, heard.
 const KIND_GROUPS = [
-  ['stukane', CARDS.KINDS.filter((k) => !CARDS.TYPED.includes(k) && !CARDS.SPOKEN.includes(k) && !isHeard(k)), ''],
+  ['z pamięci', ['t'], KIND_EXPLAIN.t],
+  ['stukane', CARDS.KINDS.filter((k) => k !== 't' && !CARDS.RETIRED.includes(k) && !CARDS.TYPED.includes(k) && !CARDS.SPOKEN.includes(k) && !isHeard(k)), ''],
   ['wpisywane', CARDS.TYPED, TYPED_EXPLAIN],
   ['mówione', CARDS.SPOKEN, SPOKEN_EXPLAIN],
   ['słuchane', CARDS.HEARD, HEARD_EXPLAIN],

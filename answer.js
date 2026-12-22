@@ -22,12 +22,15 @@
 
   const P = typeof module === 'object' && module.exports ? require('./persian.js') : root.PERSIAN;
 
+  // Spaces do not count (nušejān for nuše jān).
+  const joined = (s) => s.replace(/\s+/g, '');
+
   function check(typed, accepted) {
-    const t = P.fold(typed);
+    const t = joined(P.fold(typed));
     if (!t) return 'wrong';
-    if (accepted.some((a) => P.fold(a) === t)) return 'right';
-    const l = P.loose(typed);
-    if (accepted.some((a) => P.loose(a) === l)) return 'nearly';
+    if (accepted.some((a) => joined(P.fold(a)) === t)) return 'right';
+    const l = joined(P.loose(typed));
+    if (accepted.some((a) => joined(P.loose(a)) === l)) return 'nearly';
     return 'wrong';
   }
 
@@ -77,6 +80,22 @@
   // or wrong. accepted: the phrase and the answers counted as right before;
   // for a question, also its answers (each one whole: nothing else counts).
   function checkSaid(heard, accepted) {
+    return best(heard, (x) => checkOnce(x, accepted));
+  }
+
+  // The recognizer sometimes writes what was said once twice over: then one
+  // half of it counts, if that is better.
+  function best(heard, f) {
+    const whole = f(heard);
+    const words = String(heard).trim().split(/\s+/);
+    const half = words.length / 2;
+    const first = words.slice(0, half).join(' ');
+    if (whole === 'right' || !first || words.length % 2 || first !== words.slice(half).join(' ')) return whole;
+    const once = f(first);
+    return once === 'wrong' ? whole : once;
+  }
+
+  function checkOnce(heard, accepted) {
     const h = said(heard);
     if (!h) return 'wrong';
     if (accepted.some((a) => said(a) === h)) return 'right';
@@ -89,6 +108,10 @@
   // alone or with words of the sentence around it (ساعت ده); nearly right
   // with the word in a sentence otherwise wrong.
   function checkGapSaid(heard, sentence, word) {
+    return best(heard, (x) => checkGapOnce(x, sentence, word));
+  }
+
+  function checkGapOnce(heard, sentence, word) {
     const whole = checkSaid(heard, [sentence]);
     if (whole === 'right' || !said(heard)) return whole;
     const part = (f) => f(sentence).includes(f(heard)) && hasWord(heard, word, f);
@@ -97,7 +120,15 @@
     return whole;
   }
 
-  const api = { check, checkScript, startsRight, checkSaid, checkGapSaid };
+  // A phrase recalled from its Polish and typed, in script or transcription.
+  const SCRIPT = /[\u0600-\u06ff]/;
+  function checkRecall(typed, fa, tr, variants = []) {
+    return SCRIPT.test(typed)
+      ? checkScript(typed, [fa].concat(variants.filter((v) => SCRIPT.test(v))))
+      : check(typed, [tr].concat(variants.filter((v) => !SCRIPT.test(v))));
+  }
+
+  const api = { checkRecall, check, checkScript, startsRight, checkSaid, checkGapSaid };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.ANSWER = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

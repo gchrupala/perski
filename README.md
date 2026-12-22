@@ -55,28 +55,29 @@ Each phrase gives cards of up to seven kinds: four that every phrase (or every p
 | Kind | Shows | Answer | Phrases |
 | --- | --- | --- | --- |
 | Znaczenie (meaning) | the Persian, with its transcription | pick the Polish of 4 | all |
-| Tłumaczenie (translation) | the Polish, with its picture | pick the Persian of 4 | all |
+| Tłumaczenie (translation) | the Polish, with its picture | say or type the Persian; picking it of 4 is a hint | all |
 | Luka (gap) | the Polish, and the Persian with a gap | pick the missing word of 4 | 2+ words |
 | Układanie zdań (building) | the Polish | tap the Persian words in order | 3+ words |
-| Pisanie (writing) | the Polish | type the transcription | typed, see below |
 | Czytanie (reading) | the Persian script alone | type the transcription | typed |
 | Pisownia (spelling) | the transcription and the Polish | type the Persian script | typed |
 | Czytanie na głos (reading aloud) | the Persian script alone | say it | spoken, see below |
-| Mówienie (speaking) | the Polish, with its picture | say the Persian | spoken |
 | Luka na głos (gap aloud) | the Polish, and the Persian with a gap | say the missing word, or the whole sentence | spoken, 2 to 5 words with a gap |
 | Pytanie (question) | a question in Persian, its Polish and a hint | answer it aloud | the 65 phrases with a question |
 | Ze słuchu (by ear) | the recording of the phrase alone | pick the Polish of 4 | heard, see below |
 | Dyktando (dictation) | the recording alone | tap the Persian words heard, in order | heard, 3 to 8 words |
 | Pytanie ze słuchu (question heard) | the recording of a question alone | pick the sentence that answers it of 4 | the 65 phrases with a question |
 
-- **Typed cards.** Typing is slow, so they are kept rare: a phrase of up to 3 words has one of the three typed kinds, and a longer phrase none (`CARDS.typedKind`). Which one comes from the phrase id, so it is the same on every device, and each kind has about a third of those phrases: 344 writing, 343 reading and 341 spelling cards, about one card in eight.
-- **Spoken cards.** Half the phrases of up to 6 words have one, reading aloud, speaking or the gap aloud, also chosen by the phrase id (`CARDS.spokenKind`); a phrase with a question has the question instead. That makes 325 reading aloud, 332 speaking, 307 gap and 65 question cards, about one card in ten. See [Spoken answers](#spoken-answers).
+- **Typed cards.** Typing is slow, so they are kept rare: a phrase of up to 3 words has one of the two typed kinds, and a longer phrase none (`CARDS.typedKind`). Which one comes from the phrase id, so it is the same on every device: 687 reading and 341 spelling cards.
+- **Spoken cards.** Every phrase of up to 6 words has one, reading aloud or the gap aloud, also chosen by the phrase id (`CARDS.spokenKind`); a phrase with a question has the question instead. That makes 823 reading aloud, 1151 gap and 65 question cards. See [Spoken answers](#spoken-answers).
 - **Heard cards.** Every phrase has one (`CARDS.listenKind`): a phrase with a question has the question, a third of the others of 3 to 8 words dictation, and the rest their meaning by ear, chosen by the phrase id. See [Recordings](#recordings).
-- **Meaning and translation.** The wrong answers are other phrases that share words with the right one (Persian words and deck words, rare ones counting more), so that knowing one word is not enough. They have the same form where possible (a question among questions, a phrase without a capital among others like it), and are of the same theme and level and of a similar length. A phrase whose Polish is the same apart from case and punctuation is never one of them.
+- **Translation.** The Persian is recalled: said (🎤), or typed in script or transcription. "Podpowiedź" shows four answers to pick from; the right one then counts as Hard. Where speech is not recognised, or is put away, it is typed.
+- **The wrong answers** of meaning and translation are other phrases that share words with the right one (Persian words and deck words, rare ones counting more), so that knowing one word is not enough. They have the same form where possible (a question among questions, a phrase without a capital among others like it), and are of the same theme and level and of a similar length. A phrase whose Polish is the same apart from case and punctuation is never one of them.
 - **Building.** The tiles are the words of the sentence and two that do not belong (wrong options of its gap, or a word of a similar phrase), without punctuation or capital letters, which would give away the first and last word. Tapping a placed tile takes it back. The sentence is checked once all its words are placed; only the order of the phrase counts.
-- **Writing, reading, spelling.** See [Typed answers](#typed-answers). Spelling needs a Persian keyboard on the device (on Android, add Persian in the keyboard's languages); it can be switched off in the settings.
+- **Reading, spelling.** See [Typed answers](#typed-answers). Spelling needs a Persian keyboard on the device (on Android, add Persian in the keyboard's languages); it can be switched off in the settings.
 
-A phrase starts with its meaning card. Translation, reading, gap, reading-aloud and by-ear cards come once the meaning is learned (past its first-day steps), building, writing, spelling, speaking, the gap aloud, the question (said or heard) and dictation once the translation is. No new card of a phrase comes on a day when another card of it was answered (as Anki buries siblings). With a kind switched off, the kinds after it wait for the one before it; with meaning switched off, a phrase starts with its translation.
+A phrase starts with its meaning card. The others wait until the meaning is learned: at once if it was right the first time, otherwise past its first-day steps. They then come one a day, those that ask most first: translation, heard, spoken, typed, building, gap (`CARDS.EXERCISE_ORDER`); no new card of a phrase comes on a day when another card of it was answered (as Anki buries siblings). Of six new exercises, three are translations, two heard, spoken or typed, and one building or gap, while there are any. With meaning switched off, a phrase starts with its other cards.
+
+Writing (`k`) and speaking (`s`) from the Polish were kinds of their own before the translation asked the same. Their cards no longer come, but stay in the progress and the review log.
 
 ### New cards
 
@@ -86,22 +87,22 @@ A phrase starts with its meaning card. Translation, reading, gap, reading-aloud 
 
 ### Scheduling and ratings
 
-`srs.js` is the FSRS-6 scheduler of MaxApki, unchanged: learning steps of 1 and 10 minutes, a relearning step of 10 minutes, a day that starts at 4 am, fuzz, and a target recall of 90% (80% to 95% in the settings). The app chooses the rating:
+`srs.js` is the FSRS-6 scheduler of MaxApki, unchanged: learning steps of 1 and 10 minutes, a relearning step of 10 minutes, a day that starts at 4 am, fuzz, and a target recall of 90% (80% to 95% in the settings). A new card answered right (Good or Easy) skips the learning steps (`CARDS.answer`): it does not come back that day, and a phrase whose meaning was right the first time comes back after a week or more. The app chooses the rating:
 
 | Answer | Rating |
 | --- | --- |
 | Wrong, "Nie wiem", or the time limit | Again |
-| Nearly right (typed or said), or right but slow (over 3 times the Easy time) | Hard |
+| Nearly right (typed or said), picked after "Podpowiedź", or right but slow (over 3 times the Easy time) | Hard |
 | Right | Good |
-| Right within the Easy time | Easy |
+| Right within the Easy time, or the meaning of a new phrase right the first time and not slow | Easy |
 
-The Easy time is 5 seconds for meaning, translation and gap cards (0.7 s more for each word past two), 4 seconds plus 1.5 a word for building, the first letter within 6 seconds for writing, 7 for reading and 8 for spelling (the time to switch keyboards), and speaking within 6 seconds of the card for reading aloud and the gap, 7 for speaking and the question. The time of a heard card runs from the end of its recording, with the Easy times of meaning and building. A typed or spoken answer is never Hard for being slow. A right answer picked among four the first time a card is seen is never Easy, since it may be a guess; nor is any answer during the learning steps. These times are guesses, to be checked against the review log.
+The Easy time is 5 seconds for meaning and gap cards (0.7 s more for each word past two), 4 seconds plus 1.5 a word for building, the first letter within 7 seconds for reading and 8 for spelling (the time to switch keyboards), and speaking within 6 seconds of the card for reading aloud and the gap, 7 for the question and, said or typed, the translation. The time of a heard card runs from the end of its recording, with the Easy times of meaning and building. A typed or spoken answer is never Hard for being slow. Any other right answer picked among four the first time a card is seen is never Easy, since it may be a guess; nor is any answer during the learning steps. These times are guesses, to be checked against the review log.
 
 After a wrong pick the right answer is marked, and tapping it goes on. After a wrong sentence the right one is shown.
 
 ### Typed answers
 
-Writing and reading cards are answered in transcription. Before comparing (`ANSWER.check`), both the answer and the phrase are folded: case, punctuation, hyphens and apostrophes do not count, and letters may be typed the usual ways: *sh* for š, *ch* or *č* for c, *kh* for x, *gh* for q, *zh* for ž, *aa* for ā. Then:
+Reading cards are answered in transcription, translations in transcription or script (`ANSWER.checkRecall`). Before comparing (`ANSWER.check`), both the answer and the phrase are folded: case, spaces, punctuation, hyphens and apostrophes do not count, and letters may be typed the usual ways: *sh* for š, *ch* or *č* for c, *kh* for x, *gh* for q, *zh* for ž, *aa* for ā. Then:
 
 - the same: right;
 - different only in ā/a, a doubled consonant (*morabbi*/*morabi*), *ow*/*o* or *ey*/*e*: nearly right, rated Hard;
@@ -115,9 +116,9 @@ Spelling cards are answered in Persian script (`ANSWER.checkScript`). Spaces, ha
 
 ### Spoken answers
 
-A spoken card says what to do in a band at its top: read aloud, say it in Persian, fill the gap, answer the question. 🎤 (or Space) starts listening; the browser's speech recognition (`fa-IR`) stops by itself when the speaking stops, and what it heard is checked (`ANSWER.checkSaid`, `checkGapSaid`). Numbers it writes in digits are read as words, and the object marker it writes apart or formal (کتاب را, کتاب رو) counts as joined (کتابو), as do a few spellings of the same word (یه, یک); spaces, half-spaces and punctuation do not count. Of the recognizer's guesses, the best counts.
+A spoken card says what to do in a band at its top: read aloud, say it in Persian, fill the gap, answer the question. 🎤 (or Space) starts listening; the browser's speech recognition (`fa-IR`) stops by itself when the speaking stops, and what it heard is checked (`ANSWER.checkSaid`, `checkGapSaid`). Numbers it writes in digits are read as words, and the object marker it writes apart or formal (کتاب را, کتاب رو) counts as joined (کتابو), as do a few spellings of the same word (یه, یک); spaces, half-spaces and punctuation do not count. Of the recognizer's guesses, the best counts. A phrase it writes twice over counts once.
 
-- Reading aloud and speaking: the whole phrase. Different only in the hamze or the madda: nearly right.
+- Reading aloud and translation: the whole phrase. Different only in the hamze or the madda: nearly right.
 - The gap: the whole sentence, the missing word alone, or the word with words of the sentence around it (ساعت ده) are right; the word in another sentence is nearly right.
 - The question: the phrase, or one of the answers listed for it (سرم or سرم درد می‌کنه for کجات درد می‌کنه؟ – głowa), whole; nothing else counts. A wrong answer shows them.
 
