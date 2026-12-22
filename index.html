@@ -778,7 +778,7 @@ function undo() {
   showCounts(getQueues());
   // its recording was marked as bad after the answer
   if (hideCard(u.card.phrase, u.card.kind)) return nextCard();
-  startCard(u.card, u.keep);
+  startCard({ ...u.card, again: true }, u.keep);
 }
 
 function finish() {
@@ -1099,7 +1099,7 @@ function prompt() {
   if (CARDS.SPOKEN.includes(k)) return taskBand(k) + spokenPrompt(p, k, done);
   if (isHeard(k)) return taskBand(k) + heardPrompt(p, k);
   if (k === 'm') {
-    return `<div class="prompt">${fa(p.fa, 'big')}${showTr(k) ? `<div class="tr">${esc(p.tr)}</div>` : ''}${done ? '' : soundHtml(p.id)}</div>`;
+    return `<div class="prompt">${fa(p.fa, 'big')}${showTr(k) ? `<div class="tr">${esc(p.tr)}</div>` : ''}${done ? '' : soundHtml(p.id, true)}</div>`;
   }
   if (k === 'r') {
     return `<div class="prompt">${fa(p.fa, 'big')}</div>`;
@@ -1121,7 +1121,7 @@ function heardPrompt(p, k) {
   const key = askClip(p, k);
   if (cur.state === 'ask') {
     return `<div class="prompt"><div class="play-big"><button data-play="${esc(key)}" aria-label="Odtwórz jeszcze raz">🔊</button><button class="slow" data-slow="${esc(key)}" aria-label="Odtwórz wolniej" title="Wolniej">🐢</button></div>
-      <div class="sound-status" id="soundStatus" role="status"></div></div>`;
+      <div class="sound-status" id="soundStatus" role="status"></div><span class="sound">${flagHtml(key)}</span></div>`;
   }
   if (k === 'o') return `<div class="prompt">${questionHtml(p.question, key, true, true)}</div>`;
   // when done, the phrase is in the panel under the answers
@@ -1144,7 +1144,7 @@ function spokenPrompt(p, k, done) {
       ${showTr(k) ? `<div class="tr">${g.tr}</div>` : ''}</div>`;
   }
   const q = p.question;
-  return `<div class="prompt">${questionHtml(q, askClip(p, k), showTr(k), done)}
+  return `<div class="prompt">${questionHtml(q, askClip(p, k), showTr(k), true)}
     ${q.hint ? `<div class="hint-pl">Podpowiedź: ${esc(q.hint)}</div>` : ''}</div>`;
 }
 
@@ -1269,7 +1269,11 @@ function foot() {
   if (cur.state === 'ask') {
     const mute = CARDS.SPOKEN.includes(cur.kind) ? '<button class="btn secondary" id="muteBtn">Nie mogę teraz mówić</button>'
       : isHeard(cur.kind) ? '<button class="btn secondary" id="deafBtn">Nie mogę teraz słuchać</button>' : '';
-    return `<div class="foot"><button class="btn secondary" id="dontKnowBtn">Nie wiem</button>${mute}</div>` +
+    // Asked again after "Cofnij": the phrase was heard after the answer, so its
+    // recording can be marked. (The cards m, h and d have the mark above.)
+    const mark = cur.again && !['m', 'h', 'd'].includes(cur.kind) && SOUND.has(cur.phrase.id)
+      ? `<div class="hint">Nagranie po odpowiedzi: <span class="sound">${flagHtml(cur.phrase.id)}</span></div>` : '';
+    return `<div class="foot"><button class="btn secondary" id="dontKnowBtn">Nie wiem</button>${mute}</div>${mark}` +
       (S.settings.timeLimit && !mute ? '<div class="timer"><div></div></div>' : '');
   }
   if (cur.state === 'done') {
@@ -1329,6 +1333,8 @@ cardEl.addEventListener('click', (e) => {
   if (t.dataset.play || t.dataset.slow) return say(t.dataset.play || t.dataset.slow, !!t.dataset.slow);
   if (t.dataset.flag) {
     toggleBad(t.dataset.flag);
+    // a heard card cannot be answered from a bad recording: on to the next one
+    if (cur.state === 'ask' && hideCard(cur.phrase, cur.kind)) return nextCard();
     t.outerHTML = flagHtml(t.dataset.flag);
     return;
   }
