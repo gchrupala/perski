@@ -19,11 +19,14 @@
   // less and less as FADE new phrases of the level come after it.
   const CHECK_WEIGHT = 2;
   const FADE = 20;
-  // With this share known a level is left behind; below the other, the next
-  // one does not come yet; in between the two mix.
+  // Phrases first seen before the check count for this much of one.
+  const BEFORE_CHECK = 0.5;
+  // From TOO_HARD known, a level gives up part of its phrases to the next one,
+  // and from TOO_EASY all of them.
   const TOO_HARD = 0.6;
   const TOO_EASY = 0.85;
-  // The part of the new phrases that still comes from the level below.
+  // The level below the hardest one that comes keeps at least this part, so
+  // that the way back stays open.
   const BELOW = 0.1;
 
   /*
@@ -35,6 +38,7 @@
   function estimate(log, place, levelOf) {
     const since = place ? place.at : -Infinity;
     const seen = new Set();
+    const after = Object.fromEntries(LEVELS.map((l) => [l, 0])); // since the check
     const firsts = Object.fromEntries(LEVELS.map((l) => [l, []]));
     for (const r of log) {
       const id = String(r[5]);
@@ -43,19 +47,22 @@
       if (seen.has(phrase)) continue;
       seen.add(phrase);
       const level = levelOf(phrase);
-      if (r[3] !== 0 || r[1] <= since || !firsts[level]) continue;
+      if (r[3] !== 0 || !firsts[level]) continue;
       // The meaning is picked among four: a wrong answer also takes away the
       // third of a right one that guessing gives for each.
-      firsts[level].push(r[2] > 1 ? 1 : id.slice(dot + 1) === 'm' ? -1 / 3 : 0);
+      const right = r[2] > 1 ? 1 : id.slice(dot + 1) === 'm' ? -1 / 3 : 0;
+      const late = r[1] > since;
+      if (late) after[level] += 1;
+      firsts[level].push([right, late ? 1 : BEFORE_CHECK]);
     }
     const out = {};
     let prior = FIRST;
     for (const l of LEVELS) {
       const list = firsts[l].slice(-WINDOW);
       const [right, asked] = (place && place.r && place.r[l]) || [0, 0];
-      const w = CHECK_WEIGHT * Math.max(0, 1 - firsts[l].length / FADE);
-      const sum = list.reduce((a, x) => a + x, 0) + w * right + PRIOR * prior;
-      const known = Math.min(1, Math.max(0, sum / (list.length + w * asked + PRIOR)));
+      const w = CHECK_WEIGHT * Math.max(0, 1 - after[l] / FADE);
+      const sum = list.reduce((a, [x, weight]) => a + x * weight, 0) + w * right + PRIOR * prior;
+      const known = Math.min(1, Math.max(0, sum / (list.reduce((a, [, weight]) => a + weight, 0) + w * asked + PRIOR)));
       out[l] = { known, n: list.length + asked };
       prior = Math.max(0, known - STEP);
     }
@@ -63,24 +70,24 @@
   }
 
   // How the new phrases are divided: { level: share }, of the levels
-  // switched on, adding up to 1.
+  // switched on, adding up to 1. Each level passes a part of what reaches it
+  // on to the next, the more the better it is known, and keeps the rest.
   function shares(est, levelsOn) {
     const on = LEVELS.filter((l) => levelsOn.includes(l));
-    const out = Object.fromEntries(on.map((l) => [l, 0]));
-    if (!on.length) return out;
-    // the place between the levels: 1.3 is the second and a bit of the third
-    let at = 0;
-    let passed = 1;
-    for (const l of on.slice(0, -1)) {
-      passed *= Math.min(1, Math.max(0, (est[l].known - TOO_HARD) / (TOO_EASY - TOO_HARD)));
-      at += passed;
+    const out = {};
+    let reaches = 1;
+    on.forEach((l, i) => {
+      const pass = Math.min(1, Math.max(0, (est[l].known - TOO_HARD) / (TOO_EASY - TOO_HARD)));
+      const passed = i < on.length - 1 ? reaches * pass : 0;
+      out[l] = reaches - passed;
+      reaches = passed;
+    });
+    const top = on.map((l) => out[l] > 0).lastIndexOf(true);
+    const below = on[top - 1];
+    if (below && out[below] < BELOW) {
+      const scale = (1 - BELOW) / (1 - out[below]);
+      for (const l of on) out[l] = l === below ? BELOW : out[l] * scale;
     }
-    const i = Math.floor(at + 1e-9);
-    const f = Math.max(0, at - i);
-    const rest = i > 0 ? 1 - BELOW : 1;
-    out[on[i]] = rest * (1 - f);
-    if (f > 0) out[on[i + 1]] = rest * f;
-    if (i > 0) out[on[i - 1]] = BELOW;
     return out;
   }
 

@@ -26,11 +26,23 @@ test('the more of a level is known at first sight, the more comes of the next', 
   const few = mix(firsts(a1, (i) => i % 2 > 0));
   assert.equal(few.A1, 1);
   assert.ok(some.A1 > 0.3 && some.A2 > 0 && some.A1 + some.A2 > 0.99, JSON.stringify(some));
-  assert.ok(Math.abs(all.A1 - 0.1) < 1e-9 && all.A2 > 0.5, JSON.stringify(all));
+  assert.ok(all.A1 === 0 && all.A2 > 0.5 && all.B1 > 0.2, JSON.stringify(all));
   for (const s of [some, all, few]) assert.ok(Math.abs(total(s) - 1) < 1e-9);
   // and it goes back when the next level proves hard
   const hard = mix(firsts(a1, () => true).concat(firsts(of('A2', 20), (i) => i % 3 === 0, 2000)));
   assert.ok(hard.A2 > 0.85 && hard.B1 === 0, JSON.stringify(hard));
+});
+
+test('one mistake lower down does not keep the higher levels away', () => {
+  const est = { A1: { known: 0.8 }, A2: { known: 0.82 }, B1: { known: 0.72 }, B2: { known: 0.54 } };
+  const s = L.shares(est, L.LEVELS);
+  assert.ok(s.B1 > 0.3 && s.B2 > 0.3, JSON.stringify(s));
+  assert.ok(Math.abs(total(s) - 1) < 1e-9);
+  // at 60% the next one starts, at 85% only a tenth is left
+  const two = (known) => L.shares({ ...est, B1: { known } }, ['B1', 'B2']);
+  assert.deepEqual(two(0.6), { B1: 1, B2: 0 });
+  assert.ok(Math.abs(two(0.61).B2 - 0.04) < 1e-9);
+  assert.ok(Math.abs(two(0.9).B1 - 0.1) < 1e-9 && Math.abs(two(0.9).B2 - 0.9) < 1e-9);
 });
 
 test('guessing one in four is not knowing', () => {
@@ -62,11 +74,15 @@ test('the check: short where it is clear, over at the first level that is too ha
   assert.deepEqual([...new Set(check(() => 1, ['A2', 'B2']).map((x) => x.level))], ['A2', 'B2']);
 });
 
-test('the check sets the levels, and what came before it no longer counts', () => {
+test('the check sets the levels, and what came before it counts half', () => {
   const place = L.checkResult(check((l) => (l === 'A1' || l === 'A2' ? 1 : 0)), 5000);
   const s = mix([], place);
   assert.ok(s.A1 === 0 && Math.abs(s.A2 - 0.1) < 1e-9 && s.B1 > 0.89, JSON.stringify(s));
-  assert.deepEqual(mix(firsts(of('A1', 20), () => false), place), s);
+  const known = (right) => L.estimate(firsts(of('A1', 20), right), place, levelOf).A1.known;
+  assert.ok(known(() => true) > 0.9 && known(() => false) < 0.5, 'both the check and the phrases before it');
+  const one = (log) => L.estimate(log, place, levelOf).B1.known;
+  const wrong = () => false;
+  assert.ok(one(firsts(of('B1', 4), wrong, 1000)) > one(firsts(of('B1', 4), wrong, 6000)));
   // the answers after it take over
   const after = mix(firsts(of('A2', 25), (i) => i % 3 === 0, 6000), place);
   assert.ok(after.A2 > 0.8, JSON.stringify(after));
