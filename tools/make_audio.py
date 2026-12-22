@@ -45,6 +45,14 @@ def read_phrases():
         return [json.loads(l.strip().rstrip(',')) for l in f if l.startswith('    {"id"')]
 
 
+def says(text, phrase):
+    """Whether the text is the phrase, but for vowel marks and for و (and)
+    written as a damma on the word before it: ایرانُ ترکیه is read irāno
+    torkiye, where ایران و ترکیه may be read irān va torkiye."""
+    plain = MARKS.sub('', phrase)
+    return MARKS.sub('', text) == plain or MARKS.sub('', text.replace('\u064f ', ' و ')) == plain
+
+
 def wanted():
     """key -> (model, take, text) of every recording there should be."""
     texts = {}
@@ -60,7 +68,7 @@ def wanted():
             key, model, take, text = [x.strip() for x in line.rstrip('\n').split('|')]
             if key not in texts or model not in MODELS:
                 sys.exit('content/audio.txt: ' + line)
-            if text and MARKS.sub('', text) != MARKS.sub('', texts[key]):
+            if text and not says(text, texts[key]):
                 sys.exit(f'content/audio.txt: {key} says "{text}", the phrase "{texts[key]}"')
             out[key] = (model, take, text or texts[key])
     return out
