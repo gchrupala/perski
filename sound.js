@@ -16,7 +16,7 @@
   const CACHE = 'perski-audio'; // sw.js leaves the cache of this name alone
   const IN_MEMORY = 40;
   const SLOW = 0.7;
-  // 0.05 s of silence, played at the first tap: Safari then lets the element
+  // A moment of silence, played at a tap until a recording has played: Safari then lets the element
   // play without one.
   const SILENCE = 'data:audio/wav;base64,UklGRjQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YRAAAACAgICAgICAgICAgICAgICA';
 
@@ -107,7 +107,7 @@
     if (allowed) return;
     el.src = SILENCE;
     el.play().catch(() => {});
-  }, { capture: true, once: true });
+  }, { capture: true });
 
   // Keeps every recording on the device. progress(done, all) after each;
   // resolves with the number that failed.

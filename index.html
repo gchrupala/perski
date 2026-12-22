@@ -262,6 +262,7 @@
   <h1>Perski <span class="fa" lang="fa">پارسی</span></h1>
   <div class="counts" id="counts"></div>
   <button class="link-btn" id="syncFlag" title="Synchronizacja się nie udała: zobacz ustawienia" hidden>⚠ Synchronizacja</button>
+  <button class="icon-btn" id="soundBtn"></button>
   <button class="icon-btn" id="progressBtn" title="Postępy">Postępy</button>
   <button class="icon-btn" id="settingsBtn" title="Ustawienia" aria-label="Ustawienia">⚙</button>
 </header>
@@ -370,7 +371,7 @@ const DEFAULT_SETTINGS = {
   knownKinds: CARDS.KINDS.slice(),
   transcription: 'always', // always | after | never
   retention: 0.9,
-  autoplay: 1, // recordings play by themselves (after an answer; questions at once), 0 = only when tapped
+  autoplay: 1, // 🔊 in the header: recordings play by themselves, 0 = only when tapped
   timeLimit: 0, // seconds, 0 = none
   nextAfter: 4, // seconds, 0 = at once, -1 = wait for "Dalej"
 };
@@ -554,11 +555,14 @@ function say(key, slow = false) {
     card.shownAt = performance.now();
     card.paused = 0;
   };
+  card.played.add(key);
   SOUND.play(key, { slow, ended }).then(
     (secs) => {
+      if (secs != null) card.playEnds = performance.now() + secs * 1000;
       if (secs != null && cur === card && card.state === 'done') stretchNext((secs + 0.7) * 1000);
     },
     (e) => {
+      card.played.delete(key);
       // before the first tap a browser may not let a page play by itself
       if (e && e.name === 'NotAllowedError') return;
       status('Nie udało się odtworzyć nagrania. Sprawdź połączenie i stuknij 🔊.');
@@ -570,8 +574,37 @@ function say(key, slow = false) {
 const quiet = () => document.hidden || !!document.querySelector('dialog[open]');
 const autoplay = () => !!S.settings.autoplay && !deaf() && !quiet();
 
+// Plays a recording by itself, unless the card has played it already.
 function sayAlone(key) {
-  if (autoplay() && SOUND.available(key) && !isBad(key)) say(key);
+  if (autoplay() && !cur.played.has(key) && SOUND.available(key) && !isBad(key)) say(key);
+}
+
+// What a card plays as soon as it is shown: what it asks with, or the phrase
+// on a meaning card. On the others the sound would give away the answer.
+function sayAtOnce() {
+  if (isHeard(cur.kind) || cur.kind === 'q' || cur.kind === 'm') sayAlone(askClip(cur.phrase, cur.kind));
+}
+
+// 🔊 in the header stays on, card after card, until it is tapped off.
+function showSoundBtn() {
+  const on = !!S.settings.autoplay;
+  const btn = $('#soundBtn');
+  btn.textContent = on ? '🔊' : '🔇';
+  btn.setAttribute('aria-pressed', on);
+  btn.setAttribute('aria-label', 'Odtwarzaj nagrania same');
+  btn.title = on ? 'Nagrania odtwarzają się same; stuknij, żeby wyłączyć' : 'Nagrania tylko po stuknięciu; stuknij, żeby odtwarzały się same';
+}
+
+function toggleSound() {
+  S.settings.autoplay = S.settings.autoplay ? 0 : 1;
+  S.settingsAt = now();
+  save();
+  showSoundBtn();
+  if (!S.settings.autoplay) {
+    SOUND.stop();
+    if (cur) cur.playEnds = 0;
+  } else if (cur && cur.state === 'ask') sayAtOnce();
+  else if (cur && cur.state === 'done') sayAlone(cur.phrase.id);
 }
 
 // 🔊 and 🐢 (slower), and with flag a button that marks the recording as bad.
@@ -632,7 +665,7 @@ function showCounts(q) {
   $('#counts').innerHTML =
     `<span class="chip" title="Powtórki i karty w nauce: ${old}, nowe karty: ${q.fresh.length}">Zostało na dziś <b>${left}</b></span>` +
     (speechOff() === 'muted'
-      ? `<button class="chip" id="unmuteBtn" title="Karty mówione odłożone; stuknij, żeby je wznowić">🔇 do ${new Date(mutedUntil()).toLocaleTimeString('pl', { hour: '2-digit', minute: '2-digit' })}</button>`
+      ? `<button class="chip" id="unmuteBtn" title="Karty mówione odłożone; stuknij, żeby je wznowić">🎤 od ${new Date(mutedUntil()).toLocaleTimeString('pl', { hour: '2-digit', minute: '2-digit' })}</button>`
       : '') +
     (deaf()
       ? `<button class="chip" id="undeafBtn" title="Karty ze słuchu odłożone; stuknij, żeby je wznowić">🎧 od ${new Date(deafUntil()).toLocaleTimeString('pl', { hour: '2-digit', minute: '2-digit' })}</button>`
@@ -662,6 +695,7 @@ function startCard(base, keep) {
     paused: 0,
     firstKey: null,
     committed: false,
+    played: new Set(), // the recordings this card has played
     picked: [],
     typed: '',
     isNew: !S.cards[base.id] || S.cards[base.id].type === 'new',
@@ -672,9 +706,7 @@ function startCard(base, keep) {
   startLimit();
   // the recording played after the answer, fetched meanwhile
   if (SOUND.available(p.id)) SOUND.load(p.id).catch(() => {});
-  if (isHeard(cur.kind)) {
-    if (!quiet()) say(askClip(p, cur.kind));
-  } else if (cur.kind === 'q') sayAlone(askClip(p, 'q'));
+  sayAtOnce();
 }
 
 function elapsed() {
@@ -708,6 +740,7 @@ function pause() {
   if (pausedAt != null || !cur) return;
   pausedAt = performance.now();
   SOUND.stop();
+  cur.playEnds = 0;
   clearTimeout(limitTimer);
   const bar = $('.timer div', cardEl);
   if (bar) bar.style.animationPlayState = 'paused';
@@ -717,7 +750,11 @@ function resume() {
   cur.paused += performance.now() - pausedAt;
   pausedAt = null;
   if (cur.state === 'ask') startLimit();
-  if (cur.state === 'ask' && isHeard(cur.kind) && !cur.heard1 && !settingsChanged && !quiet()) say(askClip(cur.phrase, cur.kind));
+  // a heard card interrupted before its recording ended starts it again
+  if (cur.state === 'ask' && isHeard(cur.kind) && !cur.heard1 && !settingsChanged) {
+    cur.played.clear();
+    sayAtOnce();
+  }
 }
 
 function tokenCount(p) {
@@ -788,7 +825,9 @@ function finish() {
   const wait = S.settings.nextAfter;
   if (wait < 0) return;
   const extra = cur.outcome === 'wrong' ? 2 : 0;
-  scheduleNext(Math.max(0.6, wait + extra) * 1000);
+  // what is still playing is heard to its end
+  const playing = (cur.playEnds || 0) - performance.now();
+  scheduleNext(Math.max(600, (wait + extra) * 1000, playing > 0 ? playing + 700 : 0));
 }
 
 function scheduleNext(ms) {
@@ -1415,6 +1454,7 @@ $('#counts').addEventListener('click', (e) => {
   if (e.target.closest('#undeafBtn')) resumeHearing();
 });
 
+$('#soundBtn').addEventListener('click', toggleSound);
 $('#progressBtn').addEventListener('click', () => {
   pause();
   drawProgress(null);
@@ -1638,9 +1678,6 @@ function drawSettings(msg = '') {
       [0, 'bez limitu'], [30, '30 s'], [60, '60 s'], [90, '90 s'],
     ])}</div>
     <h3>Nagrania</h3>
-    <div class="setting" title="Po odpowiedzi całe wyrażenie, a na karcie Pytanie od razu pytanie. Karty ze słuchu odtwarzają się zawsze."><label>Odtwarzanie</label>${select('autoplay', st.autoplay, [
-      [1, 'samo po odpowiedzi'], [0, 'po stuknięciu 🔊'],
-    ])}</div>
     <div id="soundBox">${soundBoxHtml()}</div>
     <h3>Postępy</h3>
     <div class="buttons">
@@ -1664,7 +1701,7 @@ const badKeys = () => Object.keys(S.flags || {}).filter((k) => SOUND.has(k) && i
 function soundBoxHtml() {
   const { kept, all } = SOUND.count();
   const bad = badKeys();
-  return `<p class="explain">Nagrania czyta głos wygenerowany przez AI (ElevenLabs); zdarzają się błędy. Odtworzone zostają na urządzeniu: ${kept} z ${all}.</p>
+  return `<p class="explain">🔊 na górze włącza i wyłącza odtwarzanie: każde nagranie raz na kartę, od razu albo, gdyby zdradzało odpowiedź, po niej. Nagrania czyta głos wygenerowany przez AI (ElevenLabs); zdarzają się błędy. Odtworzone zostają na urządzeniu: ${kept} z ${all}.</p>
     <div class="buttons">
       ${keeping ? `<button class="btn secondary" disabled>Pobieram… ${keeping[0]} z ${keeping[1]}</button>` : kept < all ? '<button class="btn secondary" id="keepSound" title="Żeby działały bez internetu">Pobierz wszystkie (ok. 25 MB)</button>' : ''}
       ${bad.length ? `<button class="btn secondary" id="copyBad">Kopiuj listę złych nagrań (${bad.length})</button>` : ''}
@@ -1820,6 +1857,7 @@ function applyFile() {
     return drawSettings(`Dodano ${added} kart z Anki.`);
   }
   S = withDefaults({ ...data, offset: S.offset });
+  showSoundBtn();
   newGen();
   undoStack.length = 0;
   lastPhrase = null;
@@ -1920,6 +1958,7 @@ async function syncNow() {
       apply: (merged) => {
         S = withDefaults(merged);
         saveHere();
+        showSoundBtn();
         if (!cur || cur.state === 'ask' || cur.state === 'done') showCounts(getQueues());
       },
     });
@@ -2067,6 +2106,7 @@ window.addEventListener('online', () => syncNow());
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
+showSoundBtn();
 nextCard();
 showSync();
 syncNow();

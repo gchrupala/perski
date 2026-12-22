@@ -123,14 +123,14 @@ A spoken card says what to do in a band at its top: read aloud, say it in Persia
 
 A wrong answer shows what was heard and the right answer; "Moja odpowiedź była dobra" counts it as Good and keeps it, as for typed answers, and "Dalej" goes on. Nothing heard: 🎤 can be tapped again. The time limit does not apply.
 
-"Nie mogę teraz mówić" puts the spoken cards away for an hour: this card goes back unanswered, and the header shows "🔇 do <time>", which brings them back when tapped. They do not come either when the browser has no speech recognition (Firefox) or the device is offline, since Chrome's recognition runs on Google's servers. The recognition needs the permission for the microphone.
+"Nie mogę teraz mówić" puts the spoken cards away for an hour: this card goes back unanswered, and the header shows "🎤 od <time>", which brings them back when tapped. They do not come either when the browser has no speech recognition (Firefox) or the device is offline, since Chrome's recognition runs on Google's servers. The recognition needs the permission for the microphone.
 
 ### Recordings
 
 Every phrase and question has a recording (`audio/`), read by an AI voice: ElevenLabs Eleven v3, voice Sarah, chosen by ear among three voices on 20 phrases. It reads Persian without vowel marks, so some words came out wrong. All were checked by a model that writes down what it hears, and about 90 were recorded again with vowel marks (`content/audio.txt`); such a check finds only some of the mistakes.
 
-- After an answer the phrase plays by itself, and on a Pytanie card the question at once ("Odtwarzanie" in the settings: by itself, or only on 🔊). 🐢 plays slower. The next card waits for the recording to end. Before the answer, 🔊 is there only on meaning cards, where it gives nothing away.
-- A heard card plays by itself and shows no text until it is answered. Space or 🔊 plays it again. The time limit does not apply. "Nie mogę teraz słuchać" puts the heard cards away for an hour and stops recordings playing by themselves; "🎧 od <time>" in the header brings them back.
+- 🔊 in the header is a switch that stays on until it is tapped off (🔇), and is kept with the settings. While it is on, each recording plays by itself once a card: at once on heard cards, on meaning cards, and for the question of a Pytanie card; after the answer on the others, where it would give the answer away. While it is off, recordings play only when tapped. 🐢 plays slower. The next card waits for the recording to end.
+- A heard card shows no text until it is answered. Space or 🔊 plays it again. The time limit does not apply. "Nie mogę teraz słuchać" puts the heard cards away for an hour and stops recordings playing by themselves; "🎧 od <time>" in the header brings them back.
 - "Złe nagranie?" marks a recording as bad, after the answer or, once "Cofnij" has brought the card back, before it. On cards that play before the answer it is always there, and marking a heard card then skips it unanswered. A marked recording no longer plays by itself, and its heard card does not come until there is a new take. "Kopiuj listę złych nagrań" in the settings copies the marked ones, to be recorded again. The marks are synced.
 - A recording is kept on the device once played (`sound.js`); "Pobierz wszystkie" in the settings fetches them all (25 MB). Offline, only the heard cards whose recording is on the device come.
 
