@@ -37,7 +37,7 @@ API = 'https://openrouter.ai/api/v1/audio/speech'
 MODELS = {'v3': 'elevenlabs/eleven-v3', 'v4': 'elevenlabs/eleven-v4'}
 VOICE = 'sarah'
 DOLLARS_PER_CHAR = 0.08 / 1000
-MARKS = re.compile('[\u064b-\u0652]')
+MARKS = re.compile('[\u064b-\u0652\u0654]') # with the hamze of an ezafe after ه
 
 
 def read_phrases():
