@@ -225,3 +225,11 @@ test('every phrase and question has a recording of its text as it is now', () =>
   }
   assert.deepEqual(AUDIO, want);
 });
+
+test('words written alike but of another meaning are not shown under a phrase', () => {
+  const words = (id) => PHRASES.find((p) => p.id === id).words;
+  const FISH = 1744532378449;
+  assert.ok(!words('n66').includes(FISH)); // māhi, a month
+  assert.ok(words('a1744532378703').includes(FISH)); // māhi dudi, smoked fish
+  assert.deepEqual(words('n125'), []); // bere, not barre
+});
