@@ -77,7 +77,7 @@ test('new phrases come in the given shares, also as they are started', () => {
   const started = new Set();
   const n = { A1: 0, A2: 0, B1: 0, B2: 0 };
   for (let i = 0; i < 100; i++) {
-    const o = C.sharedOrder(PHRASES, shares, 5, (p) => started.has(p.id));
+    const o = C.newOrder(PHRASES, shares, 5, (p) => started.has(p.id));
     assert.equal(o.size, PHRASES.length);
     const p = PHRASES.filter((x) => !started.has(x.id)).reduce((a, b) => (o.get(a.id) < o.get(b.id) ? a : b));
     started.add(p.id);
@@ -87,11 +87,11 @@ test('new phrases come in the given shares, also as they are started', () => {
 });
 
 test('a level used up gives its places to the nearest one; a level switched off stays away', () => {
-  const o = C.sharedOrder(PHRASES, { A2: 1, B1: 0 }, 5, (p) => p.level === 'A2');
+  const o = C.newOrder(PHRASES, { A2: 1, B1: 0 }, 5, (p) => p.level === 'A2');
   const next = PHRASES.filter((p) => o.has(p.id) && p.level !== 'A2');
   assert.ok(next.length && next.every((p) => p.level === 'B1'));
   assert.ok(PHRASES.filter((p) => p.level === 'A1').every((p) => !o.has(p.id)));
-  const q = C.queues(PHRASES, {}, { levels: ['A2'], kinds: C.KINDS, newPhrases: 10, newExercises: 20, seed: 1, shares: { A2: 1 } }, { items: 0, exercises: 0 }, 1e12);
+  const q = C.queues(PHRASES, {}, { kinds: C.KINDS, newPhrases: 10, newExercises: 20, seed: 1, shares: { A2: 1 } }, { items: 0, exercises: 0 }, 1e12);
   assert.equal(q.fresh.length, 10);
   assert.ok(q.fresh.every((c) => levelOf(C.splitId(c.id).phrase) === 'A2'));
 });

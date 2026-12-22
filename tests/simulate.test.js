@@ -12,7 +12,7 @@ const START = new Date(2026, 11, 7, 9, 0).getTime();
 const MIN = 60000;
 
 function simulate(days, wrongEvery) {
-  const settings = { levels: C.LEVELS, kinds: C.KINDS, newPhrases: 10, newExercises: 20, seed: 5 };
+  const settings = { shares: { A1: 0.1, A2: 0.5, B1: 0.3, B2: 0.1 }, kinds: C.KINDS, newPhrases: 10, newExercises: 20, seed: 5 };
   const cards = {};
   const seen = new Set();
   const perDay = [];

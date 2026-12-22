@@ -32,12 +32,9 @@
  * one a day, those that ask most first: t, heard, spoken, typed, then b and g
  * (EXERCISE_ORDER).
  *
- * New phrases come level by level (A1, A2, B1, B2), in a random order within
- * a level. A level starts once a part of the one before has started
- * (settings.nextLevelAt, NEXT_LEVEL_AT by default: 0 mixes all levels from
- * the start, 1 takes them one after another); then the two mix in proportion
- * to their sizes, as in JęzykiMax. With settings.shares ({ level: share },
- * from level.js) they come in those shares instead (sharedOrder).
+ * New phrases come from each level (A1, A2, B1, B2) in the shares given
+ * (settings.shares, from level.js), in a random order within a level
+ * (newOrder).
  *
  * Works in the browser (window.CARDS) and in Node (require('./cards.js')).
  */
@@ -59,7 +56,6 @@
   const SPOKEN = ['a', 'u', 'q'];
   const HEARD = ['h', 'd', 'o'];
   const LEVELS = ['A1', 'A2', 'B1', 'B2'];
-  const NEXT_LEVEL_AT = 0.5;
   const MAX_TYPED_TOKENS = 3;
   const MAX_SPOKEN_TOKENS = 6;
   const MAX_SPOKEN_GAP_TOKENS = 5;
@@ -173,29 +169,14 @@
     return a;
   }
 
-  // The place of each phrase in the order new phrases come: a number, lower
-  // first. Levels switched off are left out. A level starts once nextAt of
-  // the one before has started.
-  function newOrder(phrases, levelsOn, seed, nextAt = NEXT_LEVEL_AT) {
-    const rng = seeded(seed);
-    const order = new Map();
-    let i = 0;
-    for (const level of LEVELS) {
-      if (!levelsOn.includes(level)) continue;
-      const list = shuffle(phrases.filter((p) => p.level === level), rng);
-      list.forEach((p, j) => order.set(p.id, i * nextAt + j / list.length));
-      i += 1;
-    }
-    return order;
-  }
-
-  // The same with the levels in given shares. started(phrase): whether it has
-  // begun; those come first here, which orders their new exercises. The
+  // The order of the phrases, by id, with the levels in the given shares
+  // ({ level: share }); a level not in them is left out. The same on every
+  // device (seed). started(phrase): whether it has begun; those come first here, which orders their new exercises. The
   // levels of the rest follow a fixed sequence that spreads each evenly
   // (steps of the golden ratio), from the number of phrases started, so that
   // it goes on where it was after each answer. A level used up gives its
   // places to the nearest one, the harder of two.
-  function sharedOrder(phrases, shares, seed, started) {
+  function newOrder(phrases, shares, seed, started) {
     const order = new Map();
     const rng = seeded(seed);
     const on = LEVELS.filter((l) => l in shares);
@@ -204,7 +185,7 @@
       const list = shuffle(phrases.filter((p) => p.level === level), rng);
       return list.filter((p, j) => {
         if (!started(p)) return true;
-        order.set(p.id, -10 + i * NEXT_LEVEL_AT + j / list.length);
+        order.set(p.id, -10 + i / 2 + j / list.length);
         n += 1;
         return false;
       }).reverse();
@@ -234,8 +215,8 @@
   // ---------- today's queues ----------
 
   /*
-   * cards: the saved cards by id; settings: { levels, kinds, newPhrases,
-   * newExercises, seed, nextLevelAt, hide }, hide(phrase, kind) being whether
+   * cards: the saved cards by id; settings: { kinds, newPhrases,
+   * newExercises, seed, shares, hide }, hide(phrase, kind) being whether
    * a card is kept back now (optional); day: { items, exercises } answered today (new
    * phrases and new exercises). Returns the queues of srs.js (learningNow,
    * learningAhead, learningLater, review, fresh) with cards of srs.js, and
@@ -243,12 +224,10 @@
    */
   function queues(phrases, cards, settings, day, now, cfg = SRS.DEFAULTS) {
     const today = SRS.dayIndex(now, cfg.rolloverHour);
-    const order = settings.shares
-      ? sharedOrder(phrases, settings.shares, settings.seed, (p) => kindsOf(p).some((k) => {
-        const c = cards[cardId(p.id, k)];
-        return c && c.type !== 'new';
-      }))
-      : newOrder(phrases, settings.levels, settings.seed, settings.nextLevelAt ?? NEXT_LEVEL_AT);
+    const order = newOrder(phrases, settings.shares, settings.seed, (p) => kindsOf(p).some((k) => {
+      const c = cards[cardId(p.id, k)];
+      return c && c.type !== 'new';
+    }));
     const kindsOn = settings.kinds;
     const learning = [];
     const review = [];
@@ -534,7 +513,6 @@
     SPOKEN,
     HEARD,
     LEVELS,
-    NEXT_LEVEL_AT,
     MAX_TYPED_TOKENS,
     MAX_SPOKEN_TOKENS,
     MAX_SPOKEN_GAP_TOKENS,
@@ -551,7 +529,6 @@
     seeded,
     shuffle,
     newOrder,
-    sharedOrder,
     learned,
     mastered,
     queues,

@@ -15,7 +15,7 @@ const P = [
   { id: 'w5', level: 'B1', theme: 'feelings', fa: 'باید بهش بگم.', tr: 'Bāyad beheš begam.', pl: 'Muszę mu powiedzieć.', words: [],
     gap: { i: 2, wrong: [['گفتم.', 'goftam.'], ['میگم.', 'migam.'], ['بگی.', 'begi.']] } },
 ];
-const SETTINGS = { levels: C.LEVELS, kinds: C.KINDS, newPhrases: 10, newExercises: 20, seed: 7 };
+const SETTINGS = { shares: { A1: 0.4, A2: 0.3, B1: 0.3 }, kinds: C.KINDS, newPhrases: 10, newExercises: 20, seed: 7 };
 const DAY0 = { items: 0, exercises: 0 };
 const NOW = new Date(2026, 11, 6, 10, 0).getTime();
 const DAY = 86400000;
@@ -95,38 +95,6 @@ test('card numbers for the review log', () => {
   assert.equal(C.cardNumber('w1744532337110.z'), 174453233711006);
   assert.equal(C.cardNumber('w1744532337110.q'), 174453233711010);
   assert.equal(C.cardNumber('w1744532337110.o'), 174453233711013);
-});
-
-test('new phrases come level by level, a level starting half way through the one before', () => {
-  const many = [];
-  for (let i = 0; i < 100; i++) many.push({ id: 'x' + i, level: 'A1' });
-  for (let i = 0; i < 100; i++) many.push({ id: 'y' + i, level: 'A2' });
-  const order = C.newOrder(many, C.LEVELS, 1);
-  const sorted = many.slice().sort((a, b) => order.get(a.id) - order.get(b.id));
-  const firstA2 = sorted.findIndex((p) => p.level === 'A2');
-  assert.ok(firstA2 === 50 || firstA2 === 51, String(firstA2));
-  // then about one in two, as the levels are the same size
-  assert.equal(sorted.slice(50, 150).filter((p) => p.level === 'A2').length, 50);
-  assert.ok(sorted.slice(0, 50).every((p) => p.level === 'A1'));
-  const without = C.newOrder(many, ['A2'], 1);
-  assert.equal(without.size, 100);
-});
-
-test('the point where levels mix can be set', () => {
-  const many = [];
-  for (let i = 0; i < 100; i++) many.push({ id: 'x' + i, level: 'A1' });
-  for (let i = 0; i < 100; i++) many.push({ id: 'y' + i, level: 'A2' });
-  const firstA2 = (nextAt) => {
-    const order = C.newOrder(many, C.LEVELS, 1, nextAt);
-    return many.slice().sort((a, b) => order.get(a.id) - order.get(b.id)).findIndex((p) => p.level === 'A2');
-  };
-  assert.ok(firstA2(0) <= 2, String(firstA2(0)));
-  const quarter = firstA2(0.25);
-  assert.ok(quarter === 25 || quarter === 26, String(quarter));
-  assert.equal(firstA2(1), 100);
-  // queues take it from the settings
-  const q = C.queues(many.map((p) => ({ ...p, fa: 'a b', pl: 'a b' })), {}, { ...SETTINGS, nextLevelAt: 1, newPhrases: 100 }, DAY0, NOW);
-  assert.ok(q.fresh.filter((c) => c.start).every((c) => c.id.startsWith('x')));
 });
 
 test('a phrase starts with m; the others follow one a day, those that ask most first', () => {

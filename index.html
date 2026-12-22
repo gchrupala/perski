@@ -367,10 +367,6 @@ const DEFAULT_SETTINGS = {
   newPhrases: 10,
   newExercises: 20,
   levels: ['A1', 'A2', 'B1', 'B2'],
-  // 'auto': new phrases from the levels that fit the learner (level.js); a
-  // number: the part of a level started before the next one comes
-  nextLevelAt: 'auto',
-  autoLevels: 1, // set once 'auto' exists: see withDefaults
   kinds: CARDS.KINDS.slice(),
   knownKinds: CARDS.KINDS.slice(),
   transcription: 'always', // always | after | never
@@ -418,8 +414,7 @@ function withDefaults(s) {
   const known = (s.settings && s.settings.knownKinds) || FIRST_KINDS;
   settings.kinds = settings.kinds.concat(CARDS.KINDS.filter((k) => !known.includes(k) && !settings.kinds.includes(k)));
   settings.knownKinds = CARDS.KINDS.slice();
-  // Settings from before 'auto' get it, once; a fixed point can be chosen again.
-  if (s.settings && !s.settings.autoLevels) settings.nextLevelAt = 'auto';
+  delete settings.nextLevelAt; // the levels adapt (level.js) instead
   return {
     ...base,
     ...s,
@@ -670,7 +665,7 @@ function settingsForQueues() {
   return {
     ...S.settings,
     kinds: kindsNow(),
-    shares: S.settings.nextLevelAt === 'auto' ? levelShares() : null,
+    shares: levelShares(),
     hide: hideCard,
     newPhrases: S.settings.newPhrases + d.extraPhrases,
     newExercises: S.settings.newExercises + d.extraExercises,
@@ -706,7 +701,7 @@ function nextCard() {
   const q = getQueues();
   showCounts(q);
   if (check) return drawCheck();
-  if (!S.log.length && !S.place && !introSeen && S.settings.nextLevelAt === 'auto') return drawIntro();
+  if (!S.log.length && !S.place && !introSeen) return drawIntro();
   const c = CARDS.pickNext(q, lastPhrase);
   if (!c) return showDone(q);
   const { phrase, kind } = CARDS.splitId(c.id);
@@ -781,10 +776,6 @@ function answerCheck(value) {
 
 function endCheck() {
   S.place = LEVEL.checkResult(check.answers, now());
-  if (S.settings.nextLevelAt !== 'auto') {
-    S.settings.nextLevelAt = 'auto';
-    S.settingsAt = now();
-  }
   check.over = true;
   save();
   drawCheckResult();
@@ -1838,7 +1829,7 @@ const KIND_GROUPS = [
 function levelMixText() {
   const est = levelEstimate();
   const known = S.settings.levels.filter((l) => est[l].n).map((l) => `${l} ${percent(est[l].known)}`).join(', ');
-  const mix = S.settings.nextLevelAt === 'auto' && S.settings.levels.length ? `Nowe wyrażenia teraz: ${sharesText()}. ` : '';
+  const mix = S.settings.levels.length ? `Nowe wyrażenia teraz: ${sharesText()}. ` : '';
   return mix + (known ? `Znane od razu (szacunek): ${known}.` : '');
 }
 
@@ -1853,10 +1844,7 @@ function drawSettings(msg = '') {
     <div class="setting"><label>Poziomy</label><div class="checks">${CARDS.LEVELS.map(
       (l) => `<label><input type="checkbox" data-level="${l}"${st.levels.includes(l) ? ' checked' : ''}> ${l} <span class="muted">${counts[l]}</span></label>`
     ).join('')}</div></div>
-    <div class="setting" title="Dopasowane: im więcej nowych wyrażeń poziomu znasz od razu, tym więcej przychodzi z następnego. Albo stały próg: ile poziomu musi być zaczęte, zanim zacznie się następny"><label>Mieszanie poziomów</label>${select('nextLevelAt', st.nextLevelAt, [
-      ['auto', 'dopasowane do Ciebie'], [0, 'od razu'], [0.25, 'po ¼ poziomu'], [0.5, 'po ½ poziomu'], [0.75, 'po ¾ poziomu'], [1, 'bez mieszania'],
-    ])}</div>
-    <div class="setting"><label>Twój poziom</label><button class="btn secondary" id="levelCheck">${S.place ? 'Sprawdź ponownie' : 'Sprawdź'}</button></div>
+    <div class="setting" title="Im więcej nowych wyrażeń poziomu znasz od razu, tym więcej przychodzi z następnego"><label>Twój poziom</label><button class="btn secondary" id="levelCheck">${S.place ? 'Sprawdź ponownie' : 'Sprawdź'}</button></div>
     <p class="explain" id="levelMix">${levelMixText()}</p>
     <div class="setting kinds"><label>Rodzaje kart</label>${KIND_GROUPS.map(
       ([name, kinds, title]) => `<div class="kgroup"${title ? ` title="${esc(title)}"` : ''}><span class="muted">${name}</span><div class="checks">${kinds.map(kindBox).join('')}</div></div>`
@@ -1945,7 +1933,7 @@ $('#settingsBody').addEventListener('change', (e) => {
   const t = e.target;
   const st = S.settings;
   if (t.dataset.set) {
-    const v = t.dataset.set === 'transcription' || t.value === 'auto' ? t.value : Number(t.value);
+    const v = t.tagName === 'SELECT' && t.dataset.set === 'transcription' ? t.value : Number(t.value);
     if (typeof v === 'number' && Number.isNaN(v)) return;
     st[t.dataset.set] = v;
   } else if (t.dataset.level) {
