@@ -46,11 +46,12 @@ def read_phrases():
 
 
 def says(text, phrase):
-    """Whether the text is the phrase, but for vowel marks and for و (and)
-    written as a damma on the word before it: ایرانُ ترکیه is read irāno
-    torkiye, where ایران و ترکیه may be read irān va torkiye."""
-    plain = MARKS.sub('', phrase)
-    return MARKS.sub('', text) == plain or MARKS.sub('', text.replace('\u064f ', ' و ')) == plain
+    """Whether the text is the phrase, but for vowel marks and for spellings
+    that are only read otherwise: و (and, or the object marker joined to a
+    word) written as a damma on the word before (ایرانُ ترکیه, شِکَرُ), a word
+    split after a damma (گُفتُ گوی), and an ezafe after ه written ه‌ی."""
+    pattern = re.escape(text).replace('\u064f\\ ', '\u064f(?: | و |و |)').replace('ه\u200cی', 'ه(?:\u200cی)?')
+    return re.fullmatch(MARKS.sub('', pattern), MARKS.sub('', phrase)) is not None
 
 
 def wanted():
