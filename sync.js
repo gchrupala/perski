@@ -156,6 +156,7 @@
   //   settings, with settingsAt, when they were last changed;
   //   day: today's counts of new cards;
   //   undone: ["<card id>@<time>"], answers taken back with "Cofnij";
+  //   place: the last check of the level ({ at, r }, level.js);
   //   gen, genAt: set when the progress is erased or replaced from a file,
   //     so that the old progress of other devices does not come back.
   // offset (the clock moved for testing) belongs to the device.
@@ -216,6 +217,11 @@
     const flags = { ...(lose.flags || {}) };
     for (const [key, f] of Object.entries(win.flags || {})) if (!flags[key] || f[1] >= flags[key][1]) flags[key] = f;
 
+    // The last check of the level; one from before the progress was erased is
+    // dropped with it.
+    const places = [win.place, lose.place].filter((p, i) => p && (i === 0 || after(p.at)));
+    const place = places.reduce((best, p) => (!best || p.at > best.at ? p : best), null);
+
     const newerSettings = (there.settingsAt || 0) > (here.settingsAt || 0) ? there : here;
     const a = here.day || {};
     const b = there.day || {};
@@ -234,6 +240,7 @@
       log,
       variants,
       flags,
+      place,
       settings: { ...newerSettings.settings },
       settingsAt: newerSettings.settingsAt || 0,
       day,

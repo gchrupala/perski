@@ -288,6 +288,7 @@
 <script src="data/audio.js"></script>
 <script src="sound.js"></script>
 <script src="cards.js"></script>
+<script src="level.js"></script>
 <script src="sync.js"></script>
 <script>
 'use strict';
@@ -366,7 +367,10 @@ const DEFAULT_SETTINGS = {
   newPhrases: 10,
   newExercises: 20,
   levels: ['A1', 'A2', 'B1', 'B2'],
-  nextLevelAt: CARDS.NEXT_LEVEL_AT, // the part of a level started before the next one comes
+  // 'auto': new phrases from the levels that fit the learner (level.js); a
+  // number: the part of a level started before the next one comes
+  nextLevelAt: 'auto',
+  autoLevels: 1, // set once 'auto' exists: see withDefaults
   kinds: CARDS.KINDS.slice(),
   knownKinds: CARDS.KINDS.slice(),
   transcription: 'always', // always | after | never
@@ -385,6 +389,7 @@ function fresh() {
     day: { index: -1, items: 0, exercises: 0, extraPhrases: 0, extraExercises: 0 },
     variants: {},
     flags: {},
+    place: null, // the last check of the level (LEVEL.checkResult)
     undone: [],
     settingsAt: 0,
     offset: 0,
@@ -413,6 +418,8 @@ function withDefaults(s) {
   const known = (s.settings && s.settings.knownKinds) || FIRST_KINDS;
   settings.kinds = settings.kinds.concat(CARDS.KINDS.filter((k) => !known.includes(k) && !settings.kinds.includes(k)));
   settings.knownKinds = CARDS.KINDS.slice();
+  // Settings from before 'auto' get it, once; a fixed point can be chosen again.
+  if (s.settings && !s.settings.autoLevels) settings.nextLevelAt = 'auto';
   return {
     ...base,
     ...s,
@@ -639,11 +646,31 @@ let nextTimer = null;
 let limitTimer = null;
 let pausedAt = null;
 
+// How much of each level is known, worked out again only when it may differ.
+let levelsKnown = null;
+function levelEstimate() {
+  const last = S.log[S.log.length - 1];
+  const key = [S.log.length, last && last[1], S.place && S.place.at, S.gen].join();
+  if (!levelsKnown || levelsKnown.key !== key) {
+    levelsKnown = { key, est: LEVEL.estimate(S.log, S.place, (id) => BY_ID.get(id)?.level) };
+  }
+  return levelsKnown.est;
+}
+const levelShares = () => LEVEL.shares(levelEstimate(), S.settings.levels);
+const percent = (x) => Math.round(x * 100) + '%';
+// "65% A2, 25% B1 i 10% A1"
+function sharesText() {
+  const list = Object.entries(levelShares()).filter(([, x]) => x >= 0.005).sort((a, b) => b[1] - a[1])
+    .map(([l, x]) => `${percent(x)} ${l}`);
+  return list.length > 1 ? list.slice(0, -1).join(', ') + ' i ' + list[list.length - 1] : list.join('');
+}
+
 function settingsForQueues() {
   const d = day();
   return {
     ...S.settings,
     kinds: kindsNow(),
+    shares: S.settings.nextLevelAt === 'auto' ? levelShares() : null,
     hide: hideCard,
     newPhrases: S.settings.newPhrases + d.extraPhrases,
     newExercises: S.settings.newExercises + d.extraExercises,
@@ -678,10 +705,121 @@ function nextCard() {
   SOUND.stop();
   const q = getQueues();
   showCounts(q);
+  if (check) return drawCheck();
+  if (!S.log.length && !S.place && !introSeen && S.settings.nextLevelAt === 'auto') return drawIntro();
   const c = CARDS.pickNext(q, lastPhrase);
   if (!c) return showDone(q);
   const { phrase, kind } = CARDS.splitId(c.id);
   startCard({ id: c.id, kind, phrase: BY_ID.get(phrase), start: !!c.start });
+}
+
+// ---------- the check of the level ----------
+
+// Phrases not started yet, level by level: the learner recalls what each
+// means, looks, and says whether it was known. The cards do not change.
+let check = null; // { answers, asked, phrase, shown }
+let introSeen = false;
+
+function drawIntro() {
+  cur = null;
+  cardEl.innerHTML = `<div class="done">
+    <h2>Od czego zacząć?</h2>
+    <p>Krótkie sprawdzenie, od 5 do 32 wyrażeń, dobierze nowe wyrażenia do Twojego poziomu.</p>
+    <div class="row"><button class="btn" id="checkStart">Sprawdź mój poziom</button><button class="btn secondary" id="introSkip">Zacznij od początku</button></div>
+  </div>`;
+}
+
+function startCheck() {
+  introSeen = true;
+  clearTimers();
+  stopListening();
+  SOUND.stop();
+  cur = null;
+  pausedAt = null;
+  check = { answers: [], asked: new Set() };
+  checkPhrase();
+}
+
+function checkPhrase() {
+  const level = LEVEL.checkNext(check.answers, S.settings.levels.length ? S.settings.levels : CARDS.LEVELS);
+  if (!level) return endCheck();
+  const all = PHRASES.filter((p) => p.level === level && !check.asked.has(p.id));
+  const unseen = all.filter((p) => !CARDS.kindsOf(p).some((k) => S.cards[CARDS.cardId(p.id, k)]));
+  const from = unseen.length ? unseen : all;
+  check.phrase = from[Math.floor(Math.random() * from.length)];
+  check.asked.add(check.phrase.id);
+  check.shown = false;
+  drawCheck();
+  const id = check.phrase.id;
+  if (autoplay() && SOUND.available(id) && !isBad(id)) playCheck(id);
+}
+
+const playCheck = (id, slow = false) => SOUND.play(id, { slow }).catch(() => {});
+
+function drawCheck() {
+  if (check.over) return drawCheckResult();
+  const p = check.phrase;
+  cardEl.innerHTML = `<div class="card-head"><span class="kind">Co to znaczy?</span><span class="badge level">${p.level}</span><span class="spacer"></span><button class="link-btn" id="checkQuit">Przerwij</button></div>
+    <p class="explain">Sprawdzenie poziomu, wyrażenie ${check.answers.length + 1}. Przypomnij sobie znaczenie, a potem je odsłoń.</p>
+    <div class="prompt">${fa(p.fa, 'big')}${showTr('m') || check.shown ? `<div class="tr">${esc(p.tr)}</div>` : ''}${soundHtml(p.id)}
+    ${check.shown
+      ? `<div class="pl big">${esc(p.pl)}</div></div><div class="done" style="padding:0 10px 10px"><div class="row"><button class="btn" data-known="1">Znam</button><button class="btn secondary" data-known="0.5">Prawie</button><button class="btn secondary" data-known="0">Nie znam</button></div>`
+      : '</div><div class="done" style="padding:0 10px 10px"><div class="row"><button class="btn" id="checkShow">Pokaż znaczenie</button></div>'}
+    </div>`;
+}
+
+function showMeaning() {
+  check.shown = true;
+  drawCheck();
+}
+
+function answerCheck(value) {
+  check.answers.push({ level: check.phrase.level, value });
+  SOUND.stop();
+  checkPhrase();
+}
+
+function endCheck() {
+  S.place = LEVEL.checkResult(check.answers, now());
+  if (S.settings.nextLevelAt !== 'auto') {
+    S.settings.nextLevelAt = 'auto';
+    S.settingsAt = now();
+  }
+  check.over = true;
+  save();
+  drawCheckResult();
+}
+
+function drawCheckResult() {
+  const rows = Object.entries(S.place.r).map(([l, [k, n]]) => `<p><b>${l}</b>: ${String(k).replace('.', ',')} z ${n}</p>`).join('');
+  cardEl.innerHTML = `<div class="done"><h2>Twój wynik</h2>${rows}
+    <p>Nowe wyrażenia: ${sharesText()}. Ten podział zmienia się dalej razem z Twoimi odpowiedziami.</p>
+    <div class="row"><button class="btn" id="checkQuit">Do nauki</button></div></div>`;
+}
+
+function quitCheck() {
+  check = null;
+  SOUND.stop();
+  nextCard();
+}
+
+function checkClick(t) {
+  if (t.id === 'checkStart') startCheck();
+  else if (t.id === 'introSkip') { introSeen = true; nextCard(); }
+  else if (!check) return false;
+  else if (t.id === 'checkShow') showMeaning();
+  else if (t.id === 'checkQuit') quitCheck();
+  else if (t.dataset.known) answerCheck(Number(t.dataset.known));
+  else if (t.dataset.play || t.dataset.slow) playCheck(t.dataset.play || t.dataset.slow, !!t.dataset.slow);
+  return true;
+}
+
+function checkKey(e) {
+  if (check.over) {
+    if (e.key === 'Enter') { e.preventDefault(); quitCheck(); }
+  } else if (!check.shown) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showMeaning(); }
+  } else if (/^[1-3]$/.test(e.key)) answerCheck([1, 0.5, 0][Number(e.key) - 1]);
 }
 
 function startCard(base, keep) {
@@ -1395,6 +1533,7 @@ function showDone(q) {
 cardEl.addEventListener('click', (e) => {
   const t = e.target.closest('button');
   if (!t) return;
+  if (checkClick(t)) return;
   if (t.id === 'undoBtn') return undo();
   if (t.id === 'morePhrases') { day().extraPhrases += 5; save(); return nextCard(); }
   if (t.id === 'moreExercises') { day().extraExercises += 10; save(); return nextCard(); }
@@ -1439,6 +1578,7 @@ cardEl.addEventListener('input', (e) => {
 
 document.addEventListener('keydown', (e) => {
   if (document.querySelector('dialog[open]')) return;
+  if (check) return checkKey(e);
   const inInput = e.target.tagName === 'INPUT';
   if ((e.ctrlKey || e.metaKey) && e.key === 'z' && (!inInput || !e.target.value)) {
     e.preventDefault();
@@ -1695,6 +1835,13 @@ const KIND_GROUPS = [
   ['słuchane', CARDS.HEARD, HEARD_EXPLAIN],
 ];
 
+function levelMixText() {
+  const est = levelEstimate();
+  const known = S.settings.levels.filter((l) => est[l].n).map((l) => `${l} ${percent(est[l].known)}`).join(', ');
+  const mix = S.settings.nextLevelAt === 'auto' && S.settings.levels.length ? `Nowe wyrażenia teraz: ${sharesText()}. ` : '';
+  return mix + (known ? `Znane od razu (szacunek): ${known}.` : '');
+}
+
 function drawSettings(msg = '') {
   const st = S.settings;
   const counts = Object.fromEntries(CARDS.LEVELS.map((l) => [l, PHRASES.filter((p) => p.level === l).length]));
@@ -1706,9 +1853,11 @@ function drawSettings(msg = '') {
     <div class="setting"><label>Poziomy</label><div class="checks">${CARDS.LEVELS.map(
       (l) => `<label><input type="checkbox" data-level="${l}"${st.levels.includes(l) ? ' checked' : ''}> ${l} <span class="muted">${counts[l]}</span></label>`
     ).join('')}</div></div>
-    <div class="setting" title="Ile poziomu musi być zaczęte, zanim wyrażenia następnego zaczną przychodzić razem z nim"><label>Mieszanie poziomów</label>${select('nextLevelAt', st.nextLevelAt, [
-      [0, 'od razu'], [0.25, 'po ¼ poziomu'], [0.5, 'po ½ poziomu'], [0.75, 'po ¾ poziomu'], [1, 'bez mieszania'],
+    <div class="setting" title="Dopasowane: im więcej nowych wyrażeń poziomu znasz od razu, tym więcej przychodzi z następnego. Albo stały próg: ile poziomu musi być zaczęte, zanim zacznie się następny"><label>Mieszanie poziomów</label>${select('nextLevelAt', st.nextLevelAt, [
+      ['auto', 'dopasowane do Ciebie'], [0, 'od razu'], [0.25, 'po ¼ poziomu'], [0.5, 'po ½ poziomu'], [0.75, 'po ¾ poziomu'], [1, 'bez mieszania'],
     ])}</div>
+    <div class="setting"><label>Twój poziom</label><button class="btn secondary" id="levelCheck">${S.place ? 'Sprawdź ponownie' : 'Sprawdź'}</button></div>
+    <p class="explain" id="levelMix">${levelMixText()}</p>
     <div class="setting kinds"><label>Rodzaje kart</label>${KIND_GROUPS.map(
       ([name, kinds, title]) => `<div class="kgroup"${title ? ` title="${esc(title)}"` : ''}><span class="muted">${name}</span><div class="checks">${kinds.map(kindBox).join('')}</div></div>`
     ).join('')}${REC ? '' : '<p class="explain">Ta przeglądarka nie rozpoznaje mowy: karty mówione się nie pojawią.</p>'}</div>
@@ -1796,7 +1945,7 @@ $('#settingsBody').addEventListener('change', (e) => {
   const t = e.target;
   const st = S.settings;
   if (t.dataset.set) {
-    const v = t.tagName === 'SELECT' && t.dataset.set === 'transcription' ? t.value : Number(t.value);
+    const v = t.dataset.set === 'transcription' || t.value === 'auto' ? t.value : Number(t.value);
     if (typeof v === 'number' && Number.isNaN(v)) return;
     st[t.dataset.set] = v;
   } else if (t.dataset.level) {
@@ -1809,12 +1958,18 @@ $('#settingsBody').addEventListener('change', (e) => {
   settingsChanged = true;
   S.settingsAt = now();
   save();
+  $('#levelMix').textContent = levelMixText();
 });
 
 $('#settingsBody').addEventListener('click', (e) => {
   const t = e.target.closest('button');
   if (!t) return;
   if (t.id !== 'eraseBtn') eraseArmed = false;
+  if (t.id === 'levelCheck') {
+    settingsChanged = false;
+    $('#settings').close();
+    return startCheck();
+  }
   if (t.id === 'syncNow') return syncNow();
   if (t.id === 'syncOff') return syncOff(t);
   if (t.id === 'saveFile') return saveFile();

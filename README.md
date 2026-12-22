@@ -82,7 +82,8 @@ Writing (`k`) and speaking (`s`) from the Polish were kinds of their own before 
 ### New cards
 
 - Two daily limits: **new phrases** (10 by default), started with their meaning card, and **new exercises** (20), the later kinds of phrases already started. When both are used up, "+5 nowych wyrażeń" and "+10 nowych ćwiczeń" add more for the day.
-- New phrases come level by level, at random within a level. A level starts once half of the one before has started; the two then mix in proportion to their sizes (as in JęzykiMax). The settings move that point ("Mieszanie poziomów"): at once (all levels mix from the start), after a quarter, half or three quarters of the level before, or never (one level after another). Levels can be switched off in the settings; started cards of a level switched off do not come either.
+- New phrases come from the levels that fit the learner ("Mieszanie poziomów": "dopasowane do Ciebie", the default), at random within a level. `level.js` estimates how much of each level is known at first sight, from the last 30 phrases of the level seen for the first time (less what guessing among four gives) and the last level check; a level with no answers yet is taken to be 25 points harder than the one before. The next level starts to come once 60% of a level is known and replaces it at 85%, with a tenth of the new phrases still from the level below. The setting can also hold a fixed point instead: at once (all levels mix from the start), after a quarter, half or three quarters of the level before, or never (one level after another). Levels can be switched off in the settings; started cards of a level switched off do not come either.
+- **Level check** ("Sprawdź" in the settings, offered at the first start): phrases not started yet, from A1 up. The learner recalls the meaning, uncovers it and says "Znam", "Prawie" or "Nie znam". A level takes 5 phrases if all or hardly any are known, otherwise 8, and the check ends with a level of which less than 40% is known, so it takes 5 to 32. It changes no cards. Its answers count twice as much as the first sight of a phrase, and fade as 20 new phrases of the level come after it.
 - Cards due in their learning steps come first; otherwise the next card is drawn at random from today's reviews and new cards, never one of the phrase answered just before unless nothing else is left.
 
 ### Scheduling and ratings
@@ -179,6 +180,7 @@ Loading `anki-progress.json` in the settings adds the Anki cards fa-pl, pl-fa an
 - `index.html`: the page, styles and interface.
 - `cards.js`: the cards of a phrase, what each waits for, today's queues, the answers to pick from, the tiles and the ratings.
 - `persian.js`: the script and the transcription: comparing and folding, and Persian heard by speech recognition (`spoken`).
+- `level.js`: how much of each level is known, the shares of the levels in the new phrases, and the level check.
 - `answer.js`: whether a typed answer (transcription or script) or an answer said aloud is right, nearly right or wrong.
 - `srs.js`: FSRS, from MaxApki.
 - `sound.js`: fetching, keeping and playing the recordings.

@@ -36,7 +36,8 @@
  * a level. A level starts once a part of the one before has started
  * (settings.nextLevelAt, NEXT_LEVEL_AT by default: 0 mixes all levels from
  * the start, 1 takes them one after another); then the two mix in proportion
- * to their sizes, as in JęzykiMax.
+ * to their sizes, as in JęzykiMax. With settings.shares ({ level: share },
+ * from level.js) they come in those shares instead (sharedOrder).
  *
  * Works in the browser (window.CARDS) and in Node (require('./cards.js')).
  */
@@ -188,6 +189,40 @@
     return order;
   }
 
+  // The same with the levels in given shares. started(phrase): whether it has
+  // begun; those come first here, which orders their new exercises. The
+  // levels of the rest follow a fixed sequence that spreads each evenly
+  // (steps of the golden ratio), from the number of phrases started, so that
+  // it goes on where it was after each answer. A level used up gives its
+  // places to the nearest one, the harder of two.
+  function sharedOrder(phrases, shares, seed, started) {
+    const order = new Map();
+    const rng = seeded(seed);
+    const on = LEVELS.filter((l) => l in shares);
+    let n = 0;
+    const left = on.map((level, i) => {
+      const list = shuffle(phrases.filter((p) => p.level === level), rng);
+      return list.filter((p, j) => {
+        if (!started(p)) return true;
+        order.set(p.id, -10 + i * NEXT_LEVEL_AT + j / list.length);
+        n += 1;
+        return false;
+      }).reverse();
+    });
+    const total = left.reduce((a, l) => a + l.length, 0);
+    for (let k = 0; k < total; k++) {
+      let u = ((n + k + 1) * 0.6180339887498949) % 1;
+      let i = on.findIndex((l) => (u -= shares[l]) < 0);
+      if (i < 0) i = on.reduce((best, l, j) => (shares[l] > shares[on[best]] ? j : best), 0);
+      if (!left[i].length) {
+        i = on.map((l, j) => j).filter((j) => left[j].length)
+          .sort((a, b) => Math.abs(a - i) - Math.abs(b - i) || b - a)[0];
+      }
+      order.set(left[i].pop().id, k);
+    }
+    return order;
+  }
+
   function learned(card) {
     return !!card && (card.type === 'review' || card.type === 'relearning');
   }
@@ -208,7 +243,12 @@
    */
   function queues(phrases, cards, settings, day, now, cfg = SRS.DEFAULTS) {
     const today = SRS.dayIndex(now, cfg.rolloverHour);
-    const order = newOrder(phrases, settings.levels, settings.seed, settings.nextLevelAt ?? NEXT_LEVEL_AT);
+    const order = settings.shares
+      ? sharedOrder(phrases, settings.shares, settings.seed, (p) => kindsOf(p).some((k) => {
+        const c = cards[cardId(p.id, k)];
+        return c && c.type !== 'new';
+      }))
+      : newOrder(phrases, settings.levels, settings.seed, settings.nextLevelAt ?? NEXT_LEVEL_AT);
     const kindsOn = settings.kinds;
     const learning = [];
     const review = [];
@@ -511,6 +551,7 @@
     seeded,
     shuffle,
     newOrder,
+    sharedOrder,
     learned,
     mastered,
     queues,
