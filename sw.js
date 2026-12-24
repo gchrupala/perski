@@ -16,6 +16,7 @@ const APP_FILES = [
   './index.html',
   './srs.js',
   './persian.js',
+  './said.js',
   './answer.js',
   './cards.js',
   './sync.js',

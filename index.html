@@ -282,6 +282,7 @@
 
 <script src="srs.js"></script>
 <script src="persian.js"></script>
+<script src="said.js"></script>
 <script src="answer.js"></script>
 <script src="data/phrases.js"></script>
 <script src="data/words.js"></script>
@@ -1078,7 +1079,7 @@ function submitTyped() {
     if (cur.recall) {
       stopListening();
       cur.heard = value;
-      const o = ANSWER.checkRecall(value, cur.phrase.fa, cur.phrase.tr, S.variants[cur.id]);
+      const o = ANSWER.checkRecall(value, cur.phrase.fa, cur.phrase.tr, S.variants[cur.id], cur.phrase.also);
       if (o === 'wrong') {
         cur.state = 'wrong';
         return render();
@@ -1193,11 +1194,12 @@ function listen() {
 function spokenOutcome(heard) {
   const p = cur.phrase;
   const before = S.variants[cur.id] || [];
-  if (cur.kind === 'q') return ANSWER.checkSaid(heard, [p.fa].concat(p.question.answers, before));
+  if (cur.kind === 'q') return ANSWER.checkSpoken(heard, [p.fa].concat(p.question.answers, before));
   if (cur.kind === 'u') {
     if (ANSWER.checkSaid(heard, before) === 'right') return 'right';
     return ANSWER.checkGapSaid(heard, p.fa, PERSIAN.bareToken(PERSIAN.tokens(p.fa)[p.gap.i]));
   }
+  if (cur.kind === 't') return ANSWER.checkSpoken(heard, [p.fa].concat(before), p.also);
   return ANSWER.checkSaid(heard, [p.fa].concat(before));
 }
 

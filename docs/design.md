@@ -228,6 +228,7 @@ The app lives in this repository, apart from MaxApki: it has no rewards, one lan
 | `index.html` | the page, styles and interface |
 | `cards.js` | the cards made from the notes: kinds, ids, what each waits for, the wrong answers |
 | `persian.js` | the script: normalising ی ک and half-spaces, vowel marks, letters by dots and by sound, words of a sentence |
+| `said.js` | whether two sentences are the same but for formal or colloquial forms, the pronoun and the word order |
 | `answer.js` | whether a typed answer, in transcription or script, is right, nearly right or wrong |
 | `srs.js` | FSRS, copied unchanged from MaxApki, with its tests |
 | `backup.js` | the backup on GitHub, copied from MaxApki (file `<person>/perski.json`) |

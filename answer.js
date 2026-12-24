@@ -12,6 +12,7 @@
  *             or ey/e (PERSIAN.loose): rated Hard,
  *   'wrong'   otherwise.
  *
+ * checkSpoken: said from the Polish, so also right in other forms (said.js).
  * checkSaid and checkGapSaid do the same for Persian said
  * aloud, as speech recognition wrote it (see "said aloud" below).
  *
@@ -21,6 +22,7 @@
   'use strict';
 
   const P = typeof module === 'object' && module.exports ? require('./persian.js') : root.PERSIAN;
+  const SAID = typeof module === 'object' && module.exports ? require('./said.js') : root.SAID;
 
   // Spaces do not count (nušejān for nuše jān).
   const joined = (s) => s.replace(/\s+/g, '');
@@ -83,6 +85,15 @@
     return best(heard, (x) => checkOnce(x, accepted));
   }
 
+  // A phrase said from its Polish: also right if only put in another way
+  // (said.js). also: other ways to say it, from content/variants.txt.
+  function checkSpoken(heard, accepted, also = []) {
+    const all = accepted.concat(also);
+    const strict = checkSaid(heard, all);
+    if (strict === 'right') return strict;
+    return best(heard, (x) => (all.some((a) => SAID.same(x, a)) ? 'right' : strict));
+  }
+
   // The recognizer sometimes writes what was said once twice over: then one
   // half of it counts, if that is better.
   function best(heard, f) {
@@ -122,13 +133,18 @@
 
   // A phrase recalled from its Polish and typed, in script or transcription.
   const SCRIPT = /[\u0600-\u06ff]/;
-  function checkRecall(typed, fa, tr, variants = []) {
+  function checkRecall(typed, fa, tr, variants = [], also = []) {
     return SCRIPT.test(typed)
-      ? checkScript(typed, [fa].concat(variants.filter((v) => SCRIPT.test(v))))
+      ? checkRecallScript(typed, [fa].concat(variants.filter((v) => SCRIPT.test(v))), also)
       : check(typed, [tr].concat(variants.filter((v) => !SCRIPT.test(v))));
   }
 
-  const api = { checkRecall, check, checkScript, startsRight, checkSaid, checkGapSaid };
+  function checkRecallScript(typed, right, also) {
+    const o = checkScript(typed, right);
+    return o === 'right' ? o : checkSpoken(typed, right, also) === 'right' ? 'right' : o;
+  }
+
+  const api = { checkRecall, checkSpoken, check, checkScript, startsRight, checkSaid, checkGapSaid };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.ANSWER = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

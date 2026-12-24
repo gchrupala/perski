@@ -37,7 +37,8 @@ A source line is one phrase, its fields separated by " | ":
 content/questions.txt holds questions answered aloud, each for a phrase that
 answers it (the format is at its top); they become the "question" of their
 phrase: { fa, tr, pl, answers, hint, wrong }. content/questions_wrong.txt holds
-the wrong answers of the listening cards (wrong), and content/audio.txt is for
+the wrong answers of the listening cards (wrong), content/variants.txt other
+ways to say a phrase ("also" of the phrase), and content/audio.txt is for
 tools/make_audio.py.
 
 Lines starting with # are comments.
@@ -300,7 +301,7 @@ def read_sources(by_id, by_fa):
 QUESTIONS = 'questions.txt'
 WRONG = 'questions_wrong.txt'
 # The files of content/ that are not lines of phrases.
-NOT_PHRASES = (QUESTIONS, WRONG, 'audio.txt')
+NOT_PHRASES = (QUESTIONS, WRONG, 'audio.txt', 'variants.txt')
 
 
 def read_questions(phrases):
@@ -375,6 +376,23 @@ def read_wrong(phrases):
     return errors
 
 
+def read_variants(phrases):
+    """Adds the other ways to say a phrase of content/variants.txt."""
+    by_pid = {p['id']: p for p in phrases}
+    errors = []
+    with open(os.path.join(ROOT, 'content', 'variants.txt'), encoding='utf-8') as f:
+        for n, line in enumerate(f, 1):
+            if not line.strip() or line.startswith('#'):
+                continue
+            pid, _, rest = (x.strip() for x in line.partition('|'))
+            also = [x.strip() for x in rest.split(';') if x.strip()]
+            if pid not in by_pid or 'also' in by_pid[pid] or not also or re.search('[يىك]', rest):
+                errors.append(f'content/variants.txt:{n}: {line.strip()}')
+            else:
+                by_pid[pid]['also'] = also
+    return errors
+
+
 def covered(phrases):
     return {p['anki'] for p in phrases if 'anki' in p} | {w for p in phrases for w in p['words']}
 
@@ -402,6 +420,7 @@ def main():
         return
     errors += read_questions(phrases)
     errors += read_wrong(phrases)
+    errors += read_variants(phrases)
     if errors:
         sys.exit('\n'.join(errors))
     write_js(phrases)

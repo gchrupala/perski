@@ -189,6 +189,7 @@ test('questions: a few right answers, the question said back not one of them', (
     assert.equal(A.checkSaid(q.fa, right), 'wrong', p.id);
     // an answer with a word added is not one of them
     assert.equal(A.checkSaid(right[right.length - 1] + ' نه', right), 'wrong', p.id);
+    assert.equal(A.checkSpoken(q.fa, right), 'wrong', p.id);
   }
 });
 
@@ -202,6 +203,7 @@ test('the wrong answers of a question heard: three, in their scripts, word for w
       for (const t of tr.split(' ')) assert.match(t, TR_TOKEN, `${p.id}: ${t}`);
       assert.ok((tr.match(/'/g) || []).length >= glottalLetters(fa), `${p.id}: ${fa} / ${tr}`);
       assert.equal(A.checkSaid(fa, [p.fa].concat(answers)), 'wrong', `${p.id}: ${fa}`);
+      assert.equal(A.checkSpoken(fa, [p.fa].concat(answers)), 'wrong', `${p.id}: ${fa}`);
     }
   }
 });
@@ -232,4 +234,26 @@ test('words written alike but of another meaning are not shown under a phrase', 
   assert.ok(!words('n66').includes(FISH)); // māhi, a month
   assert.ok(words('a1744532378703').includes(FISH)); // māhi dudi, smoked fish
   assert.deepEqual(words('n125'), []); // bere, not barre
+});
+
+test('a phrase put in another way is not a phrase with another word or a word missing', () => {
+  const SAID = require('../said.js');
+  const PRONOUN = /^(من|تو|ما|شما|او|اون|اونا|اونها)$/;
+  for (const p of PHRASES) {
+    const t = P.tokens(p.fa);
+    assert.ok(SAID.same(p.fa, p.fa), p.id);
+    if (p.gap) {
+      for (const [w] of p.gap.wrong) {
+        const other = t.map((x, i) => (i === p.gap.i ? w : x)).join(' ');
+        assert.ok(!SAID.same(other, p.fa), `${p.id}: ${other}`);
+      }
+    }
+    if (t.length > 1) {
+      t.forEach((x, i) => {
+        if (i || !PRONOUN.test(x)) assert.ok(!SAID.same(t.filter((_, k) => k !== i).join(' '), p.fa), `${p.id} without ${x}`);
+      });
+    }
+    // what is listed besides is needed
+    for (const a of p.also || []) assert.ok(!SAID.same(a, p.fa), `${p.id}: ${a}`);
+  }
 });

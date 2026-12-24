@@ -117,7 +117,7 @@ Spelling cards are answered in Persian script (`ANSWER.checkScript`). Spaces, ha
 
 ### Spoken answers
 
-A spoken card says what to do in a band at its top: read aloud, say it in Persian, fill the gap, answer the question. 🎤 (or Space) starts listening; the browser's speech recognition (`fa-IR`) stops by itself when the speaking stops, and what it heard is checked (`ANSWER.checkSaid`, `checkGapSaid`). Numbers it writes in digits are read as words, and the object marker it writes apart or formal (کتاب را, کتاب رو) counts as joined (کتابو), as do a few spellings of the same word (یه, یک); spaces, half-spaces and punctuation do not count. Of the recognizer's guesses, the best counts. A phrase it writes twice over counts once.
+A spoken card says what to do in a band at its top: read aloud, say it in Persian, fill the gap, answer the question. 🎤 (or Space) starts listening; the browser's speech recognition (`fa-IR`) stops by itself when the speaking stops, and what it heard is checked (`ANSWER.checkSaid`, `checkGapSaid`). Numbers it writes in digits are read as words, and the object marker it writes apart or formal (کتاب را, کتاب رو) counts as joined (کتابو), as do a few spellings of the same word (یه, یک); spaces, half-spaces and punctuation do not count. Of the recognizer's guesses, the best counts. A phrase it writes twice over counts once. A phrase said from its Polish, and the answer to a question, may also be put in another way: formal or colloquial (مادرم پرستار است for مامانم پرستاره), with or without the subject pronoun, with a word of time or a preposition in another place (`said.js`), or with the other words listed in `content/variants.txt`.
 
 - Reading aloud and translation: the whole phrase. Different only in the hamze or the madda: nearly right.
 - The gap: the whole sentence, the missing word alone, or the word with words of the sentence around it (ساعت ده) are right; the word in another sentence is nearly right.
@@ -181,6 +181,7 @@ Loading `anki-progress.json` in the settings adds the Anki cards fa-pl, pl-fa an
 - `cards.js`: the cards of a phrase, what each waits for, today's queues, the answers to pick from, the tiles and the ratings.
 - `persian.js`: the script and the transcription: comparing and folding, and Persian heard by speech recognition (`spoken`).
 - `level.js`: how much of each level is known, the shares of the levels in the new phrases, and the level check.
+- `said.js`: whether two Persian sentences are the same but for the way they are put.
 - `answer.js`: whether a typed answer (transcription or script) or an answer said aloud is right, nearly right or wrong.
 - `srs.js`: FSRS, from MaxApki.
 - `sound.js`: fetching, keeping and playing the recordings.
@@ -189,7 +190,7 @@ Loading `anki-progress.json` in the settings adds the Anki cards fa-pl, pl-fa an
 - `data/words.js`: the words of the deck and of the lessons that the phrases use; made by `tools/anki_import.py words data/anki.json data/phrases.js`.
 - `audio/`, `data/audio.js`: the recordings and the list of their versions; made by `tools/make_audio.py`.
 - `data/anki.json`: the notes of the Anki deck, cleaned up; made by `tools/anki_import.py notes Perski.apkg` (HTML and invisible marks removed, Arabic ي ك replaced, the few *č* and *ʼ* of the deck written *c* and ', duplicates merged, and 129 notes corrected: typing mistakes, compounds joined with a half-space, and the ʿeyn and hamze made to agree between script and transcription (`FIXES` in the tool).
-- `content/*.txt`: the phrases, as written, `content/questions.txt` the questions, `content/questions_wrong.txt` the wrong answers to them when heard, and `content/audio.txt` the recordings made in another way; see [Content](#content).
+- `content/*.txt`: the phrases, as written, `content/questions.txt` the questions, `content/questions_wrong.txt` the wrong answers to them when heard, `content/variants.txt` other ways to say a phrase, and `content/audio.txt` the recordings made in another way; see [Content](#content).
 - `tools/build_phrases.py`: makes `data/phrases.js` from `content/` and lists the notes left.
 - `tools/make_audio.py`: records the phrases; see [Recordings](#recordings).
 - `tools/anki_import.py`: reads the Anki deck (notes, words, progress).
