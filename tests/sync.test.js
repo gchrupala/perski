@@ -164,3 +164,12 @@ test('gitHubRemote: calls and errors', async () => {
   const offline = SYNC.gitHubRemote({ repo: 'o/r', token: 't', path: 'p/perski.json', fetch: async () => { throw new TypeError('offline'); } });
   await assert.rejects(offline.pull(), (e) => e.kind === 'network');
 });
+
+test('merge: words asked for and phrases to come first, the one changed last wins', () => {
+  const here = progress({ wishes: { a: [10, 'x', '', true] }, first: { p: [10, true] } });
+  const there = progress({ wishes: { a: [20, 'x', '', false], b: [5, 'y', '', true] } });
+  for (const m of [SYNC.mergeProgress(here, there), SYNC.mergeProgress(there, here)]) {
+    assert.deepEqual(m.wishes, { a: [20, 'x', '', false], b: [5, 'y', '', true] });
+    assert.deepEqual(m.first, { p: [10, true] });
+  }
+});

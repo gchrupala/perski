@@ -216,7 +216,9 @@
 
   /*
    * cards: the saved cards by id; settings: { kinds, newPhrases,
-   * newExercises, seed, shares, hide }, hide(phrase, kind) being whether
+   * newExercises, seed, shares, first, hide }, first being ids of phrases
+   * that come before all others, also from a level switched off (optional),
+   * and hide(phrase, kind) whether
    * a card is kept back now (optional); day: { items, exercises } answered today (new
    * phrases and new exercises). Returns the queues of srs.js (learningNow,
    * learningAhead, learningLater, review, fresh) with cards of srs.js, and
@@ -228,6 +230,7 @@
       const c = cards[cardId(p.id, k)];
       return c && c.type !== 'new';
     }));
+    (settings.first || []).forEach((id, i, all) => order.set(id, i - all.length - 100));
     const kindsOn = settings.kinds;
     const learning = [];
     const review = [];

@@ -12,6 +12,9 @@
  * it was then, so that a phrase changed since can be told. A report that is
  * dealt with (data/fixed.js) no longer stands.
  *
+ * A word asked for is wishes[id] = [time, word, note, on]; phrases to come
+ * before the others are first[phrase id] = [time, on].
+ *
  * Works in the browser (window.BROWSE) and in Node (require('./browse.js')).
  */
 (function (root) {
@@ -19,7 +22,7 @@
 
   const P = typeof module === 'object' && module.exports ? require('./persian.js') : root.PERSIAN;
 
-  const { FIXED } = typeof module === 'object' && module.exports ? require('./data/fixed.js') : root.PERSKI_FIXED;
+  const { FIXED, ADDED } = typeof module === 'object' && module.exports ? require('./data/fixed.js') : root.PERSKI_FIXED;
 
   const plain = (s) => s.toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/[.,?!;:"„”«»()…]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -65,7 +68,24 @@
       .sort((a, b) => b.at - a.at);
   }
 
-  const api = { find, print, stands, reports };
+  // The words asked for that are not in the app yet, newest first.
+  function wanted(wishes, added = ADDED) {
+    return Object.entries(wishes || {})
+      .filter(([id, w]) => w[3] && !Object.hasOwn(added, id))
+      .map(([id, [at, word, note]]) => ({ id, at, word, note }))
+      .sort((a, b) => b.at - a.at);
+  }
+
+  // The phrases that come before the others, in this order: those picked and
+  // those added on request, oldest first.
+  function firstOnes(first, wishes, added = ADDED) {
+    const at = new Map();
+    for (const [id, w] of Object.entries(wishes || {})) if (w[3]) for (const p of added[id] || []) at.set(p, w[0]);
+    for (const [id, [time, on]] of Object.entries(first || {})) if (on) at.set(id, time);
+    return [...at].sort((a, b) => a[1] - b[1]).map(([id]) => id);
+  }
+
+  const api = { wanted, firstOnes, find, print, stands, reports };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.BROWSE = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

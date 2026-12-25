@@ -38,3 +38,13 @@ test('the errors dealt with are of phrases there are, with a time', () => {
   const { FIXED } = require('../data/fixed.js');
   for (const [id, time] of Object.entries(FIXED)) assert.ok(BY_ID.has(id) && time > Date.parse('2026-12-01'), id);
 });
+
+test('words asked for: listed until they are added, their phrases then come first', () => {
+  const wishes = { w1: [10, 'čatr', '', true], w2: [30, 'šir', 'lew', true], w3: [20, 'x', '', false] };
+  const added = { w1: ['p1', 'p2'], w3: ['p3'] };
+  assert.deepEqual(B.wanted(wishes, {}).map((w) => w.id), ['w2', 'w1']);
+  assert.deepEqual(B.wanted(wishes, added), [{ id: 'w2', at: 30, word: 'šir', note: 'lew' }]);
+  assert.deepEqual(B.firstOnes({ p9: [5, true], p8: [6, false] }, wishes, added), ['p9', 'p1', 'p2']);
+  assert.deepEqual([B.wanted(undefined), B.firstOnes(undefined, undefined)], [[], []]);
+  for (const ids of Object.values(require('../data/fixed.js').ADDED)) for (const id of ids) assert.ok(BY_ID.has(id), id);
+});

@@ -278,6 +278,9 @@
   .detail dt { color: var(--muted); font-size: 13px; margin-top: 6px; }
   .detail dd { margin: 0; }
   .detail dd .fa { font-size: 18px; }
+  #wish input { width: 100%; padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; margin: 8px 0 0; }
+  .wished { display: flex; align-items: baseline; gap: 8px; border-bottom: 1px solid #efe9dc; padding: 8px 2px; }
+  .wished > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
   #report textarea { width: 100%; min-height: 6em; padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; font: inherit; color: inherit; resize: vertical; margin-top: 8px; }
   #syncFlag { color: var(--bad); }
 </style>
@@ -309,6 +312,11 @@
 <dialog id="browse">
   <div class="dlg-head"><h2>Wyrażenia</h2><button class="link-btn" data-close>Zamknij</button></div>
   <div class="dlg-body" id="browseBody"></div>
+</dialog>
+
+<dialog id="wish">
+  <div class="dlg-head"><h2>Dodaj wyrażenie</h2><button class="link-btn" data-close>Anuluj</button></div>
+  <div class="dlg-body" id="wishBody"></div>
 </dialog>
 
 <dialog id="report">
@@ -424,7 +432,9 @@ function fresh() {
     day: { index: -1, items: 0, exercises: 0, extraPhrases: 0, extraExercises: 0 },
     variants: {},
     flags: {},
-    notes: {}, // errors reported (browse.js)
+    notes: {}, // errors reported, words asked for, phrases to come first (browse.js)
+    wishes: {},
+    first: {},
     place: null, // the last check of the level (LEVEL.checkResult)
     undone: [],
     settingsAt: 0,
@@ -706,6 +716,7 @@ function settingsForQueues() {
     ...S.settings,
     kinds: kindsNow(),
     shares: levelShares(),
+    first: BROWSE.firstOnes(S.first, S.wishes).filter((id) => BY_ID.has(id)),
     hide: hideCard,
     newPhrases: S.settings.newPhrases + d.extraPhrases,
     newExercises: S.settings.newExercises + d.extraExercises,
@@ -734,6 +745,8 @@ function showCounts(q) {
       : '');
 }
 
+let learnNow = null; // the phrase picked with "Ucz się teraz"
+
 function nextCard() {
   clearTimers();
   stopListening();
@@ -742,7 +755,9 @@ function nextCard() {
   showCounts(q);
   if (check) return drawCheck();
   if (!S.log.length && !S.place && !introSeen) return drawIntro();
-  const c = CARDS.pickNext(q, lastPhrase);
+  const now1 = learnNow && q.fresh.find((x) => x.start && CARDS.splitId(x.id).phrase === learnNow);
+  learnNow = null;
+  const c = now1 || CARDS.pickNext(q, lastPhrase);
   if (!c) return showDone(q);
   const { phrase, kind } = CARDS.splitId(c.id);
   startCard({ id: c.id, kind, phrase: BY_ID.get(phrase), start: !!c.start });
@@ -1660,7 +1675,7 @@ new MutationObserver(() => {
 for (const d of document.querySelectorAll('dialog')) {
   d.addEventListener('click', (e) => {
     // a tap outside does not lose a note being written
-    if ((e.target === d && d.id !== 'report') || e.target.closest('[data-close]')) d.close();
+    if ((e.target === d && d.id !== 'report' && d.id !== 'wish') || e.target.closest('[data-close]')) d.close();
   });
   d.addEventListener('close', () => {
     if (document.querySelector('dialog[open]')) return; // the list, under a report
@@ -1668,7 +1683,7 @@ for (const d of document.querySelectorAll('dialog')) {
     // a heard card whose recording was marked as bad in the list
     if (d.id === 'browse') {
       SOUND.stop();
-      if (cur && cur.state === 'ask' && hideCard(cur.phrase, cur.kind)) nextCard();
+      if (learnNow || (cur && cur.state === 'ask' && hideCard(cur.phrase, cur.kind))) nextCard();
     }
     if (d.id === 'settings' && settingsChanged) {
       settingsChanged = false;
@@ -1915,13 +1930,14 @@ $('#reportBody').addEventListener('click', (e) => {
 const BROWSE_STEP = 40;
 const browsing = { q: '', level: '', theme: '', which: '', n: BROWSE_STEP, open: null, msg: '' };
 const WHICH = [
-  ['', 'wszystkie'], ['started', 'zaczęte'], ['new', 'niezaczęte'], ['noted', 'zgłoszone'], ['bad', 'złe nagranie'],
+  ['', 'wszystkie'], ['started', 'zaczęte'], ['new', 'niezaczęte'], ['first', 'przyjdą najpierw'], ['wished', 'czekają na dodanie'], ['noted', 'zgłoszone'], ['bad', 'złe nagranie'],
 ];
 
 function browseList() {
   const { q, level, theme, which } = browsing;
   let list = PHRASES;
   if (which === 'noted') list = BROWSE.reports(S.notes, BY_ID).map((r) => r.phrase);
+  if (which === 'first') list = BROWSE.firstOnes(S.first, S.wishes).map((id) => BY_ID.get(id)).filter(Boolean);
   if (which === 'bad') {
     const bad = new Set(badKeys().map((k) => k.replace(/^q-/, '')));
     list = list.filter((p) => bad.has(p.id));
@@ -1944,11 +1960,13 @@ function drawBrowse() {
       ${pick('theme', 'Temat', [['', 'każdy temat']].concat(Object.entries(THEMES)))}
       ${pick('which', 'Które', WHICH)}
     </div>
+    <div class="buttons"><button class="btn secondary" id="wishBtn">+ Dodaj wyrażenie</button></div>
     <div id="found"></div>`;
   drawFound();
 }
 
 function drawFound() {
+  if (browsing.which === 'wished') return drawWishes();
   const list = browseList();
   const noted = BROWSE.reports(S.notes, BY_ID);
   const changed = new Set(noted.filter((r) => r.changed).map((r) => r.phrase.id));
@@ -1985,7 +2003,80 @@ function browseDetail(p) {
     if (q.wrong) rows.push(['Złe odpowiedzi', q.wrong.map(pair).join('<br>')]);
   }
   return `<div class="detail"><dl>${rows.filter(([, x]) => x).map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>
-    <div class="sound-status" id="browseStatus" role="status"></div>${reportBtn(p.id)}</div>`;
+    <div class="sound-status" id="browseStatus" role="status"></div>${phraseStage(p) ? '' : `<button class="btn" data-learn="${esc(p.id)}">Ucz się teraz</button>`} ${reportBtn(p.id)}</div>`;
+}
+
+// The phrase comes at once, besides the new ones of the day, and its other
+// cards before those of the rest.
+function learnFirst(id) {
+  S.first = { ...S.first, [id]: [now(), true] };
+  const d = day();
+  d.extraPhrases = Math.max(d.extraPhrases + 1, d.items + 1 - S.settings.newPhrases);
+  save();
+  const ready = getQueues().fresh.some((x) => x.start && CARDS.splitId(x.id).phrase === id);
+  if (!ready) {
+    $('#browseStatus').textContent = 'Włącz w ustawieniach karty Znaczenie albo Tłumaczenie, żeby zacząć.';
+    return;
+  }
+  learnNow = id;
+  $('#browse').close();
+}
+
+// ---------- words asked for ----------
+
+function openWish() {
+  $('#wishBody').innerHTML = `
+    <input id="wishWord" dir="auto" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200" aria-label="Słowo albo wyrażenie" placeholder="Słowo albo zdanie: čatr, چتر, parasol" value="${esc(browsing.q)}">
+    <input id="wishNote" dir="auto" autocomplete="off" maxlength="500" aria-label="Notatka" placeholder="Znaczenie, gdzie padło (nieobowiązkowo)">
+    <p class="explain" id="wishSame" role="status"></p>
+    <div class="buttons"><button class="btn" id="wishSave">Zapisz</button></div>
+    <p class="explain">Karty nie powstaną od razu: słowo czeka na liście „czekają na dodanie”. Gdy znajdzie się w aplikacji, przyjdzie przed innymi nowymi.</p>`;
+  $('#wish').showModal();
+  $('#wishWord').focus();
+  showSame();
+}
+
+// What the app has with this word already.
+function showSame() {
+  const q = $('#wishWord').value.trim();
+  const list = q.length > 1 ? BROWSE.find(PHRASES, q) : [];
+  $('#wishSame').innerHTML = list.length && list.length < PHRASES.length
+    ? `Już jest (${list.length}): ${list.slice(0, 3).map((p) => `${fa(p.fa)} ${esc(p.pl)}`).join(' · ')}` : '';
+}
+
+$('#wishBody').addEventListener('input', (e) => { if (e.target.id === 'wishWord') showSame(); });
+
+function saveWish() {
+  const word = $('#wishWord').value.trim();
+  if (!word) return $('#wishWord').focus();
+  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  S.wishes = { ...S.wishes, [id]: [now(), word, $('#wishNote').value.trim(), true] };
+  save();
+  $('#wish').close();
+  browsing.msg = `Zapisane: ${word}`;
+  drawFound();
+  browsing.msg = '';
+}
+
+$('#wishBody').addEventListener('click', (e) => { if (e.target.closest('#wishSave')) saveWish(); });
+$('#wishBody').addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return;
+  e.preventDefault();
+  saveWish();
+});
+
+function drawWishes() {
+  const list = BROWSE.wanted(S.wishes);
+  $('#found').innerHTML = `
+    <div class="found"><span role="status">${list.length ? `Czekają: ${list.length}` : 'Nic nie czeka na dodanie.'}</span>
+      ${list.length ? '<button class="link-btn" id="copyWishes">Kopiuj wszystkie</button>' : ''} <span>${esc(browsing.msg)}</span></div>
+    ${list.map((w) => `<div class="wished"><div><bdi>${esc(w.word)}</bdi>${w.note ? `<div class="meta muted">${esc(w.note)}</div>` : ''}</div><button class="link-btn" data-unwish="${esc(w.id)}">Usuń</button></div>`).join('')}`;
+}
+
+function copyWishes() {
+  const text = BROWSE.wanted(S.wishes).map((w) => [w.id, w.word, w.note].join(' | ')).join('\n');
+  const done = (msg) => { browsing.msg = msg; drawFound(); browsing.msg = ''; };
+  navigator.clipboard.writeText(text).then(() => done('Skopiowano.'), () => done('Nie udało się skopiować.'));
 }
 
 function copyNotes() {
@@ -2029,6 +2120,15 @@ $('#browseBody').addEventListener('click', (e) => {
   }
   if (t.id === 'browseMore') { browsing.n += BROWSE_STEP; return drawFound(); }
   if (t.id === 'copyNotes') return copyNotes();
+  if (t.id === 'wishBtn') return openWish();
+  if (t.id === 'copyWishes') return copyWishes();
+  if (t.dataset.learn) return learnFirst(t.dataset.learn);
+  if (t.dataset.unwish) {
+    const w = S.wishes[t.dataset.unwish];
+    S.wishes = { ...S.wishes, [t.dataset.unwish]: [now(), w[1], w[2], false] };
+    save();
+    return drawFound();
+  }
 });
 
 // ---------- settings ----------
@@ -2201,10 +2301,10 @@ $('#settingsBody').addEventListener('click', (e) => {
   if (t.id === 'eraseBtn') {
     if (!eraseArmed) { eraseArmed = true; return drawSettings(); }
     eraseArmed = false;
-    const { settings, notes } = S;
+    const { settings, notes, wishes, first } = S;
     S = fresh();
     S.settings = settings;
-    S.notes = notes; // about the phrases, not the progress
+    Object.assign(S, { notes, wishes, first }); // about the phrases, not the progress
     newGen();
     undoStack.length = 0;
     lastPhrase = null;
@@ -2274,7 +2374,7 @@ function applyFile() {
     settingsChanged = true;
     return drawSettings(`Dodano ${added} kart z Anki.`);
   }
-  S = withDefaults({ ...data, offset: S.offset, notes: { ...(data.notes || {}), ...S.notes } });
+  S = withDefaults({ ...data, offset: S.offset, notes: { ...data.notes, ...S.notes }, wishes: { ...data.wishes, ...S.wishes }, first: { ...data.first, ...S.first } });
   showSoundBtn();
   newGen();
   undoStack.length = 0;

@@ -206,3 +206,12 @@ test('ratings', () => {
   assert.equal(C.grade('a', 'override', 2, review, 3), SRS.GOOD);
   assert.throws(() => C.choices('r', P[0], P));
 });
+
+test('phrases to come first: before the other new ones, also from a level switched off', () => {
+  const { PHRASES } = require('../data/phrases.js');
+  const b2 = PHRASES.find((p) => p.level === 'B2').id;
+  const a1 = PHRASES.filter((p) => p.level === 'A1').pop().id;
+  const q = C.queues(PHRASES, {}, { ...SETTINGS, first: [b2, a1] }, { items: 0, exercises: 0 }, 1e12);
+  assert.deepEqual(q.fresh.slice(0, 2).map((c) => C.splitId(c.id).phrase), [b2, a1]);
+  assert.equal(q.fresh.length, SETTINGS.newPhrases);
+});
