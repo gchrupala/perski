@@ -2104,6 +2104,8 @@
     {"id": "n174", "level": "B2", "theme": "proverbs", "fa": "شتر دیدی، ندیدی.", "tr": "Šotor didi, nadidi.", "pl": "Nic nie widziałeś, nic nie słyszałeś.", "emoji": "🐫", "words": [1744532378989], "gap": {"i": 0, "wrong": [["گربه", "Gorbe"], ["دزد", "Dozd"], ["ماه", "Māh"]]}},
     {"id": "n175", "level": "B1", "theme": "society", "fa": "شب یلدا فال حافظ می‌گیریم.", "tr": "Šabe yaldā fāle Hāfez migirim.", "pl": "W noc Yaldy wróżymy z Hafeza.", "words": [1750], "gap": {"i": 2, "wrong": [["عکس", "akse"], ["کتاب", "ketābe"], ["درس", "darse"]]}},
     {"id": "n176", "level": "B1", "theme": "leisure", "fa": "برام فال قهوه می‌گیری؟", "tr": "Barām fāle qahve migiri?", "pl": "Powróżysz mi z fusów?", "words": [1750, 1744532378466], "gap": {"i": 2, "wrong": [["چای", "cāy"], ["آب", "āb"], ["شیر", "šir"]]}, "also": ["برای من فال قهوه می‌گیری", "فال قهوه برام می‌گیری"]},
+    {"id": "n177", "level": "B1", "theme": "home", "fa": "از موم شمع درست می‌کنن.", "tr": "Az mum šam' dorost mikonan.", "pl": "Z wosku robi się świece.", "emoji": "🕯️", "words": [1770, 1744532379563], "gap": {"i": 1, "wrong": [["شیشه", "šiše"], ["نمک", "namak"], ["کاغذ", "kāqaz"]]}, "also": ["شمعو از موم درست می‌کنن", "شمع از موم درست می‌شه"]},
+    {"id": "n178", "level": "B1", "theme": "food", "fa": "شکلات توی دستم مثل موم نرم شد.", "tr": "Šokolāt tuye dastam mesle mum narm šod.", "pl": "Czekolada zmiękła mi w ręce jak wosk.", "emoji": "🍫", "words": [1770, 1744532378782], "gap": {"i": 5, "wrong": [["سرد", "sard"], ["تلخ", "talx"], ["خشک", "xošk"]]}},
   ];
   const api = { PHRASES };
   if (typeof module === 'object' && module.exports) module.exports = api;

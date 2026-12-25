@@ -92,3 +92,5 @@ n174 | B2 | proverbs | شتر: گربه=Gorbe; دزد=Dozd; ماه=Māh | fa: ش
 # Asked for in the app.
 n175 | B1 | society | فال: عکس=akse; کتاب=ketābe; درس=darse | fa: شب یلدا فال حافظ می‌گیریم. | tr: Šabe yaldā fāle Hāfez migirim. | pl: W noc Yaldy wróżymy z Hafeza. | new: فال=fāl=wróżba, wróżenie
 n176 | B1 | leisure | قهوه: چای=cāy; آب=āb; شیر=šir | fa: برام فال قهوه می‌گیری؟ | tr: Barām fāle qahve migiri? | pl: Powróżysz mi z fusów?
+n177 | B1 | home | موم: شیشه=šiše; نمک=namak; کاغذ=kāqaz | fa: از موم شمع درست می‌کنن. | tr: Az mum šam' dorost mikonan. | pl: Z wosku robi się świece. | em: 🕯️ | new: موم=mum=wosk
+n178 | B1 | food | نرم: سرد=sard; تلخ=talx; خشک=xošk | fa: شکلات توی دستم مثل موم نرم شد. | tr: Šokolāt tuye dastam mesle mum narm šod. | pl: Czekolada zmiękła mi w ręce jak wosk. | em: 🍫

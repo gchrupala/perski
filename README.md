@@ -18,7 +18,7 @@ To install it on a tablet or phone, the files need an https address, such as Git
 
 ## Content
 
-`data/phrases.js` holds 2078 phrases, written for this app from the Anki deck "Perski" (1902) and from the notes of Persian lessons and words asked for in the app (176):
+`data/phrases.js` holds 2080 phrases, written for this app from the Anki deck "Perski" (1902) and from the notes of Persian lessons and words asked for in the app (178):
 
 | Level | Phrases |
 | --- | --- |
