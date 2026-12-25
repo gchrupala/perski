@@ -41,7 +41,7 @@ v1744532379377 | A2 | food | امتحان: درست=dorost; تموم=tamum; گر
 a1744532379378 | A1 | basics | بپرس: بگیر=begir; بخر=bexar; بدزد=bedozd | fa: ازش بپرس.
 a1744532379379 | A2 | shopping | جدیدشو: بزرگشو=bozorgešo; ارزونشو=arzunešo; قرمزشو=qermezešo
 a1744532379380 | A1 | home | پنجره‌رو: درو=daro; کیفو=kifo; چشماتو=cešmāto | fa: پنجره‌رو ببند.
-a1744532379381 | A1 | basics | عجله: صبر=sabr; گریه=gerye; کار=kār
+a1744532379381 | A1 | basics | زود: آروم=ārum; ساکت=sāket; مواظب=movāzeb | fa: زود باش. | tr: Zud bāš. | pl: Pośpiesz się.
 v1744532379382 | A2 | feelings | من: بچه=bacce; اون=un; ما=mā | fa: سر من داد نزن! | tr: Sare man dād nazan! | pl: Nie krzycz na mnie!
 a1744532379384 | B1 | work | دقت: عجله=ajale; صدا=sedā; لذت=lezzat
 a1744532379385 | A1 | feelings | آروم: زرنگ=zerang; مواظب=movāzeb; خوشحال=xošhāl
@@ -55,7 +55,7 @@ a1744532379392 | A1 | basics | زنگ: سر=sar; پیام=payām; ایمیل=ime
 a1744532379393 | A1 | feelings | خوشت: خوابت=xābet; سردت=sardet; گرمت=garmet
 a1744532379394 | A2 | shopping | نقد: زیاد=ziyād; کم=kam; ایرانی=irāni
 a1744532379395 | A1 | city | دوره: گرونه=gerune; بزرگه=bozorge; شلوغه=šuluqe
-a1744532379396 | A2 | basics | ولش: درستش=dorosteš; تمومش=tamumeš; روشنش=rowšaneš | fa: بی‌خیال. ولش کن.
+a1744532379396 | A2 | basics | ولش: درستش=dorosteš; تمومش=tamumeš; روشنش=rowšaneš | fa: بی‌خیال. ولش کن. | pl: Nieważne. Zostaw to.
 w1744532379397 | B1 | city | مجاز: سخت=saxt; راحت=rāhat; گرون=gerun | fa: اینجا پارک کردن مجاز نیست. | tr: Injā pārk kardan majāz nist. | pl: Tu nie wolno parkować. | em: 🅿️
 w1744532379398 | B1 | people | کله‌پوکه: معلمه=mo'alleme; دکتره=doktore; ایرانیه=Irāniye | fa: اون یه کله‌پوکه. | tr: Un ye kalepuke. | pl: To pusta głowa.
 w1744532379399 | A2 | food | روغن: آب=āb; نمک=namak; شکر=šekar | fa: یه کم روغن بریز توی ماهیتابه. | tr: Ye kam rowqan beriz tuye māhitābe. | pl: Wlej trochę oleju na patelnię.
@@ -117,7 +117,7 @@ a1744532379459 | B1 | basics | اجازه: عیب=eyb; اشکال=eškāl; رب�
 w1744532379460 | A2 | basics | عادیه: خرابه=xarābe; گرونه=gerune; تمومه=tamume | fa: همه چی عادیه. | tr: Hame ci ādiye. | pl: Wszystko jest normalnie.
 v1744532379461 | B1 | feelings | تعجب: گریه=gerye; ناراحت=nārāhat; کیف=keyf | fa: از حرفش تعجب کردم. | tr: Az harfeš ta'ajjob kardam. | pl: Zdziwiły mnie jego słowa. | em: 😮
 w1744532379462 | A2 | food | بیشترشو: همه‌شو=hamašo; نصفشو=nesfešo; اینو=ino | fa: بیشترشو خوردم. | tr: Bištarešo xordam. | pl: Zjadłem większość.
-a1744532379463 | A2 | basics | درست: ارزون=arzun; سخت=saxt; مهم=mohem
+a1744532379463 | A2 | basics | درست: ارزون=arzun; سخت=saxt; مهم=mohem | pl: To się nie zgadza.
 a1744532379464 | A2 | basics | مزاحم: دیر=dir; خسته=xaste; عصبانی=asabāni
 v1744532379465 | B1 | work | تماس: عکس=aks; جشن=jašn; روزه=ruze | fa: لطفاً با ما تماس بگیرین. | tr: Lotfan bā mā tamās begirin. | pl: Prosimy o kontakt. | em: ☎️
 a1744532379466 | B1 | feelings | شوکه: خوشحال=xošhāl; خسته=xaste; ناراحت=nārāhat | em: 😱

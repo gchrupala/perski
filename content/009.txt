@@ -27,7 +27,7 @@ a1744532379498 | A1 | feelings | شوخی: گریه=gerye; کار=kār; فکر=f
 w1744532379499 | B1 | feelings | ازت: ازش=azaš; ازشون=azašun; ازمون=azamun | fa: ازت انتظار نداشتم. | tr: Azat entezār nadāštam. | pl: Nie spodziewałem się tego po tobie.
 a1744532379500 | A2 | basics | لطف: کار=kār; گریه=gerye; عجله=ajale
 w1744532379503 | A2 | home | همه‌جارو: خونه‌رو=xunaro; اتاقو=otāqo; کیفمو=kifamo | fa: همه‌جارو گشتم. | tr: Hamejāro gaštam. | pl: Wszędzie szukałem.
-a1744532379504 | A2 | body | خوب: خسته=xaste; چاق=cāq; پولدار=puldār | em: 🤒
+a1744532379504 | A2 | body | خوب: خسته=xaste; چاق=cāq; پولدار=puldār | pl: Mam nadzieję, że wkrótce wyzdrowiejesz. | em: 🤒
 a1744532379505 | A2 | feelings | غصه: غذا=qazā; سرما=sarmā; گول=gul | fa: غصه نخور.
 a1744532379506 | A2 | basics | کمک: کار=kār; صبر=sabr; گریه=gerye
 w1744532379507 | A2 | basics | دقیقاً: اصلاً=aslan; دیروز=diruz; همیشه=hamiše | fa: دقیقاً همینو می‌خواستم. | tr: Daqiqan hamino mixāstam. | pl: Dokładnie tego chciałem.

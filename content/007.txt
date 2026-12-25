@@ -30,7 +30,7 @@ w1744532379219 | A2 | basics | مزاحم: ناراحت=nārāhat; عصبانی=
 a1744532379220 | A2 | time | وقت: کار=kār; کوچه=kuce; میز=miz
 v1744532379221 | A2 | city | قطار: اتوبوس=otobus; هواپیما=havāpeymā; کشتی=kešti | fa: قطار ساعت هشت حرکت می‌کنه. | tr: Qatār sā'ate hašt harekat mikone. | pl: Pociąg odjeżdża o ósmej. | em: 🚆
 a1744532379222 | B2 | people | تلفن: در=dar; ساعت=sā'at; بچه=bacce | tr: Doxtar hanuz cešmhāyaš rā nabaste bud ke telefon zang zad.
-a1744532379225 | A2 | basics | احتیاج: عادت=ādat; علاقه=alāqe; وقت=vaqt | fa: به کمکت احتیاج دارم. به کمکت نیاز دارم. کمکتو لازم دارم. | tr: Be komaket ehtiyāj dāram. Be komaket niyāz dāram. Komaketo lāzem dāram. | w: 1744532379224
+a1744532379225 | A2 | basics | احتیاج: عادت=ādat; علاقه=alāqe; شک=šak | fa: به کمکت احتیاج دارم. | tr: Be komaket ehtiyāj dāram. | pl: Potrzebuję twojej pomocy. | w: 1744532379224
 a1744532379230 | B2 | time | محض: خاطر=xāter; جای=jāye; زودی=zudi
 v1744532379231 | A2 | food | سفارش: پول=pul; گوش=guš; نشون=nešun | fa: غذا سفارش دادین؟ | tr: Qazā sefāreš dādin? | pl: Zamówiliście już jedzenie?
 w1744532379232 | B1 | people | مجردی: بیداری=bidāri; خسته‌ای=xasteyi; اینجایی=injāyi | fa: هنوز مجردی؟ | tr: Hanuz mojarradi? | pl: Jesteś jeszcze singlem?
@@ -77,14 +77,14 @@ w1744532379279 | B1 | work | کاربردیه: قدیمیه=qadimiye; گرونه
 w1744532379282 | B1 | home | تبر: چاقو=cāqu; دست=dast; قیچی=qeyci | fa: با تبر هیزم شکست. | tr: Bā tabar hizom šekast. | pl: Rąbał drewno siekierą. | em: 🪓
 a1744532379283 | A2 | basics | بسه: خوبه=xube; بیا=biyā; برو=boro | em: ✋
 w1744532379285 | B1 | nature | ریشه‌ی: برگ=barge; شاخه‌ی=šāxeye; میوه‌ی=miveye | fa: ریشه‌ی درخت خیلی عمیقه. | tr: Rišeye deraxt xeyli amiqe. | pl: Korzeń drzewa sięga bardzo głęboko. | em: 🌳
-a1744532379287 | A1 | basics | فرق: ربط=rabt; عیب=eyb; اشکال=eškāl
+a1744532379287 | A1 | basics | فرق: ربط=rabt; عیب=eyb; اشکال=eškāl | pl: Różni się.
 a1744532379289 | B1 | society | سیریلیک: فارسی=fārsi; لاتین=lātin; عربی=arabi | w: الفبا
 w1744532379290 | A2 | people | باباش: مامانش=māmāneš; معلمش=mo'allemeš; بچه‌ها=baccehā | fa: مثه باباش حرف می‌زنه. | tr: Mese bābāš harf mizane. | pl: Mówi jak jego tata.
 w1744532379292 | B1 | society | چادرنشینن: شهرنشینن=šahrnešinan; روستایی‌ان=rustāyiyan; کشاورزن=kešāvarzan | fa: اونا چادرنشینن. | tr: Unā cādornešinan. | pl: Oni są koczownikami. | em: ⛺
 a1744532379294 | A2 | people | منه: توئه=to'e; اونه=une; باباشه=bābāše
 a1744532379295 | A2 | basics | بستگی: فرق=farq; ربط=rabt; عیب=eyb
 a1744532379296 | B1 | basics | کل: واقع=vāqe'; ضمن=zemn; آخر=āxar
-a1744532379297 | A2 | basics | فرقی: کاری=kāri; چیزی=cizi; دردی=dardi
+a1744532379297 | A2 | basics | فرقی: کاری=kāri; چیزی=cizi; دردی=dardi | pl: Wszystko jedno.
 a1744532379300 | A2 | leisure | کمتر: بیشتر=bištar; زودتر=zudtar; دیرتر=dirtar | tr: Man kamtar unjā miram. | pl: Jeżdżę tam rzadziej.
 w1744532379301 | A2 | time | فوریه: مارس=mārs; اوت=ut; ژوئن=žu'an | fa: ژانویه و فوریه خیلی سردن. | tr: Žānviyeo fevriye xeyli sardan. | pl: Styczeń i luty są bardzo zimne.
 w1744532379303 | A2 | society | مارسه: آوریله=āvrile; ژوئنه=žu'ane; اوته=ute | fa: نوروز توی ماه مارسه. | tr: Nowruz tuye māhe mārse. | pl: Nowruz jest w marcu. | em: 🌷

@@ -32,7 +32,7 @@ w1744532379061 | B1 | nature | گل: آب=āb; برف=barf; چاله=cāle | fa:
 a1744532379062 | A2 | basics | دیگه: فردا=fardā; دیروز=diruz; اینجا=injā | tr: Boro dige.
 w1744532379063 | B1 | leisure | خارجی: ایرانی=Irāni; جوون=javun; پیر=pir | fa: خیلی از توریستای خارجی میان اصفهان. | tr: Xeyli az turistāye xāreji miyān Esfahān. | pl: Wielu zagranicznych turystów przyjeżdża do Isfahanu.
 a1744532379064 | A1 | basics | روز: شب=šabe; سفر=safare; هفته‌ی=hafteye | em: ☀️
-a1744532379065 | A2 | people | خوابیده: نشسته=nešaste; رفته=rafte; اومده=umade | fa: اون خوابیده. اون خوابه. اون می‌خوابه. | em: 😴
+a1744532379065 | A2 | people | خوابه: مریضه=marize; خسته‌ست=xastas; بیداره=bidāre | fa: اون خوابه. | tr: Un xābe. | pl: Ona śpi. | em: 😴
 a1744532379066 | B1 | people | مادر: پدر=pedare; خواهر=xāhare; برادر=barādare | fa: مادر خودتو نمی‌شناسی؟
 a1744532379067 | A2 | basics | دیدم: شستم=šostam; زدم=zadam; بریدم=boridam
 w1744532379068 | A2 | shopping | طلاست: نقره‌ست=noqras; آهنه=āhane; چوبه=cube | fa: حلقه‌ش از طلاست. | tr: Halqaš az talāst. | pl: Jej obrączka jest ze złota. | em: 💍
@@ -55,8 +55,8 @@ w1744532379088 | A2 | basics | البته: شاید=šāyad; اگه=age; وقت�
 w1744532379090 | B2 | people | دیگر: اول=avval; آخر=āxar; بعد=ba'd | fa: روز دیگر به دیدنش رفتم. | tr: Ruze digar be didaneš raftam. | pl: Innego dnia poszedłem go odwiedzić.
 a1744532379091 | B1 | basics | متفاوته: شبیهه=šabihe; بهتره=behtare; بزرگ‌تره=bozorgtare | fa: این با اون متفاوته.
 w1744532379092 | A2 | home | سروصدا: بازی=bāzi; گریه=gerye; دعوا=da'vā | fa: بچه‌ها، سروصدا نکنید! | tr: Baccehā, sarosedā nakonid! | pl: Dzieci, nie hałasujcie! | em: 📢
-a1744532379093 | A2 | basics | 2: اسم=esm; جواب=javāb; کار=kār
-a1744532379094 | A2 | basics | منظورت: اسمت=esmet; کارت=kāret; جوابت=javābet
+a1744532379093 | A2 | basics | کلمه: اسم=esm; جواب=javāb; کار=kār | fa: این کلمه یعنی چی؟ | tr: In kalame ya'ni ci? | pl: Co oznacza to słowo?
+a1744532379094 | A2 | basics | منظورت: اسمت=esmet; کارت=kāret; جوابت=javābet | pl: Co masz na myśli?
 w1744532379095 | A2 | shopping | جعبه: کیلو=kilu; تیکه=tike; بشقاب=bošqāb | fa: یه جعبه شیرینی خریدم. | tr: Ye ja'be širini xaridam. | pl: Kupiłem pudełko słodyczy. | em: 🎁
 w1744532379096 | A2 | shopping | مغازه‌ها: مدرسه‌ها=madresehā; بانکا=bānkā; اداره‌ها=edārehā | fa: مغازه‌ها جمعه‌ها تعطیلن. | tr: Maqāzehā jom'ehā ta'tilan. | pl: Sklepy są zamknięte w piątki. | em: 🏪
 w1744532379097 | A2 | leisure | مجله‌ی: کتاب=ketābe; روزنامه‌ی=ruznāmeye; لباس=lebāse | fa: یه مجله‌ی ورزشی خریدم. | tr: Ye majalleye varzeši xaridam. | pl: Kupiłem magazyn sportowy.
@@ -70,7 +70,7 @@ a1744532379105 | A2 | shopping | شماست: منه=mane; اونه=une; ماست
 w1744532379106 | B1 | home | دودکش: پنجره=panjare; آشپزخونه=āšpazxune; ماشین=māšin | fa: از دودکش دود میاد. | tr: Az dudkeš dud miyād. | pl: Z komina leci dym.
 w1744532379107 | A2 | clothes | شلوارک: پالتو=pāltow; دستکش=dastkeš; ژاکت=žākat | fa: تابستونا شلوارک می‌پوشم. | tr: Tābestunā šalvārak mipušam. | pl: Latem noszę szorty. | em: 🩳
 a1744532379108 | B1 | nature | متغیر: آفتابی=āftābi; سرد=sard; خوب=xub | em: 🌦️
-a1744532379110 | A2 | city | 1: ماشین=māšin; اتوبوس=otobus; خیابون=xiyābun | fa: توی صف وایسادم. توی صف می‌ایستم.
+a1744532379110 | A2 | city | صف: ماشین=māšin; اتوبوس=otobus; خیابون=xiyābun | fa: توی صف وایسادم. | tr: Tuye saf vāysādam. | pl: Stoję w kolejce.
 w1744532379111 | B1 | people | پیپ: سیگار=sigār; قلیون=qelyun; نقاشی=naqāši | fa: پدربزرگم پیپ می‌کشید. | tr: Pedarbozorgam pip mikešid. | pl: Mój dziadek palił fajkę.
 w1744532379112 | B1 | people | لخت: خوشحال=xošhāl; گریون=geryun; تنها=tanhā | fa: بچه لخت توی حیاط می‌دوید. | tr: Bacce loxt tuye hayāt midavid. | pl: Goły dzieciak biegał po podwórku.
 w1744532379113 | B1 | home | نردبون: آسانسور=āsānsor; طناب=tanāb; پله=pelle | fa: با نردبون رفت روی بوم. | tr: Bā nardebun raft ruye bum. | pl: Wszedł na dach po drabinie. | em: 🪜
@@ -108,7 +108,7 @@ w1744532379151 | A2 | home | روزنامه: کتاب=ketāb; مجله=majalle; 
 w1744532379152 | B1 | city | معماری: هوای=havāye; بازار=bāzāre; غذای=qazāye | fa: معماری اصفهان معروفه. | tr: Me'māriye Esfahān ma'rufe. | pl: Architektura Isfahanu jest słynna.
 w1744532379153 | B1 | feelings | خوشبخت: پولدار=puldār; ناراحت=nārāhat; مریض=mariz | fa: امیدوارم خوشبخت بشید. | tr: Omidvāram xošbaxt bešid. | pl: Życzę wam, żebyście byli szczęśliwi.
 a1744532379154 | A1 | basics | اشکالی: چیزی=cizi; کاری=kāri; پولی=puli | tr: Eškāli nadāre. | pl: Nie szkodzi.
-a1744532379155 | A1 | basics | داری: هستی=hasti; داره=dāre; دارید=dārid | fa: چند سال داری؟ چند سالته؟ | tr: Cand sāl dāri? Cand sālete?
+a1744532379155 | A1 | basics | سالته: روزته=ruzete; ماهته=māhete; ساعتته=sā'atete | fa: چند سالته؟ | tr: Cand sālete? | pl: Ile masz lat? | w: 1744532379228
 a1744532379156 | A1 | basics | تکرار: صبر=sabr; گوش=guš; فکر=fekr
 w1744532379157 | B1 | leisure | طبیعت: سینما=sinamā; بازار=bāzār; مهمونی=mehmuni | fa: آخر هفته‌ها می‌ریم طبیعت. | tr: Āxare haftehā mirim tabi'at. | pl: W weekendy wyjeżdżamy na łono przyrody. | em: 🌳
 a1744532379159 | B1 | leisure | موسیقی: لباس=lebās; زندگی=zendegi; نقاشی=naqāši | w: 1744532379158

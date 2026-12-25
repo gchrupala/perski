@@ -65,7 +65,7 @@ v1744532379944 | B1 | body | دکتر: معلم=mo'allem; راننده=rānande;
 a1744532379945 | B2 | body | سرطان: بچه=bacce; پول=pul; ماشین=māšin
 a1744532379946 | A2 | leisure | تلویزیونو: فیلمو=filmo; اخبارو=axbāro; اونو=uno | em: 📺
 w1744532379947 | B2 | nature | علفزار: آشپزخونه=āšpazxune; خیابون=xiyābun; مدرسه=madrese | fa: گوسفندا توی علفزار می‌چرن. | tr: Gusfandā tuye alafzār micaran. | pl: Owce pasą się na łące. | em: 🐑
-a1744532379948 | A2 | body | خیس: خسته=xaste; گرسنه=gorosne; چاق=cāq | em: 🌧️
+a1744532379948 | A2 | body | خیس: خسته=xaste; گرسنه=gorosne; چاق=cāq | fa: خیس شدم. | tr: Xis šodam. | pl: Zmokłem. | em: 🌧️
 w1744532379949 | B2 | body | تعادلشو: کیفشو=kifešo; پولشو=pulešo; کارشو=kārešo | fa: تعادلشو از دست داد. | tr: Ta'ādolešo az dast dād. | pl: Stracił równowagę.
 a1744532379950 | B1 | nature | یخه: گرمه=garme; آفتابیه=āftābiye; تابستونه=tābestune | em: 🧊
 a1744532379951 | B2 | nature | معتدل: گرم=garm; خشک=xošk; سرد=sard
