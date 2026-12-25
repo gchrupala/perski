@@ -89,3 +89,6 @@ n172 | B2 | nature | شیب: رنگ=range; هوای=havāye; اسم=esme | fa: �
 # Proverbs
 n173 | B2 | proverbs | کهنه: تازه=tāze; آشپز=āšpaz; میوه=mive | fa: نو که آمد به بازار، کهنه شود دل‌آزار. | tr: Now ke āmad be bāzār, kohne šavad delāzār. | pl: Gdy pojawia się nowe, stare idzie w kąt.
 n174 | B2 | proverbs | شتر: گربه=Gorbe; دزد=Dozd; ماه=Māh | fa: شتر دیدی، ندیدی. | tr: Šotor didi, nadidi. | pl: Nic nie widziałeś, nic nie słyszałeś. | em: 🐫
+# Asked for in the app.
+n175 | B1 | society | فال: عکس=akse; کتاب=ketābe; درس=darse | fa: شب یلدا فال حافظ می‌گیریم. | tr: Šabe yaldā fāle Hāfez migirim. | pl: W noc Yaldy wróżymy z Hafeza. | new: فال=fāl=wróżba, wróżenie
+n176 | B1 | leisure | قهوه: چای=cāy; آب=āb; شیر=šir | fa: برام فال قهوه می‌گیری؟ | tr: Barām fāle qahve migiri? | pl: Powróżysz mi z fusów?

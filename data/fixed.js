@@ -16,6 +16,7 @@
     a1744532379297: Date.parse('2026-12-25T11:25:25.021Z'),
   };
   const ADDED = {
+    my37s401aayv: ['n175', 'n176'],
   };
   if (typeof module === 'object' && module.exports) module.exports = { FIXED, ADDED };
   else root.PERSKI_FIXED = { FIXED, ADDED };

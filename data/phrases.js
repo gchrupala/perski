@@ -2102,6 +2102,8 @@
     {"id": "n172", "level": "B2", "theme": "nature", "fa": "شیب این کوه خیلی تنده.", "tr": "Šibe in kuh xeyli tonde.", "pl": "Zbocze tej góry jest bardzo strome.", "emoji": "⛰️", "words": [1720, 1744532379258], "gap": {"i": 0, "wrong": [["رنگ", "Range"], ["هوای", "Havāye"], ["اسم", "Esme"]]}},
     {"id": "n173", "level": "B2", "theme": "proverbs", "fa": "نو که آمد به بازار، کهنه شود دل‌آزار.", "tr": "Now ke āmad be bāzār, kohne šavad delāzār.", "pl": "Gdy pojawia się nowe, stare idzie w kąt.", "words": [1744532378747], "gap": {"i": 5, "wrong": [["تازه", "tāze"], ["آشپز", "āšpaz"], ["میوه", "mive"]]}},
     {"id": "n174", "level": "B2", "theme": "proverbs", "fa": "شتر دیدی، ندیدی.", "tr": "Šotor didi, nadidi.", "pl": "Nic nie widziałeś, nic nie słyszałeś.", "emoji": "🐫", "words": [1744532378989], "gap": {"i": 0, "wrong": [["گربه", "Gorbe"], ["دزد", "Dozd"], ["ماه", "Māh"]]}},
+    {"id": "n175", "level": "B1", "theme": "society", "fa": "شب یلدا فال حافظ می‌گیریم.", "tr": "Šabe yaldā fāle Hāfez migirim.", "pl": "W noc Yaldy wróżymy z Hafeza.", "words": [1750], "gap": {"i": 2, "wrong": [["عکس", "akse"], ["کتاب", "ketābe"], ["درس", "darse"]]}},
+    {"id": "n176", "level": "B1", "theme": "leisure", "fa": "برام فال قهوه می‌گیری؟", "tr": "Barām fāle qahve migiri?", "pl": "Powróżysz mi z fusów?", "words": [1750, 1744532378466], "gap": {"i": 2, "wrong": [["چای", "cāy"], ["آب", "āb"], ["شیر", "šir"]]}, "also": ["برای من فال قهوه می‌گیری", "فال قهوه برام می‌گیری"]},
   ];
   const api = { PHRASES };
   if (typeof module === 'object' && module.exports) module.exports = api;
