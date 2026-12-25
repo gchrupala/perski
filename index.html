@@ -326,6 +326,7 @@
 <script src="sound.js"></script>
 <script src="cards.js"></script>
 <script src="level.js"></script>
+<script src="data/fixed.js"></script>
 <script src="browse.js"></script>
 <script src="sync.js"></script>
 <script>
@@ -1867,7 +1868,7 @@ $('#progressBody').addEventListener('click', (e) => {
 
 const noteOf = (id) => {
   const n = (S.notes || {})[id];
-  return n && n[2] ? n : null;
+  return BROWSE.stands(id, n) ? n : null;
 };
 
 function reportBtn(id) {
@@ -1891,7 +1892,7 @@ function openReport(id, kind = '', hidden = false) {
       : `<div class="detail">${fa(p.fa)}<div class="tr">${esc(p.tr)}</div><div>${esc(p.pl)}</div></div>`}
     <textarea id="reportText" aria-label="Co jest nie tak" placeholder="Co jest nie tak? Np. złe tłumaczenie, słówko, transkrypcja, odpowiedzi do wyboru">${esc(n ? n[1] : '')}</textarea>
     <div class="buttons"><button class="btn" id="reportSave">Zapisz zgłoszenie</button>${n ? '<button class="btn secondary" id="reportDrop">Usuń zgłoszenie</button>' : ''}</div>
-    <p class="explain">Zgłoszenia zapisują się razem z postępami. Treść wyrażenia nie zmienia się od razu. Listę masz pod 🔍.</p>`;
+    <p class="explain">Zgłoszenia zapisują się razem z postępami. Treść wyrażenia nie zmienia się od razu. Zgłoszenie zniknie samo, gdy błąd zostanie poprawiony. Listę masz pod 🔍.</p>`;
   $('#report').showModal();
   $('#reportText').focus();
 }

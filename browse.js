@@ -9,7 +9,8 @@
  * A report is notes[phrase id] = [time, text, on, kind, print]: when it was
  * written, the note, whether it stands (false: taken back), the kind of the
  * card it was reported from ('' from the list) and the print of the phrase as
- * it was then, so that a phrase changed since can be told.
+ * it was then, so that a phrase changed since can be told. A report that is
+ * dealt with (data/fixed.js) no longer stands.
  *
  * Works in the browser (window.BROWSE) and in Node (require('./browse.js')).
  */
@@ -17,6 +18,8 @@
   'use strict';
 
   const P = typeof module === 'object' && module.exports ? require('./persian.js') : root.PERSIAN;
+
+  const { FIXED } = typeof module === 'object' && module.exports ? require('./data/fixed.js') : root.PERSKI_FIXED;
 
   const plain = (s) => s.toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/[.,?!;:"„”«»()…]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -51,16 +54,18 @@
     return h.toString(36);
   }
 
+  const stands = (id, note, fixed = FIXED) => !!note && note[2] && !(note[0] <= fixed[id]);
+
   // The reports that stand, newest first: [{ phrase, at, text, kind, changed }].
   // Those of phrases no longer in the app are left out.
-  function reports(notes, byId) {
+  function reports(notes, byId, fixed = FIXED) {
     return Object.entries(notes || {})
-      .filter(([id, n]) => n[2] && byId.has(id))
+      .filter(([id, n]) => stands(id, n, fixed) && byId.has(id))
       .map(([id, [at, text, , kind, was]]) => ({ phrase: byId.get(id), at, text, kind, changed: was !== print(byId.get(id)) }))
       .sort((a, b) => b.at - a.at);
   }
 
-  const api = { find, print, reports };
+  const api = { find, print, stands, reports };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.BROWSE = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

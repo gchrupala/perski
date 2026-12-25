@@ -28,5 +28,13 @@ test('reports: those that stand, newest first, with whether the phrase has chang
   };
   assert.deepEqual(B.reports(notes, BY_ID).map((r) => [r.phrase.id, r.text, r.changed]), [[b.id, 'y', true], [a.id, 'x', false]]);
   assert.deepEqual(B.reports(undefined, BY_ID), []);
+  // dealt with: that report goes, a later one stands
+  const left = (time) => B.reports(notes, BY_ID, { [b.id]: time }).map((r) => r.phrase.id);
+  assert.deepEqual([left(29), left(30), left(31)], [[b.id, a.id], [a.id], [a.id]]);
   assert.notEqual(B.print(d), B.print({ ...d, pl: d.pl + '!' }));
+});
+
+test('the errors dealt with are of phrases there are, with a time', () => {
+  const { FIXED } = require('../data/fixed.js');
+  for (const [id, time] of Object.entries(FIXED)) assert.ok(BY_ID.has(id) && time > Date.parse('2026-12-01'), id);
 });
