@@ -62,6 +62,14 @@ test('merge: a recording marked as bad, the mark changed last wins', () => {
   assert.deepEqual(SYNC.mergeProgress(there, here).flags, flags);
 });
 
+test('merge: reported errors, the one changed last wins, also after an erase', () => {
+  const here = progress({ notes: { a1: [10, 'x', true, '', 'p'], w2: [10, 'y', true, 'm', 'p'] } });
+  const there = progress({ gen: 'x', genAt: 400, notes: { a1: [20, 'x', false, '', 'p'] } });
+  const notes = { a1: [20, 'x', false, '', 'p'], w2: [10, 'y', true, 'm', 'p'] };
+  assert.deepEqual(SYNC.mergeProgress(here, there).notes, notes);
+  assert.deepEqual(SYNC.mergeProgress(there, here).notes, notes);
+});
+
 test('merge: newer settings, today\'s counts, variants, own clock', () => {
   const here = progress({ settings: { newPhrases: 5 }, settingsAt: 10, day: { index: 100, items: 3, exercises: 1 }, variants: { 'a1.k': ['x'] }, offset: 86400000 });
   const there = progress({ settings: { newPhrases: 20 }, settingsAt: 20, day: { index: 100, items: 2, exercises: 4 }, variants: { 'a1.k': ['y'] } });

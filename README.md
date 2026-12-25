@@ -146,6 +146,8 @@ The recordings are AI-generated. Under the [terms of ElevenLabs](https://elevenl
 - "Transkrypcja": shown with the script ("zawsze", by default), or only once a card is answered ("po odpowiedzi"). On reading and reading-aloud cards it is the answer, so it never shows before; on spelling cards it is the question, so it always shows.
 - Once a card is answered, the phrase is shown under it in full (script, transcription, Polish, picture), with the Anki words it uses and when the card comes back. The next card comes after 4 seconds ("Następna karta po": at once, 2, 4 or 8 seconds, or on "Dalej"); "Zatrzymaj" keeps the card on the screen.
 - "Cofnij" (or Ctrl+Z, ⌘Z) takes back the last answer and asks the card again with the same answers, through all the answers given since the app was opened that day.
+- "⚐ Zgłoś błąd" on a card, in the list of phrases and in "Postępy" writes down a note of what is wrong with a phrase. Before the answer the phrase itself is not shown there. The notes change nothing in the phrases: they are kept and synced with the progress (`notes`), and stay when that is erased. A phrase changed since is marked so in the list; its note stays until it is removed.
+- 🔍 lists all the phrases: search in Persian, transcription or Polish, filters by level, theme, and started, reported or with a bad recording. A phrase opens to all that its cards show: recordings, words, the gap and its wrong options, the question and its answers. "zgłoszone" also has a button that copies the reports.
 - Keys: 1 to 4 pick an answer, Enter or Space go on, Enter checks a typed answer, Space starts listening on a spoken card.
 - The header counts the cards still to be answered today: reviews, cards in their learning steps that come back today, and the new cards the daily limits leave (each card once, though a card in its learning steps comes back until learned). While spoken cards are put away, it shows until when; tapping it brings them back.
 - A time limit for an answer can be set (30, 60 or 90 seconds; none by default). It pauses while a panel is open or the app is hidden.
@@ -181,6 +183,7 @@ Loading `anki-progress.json` in the settings adds the Anki cards fa-pl, pl-fa an
 - `cards.js`: the cards of a phrase, what each waits for, today's queues, the answers to pick from, the tiles and the ratings.
 - `persian.js`: the script and the transcription: comparing and folding, and Persian heard by speech recognition (`spoken`).
 - `level.js`: how much of each level is known, the shares of the levels in the new phrases, and the level check.
+- `browse.js`: finding phrases, and the errors reported in them.
 - `said.js`: whether two Persian sentences are the same but for the way they are put.
 - `answer.js`: whether a typed answer (transcription or script) or an answer said aloud is right, nearly right or wrong.
 - `srs.js`: FSRS, from MaxApki.

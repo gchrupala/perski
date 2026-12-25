@@ -153,6 +153,8 @@
   //   log: rows [number, time, rating, state, ms, card id, answer];
   //   variants: { card id: [answers that count] };
   //   flags: { recording: [version, time, on] }, recordings marked as bad;
+  //   notes: { phrase: [time, text, on, kind, print] }, errors reported
+  //     (browse.js);
   //   settings, with settingsAt, when they were last changed;
   //   day: today's counts of new cards;
   //   undone: ["<card id>@<time>"], answers taken back with "Cofnij";
@@ -217,6 +219,11 @@
     const flags = { ...(lose.flags || {}) };
     for (const [key, f] of Object.entries(win.flags || {})) if (!flags[key] || f[1] >= flags[key][1]) flags[key] = f;
 
+    // The report of a phrase changed last wins. Reports are about the phrases,
+    // not the progress, so they stay when that is erased.
+    const notes = { ...(lose.notes || {}) };
+    for (const [id, n] of Object.entries(win.notes || {})) if (!notes[id] || n[0] >= notes[id][0]) notes[id] = n;
+
     // The last check of the level; one from before the progress was erased is
     // dropped with it.
     const places = [win.place, lose.place].filter((p, i) => p && (i === 0 || after(p.at)));
@@ -240,6 +247,7 @@
       log,
       variants,
       flags,
+      notes,
       place,
       settings: { ...newerSettings.settings },
       settingsAt: newerSettings.settingsAt || 0,

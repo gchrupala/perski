@@ -55,7 +55,15 @@
   @media (max-width: 600px) {
     header { padding-top: 10px; }
     header h1 { flex: 1; }
+    header .icon-btn { padding: 6px 9px; }
+    header { gap: 8px; }
     .counts { order: 3; flex-basis: 100%; justify-content: flex-start; }
+  }
+  @media (max-width: 400px) {
+    header { gap: 6px; }
+    header h1 { font-size: 19px; gap: 6px; }
+    header h1 .fa { font-size: 21px; }
+    header .icon-btn { padding: 6px 7px; }
   }
   .icon-btn { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px; font-size: 15px; }
   .icon-btn:hover { border-color: var(--accent); }
@@ -254,6 +262,23 @@
   .sync-form input { padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font: inherit; }
   .steps { font-size: 14px; color: var(--muted); margin: 4px 0; padding-inline-start: 1.2rem; }
   .steps a { color: var(--accent); overflow-wrap: anywhere; }
+  .search { width: 100%; padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; margin: 8px 0; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filters select { flex: 1 1 8em; min-width: 0; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-size: 15px; }
+  .found { display: flex; align-items: center; gap: 8px; min-height: 2.6em; font-size: 14px; color: var(--muted); }
+  .row-p { border-bottom: 1px solid #efe9dc; }
+  .row-p > button { display: block; width: 100%; background: none; border: none; text-align: left; padding: 8px 2px; }
+  .row-p > button:hover { background: var(--accent-soft); }
+  .row-p > button .fa { display: block; font-size: 20px; text-align: right; }
+  .row-p > button .tr { font-size: 15px; }
+  .row-p .meta { font-size: 13px; color: var(--muted); }
+  .row-p .noted { color: var(--bad); }
+  .row-p .detail { margin: 0 0 10px; }
+  .detail dl { margin: 0; }
+  .detail dt { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .detail dd { margin: 0; }
+  .detail dd .fa { font-size: 18px; }
+  #report textarea { width: 100%; min-height: 6em; padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; font: inherit; color: inherit; resize: vertical; margin-top: 8px; }
   #syncFlag { color: var(--bad); }
 </style>
 </head>
@@ -263,6 +288,7 @@
   <div class="counts" id="counts"></div>
   <button class="link-btn" id="syncFlag" title="Synchronizacja się nie udała: zobacz ustawienia" hidden>⚠ Synchronizacja</button>
   <button class="icon-btn" id="soundBtn"></button>
+  <button class="icon-btn" id="browseBtn" title="Przeglądaj wyrażenia" aria-label="Przeglądaj wyrażenia">🔍</button>
   <button class="icon-btn" id="progressBtn" title="Postępy">Postępy</button>
   <button class="icon-btn" id="settingsBtn" title="Ustawienia" aria-label="Ustawienia">⚙</button>
 </header>
@@ -280,6 +306,16 @@
   <div class="dlg-body" id="settingsBody"></div>
 </dialog>
 
+<dialog id="browse">
+  <div class="dlg-head"><h2>Wyrażenia</h2><button class="link-btn" data-close>Zamknij</button></div>
+  <div class="dlg-body" id="browseBody"></div>
+</dialog>
+
+<dialog id="report">
+  <div class="dlg-head"><h2>Zgłoś błąd</h2><button class="link-btn" data-close>Anuluj</button></div>
+  <div class="dlg-body" id="reportBody"></div>
+</dialog>
+
 <script src="srs.js"></script>
 <script src="persian.js"></script>
 <script src="said.js"></script>
@@ -290,6 +326,7 @@
 <script src="sound.js"></script>
 <script src="cards.js"></script>
 <script src="level.js"></script>
+<script src="browse.js"></script>
 <script src="sync.js"></script>
 <script>
 'use strict';
@@ -386,6 +423,7 @@ function fresh() {
     day: { index: -1, items: 0, exercises: 0, extraPhrases: 0, extraExercises: 0 },
     variants: {},
     flags: {},
+    notes: {}, // errors reported (browse.js)
     place: null, // the last check of the level (LEVEL.checkResult)
     undone: [],
     settingsAt: 0,
@@ -1255,6 +1293,7 @@ function head() {
     <span class="badge">${esc(THEMES[p.theme] || p.theme)}</span>
     ${isNew ? '<span class="badge new">nowa</span>' : ''}
     <span class="spacer"></span>
+    ${reportBtn(p.id)}
     ${undoStack.length ? '<button class="link-btn" id="undoBtn" title="Cofnij (Ctrl+Z)">↶ Cofnij</button>' : ''}
   </div>`;
 }
@@ -1528,6 +1567,7 @@ cardEl.addEventListener('click', (e) => {
   if (!t) return;
   if (checkClick(t)) return;
   if (t.id === 'undoBtn') return undo();
+  if (t.dataset.report) return openReport(t.dataset.report, cur.kind, cur.state === 'ask');
   if (t.id === 'morePhrases') { day().extraPhrases += 5; save(); return nextCard(); }
   if (t.id === 'moreExercises') { day().extraExercises += 10; save(); return nextCard(); }
   if (!cur) return;
@@ -1618,10 +1658,17 @@ new MutationObserver(() => {
 
 for (const d of document.querySelectorAll('dialog')) {
   d.addEventListener('click', (e) => {
-    if (e.target === d || e.target.closest('[data-close]')) d.close();
+    // a tap outside does not lose a note being written
+    if ((e.target === d && d.id !== 'report') || e.target.closest('[data-close]')) d.close();
   });
   d.addEventListener('close', () => {
+    if (document.querySelector('dialog[open]')) return; // the list, under a report
     resume();
+    // a heard card whose recording was marked as bad in the list
+    if (d.id === 'browse') {
+      SOUND.stop();
+      if (cur && cur.state === 'ask' && hideCard(cur.phrase, cur.kind)) nextCard();
+    }
     if (d.id === 'settings' && settingsChanged) {
       settingsChanged = false;
       if (!cur || cur.state === 'ask' || cur.state === 'done') nextCard();
@@ -1639,6 +1686,12 @@ $('#progressBtn').addEventListener('click', () => {
   pause();
   drawProgress(null);
   $('#progress').showModal();
+});
+$('#browseBtn').addEventListener('click', () => {
+  pause();
+  if (cur && cur.state === 'done' && nextTimer) hold();
+  drawBrowse();
+  $('#browse').showModal();
 });
 $('#settingsBtn').addEventListener('click', () => {
   pause();
@@ -1790,7 +1843,7 @@ function phraseDetail(id) {
     })
     .join(' · ');
   return `<div class="detail">${fa(p.fa)}<div class="tr">${esc(p.tr)}</div><div>${esc(p.pl)}</div>
-    <div class="tr" style="margin-top:6px">${p.level} · ${esc(THEMES[p.theme] || p.theme)} · ${ks}</div></div>`;
+    <div class="tr" style="margin-top:6px">${p.level} · ${esc(THEMES[p.theme] || p.theme)} · ${ks}</div>${reportBtn(id)}</div>`;
 }
 
 $('#progressBody').addEventListener('toggle', (e) => {
@@ -1804,8 +1857,177 @@ $('#progressBody').addEventListener('toggle', (e) => {
 }, true);
 
 $('#progressBody').addEventListener('click', (e) => {
+  const r = e.target.closest('[data-report]');
+  if (r) return openReport(r.dataset.report);
   const sq = e.target.closest('[data-phrase]');
   if (sq) drawProgress(sq.dataset.phrase);
+});
+
+// ---------- errors reported ----------
+
+const noteOf = (id) => {
+  const n = (S.notes || {})[id];
+  return n && n[2] ? n : null;
+};
+
+function reportBtn(id) {
+  const on = !!noteOf(id);
+  return `<button class="link-btn" data-report="${esc(id)}"${on ? ' style="color:var(--bad)"' : ''} title="Napisz, co jest nie tak z tym wyrażeniem">${on ? '⚑ Zgłoszone' : '⚐ Zgłoś błąd'}</button>`;
+}
+
+let reporting = null; // { id, kind }
+
+// hidden: the card is not answered yet, so its phrase is not shown.
+function openReport(id, kind = '', hidden = false) {
+  pause();
+  stopListening();
+  if (cur && cur.state === 'ask' && !$('#browse').open && !$('#progress').open) render(); // the 🎤 is off
+  if (cur && cur.state === 'done' && nextTimer) hold();
+  reporting = { id, kind };
+  const p = BY_ID.get(id);
+  const n = noteOf(id);
+  $('#reportBody').innerHTML = `
+    ${hidden ? '<p class="explain">Zgłoszenie dotyczy wyrażenia z tej karty. Jeszcze go tu nie widać, żeby nie zdradzić odpowiedzi.</p>'
+      : `<div class="detail">${fa(p.fa)}<div class="tr">${esc(p.tr)}</div><div>${esc(p.pl)}</div></div>`}
+    <textarea id="reportText" aria-label="Co jest nie tak" placeholder="Co jest nie tak? Np. złe tłumaczenie, słówko, transkrypcja, odpowiedzi do wyboru">${esc(n ? n[1] : '')}</textarea>
+    <div class="buttons"><button class="btn" id="reportSave">Zapisz zgłoszenie</button>${n ? '<button class="btn secondary" id="reportDrop">Usuń zgłoszenie</button>' : ''}</div>
+    <p class="explain">Zgłoszenia zapisują się razem z postępami. Treść wyrażenia nie zmienia się od razu. Listę masz pod 🔍.</p>`;
+  $('#report').showModal();
+  $('#reportText').focus();
+}
+
+$('#reportBody').addEventListener('click', (e) => {
+  const t = e.target.closest('button');
+  if (!t || !reporting) return;
+  const { id, kind } = reporting;
+  const old = noteOf(id);
+  S.notes = { ...S.notes, [id]: [now(), $('#reportText').value.trim(), t.id === 'reportSave', kind || (old ? old[3] : ''), BROWSE.print(BY_ID.get(id))] };
+  save();
+  reporting = null;
+  $('#report').close();
+  for (const b of document.querySelectorAll('[data-report]')) if (b.dataset.report === id) b.outerHTML = reportBtn(id);
+  if ($('#browse').open) drawFound();
+});
+
+// ---------- the list of phrases ----------
+
+const BROWSE_STEP = 40;
+const browsing = { q: '', level: '', theme: '', which: '', n: BROWSE_STEP, open: null, msg: '' };
+const WHICH = [
+  ['', 'wszystkie'], ['started', 'zaczęte'], ['new', 'niezaczęte'], ['noted', 'zgłoszone'], ['bad', 'złe nagranie'],
+];
+
+function browseList() {
+  const { q, level, theme, which } = browsing;
+  let list = PHRASES;
+  if (which === 'noted') list = BROWSE.reports(S.notes, BY_ID).map((r) => r.phrase);
+  if (which === 'bad') {
+    const bad = new Set(badKeys().map((k) => k.replace(/^q-/, '')));
+    list = list.filter((p) => bad.has(p.id));
+  }
+  if (which === 'started' || which === 'new') {
+    const begun = new Set(Object.values(S.cards).filter((c) => c && c.type !== 'new').map((c) => CARDS.splitId(c.id).phrase));
+    list = list.filter((p) => begun.has(p.id) === (which === 'started'));
+  }
+  return BROWSE.find(list.filter((p) => (!level || p.level === level) && (!theme || p.theme === theme)), q);
+}
+
+function drawBrowse() {
+  const pick = (name, label, options) => `<select data-filter="${name}" aria-label="${label}">${options
+    .map(([v, text]) => `<option value="${v}"${v === browsing[name] ? ' selected' : ''}>${esc(text)}</option>`).join('')}</select>`;
+  browsing.msg = '';
+  $('#browseBody').innerHTML = `
+    <input class="search" id="browseQ" type="search" dir="auto" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Szukaj" placeholder="Szukaj: po polsku, salām albo سلام" value="${esc(browsing.q)}">
+    <div class="filters">
+      ${pick('level', 'Poziom', [['', 'każdy poziom']].concat(CARDS.LEVELS.map((l) => [l, l])))}
+      ${pick('theme', 'Temat', [['', 'każdy temat']].concat(Object.entries(THEMES)))}
+      ${pick('which', 'Które', WHICH)}
+    </div>
+    <div id="found"></div>`;
+  drawFound();
+}
+
+function drawFound() {
+  const list = browseList();
+  const noted = BROWSE.reports(S.notes, BY_ID);
+  const changed = new Set(noted.filter((r) => r.changed).map((r) => r.phrase.id));
+  const rows = list.slice(0, browsing.n).map((p) => {
+    const n = noteOf(p.id);
+    const open = browsing.open === p.id;
+    return `<div class="row-p"><button data-row="${esc(p.id)}" aria-expanded="${open}">${fa(p.fa)}<span class="tr">${esc(p.tr)}</span><br>${esc(p.pl)} ${p.emoji ? esc(p.emoji) : ''}
+      <div class="meta">${p.level} · ${esc(THEMES[p.theme] || p.theme)}</div>
+      ${n ? `<div class="meta noted">⚑ ${esc(n[1] || 'zgłoszone bez notatki')}${changed.has(p.id) ? ' <span class="muted">(treść zmieniona od zgłoszenia)</span>' : ''}</div>` : ''}</button>
+      ${open ? browseDetail(p) : ''}</div>`;
+  }).join('');
+  $('#found').innerHTML = `
+    <div class="found"><span role="status">${list.length ? `Znalezione: ${list.length}` : 'Nic nie znaleziono.'}</span>
+      ${noted.length && browsing.which === 'noted' ? '<button class="link-btn" id="copyNotes">Kopiuj wszystkie zgłoszenia</button>' : ''} <span>${esc(browsing.msg)}</span></div>
+    ${rows}
+    ${list.length > browsing.n ? `<div class="buttons" style="justify-content:center"><button class="btn secondary" id="browseMore">Pokaż więcej</button></div>` : ''}`;
+}
+
+// All that the cards of a phrase show.
+function browseDetail(p) {
+  const pair = ([f, t]) => `${fa(f)} <span class="tr">${esc(t)}</span>`;
+  const rows = [['Nagranie', soundHtml(p.id, true)]];
+  const words = (p.words || []).map((id) => WORDS.get(id)).filter(Boolean);
+  if (words.length) rows.push(['Słówka', words.map((w) => `${pair([w.fa, w.tr])} – ${esc(w.pl)}`).join('<br>')]);
+  if (p.gap) {
+    const at = (x) => PERSIAN.bareToken(PERSIAN.tokens(x)[p.gap.i]);
+    rows.push(['Luka', `${pair([at(p.fa), at(p.tr)])}<br><span class="muted">złe:</span> ${p.gap.wrong.map(pair).join(' · ')}`]);
+  }
+  if (p.also) rows.push(['Uznawane też', p.also.map((x) => fa(x)).join(' · ')]);
+  if (p.question) {
+    const q = p.question;
+    rows.push(['Pytanie', `${pair([q.fa, q.tr])}<br>${esc(q.pl)}<br>${soundHtml('q-' + p.id, true)}`]);
+    if (q.answers.length) rows.push(['Odpowiedzi', q.answers.map((x) => fa(x)).join(' · ')]);
+    if (q.wrong) rows.push(['Złe odpowiedzi', q.wrong.map(pair).join('<br>')]);
+  }
+  return `<div class="detail"><dl>${rows.filter(([, x]) => x).map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>
+    <div class="sound-status" id="browseStatus" role="status"></div>${reportBtn(p.id)}</div>`;
+}
+
+function copyNotes() {
+  const text = BROWSE.reports(S.notes, BY_ID)
+    .map((r) => [r.phrase.id, r.phrase.fa, r.phrase.tr, r.phrase.pl, r.kind ? KIND_NAMES[r.kind] : '', r.text].join(' | ')).join('\n');
+  const done = (msg) => { browsing.msg = msg; drawFound(); browsing.msg = ''; };
+  navigator.clipboard.writeText(text).then(() => done('Skopiowano.'), () => done('Nie udało się skopiować.'));
+}
+
+$('#browseBody').addEventListener('input', (e) => {
+  const t = e.target;
+  if (t.id === 'browseQ') browsing.q = t.value;
+  else if (t.dataset.filter) browsing[t.dataset.filter] = t.value;
+  else return;
+  browsing.n = BROWSE_STEP;
+  browsing.open = null;
+  drawFound();
+});
+
+$('#browseBody').addEventListener('click', (e) => {
+  const t = e.target.closest('button');
+  if (!t) return;
+  if (t.dataset.report) return openReport(t.dataset.report);
+  if (t.dataset.row) {
+    SOUND.stop();
+    browsing.open = browsing.open === t.dataset.row ? null : t.dataset.row;
+    return drawFound();
+  }
+  if (t.dataset.play || t.dataset.slow) {
+    const status = $('#browseStatus');
+    status.textContent = '';
+    SOUND.play(t.dataset.play || t.dataset.slow, { slow: !!t.dataset.slow }).catch(() => {
+      status.textContent = 'Nie udało się odtworzyć nagrania. Sprawdź połączenie.';
+    });
+    return;
+  }
+  if (t.dataset.flag) {
+    toggleBad(t.dataset.flag);
+    t.outerHTML = flagHtml(t.dataset.flag);
+    return;
+  }
+  if (t.id === 'browseMore') { browsing.n += BROWSE_STEP; return drawFound(); }
+  if (t.id === 'copyNotes') return copyNotes();
 });
 
 // ---------- settings ----------
@@ -1978,9 +2200,10 @@ $('#settingsBody').addEventListener('click', (e) => {
   if (t.id === 'eraseBtn') {
     if (!eraseArmed) { eraseArmed = true; return drawSettings(); }
     eraseArmed = false;
-    const keep = S.settings;
+    const { settings, notes } = S;
     S = fresh();
-    S.settings = keep;
+    S.settings = settings;
+    S.notes = notes; // about the phrases, not the progress
     newGen();
     undoStack.length = 0;
     lastPhrase = null;
@@ -2050,7 +2273,7 @@ function applyFile() {
     settingsChanged = true;
     return drawSettings(`Dodano ${added} kart z Anki.`);
   }
-  S = withDefaults({ ...data, offset: S.offset });
+  S = withDefaults({ ...data, offset: S.offset, notes: { ...(data.notes || {}), ...S.notes } });
   showSoundBtn();
   newGen();
   undoStack.length = 0;
