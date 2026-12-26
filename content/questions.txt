@@ -66,9 +66,9 @@ w1744532378781 | امشب هوا گرمه یا خنک؟ | Emšab havā garme yā
 a1744532378391 | چی شد؟ | Ci šod? | Co się stało? |  | zgasło światło
 w1744532378931 | این صدای چیه؟ | In sedāye ciye? | Co to za dźwięk? |  | ktoś puka do drzwi
 w1744532379260 | برام چی خریدی؟ | Barām ci xaridi? | Co mi kupiłeś? | کادو, یه کادو | prezent
-w1744532378737 | بابات ریش داره؟ | Bābāt riš dāre? | Czy twój tata ma brodę? | آره, بله, آره داره | tak
-w1744532379405 | صندلی راحته؟ | Sandali rāhate? | Czy krzesło jest wygodne? | آره خیلی, خیلی راحته, آره خیلی راحته | tak, bardzo
-w1744532378634 | فارسی سخته؟ | Fārsi saxte? | Czy perski jest trudny? | نه, سخت نیست, نه سخت نیست | nie
+w1744532378737 | بابات چه شکلیه؟ | Bābāt ce šekliye? | Jak wygląda twój tata? | ریش داره | ma brodę
+w1744532379405 | این صندلی چطوره؟ | In sandali cetore? | Jakie jest to krzesło? | راحته, خیلی راحته, راحت | bardzo wygodne
+w1744532378634 | یاد گرفتن فارسی چطوره؟ | Yād gereftane fārsi cetore? | Jak się uczy perskiego? | سخت نیست | nie jest trudny
 w1744532378633 | این سؤال سخته یا آسون؟ | In so'āl saxte yā āsun? | To pytanie jest trudne czy łatwe? | آسون, آسونه, آسان | łatwe
 w1744532378409 | موهاش بلنده یا کوتاه؟ | Muhāš bolande yā kutāh? | Ma długie czy krótkie włosy? | بلند, بلنده | długie
 w1744532378744 | پدربزرگت پیره یا جوون؟ | Pedarbozorgat pire yā javun? | Twój dziadek jest stary czy młody? | پیر, پیره, خیلی پیره | stary
@@ -78,4 +78,4 @@ w1744532378818 | ایران کشور بزرگیه یا کوچیک؟ | Irān keš
 w1744532379270 | خیابونا خلوته یا شلوغ؟ | Xiyābunā xalvate yā šuluq? | Na ulicach jest pusto czy tłoczno? | شلوغ, شلوغه | tłoczno
 w1744532378651 | اینجا میوه گرونه یا ارزون؟ | Injā mive gerune yā arzun? | Owoce są tu drogie czy tanie? | ارزون, ارزونه, ارزان | tanie
 w1744532378743 | این لباس قشنگه یا زشت؟ | In lebās qašange yā zešt? | Ta sukienka jest ładna czy brzydka? | زشت, زشته | brzydka
-w1744532379160 | مادربزرگت مهربونه؟ | Mādarbozorgat mehrabune? | Czy twoja babcia jest dobra? | آره خیلی, خیلی مهربونه, آره خیلی مهربونه | tak, bardzo
+w1744532379160 | مادربزرگت چطور آدمیه؟ | Mādarbozorgat cetor ādamiye? | Jaka jest twoja babcia? | مهربونه, خیلی مهربونه, مهربون | bardzo dobra

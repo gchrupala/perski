@@ -70,4 +70,4 @@ w1744532379260 | از بازار خریدم. = Az bāzār xaridam.; دیروز �
 w1744532379270 | این خیابون درازه. = In xiyābun derāze.; خونه‌مون تو این خیابونه. = Xunamun tu in xiyābune.; پیاده می‌رم. = Piyāde miram.
 w1744532379319 | امروز کار می‌کنم. = Emruz kār mikonam.; مغازه بسته‌ست. = Maqāze bastas.; روز خوبی بود. = Ruze xubi bud.
 w1744532379400 | صبحونه ساعت هشته. = Sobhune sā'ate hašte.; صبحونه حاضره. = Sobhune hāzere.; صبحونه نخوردم. = Sobhune naxordam.
-w1744532379405 | صندلی چوبیه. = Sandali cubiye.; صندلی کنار میزه. = Sandali kenāre mize.; چهار تا صندلی داریم. = Cahār tā sandali dārim.
+w1744532379405 | صندلی مال خواهرمه. = Sandali māle xāharame.; صندلی کنار میزه. = Sandali kenāre mize.; چهار تا صندلی داریم. = Cahār tā sandali dārim.
