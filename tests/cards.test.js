@@ -67,6 +67,7 @@ test('one heard card for every phrase: its question, a dictation or its meaning'
     assert.equal(C.listenKind({ id: 'x' + i, fa: 'a b' }), 'h');
     assert.equal(C.listenKind({ id: 'x' + i, fa: 'a b c d e f g h i' }), 'h');
     assert.equal(C.listenKind({ id: 'x' + i, fa: 'a b c', question: {} }), 'o');
+    assert.notEqual(C.listenKind({ id: 'x' + i, fa: 'a b c', question: { fa: 'چای شیرینه یا تلخ؟' } }), 'o');
   }
 });
 

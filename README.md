@@ -18,7 +18,7 @@ To install it on a tablet or phone, the files need an https address, such as Git
 
 ## Content
 
-`data/phrases.js` holds 2080 phrases, written for this app from the Anki deck "Perski" (1902) and from the notes of Persian lessons and words asked for in the app (178):
+`data/phrases.js` holds 2084 phrases, written for this app from the Anki deck "Perski" (1902) and from the notes of Persian lessons and words asked for in the app (182):
 
 | Level | Phrases |
 | --- | --- |
@@ -65,11 +65,11 @@ Each phrase gives cards of up to seven kinds: four that every phrase (or every p
 | Pytanie (question) | a question in Persian, its Polish and a hint | answer it aloud | the 65 phrases with a question |
 | Ze słuchu (by ear) | the recording of the phrase alone | pick the Polish of 4 | heard, see below |
 | Dyktando (dictation) | the recording alone | tap the Persian words heard, in order | heard, 3 to 8 words |
-| Pytanie ze słuchu (question heard) | the recording of a question alone | pick the sentence that answers it of 4 | the 65 phrases with a question |
+| Pytanie ze słuchu (question heard) | the recording of a question alone | pick the sentence that answers it of 4 | the 53 of them that do not ask "X or Y?" |
 
-- **Typed cards.** Typing is slow, so they are kept rare: a phrase of up to 3 words has one of the two typed kinds, and a longer phrase none (`CARDS.typedKind`). Which one comes from the phrase id, so it is the same on every device: 687 reading and 341 spelling cards.
-- **Spoken cards.** Every phrase of up to 6 words has one, reading aloud or the gap aloud, also chosen by the phrase id (`CARDS.spokenKind`); a phrase with a question has the question instead. That makes 823 reading aloud, 1151 gap and 65 question cards. See [Spoken answers](#spoken-answers).
-- **Heard cards.** Every phrase has one (`CARDS.listenKind`): a phrase with a question has the question, a third of the others of 3 to 8 words dictation, and the rest their meaning by ear, chosen by the phrase id. See [Recordings](#recordings).
+- **Typed cards.** Typing is slow, so they are kept rare: a phrase of up to 3 words has one of the two typed kinds, and a longer phrase none (`CARDS.typedKind`). Which one comes from the phrase id, so it is the same on every device: 692 reading and 341 spelling cards.
+- **Spoken cards.** Every phrase of up to 6 words has one, reading aloud or the gap aloud, also chosen by the phrase id (`CARDS.spokenKind`); a phrase with a question has the question instead. That makes 827 reading aloud, 1156 gap and 65 question cards. See [Spoken answers](#spoken-answers).
+- **Heard cards.** Every phrase has one (`CARDS.listenKind`): a phrase with a question has the question (but not "X or Y?", whose answer is given away by its words), a third of the others of 3 to 8 words dictation, and the rest their meaning by ear, chosen by the phrase id. See [Recordings](#recordings).
 - **Translation.** The Persian is recalled: said (🎤), or typed in script or transcription. "Podpowiedź" shows four answers to pick from; the right one then counts as Hard. Where speech is not recognised, or is put away, it is typed.
 - **The wrong answers** of meaning and translation are other phrases that share words with the right one (Persian words and deck words, rare ones counting more), so that knowing one word is not enough. They have the same form where possible (a question among questions, a phrase without a capital among others like it), and are of the same theme and level and of a similar length. A phrase whose Polish is the same apart from case and punctuation is never one of them.
 - **Building.** The tiles are the words of the sentence and two that do not belong (wrong options of its gap, or a word of a similar phrase), without punctuation or capital letters, which would give away the first and last word. Tapping a placed tile takes it back. The sentence is checked once all its words are placed; only the order of the phrase counts.

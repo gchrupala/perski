@@ -144,6 +144,8 @@
     ["1720", "شیب", "šib", "nachylenie, stok"],
     ["1750", "فال", "fāl", "wróżba, wróżenie"],
     ["1770", "موم", "mum", "wosk"],
+    ["1790", "جذاب", "jazzāb", "atrakcyjny, pociągający"],
+    ["1810", "پس‌انداز", "pasandāz", "oszczędności, oszczędzanie"],
     ["1744532378393", "خاموش کردن / خاموش میکنم", "xāmuš kardan / xāmuš mikonam", "wyłączyć"],
     ["1744532378394", "تیر", "tir", "Merkury"],
     ["1744532378395", "صورت", "surat", "twarz"],

@@ -22,7 +22,7 @@
  *   h  by ear: the recording of the phrase; pick the Polish of 4
  *   d  dictation: the recording; put the words heard in order
  *   o  answer: the recording of a question; pick what answers it of 4
- * A phrase with a question has o; of the others of 3 to MAX_DICTATION_TOKENS
+ * A phrase with a question has o, unless it is one of "X or Y?" (EITHER); of the others of 3 to MAX_DICTATION_TOKENS
  * words, a third have d; the rest have h.
  * k (type the Persian of the Polish) and s (say it) no longer come: t asks
  * the same.
@@ -99,9 +99,13 @@
     return gap && (typedKind(phrase) === 'r' || Math.floor(h / 6) % 2) ? 'u' : 'a';
   }
 
+  // A question "X or Y?" (یا) is only asked to be answered aloud: heard, its
+  // answer would be the one of four sentences with one of its two words.
+  const EITHER = /\sیا\s/;
+
   // The one heard kind of a phrase, from the phrase id like typedKind.
   function listenKind(phrase) {
-    if (phrase.question) return 'o';
+    if (phrase.question && !EITHER.test(phrase.question.fa)) return 'o';
     const n = tokenCount(phrase);
     return n >= 3 && n <= MAX_DICTATION_TOKENS && hash('heard ' + phrase.id) % 3 === 0 ? 'd' : 'h';
   }

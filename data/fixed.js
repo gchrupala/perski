@@ -18,6 +18,9 @@
   const ADDED = {
     my37s401aayv: ['n175', 'n176'],
     my3831vi0pns: ['n177', 'n178'],
+    my4534w7uidj: ['n179', 'n180'],
+    my45453ru1bo: ['n112'],
+    my45562qndr0: ['n181', 'n182'],
   };
   if (typeof module === 'object' && module.exports) module.exports = { FIXED, ADDED };
   else root.PERSKI_FIXED = { FIXED, ADDED };

@@ -94,3 +94,7 @@ n175 | B1 | society | فال: عکس=akse; کتاب=ketābe; درس=darse | fa: 
 n176 | B1 | leisure | قهوه: چای=cāy; آب=āb; شیر=šir | fa: برام فال قهوه می‌گیری؟ | tr: Barām fāle qahve migiri? | pl: Powróżysz mi z fusów?
 n177 | B1 | home | موم: شیشه=šiše; نمک=namak; کاغذ=kāqaz | fa: از موم شمع درست می‌کنن. | tr: Az mum šam' dorost mikonan. | pl: Z wosku robi się świece. | em: 🕯️ | new: موم=mum=wosk
 n178 | B1 | food | نرم: سرد=sard; تلخ=talx; خشک=xošk | fa: شکلات توی دستم مثل موم نرم شد. | tr: Šokolāt tuye dastam mesle mum narm šod. | pl: Czekolada zmiękła mi w ręce jak wosk. | em: 🍫
+n179 | B1 | people | جذابیه: عجیبیه=ajibiye; تنبلیه=tanbaliye; مهربونیه=mehrabuniye | fa: به نظرم آدم جذابیه. | tr: Be nazaram ādame jazzābiye. | pl: Moim zdaniem to atrakcyjna osoba. | new: جذاب=jazzāb=atrakcyjny, pociągający
+n180 | B1 | shopping | پیشنهاد: ماشین=māšine; لباس=lebāse; شهر=šahre | fa: پیشنهاد جذابیه، ولی گرونه. | tr: Pišnahāde jazzābiye, vali gerune. | pl: To atrakcyjna oferta, ale droga. | w: جذاب
+n181 | B1 | shopping | پس‌انداز: ورزش=varzeš; گریه=gerye; آشپزی=āšpazi | fa: هر ماه یه کم پس‌انداز می‌کنم. | tr: Har māh ye kam pasandāz mikonam. | pl: Co miesiąc trochę oszczędzam. | em: 💰 | new: پس‌انداز=pasandāz=oszczędności, oszczędzanie
+n182 | B1 | shopping | پس‌اندازم: دوستم=dustam; کارتم=kārtam; خواهرم=xāharam | fa: با پس‌اندازم ماشین خریدم. | tr: Bā pasandāzam māšin xaridam. | pl: Kupiłem samochód za oszczędności. | em: 🚗 | w: پس‌انداز
