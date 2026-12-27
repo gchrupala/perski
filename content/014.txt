@@ -17,7 +17,7 @@ w1744532380168 | B2 | basics | اومد: رفت=raft; موند=mund; نشست=ne
 a1744532380169 | A2 | leisure | اصفهان: تهران=Tehrān; شیراز=Širāz; تبریز=Tabriz
 a1744532380170 | A1 | food | تازه: خشک=xošk; بیات=bayāt; سفید=sefid
 w1744532380171 | A2 | body | عطرت: گلت=golet; صابونت=sābunet; کیکت=keyket | fa: عطرت خیلی خوش‌بوئه. | tr: Atret xeyli xošbu'e. | pl: Twoje perfumy pięknie pachną.
-w1744532380172 | A1 | time | عصر: صبح=sobh; ظهر=zohr; فردا=fardā | fa: عصر میام پیشت. | tr: Asr miyām pišet. | pl: Przyjdę do ciebie wieczorem. | em: 🌆
+w1744532380172 | A1 | time | عصر: صبح=sobh; ظهر=zohr; فردا=fardā | fa: عصر میام پیشت. | tr: Asr miyām pišet. | pl: Przyjdę do ciebie późnym popołudniem. | em: 🌆
 a1744532380173 | A2 | basics | امتحان: کمک=komak; شروع=šoru'; بازی=bāzi
 a1744532380174 | A2 | city | دوچرخه‌رو: ماشینو=māšino; ساعتو=sā'ato; یخچالو=yaxcālo | fa: اون دوچرخه‌رو تعمیر کرد. | tr: Un docarxaro ta'mir kard. | em: 🚲
 w1744532380175 | A2 | body | قدت: سنت=sennet; وزنت=vaznet; شماره‌ت=šomārat | fa: قدت چنده؟ | tr: Qadet cande? | pl: Ile masz wzrostu? | em: 📏

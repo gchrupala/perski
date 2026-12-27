@@ -94,16 +94,21 @@
     return best(heard, (x) => (all.some((a) => SAID.same(x, a)) ? 'right' : strict));
   }
 
-  // The recognizer sometimes writes what was said once twice over: then one
-  // half of it counts, if that is better.
+  // The recognizer sometimes writes what was said once twice over, and a
+  // sentence may be begun again (با موتور با موتورسیکلت): words said twice in
+  // a row count once, if that is better.
   function best(heard, f) {
     const whole = f(heard);
     const words = String(heard).trim().split(/\s+/);
-    const half = words.length / 2;
-    const first = words.slice(0, half).join(' ');
-    if (whole === 'right' || !first || words.length % 2 || first !== words.slice(half).join(' ')) return whole;
-    const once = f(first);
-    return once === 'wrong' ? whole : once;
+    if (whole === 'right') return whole;
+    for (let n = Math.floor(words.length / 2); n > 0; n--) {
+      for (let i = 0; i + 2 * n <= words.length; i++) {
+        if (words.slice(i, i + n).join(' ') !== words.slice(i + n, i + 2 * n).join(' ')) continue;
+        const once = f(words.slice(0, i).concat(words.slice(i + n)).join(' '));
+        if (once !== 'wrong') return once;
+      }
+    }
+    return whole;
   }
 
   function checkOnce(heard, accepted) {

@@ -66,7 +66,7 @@ w1744532380082 | A2 | clothes | روسریت: کفشات=kafšāt; کیفت=kife
 w1744532380083 | B1 | food | تنور: یخچال=yaxcāl; ماهیتابه=māhitābe; قابلمه=qāblame | fa: نون سنگک توی تنور می‌پزن. | tr: Nune sangak tuye tanur mipazan. | pl: Chleb sangak piecze się w piecu. | em: 🫓
 w1744532380084 | A2 | food | نیمرو: نون=nun; پنیر=panir; عسل=asal | fa: صبحونه نیمرو خوردم. | tr: Sobhune nimru xordam. | pl: Na śniadanie zjadłem jajko sadzone. | em: 🍳
 w1744532380085 | B2 | nature | زین: دم=dome; پای=pāye; سر=sare | fa: زین اسبو محکم کن. | tr: Zine asbo mohkam kon. | pl: Przymocuj mocno siodło konia. | em: 🐎
-w1744532380086 | B1 | city | بوستان: بازار=bāzār; خیابون=xiyābun; کوچه=kuce | fa: عصرا توی بوستان قدم می‌زنیم. | tr: Asrā tuye bustān qadam mizanim. | pl: Wieczorami spacerujemy po parku. | em: 🌳
+w1744532380086 | B1 | city | بوستان: بازار=bāzār; خیابون=xiyābun; کوچه=kuce | fa: عصرا توی بوستان قدم می‌زنیم. | tr: Asrā tuye bustān qadam mizanim. | pl: Późnym popołudniem spacerujemy po parku. | em: 🌳
 a1744532380088 | B1 | home | تیز: نو=no; کوچیک=kucik; تمیز=tamiz | em: 🪡
 w1744532380089 | B1 | home | انبار: یخچال=yaxcāl; ماشین=māšin; کیف=kif | fa: سیب‌زمینیارو بذار توی انبار. | tr: Sibzaminiyāro bezār tuye anbār. | pl: Połóż ziemniaki w magazynie.
 a1744532380090 | B1 | home | تبرو: مدادو=medādo; چاقورو=cāquro; قیچی‌رو=qeyciro | em: 🪓
