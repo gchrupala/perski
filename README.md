@@ -55,7 +55,7 @@ Each phrase gives cards of up to seven kinds: four that every phrase (or every p
 | Kind | Shows | Answer | Phrases |
 | --- | --- | --- | --- |
 | Znaczenie (meaning) | the Persian, with its transcription | pick the Polish of 4 | all |
-| Tłumaczenie (translation) | the Polish, with its picture | say or type the Persian; picking it of 4 is a hint | all |
+| Tłumaczenie (translation) | the Polish, with its picture | say or type the Persian; picking it of 4 is a hint (of a phrase of more than 6 words, pick it of 4) | all |
 | Luka (gap) | the Polish, and the Persian with a gap | pick the missing word of 4 | 2+ words |
 | Układanie zdań (building) | the Polish | tap the Persian words in order | 3+ words |
 | Czytanie (reading) | the Persian script alone | type the transcription | typed |
@@ -70,7 +70,7 @@ Each phrase gives cards of up to seven kinds: four that every phrase (or every p
 - **Typed cards.** Typing is slow, so they are kept rare: a phrase of up to 3 words has one of the two typed kinds, and a longer phrase none (`CARDS.typedKind`). Which one comes from the phrase id, so it is the same on every device: 692 reading and 341 spelling cards.
 - **Spoken cards.** Every phrase of up to 6 words has one, reading aloud or the gap aloud, also chosen by the phrase id (`CARDS.spokenKind`); a phrase with a question has the question instead. That makes 827 reading aloud, 1156 gap and 65 question cards. See [Spoken answers](#spoken-answers).
 - **Heard cards.** Every phrase has one (`CARDS.listenKind`): a phrase with a question has the question (but not "X or Y?", whose answer is given away by its words), a third of the others of 3 to 8 words dictation, and the rest their meaning by ear, chosen by the phrase id. See [Recordings](#recordings).
-- **Translation.** The Persian is recalled: said (🎤), or typed in script or transcription. "Podpowiedź" shows four answers to pick from; the right one then counts as Hard. Where speech is not recognised, or is put away, it is typed.
+- **Translation.** The Persian is recalled: said (🎤), or typed in script or transcription. "Podpowiedź" shows four answers to pick from; the right one then counts as Hard. A phrase of more than 6 words is not recalled, since speech recognition gets some word of it wrong too often: its four answers are there at once, and are rated like those of a gap (`CARDS.recalled`). Where speech is not recognised, or is put away, it is typed.
 - **The wrong answers** of meaning and translation are other phrases that share words with the right one (Persian words and deck words, rare ones counting more), so that knowing one word is not enough. They have the same form where possible (a question among questions, a phrase without a capital among others like it), and are of the same theme and level and of a similar length. A phrase whose Polish is the same apart from case and punctuation is never one of them.
 - **Building.** The tiles are the words of the sentence and two that do not belong (wrong options of its gap, or a word of a similar phrase), without punctuation or capital letters, which would give away the first and last word. Tapping a placed tile takes it back. The sentence is checked once all its words are placed; only the order of the phrase counts.
 - **Reading, spelling.** See [Typed answers](#typed-answers). Spelling needs a Persian keyboard on the device (on Android, add Persian in the keyboard's languages); it can be switched off in the settings.

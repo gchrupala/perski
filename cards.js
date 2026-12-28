@@ -59,12 +59,18 @@
   const MAX_TYPED_TOKENS = 3;
   const MAX_SPOKEN_TOKENS = 6;
   const MAX_SPOKEN_GAP_TOKENS = 5;
+  // A longer phrase is not recalled from its Polish (t): said, some word of it
+  // is misheard more often than not. Its Persian is picked among four.
+  const MAX_RECALL_TOKENS = 6;
   const MAX_DICTATION_TOKENS = 8;
   const MASTERED_DAYS = 21;
 
   function tokenCount(phrase) {
     return P.tokens(phrase.fa).length;
   }
+
+  // Whether the translation of a phrase is said or typed, not picked.
+  const recalled = (phrase) => tokenCount(phrase) <= MAX_RECALL_TOKENS;
 
   // The one typed kind of a phrase, or null: typing is slow, so a phrase of
   // up to MAX_TYPED_TOKENS words has one typed card, and a longer one none.
@@ -494,11 +500,13 @@
     if (outcome === 'wrong') return SRS.AGAIN;
     if (outcome === 'override') return SRS.GOOD;
     if (outcome === 'nearly' || outcome === 'hint') return SRS.HARD;
-    const easy = easySeconds(kind, nTokens);
-    const slow = kind === 't' || TYPED.includes(kind) || SPOKEN.includes(kind) ? Infinity : easy * 3;
+    // the translation of a long phrase is picked, like a gap
+    const long = kind === 't' && nTokens > MAX_RECALL_TOKENS;
+    const easy = easySeconds(long ? 'g' : kind, nTokens);
+    const slow = (kind === 't' && !long) || TYPED.includes(kind) || SPOKEN.includes(kind) ? Infinity : easy * 3;
     if (seconds > slow) return SRS.HARD;
     if (kind === 'm' && card.type === 'new') return SRS.EASY;
-    const picked = ['m', 'g', 'h', 'o'].includes(kind);
+    const picked = long || ['m', 'g', 'h', 'o'].includes(kind);
     const easyOk = card.type === 'review' || (card.type === 'new' && !picked);
     return seconds <= easy && easyOk ? SRS.EASY : SRS.GOOD;
   }
@@ -523,6 +531,7 @@
     MAX_TYPED_TOKENS,
     MAX_SPOKEN_TOKENS,
     MAX_SPOKEN_GAP_TOKENS,
+    recalled,
     MAX_DICTATION_TOKENS,
     MASTERED_DAYS,
     tokenCount,

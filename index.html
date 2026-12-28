@@ -369,7 +369,7 @@ const KIND_ASK = {
 };
 const KIND_EXPLAIN = {
   m: 'Perski tekst, wybierasz polskie znaczenie z czterech.',
-  t: 'Polski tekst, mówisz albo wpisujesz go po persku (pismem lub transkrypcją). „Podpowiedź” pokazuje cztery odpowiedzi do wyboru; dobra liczy się wtedy jako trudna.',
+  t: 'Polski tekst, mówisz albo wpisujesz go po persku (pismem lub transkrypcją). „Podpowiedź” pokazuje cztery odpowiedzi do wyboru; dobra liczy się wtedy jako trudna. Przy zdaniach dłuższych niż 6 słów od razu wybierasz z czterech.',
   r: 'Samo pismo perskie, wpisujesz transkrypcję.',
   g: 'Znaczenie i perskie zdanie z luką, wybierasz brakujące słowo z czterech.',
   b: 'Polskie zdanie, układasz perskie słowa we właściwej kolejności (wyrażenia od 3 słów).',
@@ -884,9 +884,10 @@ function startCard(base, keep) {
     typed: '',
     isNew: !S.cards[base.id] || S.cards[base.id].type === 'new',
   };
-  if (['m', 'g', 'h', 'o'].includes(cur.kind)) cur.choice = keep?.choice || CARDS.choices(cur.kind, p, PHRASES);
   // A translation is recalled; its four answers are a hint, shown on demand.
-  cur.recall = cur.kind === 't';
+  // That of a long phrase is only picked.
+  cur.recall = cur.kind === 't' && CARDS.recalled(p);
+  if (['m', 'g', 'h', 'o'].includes(cur.kind) || (cur.kind === 't' && !cur.recall)) cur.choice = keep?.choice || CARDS.choices(cur.kind, p, PHRASES);
   cur.hintChoice = keep?.choice;
   if (cur.kind === 'b' || cur.kind === 'd') cur.tiles = keep?.tiles || CARDS.tiles(p, PHRASES);
   render();
@@ -1053,7 +1054,7 @@ function pick(i) {
   if (cur.state === 'ask') {
     const secs = elapsed();
     cur.pickedOption = i;
-    commit(i !== right ? 'wrong' : cur.kind === 't' ? 'hint' : 'right', secs, optionText(cur.choice.options[i]));
+    commit(i !== right ? 'wrong' : cur.kind === 't' && CARDS.recalled(cur.phrase) ? 'hint' : 'right', secs, optionText(cur.choice.options[i]));
     if (i === right) finish();
     else {
       cur.state = 'wrong';
@@ -1304,7 +1305,7 @@ function head() {
   const p = cur.phrase;
   const isNew = cur.isNew;
   return `<div class="card-head">
-    ${TASK[cur.kind] ? '' : `<span class="kind">${KIND_ASK[cur.kind]}</span>`}
+    ${TASK[cur.kind] ? '' : `<span class="kind">${cur.kind === 't' && !CARDS.recalled(cur.phrase) ? 'Wybierz po persku' : KIND_ASK[cur.kind]}</span>`}
     <span class="badge level">${p.level}</span>
     <span class="badge">${esc(THEMES[p.theme] || p.theme)}</span>
     ${isNew ? '<span class="badge new">nowa</span>' : ''}

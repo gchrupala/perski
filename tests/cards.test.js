@@ -193,6 +193,11 @@ test('ratings', () => {
   assert.equal(C.grade('t', 'right', 2, fresh, 3), SRS.EASY);
   assert.equal(C.grade('t', 'right', 60, review, 3), SRS.GOOD);
   assert.equal(C.grade('t', 'hint', 2, review, 3), SRS.HARD);
+  // the translation of a long phrase is picked
+  assert.ok(C.recalled({ fa: 'a b c d e f' }) && !C.recalled({ fa: 'a b c d e f g' }));
+  assert.equal(C.grade('t', 'right', 2, fresh, 7), SRS.GOOD);
+  assert.equal(C.grade('t', 'right', 2, review, 7), SRS.EASY);
+  assert.equal(C.grade('t', 'right', 60, review, 7), SRS.HARD);
   assert.equal(C.grade('m', 'right', 40, review, 3), SRS.HARD);
   assert.equal(C.grade('t', 'override', 2, review, 3), SRS.GOOD);
   // typed: the time to the first letter, never Hard for being slow
