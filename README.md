@@ -136,7 +136,7 @@ Every phrase and question has a recording (`audio/`), read by an AI voice: Eleve
 - "Złe nagranie?" marks a recording as bad, after the answer or, once "Cofnij" has brought the card back, before it. On cards that play before the answer it is always there, and marking a heard card then skips it unanswered. A marked recording no longer plays by itself, and its heard card does not come until there is a new take. "Kopiuj listę złych nagrań" in the settings copies the marked ones, to be recorded again. The marks are synced.
 - A recording is kept on the device once played (`sound.js`); "Pobierz wszystkie" in the settings fetches them all (25 MB). Offline, only the heard cards whose recording is on the device come.
 
-`tools/make_audio.py` makes the recordings of new and changed phrases, through OpenRouter (the key in `OPEN_ROUTER_TOKEN`; $0.08 for 1000 characters, $3.33 for all of them). Without `--spend` it only says what it would cost. To record a bad one again, give it in `content/audio.txt` another take, or its text with vowel marks (گِل), or the other model.
+`tools/make_audio.py` makes the recordings of new and changed phrases, through OpenRouter (the key in `OPEN_ROUTER_TOKEN`; $0.08 for 1000 characters, $3.33 for all of them). Without `--spend` it only says what it would cost. To record a bad one again, give it in `content/audio.txt` another take, or its text with vowel marks (گِل), or a word of it in IPA (with v4: `"/næqˈdiː/"`), or the other model.
 
 The recordings are AI-generated. Under the [terms of ElevenLabs](https://elevenlabs.io/use-policy) they may not be used to train or improve AI models (`audio/README.md`).
 

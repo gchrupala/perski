@@ -37,6 +37,7 @@ API = 'https://openrouter.ai/api/v1/audio/speech'
 MODELS = {'v3': 'elevenlabs/eleven-v3', 'v4': 'elevenlabs/eleven-v4'}
 VOICE = 'sarah'
 DOLLARS_PER_CHAR = 0.08 / 1000
+IPA = re.compile('"/[^/\\s]+/"') # one word, for eleven-v4 only
 MARKS = re.compile('[\u064b-\u0652\u0654]') # with the hamze of an ezafe after ه
 
 
@@ -49,8 +50,9 @@ def says(text, phrase):
     """Whether the text is the phrase, but for vowel marks and for spellings
     that are only read otherwise: و (and, or the object marker joined to a
     word) written as a damma on the word before (ایرانُ ترکیه, شِکَرُ), a word
-    split after a damma (گُفتُ گوی), and an ezafe after ه written ه‌ی."""
-    pattern = re.escape(text).replace('\u064f\\ ', '\u064f(?: | و |و |)').replace('ه\u200cی', 'ه(?:\u200cی)?')
+    split after a damma (گُفتُ گوی), and an ezafe after ه written ه‌ی. A word in
+    IPA stands for any one word."""
+    pattern = r'[^\s.،؟!]+'.join(re.escape(x) for x in IPA.split(text)).replace('\u064f\\ ', '\u064f(?: | و |و |)').replace('ه\u200cی', 'ه(?:\u200cی)?')
     return re.fullmatch(MARKS.sub('', pattern), MARKS.sub('', phrase)) is not None
 
 
@@ -69,6 +71,8 @@ def wanted():
             key, model, take, text = [x.strip() for x in line.rstrip('\n').split('|')]
             if key not in texts or model not in MODELS:
                 sys.exit('content/audio.txt: ' + line)
+            if '/' in text and (model != 'v4' or '/' in IPA.sub('', text)):
+                sys.exit(f'content/audio.txt: {key}: IPA is for v4, one word in "/ /"')
             if text and not says(text, texts[key]):
                 sys.exit(f'content/audio.txt: {key} says "{text}", the phrase "{texts[key]}"')
             out[key] = (model, take, text or texts[key])
@@ -111,6 +115,8 @@ def write_list(done):
 def fetch(spec):
     model, _, text = spec
     body = {'model': MODELS[model], 'input': text, 'voice': VOICE, 'response_format': 'mp3'}
+    if IPA.search(text):
+        body['provider'] = {'options': {'elevenlabs': {'language_code': 'fa'}}}
     headers = {'Authorization': 'Bearer ' + os.environ['OPEN_ROUTER_TOKEN'], 'Content-Type': 'application/json'}
     error = None
     for n in range(4):

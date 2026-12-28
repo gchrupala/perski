@@ -9,6 +9,11 @@
 #   text   what is read, with vowel marks where the voice misreads the text;
 #          empty for the text as written. و (and) read va instead of o is
 #          written as a damma on the word before: ایرانُ ترکیه.
+#          With v4 a word may be given in IPA, in quotes and slashes, with its
+#          stress: می‌خواید "/næqˈdiː/" پرداخت. Only the words that need it, the
+#          rest in Persian script: a sentence all in IPA is read with a foreign
+#          accent (yā as jā), and v3 does not read IPA. A long last vowel helps
+#          the stress there; so does a shadda on the last letter (نَقدیّ).
 #
 # After a change: python3 tools/make_audio.py (it costs money, see there).
 w1744532379061 | v4 | 1 | پام رفت توی گِل.
@@ -168,4 +173,4 @@ q-w1744532378646 | v3 | 1 | بهارْ هوا چطوره؟
 n177 | v4 | 1 | از مومْ شَمع درست می‌کنن.
 a1763972634792 | v4 | 1 | جِنسیَتِ اِسم‌ها
 a1744532380336 | v3 | 2 | ثروتِ زیادیّ جمع کرده
-v1744532378833 | v4 | 1 | می‌خواید نَقدیّ پرداخت کنید یا با کارت؟
+v1744532378833 | v4 | 1 | می‌خواید "/næqˈdiː/" پرداخت کنید یا با کارت؟
