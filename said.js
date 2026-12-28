@@ -34,7 +34,7 @@
     چیست: 'چیه', کیست: 'کیه',
     برایم: 'برام', برایت: 'برات', برایش: 'براش', برایمان: 'برامون', برایتان: 'براتون', برایشان: 'براشون',
     بگویید: 'بگین', بگویم: 'بگم', بروم: 'برم', برویم: 'بریم', بروی: 'بری', بیایم: 'بیام', بیاییم: 'بیایم', بنشین: 'بشین', بنشینید: 'بشینین', بگذار: 'بذار', بشوم: 'بشم', بشوی: 'بشی', بشود: 'بشه',
-    بدهم: 'بدم', بدهی: 'بدی', بدهید: 'بدین', بخواهی: 'بخوای',
+    بدهم: 'بدم', بدهی: 'بدی', بدهید: 'بدین', بخواهی: 'بخوای', بخواهید: 'بخواین', بخواید: 'بخواین', میخواید: 'میخواین', نمیخواید: 'نمیخواین',
   };
   // Present stems: written = said.
   const PRESENT = {
@@ -68,7 +68,8 @@
 
   function word(raw) {
     // the ending -ye of نتیجه‌ی is often not written
-    let w = P.normalizeScript(raw.replace(/ه\u200cی$/, 'ه'));
+    // nor the ه of رشته‌م, heard as رشتم
+    let w = P.normalizeScript(raw.replace(/ه\u200cی$/, 'ه').replace(/(..)ه\u200cا?(م|ت|ش|مون|تون|شون)$/, '$1$2'));
     if (Object.hasOwn(WORDS, w)) return WORDS[w];
     for (const [from, to] of STEMS) {
       if (w.startsWith(from) && ENDING.test(w.slice(from.length))) {
@@ -115,6 +116,10 @@
       }
       if ((t === 'است' || t === 'ست') && prev) {
         out[out.length - 1] = /[اه]$/.test(prev) ? prev + 'ست' : prev + 'ه';
+        continue;
+      }
+      if ((t === 'ام' || t === 'هستم') && /..ه$/.test(prev || '') && !PRONOUNS[prev]) {
+        out[out.length - 1] = prev.slice(0, -1) + 'م';
         continue;
       }
       if (/^(ام|ای|ایم|این|اند)$/.test(t) && prev && raw.length > 1 && /ه$/.test(prev)) {
@@ -184,7 +189,15 @@
     return false;
   }
 
-  const api = { same, words };
+  // Whether what was heard is only the beginning of a sentence: the
+  // recognizer stops at a pause.
+  function begins(heard, right) {
+    const a = words(heard);
+    const b = words(right);
+    return a.length < b.length && a.join('').length > 1 && b.join('').startsWith(a.join(''));
+  }
+
+  const api = { same, words, begins };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.SAID = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

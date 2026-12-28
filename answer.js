@@ -96,7 +96,8 @@
 
   // The recognizer sometimes writes what was said once twice over, and a
   // sentence may be begun again (با موتور با موتورسیکلت): words said twice in
-  // a row count once, if that is better.
+  // a row count once, if that is better; or only what comes from the word it
+  // began with on (این سنت، این یه سنت قدیمی ایرانیه).
   function best(heard, f) {
     const whole = f(heard);
     const words = String(heard).trim().split(/\s+/);
@@ -107,6 +108,9 @@
         const once = f(words.slice(0, i).concat(words.slice(i + n)).join(' '));
         if (once !== 'wrong') return once;
       }
+    }
+    for (let i = 1; i < words.length - 1; i++) {
+      if (words[i] === words[0] && f(words.slice(i).join(' ')) === 'right') return 'right';
     }
     return whole;
   }

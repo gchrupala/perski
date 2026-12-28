@@ -1195,10 +1195,12 @@ function stopListening() {
 function listen() {
   if (!cur || cur.state !== 'ask' || !REC) return;
   if (cur.listening) {
+    cur.stopped = true;
     if (rec) rec.stop();
     return;
   }
   SOUND.stop();
+  cur.stopped = false;
   const card = cur;
   const r = new REC();
   r.lang = 'fa-IR';
@@ -1213,7 +1215,7 @@ function listen() {
     const res = ev.results[ev.results.length - 1];
     if (res.isFinal) got = Array.from(res, (a) => a.transcript.trim()).filter(Boolean);
     else {
-      card.interim = Array.from(ev.results, (x) => x[0].transcript).join(' ');
+      card.interim = (card.saidSoFar ? card.saidSoFar + ' ' : '') + Array.from(ev.results, (x) => x[0].transcript).join(' ');
       const el = $('#interim');
       if (el) el.textContent = card.interim;
     }
@@ -1226,13 +1228,16 @@ function listen() {
     rec = null;
     card.listening = false;
     if (got && got.length) return heardSpeech(got);
+    // tapped to stop after a pause: what was said until then counts
+    if (card.saidSoFar && card.stopped) return heardSpeech([]);
+    if (card.saidSoFar && (!card.speechError || card.speechError === SPEECH_ERRORS['no-speech'])) card.speechError = 'To dopiero początek. Stuknij i mów dalej.';
     if (!card.speechError) card.speechError = SPEECH_ERRORS['no-speech'];
     render();
   };
   rec = r;
   card.listening = true;
   card.speechError = '';
-  card.interim = '';
+  card.interim = card.saidSoFar || '';
   if (card.micAt == null) card.micAt = elapsed();
   render();
   try {
@@ -1263,11 +1268,25 @@ const RANK = { right: 2, nearly: 1, wrong: 0 };
 // What the recognizer heard (its guesses, best first): the best of them
 // counts. A wrong answer waits, with the right one shown, for "Moja
 // odpowiedź była dobra" or "Dalej".
-function heardSpeech(guesses) {
+//
+// The recognizer stops at a pause. If all it heard is the beginning of the
+// sentence, it listens on, and what comes next is added to it, or counts alone
+// if the sentence was begun again. A tap on ■ ends that.
+function heardSpeech(found) {
+  let guesses = found;
+  if (cur.saidSoFar) guesses = found.length ? found.map((g) => cur.saidSoFar + ' ' + g).concat(found) : [cur.saidSoFar];
   let best = null;
   for (const h of guesses) {
     const o = spokenOutcome(h);
     if (!best || RANK[o] > RANK[best.o]) best = { h, o };
+  }
+  if (best.o === 'wrong' && !cur.stopped && (cur.kind === 't' || cur.kind === 'a')) {
+    const all = [cur.phrase.fa].concat(cur.kind === 't' ? cur.phrase.also || [] : []);
+    const start = guesses.find((g) => all.some((a) => SAID.begins(g, a)));
+    if (start) {
+      cur.saidSoFar = start;
+      return listen();
+    }
   }
   cur.heard = best.h;
   cur.typed = best.h;
@@ -1478,7 +1497,7 @@ function recallAnswer() {
   const mic = speechOff()
     ? ''
     : `<button class="mic${cur.listening ? ' on' : ''}" id="micBtn" aria-label="Mów">${cur.listening ? '■' : '🎤'}</button>
-      <div class="mic-status">${esc(cur.speechError || (cur.listening ? 'Słucham…' : 'Stuknij i powiedz albo wpisz niżej'))}</div>
+      <div class="mic-status">${esc(cur.speechError || (cur.listening ? (cur.saidSoFar ? 'Słucham dalej…' : 'Słucham…') : 'Stuknij i powiedz albo wpisz niżej'))}</div>
       <div class="interim fa" id="interim" lang="fa" dir="rtl">${esc(cur.listening ? cur.interim || '' : '')}</div>`;
   return `${mic}<div class="write"><input id="typed" dir="auto" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Odpowiedź po persku" placeholder="salām albo سلام" value="${esc(cur.typed)}"><button class="btn" id="checkBtn">Sprawdź</button></div>${lettersHtml()}`;
 }
@@ -1489,7 +1508,7 @@ const answerHtml = (x) => (/[\u0600-\u06ff]/.test(x) ? fa(x) : esc(x));
 function spokenAnswer() {
   const st = cur.state;
   if (st === 'ask') {
-    const status = cur.speechError || (cur.listening ? 'Słucham…' : TASK[cur.kind][2]);
+    const status = cur.speechError || (cur.listening ? (cur.saidSoFar ? 'Słucham dalej…' : 'Słucham…') : TASK[cur.kind][2]);
     return `<button class="mic${cur.listening ? ' on' : ''}" id="micBtn" aria-label="Mów">${cur.listening ? '■' : '🎤'}</button>
       <div class="mic-status">${esc(status)}</div>
       <div class="interim fa" id="interim" lang="fa" dir="rtl">${esc(cur.listening ? cur.interim || '' : '')}</div>`;

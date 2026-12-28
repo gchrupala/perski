@@ -115,6 +115,10 @@ test('a phrase said from its Polish may be put in another way', () => {
     ['کمی بیشتر بخور', 'یه کم بیشتر بخور.'],
     ['همیشه دیر میایی', 'همیشه دیر میای!'],
     ['نتیجه امتحانو گرفتی', 'نتیجه‌ی امتحانو گرفتی؟'],
+    ['همسایمون خیلی مهربونه', 'همسایه‌مون خیلی مهربونه.'],
+    ['رشتم مردم شناسیه', 'رشته‌م مردم‌شناسیه.'],
+    ['من خسته هستم', 'خسته‌م.'],
+    ['می‌خواهید نقدی پرداخت کنید یا با کارت', 'می‌خواید نقدی پرداخت کنید یا با کارت؟'],
     ['نتیجه ی امتحانو گرفتی', 'نتیجه‌ی امتحانو گرفتی؟'],
     ['توی ایران خانوما بیرون منتو می‌پوشند', 'توی ایران خانما بیرون مانتو می‌پوشن.'],
     ['بشقاب‌ها رو بشور', 'بشقابارو بشور.'],
@@ -127,7 +131,9 @@ test('a phrase said from its Polish may be put in another way', () => {
     assert.equal(A.checkRecall(said, fa, '-'), 'right', said);
   }
   assert.equal(A.checkSpoken('با موتور با موتور سیکلت رفت سر کار', ['با موتورسیکلت رفت سر کار.']), 'right');
+  assert.equal(A.checkSpoken('این سنت قدیمی این یه سنت قدیمی ایرانیه', ['این یه سنت قدیمی ایرانیه.']), 'right');
   const wrong = [
+    ['خونه‌هام بزرگه', 'خونه‌م بزرگه.'],
     ['نتیجه امتحان گرفتی', 'نتیجه‌ی امتحانو گرفتی؟'],
     ['بهش بپرس', 'ازش بپرس.'],
     ['خیلی خوشمزه است', 'واقعاً خوشمزه‌ست!'],
@@ -145,4 +151,11 @@ test('a phrase said from its Polish may be put in another way', () => {
   assert.equal(A.checkSpoken('همیشه دیر می کنی', ['همیشه دیر میای!'], ['همیشه دیر می‌کنی']), 'right');
   // read aloud, the words of the card count
   assert.equal(A.checkSaid('مادرم پرستار است', ['مامانم پرستاره.']), 'wrong');
+});
+
+test('the beginning of a sentence, where the recognizer stopped at a pause', () => {
+  const { begins } = require('../said.js');
+  const fa = 'می‌خواید نقدی پرداخت کنید یا با کارت؟';
+  for (const x of ['می‌خواهید', 'می‌خواهید نقد', 'می خواهید نقدی پرداخت']) assert.ok(begins(x, fa), x);
+  for (const x of ['', 'نقدی', 'می‌خواهید مردی', fa, fa + ' نه']) assert.ok(!begins(x, fa), x);
 });
