@@ -158,7 +158,7 @@ Any of the listed variants counts (*lop* or *gune*). A verb card says which form
 
 **Typed script.** ي and ك count as ی and ک; vowel marks, tatweel and the choice between a half-space (ZWNJ), a space or nothing (میکنم, می کنم, می‌کنم) do not count. A letter swapped for one that sounds the same (طوت for توت) is nearly right in `k`, where the meaning is what is asked, and wrong in `z`, where spelling is.
 
-**"Moja odpowiedź była dobra".** After a typed answer counted wrong, a button lets the learner count it as right (Good). Colloquial and formal Persian both have right answers the deck does not list (*dandun* and *dandān*), so a strict check would be wrong too often. The answer is kept as a variant that counts from then on, and the review log marks it. JęzykiMax has no such button; an adult learner does not need protecting from it.
+**"Moja odpowiedź była dobra".** After an answer counted wrong or nearly right, a button lets the learner count it as right (Good). Colloquial and formal Persian both have right answers the deck does not list (*dandun* and *dandān*), so a strict check would be wrong too often. The answer is kept as a variant that counts from then on, and the review log marks it. JęzykiMax has no such button; an adult learner does not need protecting from it.
 
 After a wrong answer the right one is shown, and for typed answers the learner types it to go on, as in JęzykiMax.
 

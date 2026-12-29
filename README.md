@@ -111,7 +111,7 @@ Reading cards are answered in transcription, translations in transcription or sc
 
 Hard moves a card on to its next step on the first day, as Good does (in Anki it repeats the step, so a card always rated Hard would come back without end).
 
-After a wrong answer, "Moja odpowiedź była dobra" counts it as right (Good) and keeps it as an answer that counts for that card from then on: colloquial and formal Persian both have right answers the phrase does not list. The review log marks such answers "(uznana)".
+After a wrong or nearly right answer, "Moja odpowiedź była dobra" counts it as right (Good) and keeps it as an answer that counts for that card from then on: colloquial and formal Persian both have right answers the phrase does not list. The review log marks such answers "(uznana)".
 
 The buttons under the field type ā š ž x q ', for keyboards without them.
 

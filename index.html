@@ -985,9 +985,10 @@ function commit(outcome, seconds, answerText) {
   showCounts(getQueues());
 }
 
-function undo() {
+// Takes the last answer back: the card, the log, today's counts.
+function takeBack() {
   const u = undoStack.pop();
-  if (!u) return;
+  if (!u) return null;
   clearTimers();
   if (u.had) S.cards[u.id] = u.before;
   else delete S.cards[u.id];
@@ -999,6 +1000,12 @@ function undo() {
   if (v) S.variants[u.id] = v;
   else delete S.variants[u.id];
   lastPhrase = u.lastPhrase;
+  return u;
+}
+
+function undo() {
+  const u = takeBack();
+  if (!u) return;
   save();
   showCounts(getQueues());
   // its recording was marked as bad after the answer
@@ -1010,9 +1017,14 @@ function finish() {
   cur.state = 'done';
   render();
   sayAlone(cur.phrase.id);
+  goOn();
+}
+
+function goOn() {
   const wait = S.settings.nextAfter;
   if (wait < 0) return;
-  const extra = cur.outcome === 'wrong' ? 2 : 0;
+  // nearly right: time to say that it was right
+  const extra = cur.outcome === 'wrong' || cur.outcome === 'nearly' ? 2 : 0;
   // what is still playing is heard to its end
   const playing = (cur.playEnds || 0) - performance.now();
   scheduleNext(Math.max(600, (wait + extra) * 1000, playing > 0 ? playing + 700 : 0));
@@ -1161,12 +1173,27 @@ function submitTyped() {
   }
 }
 
+const OVERRIDE = '<button class="btn secondary" id="overrideBtn">Moja odpowiedź była dobra</button>';
+const overrideNearly = () => (cur.outcome === 'nearly' ? `<div class="buttons" style="justify-content:center;margin-top:10px">${OVERRIDE}</div>` : '');
+
+// A wrong answer waits for this; a nearly right one is already rated, so that
+// rating is taken back first.
 function override() {
-  if (cur.state !== 'wrong') return;
+  const nearly = cur.state === 'done' && cur.outcome === 'nearly';
+  if (cur.state !== 'wrong' && !nearly) return;
+  let seconds = cur.firstKey ?? elapsed();
+  if (nearly) {
+    seconds = S.log.find((r) => r[5] === cur.id && r[1] === undoStack[undoStack.length - 1].time)[4] / 1000;
+    takeBack();
+    cur.committed = false;
+  }
+  commit('override', seconds, cur.typed + ' (uznana)');
   const list = S.variants[cur.id] || (S.variants[cur.id] = []);
   if (!list.includes(cur.typed)) list.push(cur.typed);
-  commit('override', cur.firstKey ?? elapsed(), cur.typed + ' (uznana)');
-  finish();
+  save();
+  if (!nearly) return finish();
+  render();
+  goOn();
 }
 
 function focusInput() {
@@ -1477,11 +1504,11 @@ function answers() {
       html += `<div class="verdict bad">${st === 'wrong' ? `Twoja odpowiedź: ${script ? fa(cur.typed) : esc(cur.typed)}` : 'Poprawna odpowiedź:'}</div>`;
       html += `<div class="solution"><div>${fa(cur.phrase.fa)}</div><div class="tr" style="font-size:18px">${esc(cur.phrase.tr)}</div>${soundHtml(cur.phrase.id)}</div>`;
       html += `<div class="write">${input('', 'placeholder="Przepisz poprawną odpowiedź"')}<button class="btn" id="checkBtn">OK</button></div>`;
-      if (st === 'wrong') html += `<div class="buttons" style="justify-content:center;margin-top:10px"><button class="btn secondary" id="overrideBtn">Moja odpowiedź była dobra</button></div>`;
+      if (st === 'wrong') html += `<div class="buttons" style="justify-content:center;margin-top:10px">${OVERRIDE}</div>`;
     } else {
       const v = { right: ['good', 'Dobrze!'], nearly: ['near', 'Prawie dobrze'], override: ['good', 'Uznana'], wrong: ['bad', 'Źle'] }[cur.outcome];
       html += `<div class="write">${input(cur.outcome === 'wrong' ? 'wrong' : 'right', `value="${esc(cur.typed)}" disabled`)}</div>`;
-      html += `<div class="verdict ${v[0]}">${v[1]}</div>`;
+      html += `<div class="verdict ${v[0]}">${v[1]}</div>${overrideNearly()}`;
     }
     if (st !== 'done' && !script) html += lettersHtml();
     return html;
@@ -1520,11 +1547,11 @@ function spokenAnswer() {
           ? `<div class="small-pl">albo: ${cur.phrase.question.answers.map((x) => fa(x)).join(' · ')}</div>`
           : ''
       }</div>
-      <div class="buttons" style="justify-content:center;margin-top:10px"><button class="btn secondary" id="overrideBtn">Moja odpowiedź była dobra</button><button class="btn" id="wrongNextBtn">Dalej</button></div>`;
+      <div class="buttons" style="justify-content:center;margin-top:10px">${OVERRIDE}<button class="btn" id="wrongNextBtn">Dalej</button></div>`;
   }
   if (!cur.heard) return '';
   const v = { right: ['good', 'Dobrze!'], nearly: ['near', 'Prawie dobrze'], override: ['good', 'Uznana'], wrong: ['bad', 'Źle'] }[cur.outcome];
-  return `<div class="heard">${answerHtml(cur.heard)}</div><div class="verdict ${v[0]}">${v[1]}</div>`;
+  return `<div class="heard">${answerHtml(cur.heard)}</div><div class="verdict ${v[0]}">${v[1]}</div>${overrideNearly()}`;
 }
 
 function afterPanel() {
