@@ -51,7 +51,9 @@ test('said aloud: the whole phrase, numbers and the object marker as heard', () 
   assert.equal(A.checkSaid('ساعت ۱۰ میام', ['ساعت ده میام.']), 'right');
   assert.equal(A.checkSaid('کتاب را خوندم', ['کتابو خوندم.']), 'right');
   assert.equal(A.checkSaid('خونه رو دیدم', ['خونه‌رو دیدم.']), 'right');
-  assert.equal(A.checkSaid('اسونه', ['آسونه.']), 'nearly');
+  // the hamze and the madda are not heard, and the recognizer leaves them out
+  assert.equal(A.checkSaid('اسونه', ['آسونه.']), 'right');
+  assert.equal(A.checkSpoken('موسسه تحقیقاتی', ['مؤسسه تحقیقاتی']), 'right');
   assert.equal(A.checkSaid('سرم درد می کنه', ['سرم درد می‌کنه.']), 'right');
   assert.equal(A.checkSaid('سرم درد میکنم', ['سرم درد می‌کنه.']), 'wrong');
   assert.equal(A.checkSaid('', ['سرم درد می‌کنه.']), 'wrong');

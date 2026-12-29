@@ -514,7 +514,15 @@
   // The card after an answer with this rating (SRS.answer). A new card
   // answered right (Good or Easy) skips the steps of its first day: it comes
   // back after some days, a phrase known already after a week or more.
+  // Hard moves a card met before on to its next step, as Good does: in Anki it
+  // repeats the step, so a phrase always rated Hard came back without end.
   function answer(card, rating, now, cfg = SRS.DEFAULTS, rng = Math.random) {
+    if (rating === SRS.HARD && (card.type === 'learning' || card.type === 'relearning')) {
+      const steps = card.type === 'relearning' ? cfg.relearningSteps : cfg.learningSteps;
+      const step = card.step + 1;
+      if (step >= steps.length) return SRS.answer(card, rating, now, { ...cfg, learningSteps: [], relearningSteps: [] }, rng);
+      return { ...SRS.answer(card, rating, now, cfg, rng), step, due: now + steps[step] * SRS.MINUTE };
+    }
     const skip = card.type === 'new' && rating >= SRS.GOOD;
     return SRS.answer(card, rating, now, skip ? { ...cfg, learningSteps: [] } : cfg, rng);
   }

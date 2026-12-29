@@ -15,6 +15,7 @@
     a1744532379287: Date.parse('2026-12-25T11:24:58.892Z'),
     a1744532379297: Date.parse('2026-12-25T11:25:25.021Z'),
     n177: Date.parse('2026-12-27T17:37:10.579Z'),
+    a1747480195374: 1798538820116,
   };
   const ADDED = {
     my37s401aayv: ['n175', 'n176'],
@@ -22,6 +23,7 @@
     my4534w7uidj: ['n179', 'n180'],
     my45453ru1bo: ['n112'],
     my45562qndr0: ['n181', 'n182'],
+    my8ijebl3rdn: ['n183', 'n184'],
   };
   if (typeof module === 'object' && module.exports) module.exports = { FIXED, ADDED };
   else root.PERSKI_FIXED = { FIXED, ADDED };

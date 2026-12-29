@@ -142,6 +142,23 @@ test('a new card answered right skips the steps of its first day', () => {
   assert.equal(C.answer(step, SRS.GOOD, NOW + 60000).type, 'learning');
 });
 
+test('a card always rated Hard leaves its steps', () => {
+  let c = C.answer(SRS.newCard('a1.t'), SRS.HARD, NOW);
+  let t = c.due;
+  let n = 1;
+  for (; c.type === 'learning' && n < 10; n++) {
+    c = C.answer(c, SRS.HARD, t);
+    assert.ok(c.due > t);
+    t = c.due;
+  }
+  assert.equal(n, 3);
+  assert.equal(c.type, 'review');
+  assert.ok(c.interval >= 1);
+  const lapsed = C.answer({ ...c }, SRS.AGAIN, t);
+  assert.equal(lapsed.type, 'relearning');
+  assert.equal(C.answer(lapsed, SRS.HARD, lapsed.due).type, 'review');
+});
+
 test('two daily limits: new phrases and new exercises', () => {
   const cards = {};
   for (const p of P) cards[p.id + '.m'] = SRS.answer(SRS.newCard(p.id + '.m'), SRS.EASY, NOW - DAY, SRS.DEFAULTS);

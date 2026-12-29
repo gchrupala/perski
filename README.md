@@ -18,7 +18,7 @@ To install it on a tablet or phone, the files need an https address, such as Git
 
 ## Content
 
-`data/phrases.js` holds 2084 phrases, written for this app from the Anki deck "Perski" (1902) and from the notes of Persian lessons and words asked for in the app (182):
+`data/phrases.js` holds 2086 phrases, written for this app from the Anki deck "Perski" (1902) and from the notes of Persian lessons and words asked for in the app (184):
 
 | Level | Phrases |
 | --- | --- |
@@ -93,7 +93,7 @@ Writing (`k`) and speaking (`s`) from the Polish were kinds of their own before 
 | Answer | Rating |
 | --- | --- |
 | Wrong, "Nie wiem", or the time limit | Again |
-| Nearly right (typed or said), picked after "Podpowiedź", or right but slow (over 3 times the Easy time) | Hard |
+| Nearly right (typed, or the word of a gap said in another sentence), picked after "Podpowiedź", or right but slow (over 3 times the Easy time) | Hard |
 | Right | Good |
 | Right within the Easy time, or the meaning of a new phrase right the first time and not slow | Easy |
 
@@ -109,6 +109,8 @@ Reading cards are answered in transcription, translations in transcription or sc
 - different only in ā/a, a doubled consonant (*morabbi*/*morabi*), *ow*/*o* or *ey*/*e*: nearly right, rated Hard;
 - otherwise wrong. The right answer is shown and is typed out to go on.
 
+Hard moves a card on to its next step on the first day, as Good does (in Anki it repeats the step, so a card always rated Hard would come back without end).
+
 After a wrong answer, "Moja odpowiedź była dobra" counts it as right (Good) and keeps it as an answer that counts for that card from then on: colloquial and formal Persian both have right answers the phrase does not list. The review log marks such answers "(uznana)".
 
 The buttons under the field type ā š ž x q ', for keyboards without them.
@@ -119,7 +121,7 @@ Spelling cards are answered in Persian script (`ANSWER.checkScript`). Spaces, ha
 
 A spoken card says what to do in a band at its top: read aloud, say it in Persian, fill the gap, answer the question. 🎤 (or Space) starts listening; the browser's speech recognition (`fa-IR`) stops by itself when the speaking stops (after a pause in the middle of a translation or of reading aloud it listens on: `SAID.begins`), and what it heard is checked (`ANSWER.checkSaid`, `checkGapSaid`). Numbers it writes in digits are read as words, and the object marker it writes apart or formal (کتاب را, کتاب رو) counts as joined (کتابو), as do a few spellings of the same word (یه, یک); spaces, half-spaces and punctuation do not count. Of the recognizer's guesses, the best counts. A phrase it writes twice over counts once. A phrase said from its Polish, and the answer to a question, may also be put in another way: formal or colloquial (مادرم پرستار است for مامانم پرستاره), with or without the subject pronoun, with a word of time or a preposition in another place (`said.js`), or with the other words listed in `content/variants.txt`.
 
-- Reading aloud and translation: the whole phrase. Different only in the hamze or the madda: nearly right.
+- Reading aloud and translation: the whole phrase. The hamze and the madda do not count: they are not heard, and the recognizer often leaves them out.
 - The gap: the whole sentence, the missing word alone, or the word with words of the sentence around it (ساعت ده) are right; the word in another sentence is nearly right.
 - The question: the phrase, or one of the answers listed for it (سرم or سرم درد می‌کنه for کجات درد می‌کنه؟ – głowa), whole; nothing else counts. A wrong answer shows them.
 

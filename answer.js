@@ -78,8 +78,8 @@
     return saidWords(heard).some((h) => f(h) === w);
   }
 
-  // The whole phrase said: right, nearly (only the hamze or madda differ)
-  // or wrong. accepted: the phrase and the answers counted as right before;
+  // The whole phrase said: right or wrong. The hamze and the madda do not
+  // count: the recognizer often leaves them out (موسسه), and they are not heard. accepted: the phrase and the answers counted as right before;
   // for a question, also its answers (each one whole: nothing else counts).
   function checkSaid(heard, accepted) {
     return best(heard, (x) => checkOnce(x, accepted));
@@ -120,8 +120,7 @@
     if (!h) return 'wrong';
     if (accepted.some((a) => said(a) === h)) return 'right';
     const l = saidLoose(heard);
-    if (accepted.some((a) => saidLoose(a) === l)) return 'nearly';
-    return 'wrong';
+    return accepted.some((a) => saidLoose(a) === l) ? 'right' : 'wrong';
   }
 
   // A gap filled aloud: right as the whole sentence, or as the missing word
@@ -135,8 +134,8 @@
     const whole = checkSaid(heard, [sentence]);
     if (whole === 'right' || !said(heard)) return whole;
     const part = (f) => f(sentence).includes(f(heard)) && hasWord(heard, word, f);
-    if (part(said)) return 'right';
-    if (part(saidLoose) || hasWord(heard, word) || hasWord(heard, word, saidLoose)) return 'nearly';
+    if (part(said) || part(saidLoose)) return 'right';
+    if (hasWord(heard, word) || hasWord(heard, word, saidLoose)) return 'nearly';
     return whole;
   }
 
