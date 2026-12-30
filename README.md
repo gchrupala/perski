@@ -151,6 +151,7 @@ The recordings are AI-generated. Under the [terms of ElevenLabs](https://elevenl
 - "⚐ Zgłoś błąd" on a card, in the list of phrases and in "Postępy" writes down a note of what is wrong with a phrase. Before the answer the phrase itself is not shown there. The notes change nothing in the phrases: they are kept and synced with the progress (`notes`), and stay when that is erased. A note goes by itself once it is dealt with: its phrase and time are then written in `data/fixed.js` (a later note about the phrase stands). A phrase that has changed without that is marked so in the list.
 - 🔍 lists all the phrases: search in Persian, transcription or Polish, filters by level, theme, and started, reported or with a bad recording. A phrase opens to all that its cards show: recordings, words, the gap and its wrong options, the question and its answers. "zgłoszone" also has a button that copies the reports.
 - "+ Dodaj wyrażenie" under 🔍 keeps a word to be added, with a note (`wishes` in the progress, synced; "czekają na dodanie" lists and copies them). The app makes no cards from it: phrases are written in `content/`, and the id of the wish goes with their ids into `ADDED` in `data/fixed.js`, which takes it off the list and lets its phrases come before the other new ones, only for the one who asked.
+- 📖 lists texts to read ("Czytanki", `read.js`). Underlined words show an explanation when tapped, a sentence its transcription; "Transkrypcja" shows that of all the sentences. The texts may be private and this repository is public, so none is here: they are loaded from a file ("Wczytaj z pliku"; its format is at the top of `read.js`) and kept on the device and, with the sync on, in `<person>/perski-czytanki.json` of the private repository, from where they come to the other devices when 📖 is opened.
 - "Ucz się teraz" on a phrase not started yet, under 🔍, asks it at once, besides the new phrases of the day and also from a level switched off; its other cards then come before those of the rest (`first` in the progress).
 - Keys: 1 to 4 pick an answer, Enter or Space go on, Enter checks a typed answer, Space starts listening on a spoken card.
 - The header counts the cards still to be answered today: reviews, cards in their learning steps that come back today, and the new cards the daily limits leave (each card once, though a card in its learning steps comes back until learned). While spoken cards are put away, it shows until when; tapping it brings them back.
@@ -192,6 +193,7 @@ Loading `anki-progress.json` in the settings adds the Anki cards fa-pl, pl-fa an
 - `answer.js`: whether a typed answer (transcription or script) or an answer said aloud is right, nearly right or wrong.
 - `srs.js`: FSRS, from MaxApki.
 - `sound.js`: fetching, keeping and playing the recordings.
+- `read.js`: the texts to read: their file, its sync, and where the explained words are.
 - `sync.js`: the sync with GitHub and the merge of two progresses.
 - `data/phrases.js`: the phrases.
 - `data/words.js`: the words of the deck and of the lessons that the phrases use; made by `tools/anki_import.py words data/anki.json data/phrases.js`.

@@ -62,7 +62,7 @@
   @media (max-width: 400px) {
     header { gap: 6px; }
     header h1 { font-size: 19px; gap: 6px; }
-    header h1 .fa { font-size: 21px; }
+    header h1 .fa { display: none; }
     header .icon-btn { padding: 6px 7px; }
   }
   .icon-btn { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px; font-size: 15px; }
@@ -283,6 +283,20 @@
   .wished > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
   #report textarea { width: 100%; min-height: 6em; padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; font: inherit; color: inherit; resize: vertical; margin-top: 8px; }
   #syncFlag { color: var(--bad); }
+  .texts button { display: block; width: 100%; background: none; border: none; border-bottom: 1px solid #efe9dc; text-align: left; padding: 10px 2px; }
+  .texts button:hover { background: var(--accent-soft); }
+  .texts .fa { display: block; text-align: right; font-size: 17px; color: var(--muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .read-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; position: sticky; top: 56px; background: var(--card); padding: 8px 0; z-index: 1; border-bottom: 1px solid var(--line); }
+  .read-bar label { margin-left: auto; display: flex; align-items: center; gap: 5px; }
+  .para { font-family: var(--fa); direction: rtl; font-size: 21px; line-height: 2.05; margin: 14px 0; }
+  .para .sent { cursor: pointer; border-radius: 6px; }
+  .para .sent:focus-visible, .para .gloss:focus-visible { outline: 2px solid var(--accent); }
+  .para .gloss { cursor: pointer; text-decoration: underline dotted var(--accent); text-underline-offset: 0.42em; text-decoration-thickness: 2px; }
+  .para .gloss.on { background: var(--accent-soft); border-radius: 5px; }
+  .para .said { display: block; direction: ltr; font-family: "Lexend", system-ui, sans-serif; font-size: 15.5px; line-height: 1.5; color: var(--muted); text-align: left; margin: 0 0 8px; }
+  .gloss-box { position: sticky; bottom: 0; background: var(--card); border: 1.5px solid var(--accent); border-radius: 12px; padding: 8px 12px 10px; box-shadow: 0 -4px 14px rgba(40, 30, 10, 0.12); display: flex; gap: 8px; align-items: flex-start; }
+  .gloss-box > div { flex: 1; min-width: 0; }
+  .gloss-box .fa { font-size: 20px; }
 </style>
 </head>
 <body>
@@ -292,6 +306,7 @@
   <button class="link-btn" id="syncFlag" title="Synchronizacja się nie udała: zobacz ustawienia" hidden>⚠ Synchronizacja</button>
   <button class="icon-btn" id="soundBtn"></button>
   <button class="icon-btn" id="browseBtn" title="Przeglądaj wyrażenia" aria-label="Przeglądaj wyrażenia">🔍</button>
+  <button class="icon-btn" id="readBtn" title="Czytanki" aria-label="Czytanki">📖</button>
   <button class="icon-btn" id="progressBtn" title="Postępy">Postępy</button>
   <button class="icon-btn" id="settingsBtn" title="Ustawienia" aria-label="Ustawienia">⚙</button>
 </header>
@@ -312,6 +327,11 @@
 <dialog id="browse">
   <div class="dlg-head"><h2>Wyrażenia</h2><button class="link-btn" data-close>Zamknij</button></div>
   <div class="dlg-body" id="browseBody"></div>
+</dialog>
+
+<dialog id="read">
+  <div class="dlg-head"><h2>Czytanki</h2><button class="link-btn" data-close>Zamknij</button></div>
+  <div class="dlg-body" id="readBody"></div>
 </dialog>
 
 <dialog id="wish">
@@ -337,6 +357,7 @@
 <script src="data/fixed.js"></script>
 <script src="browse.js"></script>
 <script src="sync.js"></script>
+<script src="read.js"></script>
 <script>
 'use strict';
 
@@ -1756,6 +1777,13 @@ $('#browseBtn').addEventListener('click', () => {
   drawBrowse();
   $('#browse').showModal();
 });
+$('#readBtn').addEventListener('click', () => {
+  pause();
+  if (cur && cur.state === 'done' && nextTimer) hold();
+  drawRead();
+  $('#read').showModal();
+  syncTexts();
+});
 $('#settingsBtn').addEventListener('click', () => {
   pause();
   drawSettings();
@@ -2177,6 +2205,156 @@ $('#browseBody').addEventListener('click', (e) => {
     return drawFound();
   }
 });
+
+// ---------- texts to read ----------
+//
+// Kept apart from the progress (read.js): { texts, unsent, tr }, unsent the
+// ids of those loaded here and not in the repository yet, tr whether the
+// transcription of every sentence is shown.
+
+const READ_KEY = 'perski:czytanki';
+const reading = { texts: [], unsent: [], tr: false, ...readJson(READ_KEY) };
+const readView = { id: null, gloss: null, open: new Set(), msg: '' }; // open: the sentences whose transcription is shown
+
+function saveTexts() {
+  try {
+    localStorage.setItem(READ_KEY, JSON.stringify(reading));
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+function drawRead() {
+  const t = reading.texts.find((x) => x.id === readView.id);
+  if (t) return drawText(t);
+  const first = (x) => x.paras[0] && x.paras[0][0] ? x.paras[0][0].fa : '';
+  $('#readBody').innerHTML = `
+    <div class="texts">${reading.texts.map((x) => `<button data-text="${esc(x.id)}">${esc(x.title)} <span class="muted" style="font-size:13px">${esc(x.date || '')}</span><span class="fa" lang="fa">${esc(first(x))}</span></button>`).join('')}</div>
+    ${reading.texts.length ? '' : '<p class="explain">Nie ma tu jeszcze żadnej czytanki.</p>'}
+    <div class="buttons" style="margin-top:12px"><label class="btn secondary" style="display:inline-block">Wczytaj z pliku<input type="file" id="readFile" accept=".json,application/json" hidden></label></div>
+    <div class="msg" role="status">${esc(readView.msg)}</div>
+    <p class="explain">Czytanki są tylko na tym urządzeniu${syncConfig ? ' i w Twoim prywatnym repozytorium, skąd trafiają na inne urządzenia' : '. Po włączeniu synchronizacji w ustawieniach trafią też na inne'}. W publicznym kodzie aplikacji ich nie ma.</p>`;
+}
+
+function drawText(t) {
+  const { gloss } = readView;
+  const sentence = (s, id) => {
+    const shown = reading.tr || readView.open.has(id);
+    const inner = READ.pieces(s).map((p) => (p.note === null ? esc(p.text)
+      : `<span class="gloss${gloss === id + '.' + p.note ? ' on' : ''}" role="button" tabindex="0" data-gloss="${id}.${p.note}">${esc(p.text)}</span>`)).join('');
+    return `<span class="sent" tabindex="0" data-sent="${id}">${inner}</span>${shown ? `<span class="said">${esc(s.tr)}</span>` : ' '}`;
+  };
+  let box = '';
+  if (gloss) {
+    const [p, s, n] = gloss.split('.').map(Number);
+    const [part, tr, what] = t.paras[p][s].notes[n];
+    box = `<div class="gloss-box" role="status"><div>${fa(part)} <span class="tr">${esc(tr)}</span><br><bdi>${esc(what)}</bdi></div><button class="link-btn" id="glossOff" aria-label="Zamknij objaśnienie">✕</button></div>`;
+  }
+  $('#readBody').innerHTML = `
+    <div class="read-bar"><button class="link-btn" id="readList">‹ Lista</button><label><input type="checkbox" id="readTr"${reading.tr ? ' checked' : ''}> Transkrypcja</label></div>
+    <h3>${esc(t.title)}${t.date ? ` · ${esc(t.date)}` : ''}</h3>
+    <p class="explain">Stuknij podkreślone słowa, żeby zobaczyć objaśnienie, a resztę zdania, żeby zobaczyć jego transkrypcję.</p>
+    ${t.paras.map((p, i) => `<div class="para" lang="fa">${p.map((s, j) => sentence(s, i + '.' + j)).join('')}</div>`).join('')}
+    ${box}`;
+}
+
+function readTap(target) {
+  const dlg = $('#read');
+  const top = dlg.scrollTop;
+  const t = target.closest('button, .gloss, .sent');
+  if (!t) return false;
+  const again = (q) => { drawRead(); dlg.scrollTop = top; const el = q && $(q); if (el) el.focus({ preventScroll: true }); };
+  if (t.dataset.text) {
+    Object.assign(readView, { id: t.dataset.text, gloss: null, open: new Set(), msg: '' });
+    drawRead();
+    dlg.scrollTop = 0;
+  } else if (t.id === 'readList') {
+    readView.id = null;
+    drawRead();
+    dlg.scrollTop = 0;
+  } else if (t.id === 'glossOff') {
+    readView.gloss = null;
+    again();
+  } else if (t.dataset.gloss) {
+    readView.gloss = readView.gloss === t.dataset.gloss ? null : t.dataset.gloss;
+    again(`[data-gloss="${t.dataset.gloss}"]`);
+  } else if (t.dataset.sent && !reading.tr) {
+    const id = t.dataset.sent;
+    if (!readView.open.delete(id)) readView.open.add(id);
+    again(`[data-sent="${id}"]`);
+  }
+  return true;
+}
+
+$('#readBody').addEventListener('click', (e) => { readTap(e.target); });
+$('#readBody').addEventListener('keydown', (e) => {
+  if ((e.key !== 'Enter' && e.key !== ' ') || !e.target.matches('.gloss, .sent')) return;
+  e.preventDefault();
+  readTap(e.target);
+});
+
+$('#readBody').addEventListener('change', async (e) => {
+  if (e.target.id === 'readTr') {
+    // the sentence at the top stays in view
+    const at = [...document.querySelectorAll('.sent')].find((x) => x.getBoundingClientRect().bottom > 160);
+    const id = at && at.dataset.sent;
+    const y = at && at.getBoundingClientRect().top;
+    reading.tr = e.target.checked;
+    saveTexts();
+    drawRead();
+    const now = id && $(`[data-sent="${id}"]`);
+    if (now) $('#read').scrollTop += now.getBoundingClientRect().top - y;
+    return;
+  }
+  if (e.target.id !== 'readFile' || !e.target.files[0]) return;
+  const texts = READ.readFile(await e.target.files[0].text());
+  if (!texts || !texts.length) {
+    readView.msg = 'To nie jest plik z czytankami.';
+    return drawRead();
+  }
+  reading.texts = READ.merge(reading.texts, texts);
+  reading.unsent = [...new Set(reading.unsent.concat(texts.map((t) => t.id)))];
+  readView.msg = `Wczytane: ${texts.length}.` + (saveTexts() ? '' : ' Nie zmieściły się w pamięci przeglądarki i znikną po jej zamknięciu.');
+  drawRead();
+  syncTexts();
+});
+
+let textsBusy = false;
+async function syncTexts() {
+  const c = syncConfig;
+  if (!c || textsBusy) return;
+  textsBusy = true;
+  const unsent = reading.unsent.slice();
+  try {
+    const remote = SYNC.gitHubRemote({ repo: c.repo, token: c.token, path: c.person + '/' + READ.FILE });
+    const texts = await READ.syncOnce({ remote, texts: reading.texts, unsent });
+    // loaded meanwhile
+    const later = reading.unsent.filter((id) => !unsent.includes(id));
+    const next = READ.merge(texts, reading.texts.filter((t) => later.includes(t.id)));
+    const changed = READ.fileText(next) !== READ.fileText(reading.texts);
+    reading.texts = next;
+    reading.unsent = later;
+    saveTexts();
+    if (unsent.length) readView.msg = 'Zapisane w prywatnym repozytorium.';
+    if (changed || unsent.length) redrawList(changed);
+  } catch (e) {
+    if (e && e.kind === 'network') return;
+    readView.msg = 'Synchronizacja czytanek: ' + (e && e.kind === 'badFile' ? `plik ${READ.FILE} w repozytorium nie jest plikiem z czytankami.` : SYNC_ERRORS[e && e.kind] || SYNC_ERRORS.bad);
+    redrawList(false);
+  } finally {
+    textsBusy = false;
+  }
+}
+
+// A text being read is left as it is, unless it changed.
+function redrawList(changed) {
+  if (!$('#read').open || (readView.id && !changed)) return;
+  readView.gloss = null;
+  const top = $('#read').scrollTop;
+  drawRead();
+  $('#read').scrollTop = top;
+}
 
 // ---------- settings ----------
 
