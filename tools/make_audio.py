@@ -52,7 +52,7 @@ def says(text, phrase):
     word) written as a damma on the word before (ایرانُ ترکیه, شِکَرُ), a word
     split after a damma (گُفتُ گوی), and an ezafe after ه written ه‌ی. A word in
     IPA stands for any one word."""
-    pattern = r'[^\s.،؟!]+'.join(re.escape(x) for x in IPA.split(text)).replace('\u064f\\ ', '\u064f(?: | و |و |)').replace('ه\u200cی', 'ه(?:\u200cی)?')
+    pattern = r'[^\s.،؟!]+'.join(re.escape(x) for x in IPA.split(text.replace('\u064f\u0651', '\u0651\u064f'))).replace('\u064f\\ ', '\u064f(?: | و |و |)').replace('ه\u200cی', 'ه(?:\u200cی)?')
     return re.fullmatch(MARKS.sub('', pattern), MARKS.sub('', phrase)) is not None
 
 
