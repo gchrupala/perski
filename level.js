@@ -1,7 +1,8 @@
 /*
  * The learner's level: how much of each level (A1 to B2) is known already,
  * from the level check and from the phrases seen for the first time, and
- * from that how the new phrases are divided among the levels.
+ * from that, and from what is left of each level, how the new phrases are
+ * divided among them.
  *
  * Works in the browser (window.LEVEL) and in Node (require('./level.js')).
  */
@@ -21,13 +22,11 @@
   const FADE = 20;
   // Phrases first seen before the check count for this much of one.
   const BEFORE_CHECK = 0.5;
-  // From TOO_HARD known, a level gives up part of its phrases to the next one,
-  // and from TOO_EASY all of them.
+  // From TOO_HARD known, a level starts to open the next one, and from
+  // TOO_EASY the next one is fully open (shares).
   const TOO_HARD = 0.6;
   const TOO_EASY = 0.85;
-  // The level below the hardest one that comes keeps at least this part, so
-  // that the way back stays open.
-  const BELOW = 0.1;
+  const KNOWN_LESS = 0.5;
 
   /*
    * log: the review log (rows [number, time, rating, state, ms, card id]);
@@ -70,24 +69,26 @@
   }
 
   // How the new phrases are divided: { level: share }, of the levels
-  // switched on, adding up to 1. Each level passes a part of what reaches it
-  // on to the next, the more the better it is known, and keeps the rest.
-  function shares(est, levelsOn) {
+  // switched on, adding up to 1. left: { level: phrases not started yet }.
+  //
+  // The levels that are open share them by what is left of each, so that all
+  // of them are learned side by side: what is known is only guessed from a
+  // few answers, and must not send all the phrases to one level. It decides
+  // two things. A level opens as the one before it gets known, gradually from
+  // TOO_HARD to TOO_EASY; and one that is known itself gets up to KNOWN_LESS
+  // less for its size.
+  function shares(est, levelsOn, left) {
     const on = LEVELS.filter((l) => levelsOn.includes(l));
     const out = {};
-    let reaches = 1;
-    on.forEach((l, i) => {
+    let open = 1;
+    for (const l of on) {
       const pass = Math.min(1, Math.max(0, (est[l].known - TOO_HARD) / (TOO_EASY - TOO_HARD)));
-      const passed = i < on.length - 1 ? reaches * pass : 0;
-      out[l] = reaches - passed;
-      reaches = passed;
-    });
-    const top = on.map((l) => out[l] > 0).lastIndexOf(true);
-    const below = on[top - 1];
-    if (below && out[below] < BELOW) {
-      const scale = (1 - BELOW) / (1 - out[below]);
-      for (const l of on) out[l] = l === below ? BELOW : out[l] * scale;
+      out[l] = left[l] * open * (1 - KNOWN_LESS * pass);
+      // a level with nothing left does not hold up the next one
+      if (left[l]) open *= pass;
     }
+    const sum = on.reduce((a, l) => a + out[l], 0);
+    for (const l of on) out[l] = sum ? out[l] / sum : l === on[0] ? 1 : 0;
     return out;
   }
 

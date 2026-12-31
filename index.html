@@ -722,7 +722,14 @@ function levelEstimate() {
   }
   return levelsKnown.est;
 }
-const levelShares = () => LEVEL.shares(levelEstimate(), S.settings.levels);
+// The phrases of each level not started yet.
+function phrasesLeft() {
+  const left = Object.fromEntries(LEVEL.LEVELS.map((l) => [l, 0]));
+  const started = new Set(Object.values(S.cards).filter((c) => c.type !== 'new').map((c) => CARDS.splitId(c.id).phrase));
+  for (const p of PHRASES) if (!started.has(p.id)) left[p.level] += 1;
+  return left;
+}
+const levelShares = () => LEVEL.shares(levelEstimate(), S.settings.levels, phrasesLeft());
 const percent = (x) => Math.round(x * 100) + '%';
 // "65% A2, 25% B1 i 10% A1"
 function sharesText() {

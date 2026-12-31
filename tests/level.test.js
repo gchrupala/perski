@@ -10,7 +10,9 @@ const levelOf = (id) => LEVEL_OF.get(id);
 const of = (level, n, from = 0) => PHRASES.filter((p) => p.level === level).slice(from, from + n);
 // first answers to the meaning of phrases, one a minute
 const firsts = (list, right, at = 1000) => list.map((p, i) => [0, at + i, right(i) ? 3 : 1, 0, 5000, p.id + '.m', '']);
-const mix = (log, place = null, on = L.LEVELS) => L.shares(L.estimate(log, place, levelOf), on);
+const LEFT = { A1: 200, A2: 800, B1: 700, B2: 300 };
+const mix = (log, place = null, on = L.LEVELS) => L.shares(L.estimate(log, place, levelOf), on, LEFT);
+const est = (a1, a2, b1, b2) => ({ A1: { known: a1 }, A2: { known: a2 }, B1: { known: b1 }, B2: { known: b2 } });
 const total = (s) => Object.values(s).reduce((a, x) => a + x, 0);
 
 test('with nothing known yet, only the first level comes', () => {
@@ -26,23 +28,33 @@ test('the more of a level is known at first sight, the more comes of the next', 
   const few = mix(firsts(a1, (i) => i % 2 > 0));
   assert.equal(few.A1, 1);
   assert.ok(some.A1 > 0.3 && some.A2 > 0 && some.A1 + some.A2 > 0.99, JSON.stringify(some));
-  assert.ok(all.A1 === 0 && all.A2 > 0.5 && all.B1 > 0.2, JSON.stringify(all));
+  assert.ok(all.A1 > 0 && all.A1 < some.A1 && all.A2 > 0.5 && all.B1 > 0, JSON.stringify(all));
   for (const s of [some, all, few]) assert.ok(Math.abs(total(s) - 1) < 1e-9);
   // and it goes back when the next level proves hard
   const hard = mix(firsts(a1, () => true).concat(firsts(of('A2', 20), (i) => i % 3 === 0, 2000)));
   assert.ok(hard.A2 > 0.85 && hard.B1 === 0, JSON.stringify(hard));
 });
 
-test('one mistake lower down does not keep the higher levels away', () => {
-  const est = { A1: { known: 0.8 }, A2: { known: 0.82 }, B1: { known: 0.72 }, B2: { known: 0.54 } };
-  const s = L.shares(est, L.LEVELS);
-  assert.ok(s.B1 > 0.3 && s.B2 > 0.3, JSON.stringify(s));
-  assert.ok(Math.abs(total(s) - 1) < 1e-9);
-  // at 60% the next one starts, at 85% only a tenth is left
-  const two = (known) => L.shares({ ...est, B1: { known } }, ['B1', 'B2']);
-  assert.deepEqual(two(0.6), { B1: 1, B2: 0 });
-  assert.ok(Math.abs(two(0.61).B2 - 0.04) < 1e-9);
-  assert.ok(Math.abs(two(0.9).B1 - 0.1) < 1e-9 && Math.abs(two(0.9).B2 - 0.9) < 1e-9);
+test('levels known alike are shared by what is left of each', () => {
+  const s = L.shares(est(0.9, 0.9, 0.9, 0.9), L.LEVELS, LEFT);
+  for (const l of L.LEVELS) assert.ok(Math.abs(s[l] - LEFT[l] / 2000) < 1e-9, JSON.stringify(s));
+  // one not known yet gets more for its size than one that is
+  const b2 = L.shares(est(0.9, 0.9, 0.9, 0.5), L.LEVELS, LEFT);
+  assert.ok(b2.B2 > s.B2 && b2.B2 < 2 * s.B2, JSON.stringify(b2));
+  // a level used up gets nothing, and does not hold up the next one
+  assert.deepEqual(L.shares(est(0.3, 0.3, 0, 0), L.LEVELS, { ...LEFT, A1: 0 }), { A1: 0, A2: 1, B1: 0, B2: 0 });
+  assert.equal(total(L.shares(est(1, 1, 1, 1), L.LEVELS, { A1: 0, A2: 0, B1: 0, B2: 0 })), 1);
+});
+
+test('an estimate somewhat off does not send all the phrases to one level', () => {
+  const at = [0.89, 0.85, 0.89, 0.92];
+  const s = L.shares(est(...at), L.LEVELS, LEFT);
+  for (let i = 0; i < 4; i++) {
+    for (const off of [-0.1, 0.08]) {
+      const e = L.shares(est(...at.map((x, j) => (i === j ? x + off : x))), L.LEVELS, LEFT);
+      for (const l of L.LEVELS) assert.ok(Math.abs(e[l] - s[l]) < 0.2 && e[l] > 0.04, JSON.stringify([s, e]));
+    }
+  }
 });
 
 test('guessing one in four is not knowing', () => {
@@ -77,7 +89,7 @@ test('the check: short where it is clear, over at the first level that is too ha
 test('the check sets the levels, and what came before it counts half', () => {
   const place = L.checkResult(check((l) => (l === 'A1' || l === 'A2' ? 1 : 0)), 5000);
   const s = mix([], place);
-  assert.ok(s.A1 === 0 && Math.abs(s.A2 - 0.1) < 1e-9 && s.B1 > 0.89, JSON.stringify(s));
+  assert.ok(s.A1 < 0.15 && s.A2 > 0.2 && s.B1 > 0.4 && s.B2 === 0, JSON.stringify(s));
   const known = (right) => L.estimate(firsts(of('A1', 20), right), place, levelOf).A1.known;
   assert.ok(known(() => true) > 0.9 && known(() => false) < 0.5, 'both the check and the phrases before it');
   const one = (log) => L.estimate(log, place, levelOf).B1.known;
