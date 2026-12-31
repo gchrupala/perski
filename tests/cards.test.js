@@ -21,7 +21,8 @@ const NOW = new Date(2026, 11, 6, 10, 0).getTime();
 const DAY = 86400000;
 
 test('kinds of card of a phrase', () => {
-  assert.deepEqual(C.kindsOf(P[0]), ['m', 't', 'r', 'g', 'u', 'h']);
+  assert.deepEqual(C.kindsOf(P[0]), ['m', 't', 'g', 'u', 'h']);
+  assert.ok(C.kindsOf(P[3]).includes('r'));
   // four words: no typed card
   assert.ok(!C.kindsOf(P[2]).some((k) => C.TYPED.includes(k)));
   const long = { ...P[2], fa: 'a b c d e f g', tr: 'a b c d e f g', gap: null };
@@ -48,13 +49,13 @@ test('a spoken card for every phrase of up to six words', () => {
   assert.equal(C.spokenKind({ ...P[1], gap: null }), 'a');
 });
 
-test('one typed card for a phrase of up to three words, a third of them spelling', () => {
-  const n = { r: 0, z: 0 };
+test('at most one typed card, for a phrase of up to three words: a third spelling, fewer reading', () => {
+  const n = { r: 0, z: 0, null: 0 };
   for (let i = 0; i < 3000; i++) n[C.typedKind({ id: 'w' + (1744532337110 + i * 7), fa: 'a b c' })] += 1;
-  assert.ok(n.z > 900 && n.z < 1100 && n.r + n.z === 3000, JSON.stringify(n));
+  assert.ok(n.z > 900 && n.z < 1100 && n.r > 580 && n.r < 750, JSON.stringify(n));
   assert.equal(C.typedKind({ id: 'a1', fa: 'a b c d' }), null);
-  // the same on every device; w4 had writing once
-  assert.equal(C.typedKind({ id: 'a1', fa: 'a' }), 'r');
+  // the same on every device
+  assert.equal(C.typedKind({ id: 'a1', fa: 'a' }), null);
   assert.equal(C.typedKind({ id: 'w4', fa: 'a' }), 'r');
   assert.equal(C.typedKind({ id: 'w5', fa: 'a' }), 'z');
 });
@@ -102,21 +103,25 @@ test('a phrase starts with m; the others follow one a day, those that ask most f
   let q = C.queues(P, {}, SETTINGS, DAY0, NOW);
   assert.deepEqual(q.fresh.map((c) => c.id.split('.')[1]), ['m', 'm', 'm', 'm', 'm']);
   assert.ok(q.fresh.every((c) => c.start));
-  const cards = { 'a1.m': C.answer(SRS.newCard('a1.m'), SRS.EASY, NOW - DAY) };
-  const order = [];
-  for (let d = 0; d < 9; d++) {
-    const t = NOW + d * DAY;
-    const next = () => C.queues(P, cards, SETTINGS, DAY0, t).fresh.filter((c) => c.id.startsWith('a1.'));
-    const now = next();
-    if (!now.length) break;
-    assert.equal(now.length, 1);
-    assert.ok(!now[0].start);
-    order.push(now[0].id.split('.')[1]);
-    cards[now[0].id] = C.answer(SRS.newCard(now[0].id), SRS.GOOD, t);
-    // no other card of the phrase the same day
-    assert.deepEqual(next(), []);
-  }
-  assert.deepEqual(order, ['t', 'h', 'u', 'r', 'g']);
+  const orderOf = (id) => {
+    const cards = { [id + '.m']: C.answer(SRS.newCard(id + '.m'), SRS.EASY, NOW - DAY) };
+    const order = [];
+    for (let d = 0; d < 9; d++) {
+      const t = NOW + d * DAY;
+      const next = () => C.queues(P, cards, SETTINGS, DAY0, t).fresh.filter((c) => c.id.startsWith(id + '.'));
+      const now = next();
+      if (!now.length) break;
+      assert.equal(now.length, 1);
+      assert.ok(!now[0].start);
+      order.push(now[0].id.split('.')[1]);
+      cards[now[0].id] = C.answer(SRS.newCard(now[0].id), SRS.GOOD, t);
+      // no other card of the phrase the same day
+      assert.deepEqual(next(), []);
+    }
+    return order.join('');
+  };
+  assert.equal(orderOf('a1'), 'thug');
+  assert.equal(orderOf('w4'), 'thurg');
 });
 
 test('new exercises mix: recall, others that ask much, and easier ones', () => {

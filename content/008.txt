@@ -72,7 +72,7 @@ a1744532379409 | B2 | body | جسمی: مالی=māli; ذهنی=zehni; اجتم�
 w1744532379411 | B1 | body | هیکلش: صداش=sedāš; اخلاقش=axlāqeš; قدش=qadeš | fa: هیکلش مثه باباشه. | tr: Heykaleš mese bābāše. | pl: Ma figurę jak jego tata.
 w1744532379412 | B2 | basics | هم‌معنی‌ان: فارسی‌ان=fārsiyan; قدیمی‌ان=qadimiyan; سخت‌ان=saxtan | fa: این دو تا کلمه هم‌معنی‌ان. | tr: In do tā kalame hamma'nian. | pl: Te dwa słowa są synonimami.
 w1744532379413 | A1 | people | همسایه‌مون: معلممون=mo'allememun; دکترمون=doktoremun; رئیسمون=ra'isemun | fa: همسایه‌مون خیلی مهربونه. | tr: Hamsāyamun xeyli mehrabune. | pl: Nasz sąsiad jest bardzo miły.
-a1744532379414 | B2 | food | اولیه: غذایی=qazāyi; مخدر=moxadder; شیمیایی=šimiyāyi | tr: mavāde avvaliye
+a1744532379414 | B2 | food | اولیه: غذایی=qazāyi; مخدر=moxadder; شیمیایی=šimiyāyi | fa: مواد اولیه گرون شده. | tr: Mavāde avvaliye gerun šode. | pl: Składniki podrożały.
 w1744532379415 | B2 | shopping | مرغوبه: گرونه=gerune; ایرانیه=Irāniye; خامه=xāme | fa: این برنج مرغوبه. | tr: In berenj marqube. | pl: Ten ryż jest wysokiej jakości.
 w1744532379416 | B2 | city | اسکله‌ان: ساحلن=sāhelan; رودخونه‌ان=rudxunean; پل‌ان=polan | fa: قایقا کنار اسکله‌ان. | tr: Qāyeqā kenāre eskelean. | pl: Łodzie są przy przystani.
 w1744532379417 | A2 | society | ایران: لهستان=Lahestān; آلمان=Ālmān; ترکیه=Torkiye | fa: پرچم ایران سبز و سفید و قرمزه. | tr: Parcame Irān sabzo sefido qermeze. | pl: Flaga Iranu jest zielono-biało-czerwona. | em: 🇮🇷

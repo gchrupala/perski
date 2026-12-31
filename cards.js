@@ -9,8 +9,8 @@
  *   g  gap: the Polish and the Persian with a gap; pick the missing word
  *      of 4                                                 (phrases with a gap)
  *   b  building: the Polish; put the Persian words in order (3+ words)
- * if it has up to MAX_TYPED_TOKENS words, one card typed (typedKind: the same
- * for a phrase on every device):
+ * if it has up to MAX_TYPED_TOKENS words, for some one card typed (typedKind:
+ * the same for a phrase on every device):
  *   r  reading: the script alone; type the transcription
  *   z  spelling: the transcription and the Polish; type the script
  * if it has a question or up to MAX_SPOKEN_TOKENS words, one card said aloud
@@ -73,25 +73,28 @@
   const recalled = (phrase) => tokenCount(phrase) <= MAX_RECALL_TOKENS;
 
   // The one typed kind of a phrase, or null: typing is slow, so a phrase of
-  // up to MAX_TYPED_TOKENS words has one typed card, and a longer one none.
-  // The kind comes from the phrase id (FNV-1a): a third of the phrases get
-  // spelling, the others reading (half of those had k once).
+  // up to MAX_TYPED_TOKENS words has at most one typed card, and a longer one
+  // none. The kind comes from the phrase id (FNV-1a): a third of the phrases
+  // get spelling, and a third of the others reading (all of them did once: a
+  // transcription typed so often was too much).
   function hash(text) {
     let h = 0x811c9dc5;
     for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619) >>> 0;
     return h;
   }
 
+  const short = (phrase) => tokenCount(phrase) <= MAX_TYPED_TOKENS;
+  const spelled = (phrase) => short(phrase) && hash(phrase.id) % 3 === 2;
   function typedKind(phrase) {
-    if (tokenCount(phrase) > MAX_TYPED_TOKENS) return null;
-    return hash(phrase.id) % 3 === 2 ? 'z' : 'r';
+    if (spelled(phrase)) return 'z';
+    return short(phrase) && hash('typed ' + phrase.id) % 3 === 1 ? 'r' : null;
   }
 
   // The one spoken kind of a phrase, or null if it is long: q if it has a
   // question; otherwise reading aloud or a gap aloud (a short sentence, said
   // whole or as its missing word), from the phrase id like typedKind. The
   // half that had a or u from the start keep it; the others, which had s or
-  // none, have the gap where they can if their typed card is reading.
+  // none, have the gap where they can if they are short and not spelled.
   function spokenKind(phrase) {
     if (phrase.question) return 'q';
     const n = tokenCount(phrase);
@@ -102,7 +105,7 @@
       const old = (gap ? ['a', 's', 'u'] : ['a', 's'])[Math.floor(h / 2) % (gap ? 3 : 2)];
       if (old !== 's') return old;
     }
-    return gap && (typedKind(phrase) === 'r' || Math.floor(h / 6) % 2) ? 'u' : 'a';
+    return gap && ((short(phrase) && !spelled(phrase)) || Math.floor(h / 6) % 2) ? 'u' : 'a';
   }
 
   // A question "X or Y?" (یا) is only asked to be answered aloud: heard, its

@@ -124,19 +124,19 @@ test('every card with answers to pick from has four different answers', () => {
   }
 });
 
-test('typed cards: one kind for each phrase of up to three words, none for longer', () => {
+test('typed cards: at most one for each phrase of up to three words, none for longer', () => {
   const n = { k: 0, r: 0, z: 0 };
   let cards = 0;
   for (const p of PHRASES) {
     const kinds = C.kindsOf(p);
     cards += kinds.length;
     const typed = kinds.filter((k) => C.TYPED.includes(k));
-    assert.equal(typed.length, C.tokenCount(p) <= C.MAX_TYPED_TOKENS ? 1 : 0, p.id);
+    assert.ok(typed.length <= (C.tokenCount(p) <= C.MAX_TYPED_TOKENS ? 1 : 0), p.id);
     for (const k of typed) n[k] += 1;
   }
-  for (const k of C.TYPED) assert.ok(n[k] > 250, JSON.stringify(n));
-  // typing stays rare: under one card in seven
-  assert.ok((n.k + n.r + n.z) / cards < 1 / 7, JSON.stringify(n) + ' of ' + cards);
+  for (const k of C.TYPED) assert.ok(n[k] > 200, JSON.stringify(n));
+  // typing stays rare: under one card in twenty
+  assert.ok((n.k + n.r + n.z) / cards < 1 / 20, JSON.stringify(n) + ' of ' + cards);
 });
 
 test('spelling cards: the Persian of the phrase is right typed as it is, and without its half-spaces', () => {

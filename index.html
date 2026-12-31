@@ -418,8 +418,8 @@ const TASK = {
 const HEARD_EXPLAIN = 'Każde wyrażenie ma jedną kartę ze słuchu: wyrażenie z pytaniem Pytanie ze słuchu, co trzecie z pozostałych od 3 do 8 słów Dyktando, reszta Ze słuchu. „Nie mogę teraz słuchać” odkłada je na godzinę.';
 const SPOKEN_EXPLAIN = 'Czytanie na głos, Luka na głos i Pytanie to karty mówione: wyrażenie do 6 słów ma jedną z nich, a wyrażenie z pytaniem ma Pytanie. Rozpoznawanie mowy działa w Chrome i przez internet. „Nie mogę teraz mówić” odkłada je na godzinę.';
 // Typing is slow: of Czytanie and Pisownia, a phrase of up to 3 words
-// has one, and a longer phrase none (CARDS.typedKind).
-const TYPED_EXPLAIN = 'Czytanie i Pisownia to karty z wpisywaniem: wyrażenie do 3 słów ma jedną z nich, dłuższe żadnej.';
+// has at most one, and a longer phrase none (CARDS.typedKind).
+const TYPED_EXPLAIN = 'Czytanie i Pisownia to karty z wpisywaniem: ma je część wyrażeń do 3 słów, każde najwyżej jedną, a dłuższe żadnej.';
 const THEMES = {
   basics: 'podstawy', people: 'ludzie', body: 'ciało i zdrowie', food: 'jedzenie', home: 'dom',
   clothes: 'ubrania', city: 'miasto i podróże', time: 'czas i liczby', nature: 'przyroda',
