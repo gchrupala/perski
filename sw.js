@@ -8,7 +8,7 @@
  * keeps them itself, in the copy named AUDIO_CACHE. Change CACHE when the list of app files changes.
  * Taken from MaxApki.
  */
-const CACHE = 'perski-v8';
+const CACHE = 'perski-v9';
 const CACHE_PREFIX = 'perski-';
 const AUDIO_CACHE = 'perski-audio';
 const APP_FILES = [
@@ -28,6 +28,7 @@ const APP_FILES = [
   './data/phrases.js',
   './data/words.js',
   './data/audio.js',
+  './data/version.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',

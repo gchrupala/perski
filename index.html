@@ -358,6 +358,7 @@
 <script src="browse.js"></script>
 <script src="sync.js"></script>
 <script src="read.js"></script>
+<script src="data/version.js"></script>
 <script>
 'use strict';
 
@@ -2433,7 +2434,8 @@ function drawSettings(msg = '') {
     ${loadedFile ? `<div class="detail">${loadedFile.text} <div class="buttons"><button class="btn" id="applyFile">${loadedFile.anki ? 'Dodaj' : 'Zastąp postępy'}</button><button class="btn secondary" id="cancelFile">Anuluj</button></div></div>` : ''}
     <div class="msg">${esc(msg)}</div>
     <div id="syncBox">${syncHtml()}</div>
-    <p class="explain">${PHRASES.length} wyrażeń na podstawie talii Anki; treści nie sprawdził nauczyciel.</p>`;
+    <p class="explain">${PHRASES.length} wyrażeń na podstawie talii Anki; treści nie sprawdził nauczyciel.</p>
+    <p class="explain" id="version">Wersja ${PERSKI_VERSION.number} (${PERSKI_VERSION.date.split('-').reverse().join('.')})</p>`;
 }
 
 // The recordings kept on the device and those marked as bad.

@@ -7,6 +7,8 @@ See `README.md` for how the app works and `docs/design.md` for why.
 `master` is the live app (GitHub Pages). The owner has approved merging
 finished work into it without asking each time:
 
+- Before merging, give the app its next version: `node tools/version.js` (one
+  number for each merge), and name it when you say what went in.
 - Work on a branch. When the change is done and all tests pass
   (`node --test tests/*.test.js`), merge it into `master` by fast-forward and
   push, check that the live page has it, and say what went in.

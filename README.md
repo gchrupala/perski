@@ -197,6 +197,7 @@ Loading `anki-progress.json` in the settings adds the Anki cards fa-pl, pl-fa an
 - `sync.js`: the sync with GitHub and the merge of two progresses.
 - `data/phrases.js`: the phrases.
 - `data/words.js`: the words of the deck and of the lessons that the phrases use; made by `tools/anki_import.py words data/anki.json data/phrases.js`.
+- `data/version.js`: the number and date of the version, shown at the end of the settings; `node tools/version.js` raises it before each merge into `master`.
 - `audio/`, `data/audio.js`: the recordings and the list of their versions; made by `tools/make_audio.py`.
 - `data/anki.json`: the notes of the Anki deck, cleaned up; made by `tools/anki_import.py notes Perski.apkg` (HTML and invisible marks removed, Arabic ي ك replaced, the few *č* and *ʼ* of the deck written *c* and ', duplicates merged, and 129 notes corrected: typing mistakes, compounds joined with a half-space, and the ʿeyn and hamze made to agree between script and transcription (`FIXES` in the tool).
 - `content/*.txt`: the phrases, as written, `content/questions.txt` the questions, `content/questions_wrong.txt` the wrong answers to them when heard, `content/variants.txt` other ways to say a phrase, and `content/audio.txt` the recordings made in another way; see [Content](#content).
