@@ -52,18 +52,20 @@
   .counts { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; justify-content: center; font-size: 14px; }
   .chip { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
   .chip b { font-weight: 600; }
+  /* A phone: the title and the counts, and under them the buttons over the
+     whole width, large enough for a finger. */
   @media (max-width: 600px) {
-    header { padding-top: 10px; }
+    header { padding-top: 10px; gap: 8px; }
     header h1 { flex: 1; }
-    header .icon-btn { padding: 6px 9px; }
-    header { gap: 8px; }
-    .counts { order: 3; flex-basis: 100%; justify-content: flex-start; }
+    .counts { flex: 0 1 auto; justify-content: flex-end; }
+    header::after { content: ""; order: 1; flex-basis: 100%; height: 0; margin-top: -8px; }
+    header .icon-btn { order: 2; flex: 1 1 0; min-width: 44px; height: 46px; padding: 0 4px; font-size: 22px; }
+    header #progressBtn { flex: 1.7 1 0; font-size: 15.5px; }
+    header #settingsBtn { font-size: 27px; }
   }
   @media (max-width: 400px) {
-    header { gap: 6px; }
-    header h1 { font-size: 19px; gap: 6px; }
-    header h1 .fa { display: none; }
-    header .icon-btn { padding: 6px 7px; }
+    header h1 { font-size: 20px; gap: 6px; }
+    header h1 .fa { font-size: 22px; }
   }
   .icon-btn { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px; font-size: 15px; }
   .icon-btn:hover { border-color: var(--accent); }
